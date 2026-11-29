@@ -266,6 +266,33 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
     return () => clearTimeout(timer);
   }, [annualGross, stateCode, contrib401kPercent]);
 
+  // Main /salary-tax-estimator/ page only (state pages pass customTitle and keep
+  // their existing copy): FAQ figures come from the same engine and state specs
+  // the calculator uses, so the text cannot drift from the tool's own output.
+  const isMainPage = !customTitle;
+  const faqFacts = useMemo(() => {
+    const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+    const netAt100k = (code: string) => {
+      const spec = getSourcedStateTax(code);
+      return spec
+        ? usd(computePaycheck({ grossWages: 100000, preTaxDeductions: 0, filingStatus: 'single', state: spec }).net)
+        : null;
+    };
+    const noWageTax = Object.keys(STATE_TAX_DATA)
+      .filter((code) => getSourcedStateTax(code)?.wageTax.kind === 'none')
+      .map((code) => getSourcedStateTax(code)!.name)
+      .sort();
+    return { tx: netAt100k('TX'), ca: netAt100k('CA'), ny: netAt100k('NY'), noWageTax };
+  }, []);
+  const hundredKAnswer =
+    isMainPage && faqFacts.tx && faqFacts.ca && faqFacts.ny
+      ? `It depends on your state, filing status, and deductions. For a single filer taking the standard deduction with no pre-tax deductions, this calculator's 2026 figures give ${faqFacts.tx} a year in Texas (no state income tax), ${faqFacts.ca} in California and ${faqFacts.ny} in New York State (local taxes such as New York City's are not included). Enter your own details above for your estimate.`
+      : "It depends on your state, filing status, and deductions. In a state with no income tax (like Texas or Florida), you might take home around $75,000-$78,000. In a high-tax state like California or New York, you might take home $70,000-$73,000. Use our calculator with your specific details for an accurate estimate.";
+  const stateTaxAnswer =
+    isMainPage && faqFacts.noWageTax.length > 0
+      ? `State income tax varies widely. In this calculator, ${faqFacts.noWageTax.length} states have no tax on wages (${faqFacts.noWageTax.join(', ')}). Others use a flat rate or graduated brackets, up to a 13.3% top rate in California on taxable income over $1 million. Pick your state above to see how its 2026 rates change your take-home pay.`
+      : "State income tax rates vary significantly. Seven states have no income tax (Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, Wyoming). Other states range from 2.5% (Arizona) to over 13% (California for high earners). Use our calculator to see how your state's tax rate impacts your take-home pay.";
+
   return (
     <article className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-500 pb-24">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 bg-white p-12 rounded-[4.5rem] border border-slate-100 shadow-sm relative overflow-hidden">
@@ -292,12 +319,12 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
               )}</span>
             ) : (
               <>
-                Salary <span className="text-indigo-600">Estimator</span>
+                Salary <span className="text-indigo-600">Calculator</span> 2026: Take-Home Pay After Tax
               </>
             )}
           </ToolTitle>
                <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg leading-relaxed">
-                 {introText || "Precision modeling of your take-home pay across all 50 US States. Audit the impact of 401(k) tax-shields and local state tax rates."}
+                 {introText || "Use this salary calculator to see your take-home pay for tax year 2026. Enter your annual salary and state, and it subtracts federal income tax, state income tax and FICA (Social Security and Medicare), then shows your net pay per year and per weekly, bi-weekly, semi-monthly or monthly paycheck. It covers all 50 states and DC, three filing statuses, and pre-tax 401(k) and health insurance deductions."}
                </p>
         </div>
         <div className="bg-slate-900 px-12 py-10 rounded-[3.5rem] text-white shadow-2xl relative overflow-hidden flex flex-col items-center justify-center min-w-[320px] border border-slate-800">
@@ -743,7 +770,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
           },
           {
             question: "How much will I take home if I make $100,000 a year?",
-            answer: "It depends on your state, filing status, and deductions. In a state with no income tax (like Texas or Florida), you might take home around $75,000-$78,000. In a high-tax state like California or New York, you might take home $70,000-$73,000. Use our calculator with your specific details for an accurate estimate."
+            answer: hundredKAnswer
           },
           {
             question: "How does 401(k) contribution affect my take-home pay?",
@@ -755,7 +782,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
           },
           {
             question: "How do state taxes affect my take-home pay?",
-            answer: "State income tax rates vary significantly. Seven states have no income tax (Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, Wyoming). Other states range from 2.5% (Arizona) to over 13% (California for high earners). Use our calculator to see how your state's tax rate impacts your take-home pay."
+            answer: stateTaxAnswer
           },
           {
             question: "What's the difference between weekly, bi-weekly, semi-monthly, and monthly pay?",
