@@ -290,7 +290,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
       : "It depends on your state, filing status, and deductions. In a state with no income tax (like Texas or Florida), you might take home around $75,000-$78,000. In a high-tax state like California or New York, you might take home $70,000-$73,000. Use our calculator with your specific details for an accurate estimate.";
   const stateTaxAnswer =
     isMainPage && faqFacts.noWageTax.length > 0
-      ? `State income tax varies widely. In this calculator, ${faqFacts.noWageTax.length} states have no tax on wages (${faqFacts.noWageTax.join(', ')}). Others use a flat rate or graduated brackets, up to a 13.3% top rate in California on taxable income over $1 million. Pick your state above to see how its 2026 rates change your take-home pay.`
+      ? `State income tax varies widely. In this calculator, ${faqFacts.noWageTax.length} states have no tax on wages (${faqFacts.noWageTax.join(', ')}). Others use a flat rate or graduated brackets, up to California's 13.3% top rate (12.3% plus a 1% surcharge on taxable income over $1 million). Pick your state above to see how its 2026 rates change your take-home pay.`
       : "State income tax rates vary significantly. Seven states have no income tax (Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, Wyoming). Other states range from 2.5% (Arizona) to over 13% (California for high earners). Use our calculator to see how your state's tax rate impacts your take-home pay.";
 
   return (
