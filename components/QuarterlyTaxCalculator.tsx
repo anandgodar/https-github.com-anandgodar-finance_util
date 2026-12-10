@@ -555,7 +555,7 @@ END:VCALENDAR`;
 
             <div className="mt-4 p-4 bg-white/5 border border-white/10 rounded-2xl">
               <p className="text-xs text-indigo-100">
-                <strong className="text-white">If you miss the safe harbor:</strong> the penalty (Form 2210) is interest on each installment&apos;s shortfall for the days it is late, at the IRS underpayment rate: 7% for October-December 2026 and 8% from January 1, 2027.
+                <strong className="text-white">If you miss the safe harbor:</strong> the penalty (Form 2210) is interest on each installment&apos;s shortfall for the days it is late, at the IRS underpayment rate: {ESTIMATED_TAX_2026.underpaymentRatesText}.
                 Your expected 2026 balance after withholding is {usd(Math.max(0, calculations.totalTax - withholding))}{calculations.belowMinimum ? ', under the $1,000 level at which estimated payments are required.' : '.'}
               </p>
             </div>
@@ -590,7 +590,7 @@ END:VCALENDAR`;
           </h2>
           <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
             Quarterly estimated taxes are required for freelancers, self-employed individuals, and anyone with income not subject to withholding.
-            The underpayment penalty is interest on late or short installments (7% a year for October-December 2026, 8% from January 2027) - the safe harbor rules avoid it.
+            The underpayment penalty is interest on late or short installments ({ESTIMATED_TAX_2026.underpaymentRatesText}) - the safe harbor rules avoid it.
           </p>
         </header>
 
@@ -668,7 +668,7 @@ END:VCALENDAR`;
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Why use this?</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            The IRS charges an underpayment penalty, figured as interest (7% a year for October-December 2026, 8% from January 2027), if you don't pay enough tax throughout the year.
+            The IRS charges an underpayment penalty, figured as interest ({ESTIMATED_TAX_2026.underpaymentRatesText}), if you don't pay enough tax throughout the year.
             This calculator helps you use <strong>safe harbor rules</strong> to legally minimize quarterly payments while avoiding penalties.
           </p>
         </div>
@@ -748,7 +748,7 @@ END:VCALENDAR`;
           },
           {
             question: "What happens if I miss a quarterly tax payment?",
-            answer: "Missing quarterly payments results in underpayment penalties. The penalty is interest on the amount each installment was short, for the number of days it was late, at the IRS underpayment rate (7% a year for October-December 2026 and 8% from January 1, 2027). Paying a late installment as soon as possible stops the clock for that installment."
+            answer: `Missing quarterly payments results in underpayment penalties. The penalty is interest on the amount each installment was short, for the number of days it was late, at the IRS underpayment rate (${ESTIMATED_TAX_2026.underpaymentRatesText}). Paying a late installment as soon as possible stops the clock for that installment.`
           },
           {
             question: "Do I need to pay quarterly taxes if I have a W-2 job?",

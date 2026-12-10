@@ -22,8 +22,9 @@
  *  - Due dates: 15 Apr 2026, 15 Jun 2026, 15 Sep 2026, 15 Jan 2027
  *    (2026 Form 1040-ES). The January payment is not needed if the 2026
  *    return is filed and fully paid by 1 Feb 2027.
- *  - Underpayment rate: 7% for Oct-Dec 2026 (IRS quarterly interest rates
- *    page) and 8% from 1 Jan 2027 (IRS release IR-2026-144, 24 Nov 2026).
+ *  - Underpayment rate, set each quarter: 6% Apr-Jun 2026, 7% Jul-Sep and
+ *    Oct-Dec 2026 (IRS quarterly interest rates page), 8% Jan-Mar 2027 (IRS
+ *    release IR-2026-144, 24 Nov 2026). Later quarters are not yet announced.
  */
 
 import { FEDERAL_2026, FICA_2026 } from './state-tax-2026/federal';
@@ -49,9 +50,12 @@ export const ESTIMATED_TAX_2026 = {
     { quarter: 'Q4', period: 'Sep 1 - Dec 31', due: 'January 15, 2027', iso: '2027-01-15' },
   ],
   underpaymentRates: [
-    { period: 'Oct-Dec 2026', rate: 0.07 },
-    { period: 'from Jan 1, 2027', rate: 0.08 },
+    { period: 'April-June 2026', rate: 0.06 },
+    { period: 'July-December 2026', rate: 0.07 },
+    { period: 'January-March 2027', rate: 0.08 },
   ],
+  /** Plain-text summary of underpaymentRates for page copy. */
+  underpaymentRatesText: '6% a year for April-June 2026, 7% for July-December 2026 and 8% for January-March 2027 (the IRS resets it every quarter)',
   sources: [
     { label: 'IRS 2026 Form 1040-ES', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' },
     { label: 'IRS Publication 505 (2026), Tax Withholding and Estimated Tax', url: 'https://www.irs.gov/publications/p505' },

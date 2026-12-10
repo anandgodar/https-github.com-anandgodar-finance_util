@@ -330,7 +330,7 @@ const quarterlyProse = (() => {
       <Section title="If you are behind on 2026 payments">
         <p>
           The penalty is interest, not a flat fine: Form 2210 charges the IRS underpayment rate on each installment&apos;s shortfall for the days it
-          stays unpaid. The rate is {pct(R.underpaymentRates[0].rate * 100, 0)} a year for {R.underpaymentRates[0].period} and {pct(R.underpaymentRates[1].rate * 100, 0)} {R.underpaymentRates[1].period}.
+          stays unpaid. The rate is {R.underpaymentRatesText}.
           Paying a missed amount now stops the clock on it; it does not erase the days already late. If your income arrived unevenly (a big
           fourth quarter), the annualized income method on Form 2210 Schedule AI can lower or remove the penalty for the early quarters.
         </p>
