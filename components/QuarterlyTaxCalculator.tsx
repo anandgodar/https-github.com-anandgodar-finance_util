@@ -6,66 +6,18 @@ import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
 
 import ToolTitle from './ToolTitle';
+import { ESTIMATED_TAX_2026, computeEstimatedTax } from '../lib/estimated-tax-2026';
+import { SOURCED_STATES, getSourcedStateTax } from '../lib/state-tax-2026';
+import { computeSourcedStateTax } from '../lib/paycheck-engine';
 type FilingStatus = 'single' | 'married' | 'hoh';
 type SafeHarborMethod = 'prior_year' | 'current_year';
 
-// 2026 Federal Tax Brackets (Tax Foundation projected brackets)
-const FEDERAL_TAX_BRACKETS = {
-  single: [
-    { limit: 12400, rate: 0.10 },
-    { limit: 50400, rate: 0.12 },
-    { limit: 105700, rate: 0.22 },
-    { limit: 201775, rate: 0.24 },
-    { limit: 256225, rate: 0.32 },
-    { limit: 640600, rate: 0.35 },
-    { limit: Infinity, rate: 0.37 }
-  ],
-  married: [
-    { limit: 24800, rate: 0.10 },
-    { limit: 100800, rate: 0.12 },
-    { limit: 211400, rate: 0.22 },
-    { limit: 403550, rate: 0.24 },
-    { limit: 512450, rate: 0.32 },
-    { limit: 768700, rate: 0.35 },
-    { limit: Infinity, rate: 0.37 }
-  ],
-  hoh: [
-    { limit: 17700, rate: 0.10 },
-    { limit: 67450, rate: 0.12 },
-    { limit: 105700, rate: 0.22 },
-    { limit: 201775, rate: 0.24 },
-    { limit: 256200, rate: 0.32 },
-    { limit: 640600, rate: 0.35 },
-    { limit: Infinity, rate: 0.37 }
-  ]
-};
-
-const STATE_TAX_RATES: Record<string, { name: string; rate: number }> = {
-  AL: { name: 'Alabama', rate: 0.05 }, AK: { name: 'Alaska', rate: 0.00 }, AZ: { name: 'Arizona', rate: 0.025 },
-  AR: { name: 'Arkansas', rate: 0.047 }, CA: { name: 'California', rate: 0.093 }, CO: { name: 'Colorado', rate: 0.044 },
-  CT: { name: 'Connecticut', rate: 0.05 }, DE: { name: 'Delaware', rate: 0.066 }, FL: { name: 'Florida', rate: 0.00 },
-  GA: { name: 'Georgia', rate: 0.0575 }, HI: { name: 'Hawaii', rate: 0.0825 }, ID: { name: 'Idaho', rate: 0.058 },
-  IL: { name: 'Illinois', rate: 0.0495 }, IN: { name: 'Indiana', rate: 0.0323 }, IA: { name: 'Iowa', rate: 0.06 },
-  KS: { name: 'Kansas', rate: 0.057 }, KY: { name: 'Kentucky', rate: 0.05 }, LA: { name: 'Louisiana', rate: 0.0425 },
-  ME: { name: 'Maine', rate: 0.0715 }, MD: { name: 'Maryland', rate: 0.0475 }, MA: { name: 'Massachusetts', rate: 0.05 },
-  MI: { name: 'Michigan', rate: 0.0425 }, MN: { name: 'Minnesota', rate: 0.07 }, MS: { name: 'Mississippi', rate: 0.05 },
-  MO: { name: 'Missouri', rate: 0.054 }, MT: { name: 'Montana', rate: 0.0675 }, NE: { name: 'Nebraska', rate: 0.068 },
-  NV: { name: 'Nevada', rate: 0.00 }, NH: { name: 'New Hampshire', rate: 0.00 }, NJ: { name: 'New Jersey', rate: 0.0637 },
-  NM: { name: 'New Mexico', rate: 0.059 }, NY: { name: 'New York', rate: 0.065 }, NC: { name: 'North Carolina', rate: 0.0475 },
-  ND: { name: 'North Dakota', rate: 0.029 }, OH: { name: 'Ohio', rate: 0.0399 }, OK: { name: 'Oklahoma', rate: 0.0475 },
-  OR: { name: 'Oregon', rate: 0.0875 }, PA: { name: 'Pennsylvania', rate: 0.0307 }, RI: { name: 'Rhode Island', rate: 0.0599 },
-  SC: { name: 'South Carolina', rate: 0.07 }, SD: { name: 'South Dakota', rate: 0.00 }, TN: { name: 'Tennessee', rate: 0.00 },
-  TX: { name: 'Texas', rate: 0.00 }, UT: { name: 'Utah', rate: 0.0485 }, VT: { name: 'Vermont', rate: 0.0875 },
-  VA: { name: 'Virginia', rate: 0.0575 }, WA: { name: 'Washington', rate: 0.00 }, WV: { name: 'West Virginia', rate: 0.065 },
-  WI: { name: 'Wisconsin', rate: 0.053 }, WY: { name: 'Wyoming', rate: 0.00 },
-};
-
-const QUARTERLY_DEADLINES = [
-  { quarter: 'Q1', period: 'Jan 1 - Mar 31', deadline: 'April 15, 2026' },
-  { quarter: 'Q2', period: 'Apr 1 - May 31', deadline: 'June 15, 2026' },
-  { quarter: 'Q3', period: 'Jun 1 - Aug 31', deadline: 'September 15, 2026' },
-  { quarter: 'Q4', period: 'Sep 1 - Dec 31', deadline: 'January 15, 2027' }
-];
+// Federal rules (2026 brackets, standard deduction, SE tax, QBI, safe harbors,
+// due dates) live in lib/estimated-tax-2026.ts, sourced there, so this island
+// and the server-rendered page prose compute the same numbers. State figures
+// come from the sourced 2026 state tables in lib/state-tax-2026.
+const QUARTERLY_DEADLINES = ESTIMATED_TAX_2026.dueDates.map((d) => ({ quarter: d.quarter, period: d.period, deadline: d.due, iso: d.iso }));
+const STATE_OPTIONS = [...SOURCED_STATES].sort((x, y) => x.code.localeCompare(y.code));
 
 interface QuarterlyTaxCalculatorProps {
   onNavigate?: (tool: ToolType) => void;
@@ -73,9 +25,9 @@ interface QuarterlyTaxCalculatorProps {
 }
 
 const QuarterlyTaxCalculator: React.FC<QuarterlyTaxCalculatorProps> = ({ onNavigate, initialState }) => {
-  const [estimatedIncome, setEstimatedIncome] = useState<number>(120000);
   const [selfEmploymentIncome, setSelfEmploymentIncome] = useState<number>(120000);
   const [w2Income, setW2Income] = useState<number>(0);
+  const [withholding, setWithholding] = useState<number>(0);
   const [priorYearTax, setPriorYearTax] = useState<number>(22000);
   const [priorYearAGI, setPriorYearAGI] = useState<number>(100000);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
@@ -86,77 +38,41 @@ const QuarterlyTaxCalculator: React.FC<QuarterlyTaxCalculatorProps> = ({ onNavig
   const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
 
   const calculations = useMemo(() => {
-    // Net self-employment income after deductions
-    const netSEIncome = Math.max(0, selfEmploymentIncome - businessExpenses);
+    const r = computeEstimatedTax({
+      selfEmploymentIncome,
+      businessExpenses,
+      w2Income,
+      withholding,
+      priorYearTax,
+      priorYearAgi: priorYearAGI,
+      filingStatus,
+    });
 
-    // Self-Employment Tax (15.3% = 12.4% Social Security + 2.9% Medicare)
-    const seTax = netSEIncome * 0.153;
+    // State income tax, shown separately: states run their own estimated-tax
+    // rules and due dates, so it is NOT part of the federal payments below.
+    // The sourced tables model wage tax; applied to AGI here as a rough guide.
+    const spec = getSourcedStateTax(stateCode);
+    const stateTax = spec ? computeSourcedStateTax(spec, r.agi, w2Income, filingStatus, r.incomeTax).tax : 0;
 
-    // SE Tax Deduction (50% of SE tax)
-    const seTaxDeduction = seTax * 0.5;
-
-    // Adjusted Gross Income
-    const agi = w2Income + netSEIncome - seTaxDeduction;
-
-    // Calculate Federal Income Tax
-    const brackets = FEDERAL_TAX_BRACKETS[filingStatus];
-    let federalTax = 0;
-    let remainingIncome = agi;
-    let prevLimit = 0;
-
-    for (const bracket of brackets) {
-      const taxableInBracket = Math.min(remainingIncome, bracket.limit - prevLimit);
-      if (taxableInBracket <= 0) break;
-      federalTax += taxableInBracket * bracket.rate;
-      remainingIncome -= taxableInBracket;
-      prevLimit = bracket.limit;
-    }
-
-    // State Tax
-    const stateRate = STATE_TAX_RATES[stateCode]?.rate || 0;
-    const stateTax = agi * stateRate;
-
-    // Total Tax Liability
-    const totalTax = federalTax + stateTax + seTax;
-
-    // Safe Harbor Calculations
-    const isHighEarner = priorYearAGI > 150000;
-    const priorYearSafeHarbor = isHighEarner ? priorYearTax * 1.10 : priorYearTax;
-    const currentYearSafeHarbor = totalTax * 0.90;
-
-    // Use the LOWER safe harbor amount (most beneficial)
-    const recommendedSafeHarbor = Math.min(priorYearSafeHarbor, currentYearSafeHarbor);
-
-    // Quarterly Payment
-    const quarterlyPayment = safeHarborMethod === 'prior_year'
-      ? priorYearSafeHarbor / 4
-      : currentYearSafeHarbor / 4;
-
-    // Underpayment Penalty Estimation (simplified)
-    const minimumRequired = Math.min(priorYearSafeHarbor, currentYearSafeHarbor);
-    const shortfall = Math.max(0, totalTax - minimumRequired);
-    const underpaymentPenalty = shortfall * 0.08; // Approximate 8% annual penalty
-
-    // Effective Tax Rate
-    const effectiveTaxRate = agi > 0 ? (totalTax / agi) * 100 : 0;
+    const chosenTarget = safeHarborMethod === 'prior_year' ? r.priorYearTarget : r.currentYearTarget;
+    const quarterlyPayment = r.belowMinimum ? 0 : Math.max(0, chosenTarget - withholding) / 4;
 
     return {
-      netSEIncome,
-      seTax,
-      seTaxDeduction,
-      agi,
-      federalTax,
+      ...r,
+      netSEIncome: r.netProfit,
+      federalTax: r.incomeTax,
       stateTax,
-      totalTax,
-      priorYearSafeHarbor,
-      currentYearSafeHarbor,
-      recommendedSafeHarbor,
+      stateName: spec?.name ?? stateCode,
+      priorYearSafeHarbor: r.priorYearTarget,
+      currentYearSafeHarbor: r.currentYearTarget,
+      recommendedSafeHarbor: r.requiredAnnual,
       quarterlyPayment,
-      underpaymentPenalty,
-      effectiveTaxRate,
-      isHighEarner
+      effectiveTaxRate: r.agi > 0 ? (r.totalTax / r.agi) * 100 : 0,
+      isHighEarner: r.priorYearPct > 1,
     };
-  }, [estimatedIncome, selfEmploymentIncome, w2Income, priorYearTax, priorYearAGI, filingStatus, stateCode, businessExpenses, safeHarborMethod]);
+  }, [selfEmploymentIncome, w2Income, withholding, priorYearTax, priorYearAGI, filingStatus, stateCode, businessExpenses, safeHarborMethod]);
+
+  const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
   const taxBreakdownData = [
     { name: 'Federal Income Tax', value: calculations.federalTax, color: '#4f46e5' },
@@ -247,7 +163,7 @@ END:VCALENDAR`;
   useEffect(() => {
     const timer = setTimeout(() => fetchAdvice(), 2000);
     return () => clearTimeout(timer);
-  }, [estimatedIncome, selfEmploymentIncome, w2Income, priorYearTax, filingStatus, stateCode, safeHarborMethod]);
+  }, [selfEmploymentIncome, w2Income, withholding, priorYearTax, filingStatus, stateCode, safeHarborMethod]);
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -256,8 +172,8 @@ END:VCALENDAR`;
           Quarterly Tax <span className="text-indigo-600">Calculator 2026</span>
         </ToolTitle>
         <p className="text-slate-500 mt-2 max-w-3xl font-medium">
-          Calculate your IRS Form 1040-ES estimated tax payments. Avoid underpayment penalties with safe harbor rules
-          for freelancers, self-employed, and gig workers. Plan for <strong>${calculations.quarterlyPayment.toLocaleString()}</strong> per quarter.
+          Federal estimated tax payments (IRS Form 1040-ES) for tax year 2026, using the 2026 brackets and standard deduction, self-employment tax and the safe harbor rules.
+          With these inputs: <strong>{usd(calculations.quarterlyPayment)}</strong> per quarter. The last 2026 payment is due January 15, 2027.
         </p>
       </header>
 
@@ -307,6 +223,24 @@ END:VCALENDAR`;
 
             <div>
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+                Federal Tax Withheld (Annual)
+              </label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
+                <input
+                  type="number" inputMode="decimal"
+                  min="0"
+                  step="500"
+                  value={withholding}
+                  onChange={(e) => setWithholding(Number(e.target.value))}
+                  className="w-full pl-10 p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700 focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <p className="text-xs text-slate-400 mt-2">Federal income tax withheld from W-2 pay for 2026; it counts toward the safe harbor</p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Business Expenses (Annual)
               </label>
               <div className="relative">
@@ -348,8 +282,8 @@ END:VCALENDAR`;
                   onChange={(e) => setStateCode(e.target.value)}
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
                 >
-                  {Object.entries(STATE_TAX_RATES).map(([code, data]) => (
-                    <option key={code} value={code}>{code}</option>
+                  {STATE_OPTIONS.map((st) => (
+                    <option key={st.code} value={st.code}>{st.code}</option>
                   ))}
                 </select>
               </div>
@@ -440,18 +374,18 @@ END:VCALENDAR`;
           {/* Quarterly Payment Card */}
           <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-[2.5rem] p-10 text-white relative shadow-2xl overflow-hidden">
             <p className="text-indigo-200 text-xs font-bold uppercase tracking-widest mb-2">
-              Quarterly Payment (Each)
+              {calculations.belowMinimum ? 'No Estimated Payments Required' : 'Quarterly Payment (Each)'}
             </p>
             <h3 className="text-6xl font-black tracking-tighter mb-4">
-              ${calculations.quarterlyPayment.toLocaleString()}
+              {usd(calculations.quarterlyPayment)}
             </h3>
             <div className="flex gap-8 text-sm">
               <div>
                 <p className="text-indigo-200 text-xs uppercase">Annual Total</p>
-                <p className="text-2xl font-black">${(calculations.quarterlyPayment * 4).toLocaleString()}</p>
+                <p className="text-2xl font-black">{usd(calculations.quarterlyPayment * 4)}</p>
               </div>
               <div>
-                <p className="text-indigo-200 text-xs uppercase">Effective Rate</p>
+                <p className="text-indigo-200 text-xs uppercase">Federal Effective Rate</p>
                 <p className="text-2xl font-black">{calculations.effectiveTaxRate.toFixed(1)}%</p>
               </div>
             </div>
@@ -486,7 +420,7 @@ END:VCALENDAR`;
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-black text-slate-900">
-                      ${calculations.quarterlyPayment.toLocaleString()}
+                      {usd(calculations.quarterlyPayment)}
                     </p>
                     <p className="text-xs text-slate-400">Payment {idx + 1} of 4</p>
                   </div>
@@ -531,17 +465,18 @@ END:VCALENDAR`;
               <div className="space-y-4">
                 <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
                   <p className="text-xs font-bold text-indigo-600 uppercase mb-1">Federal Income Tax</p>
-                  <p className="text-2xl font-black text-slate-900">${calculations.federalTax.toLocaleString()}</p>
+                  <p className="text-2xl font-black text-slate-900">{usd(calculations.federalTax)}</p>
+                  <p className="text-xs text-slate-500 mt-1">After the {usd(calculations.standardDeduction)} standard deduction{calculations.qbiApplied ? ` and a ${usd(calculations.qbiDeduction)} QBI deduction` : ' (QBI deduction not applied above the 2026 threshold)'}</p>
                 </div>
                 <div className="p-4 bg-amber-50 rounded-2xl border border-amber-100">
                   <p className="text-xs font-bold text-amber-600 uppercase mb-1">Self-Employment Tax</p>
-                  <p className="text-2xl font-black text-slate-900">${calculations.seTax.toLocaleString()}</p>
-                  <p className="text-xs text-slate-500 mt-1">15.3% on net profit</p>
+                  <p className="text-2xl font-black text-slate-900">{usd(calculations.seTax)}</p>
+                  <p className="text-xs text-slate-500 mt-1">15.3% of 92.35% of net profit; the 12.4% part stops at $184,500 minus W-2 wages{calculations.additionalMedicare > 0 ? ` (+${usd(calculations.additionalMedicare)} Additional Medicare Tax)` : ''}</p>
                 </div>
                 <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
-                  <p className="text-xs font-bold text-emerald-600 uppercase mb-1">State Tax ({stateCode})</p>
-                  <p className="text-2xl font-black text-slate-900">${calculations.stateTax.toLocaleString()}</p>
-                  <p className="text-xs text-slate-500 mt-1">{(STATE_TAX_RATES[stateCode]?.rate * 100).toFixed(2)}% rate</p>
+                  <p className="text-xs font-bold text-emerald-600 uppercase mb-1">{calculations.stateName} Income Tax (separate)</p>
+                  <p className="text-2xl font-black text-slate-900">{usd(calculations.stateTax)}</p>
+                  <p className="text-xs text-slate-500 mt-1">Rough guide from our sourced 2026 state tables, treating income like wages. Not included in the federal payments: states set their own estimated-tax rules and due dates.</p>
                 </div>
               </div>
             </div>
@@ -563,7 +498,7 @@ END:VCALENDAR`;
                   Prior Year Safe Harbor
                 </p>
                 <p className="text-3xl font-black text-white">
-                  ${calculations.priorYearSafeHarbor.toLocaleString()}
+                  {usd(calculations.priorYearSafeHarbor)}
                 </p>
                 <p className="text-xs text-indigo-200 mt-2">
                   {calculations.isHighEarner ? '110%' : '100%'} of 2025 tax
@@ -578,7 +513,7 @@ END:VCALENDAR`;
                   Current Year Safe Harbor
                 </p>
                 <p className="text-3xl font-black text-white">
-                  ${calculations.currentYearSafeHarbor.toLocaleString()}
+                  {usd(calculations.currentYearSafeHarbor)}
                 </p>
                 <p className="text-xs text-purple-200 mt-2">90% of 2026 estimated</p>
                 <p className="text-[10px] text-purple-300 mt-1">Requires accurate income forecast</p>
@@ -586,14 +521,14 @@ END:VCALENDAR`;
 
               <div className="bg-gradient-to-br from-green-500 to-emerald-600 p-6 rounded-2xl border-2 border-green-400 shadow-xl">
                 <p className="text-xs font-black text-green-50 uppercase tracking-widest mb-2">
-                  ✓ Recommended Payment
+                  ✓ Required Annual Payment
                 </p>
                 <p className="text-3xl font-black text-white">
-                  ${calculations.recommendedSafeHarbor.toLocaleString()}
+                  {usd(calculations.recommendedSafeHarbor)}
                 </p>
                 <p className="text-xs text-green-50 font-bold mt-2">Minimum to avoid penalties</p>
                 <p className="text-[10px] text-green-100 mt-1">
-                  ${(calculations.recommendedSafeHarbor / 4).toLocaleString()} per quarter
+                  {calculations.belowMinimum ? 'Under $1,000 owed after withholding: no estimates required' : `${usd(calculations.estimatedPaymentsNeeded / 4)} per quarter after ${usd(withholding)} withholding`}
                 </p>
               </div>
             </div>
@@ -613,19 +548,17 @@ END:VCALENDAR`;
                   <strong className="text-white">Current Year Method:</strong> Better if your income is decreasing significantly. Lets you pay less now, but requires accurate forecasting to avoid paying 90%+.
                 </p>
                 <p className="text-xs text-green-300 bg-green-900/30 p-3 rounded-lg mt-3">
-                  <strong>🎯 Pro Tip:</strong> Pay the minimum safe harbor amount to preserve cash flow, then invest the difference in a High Yield Savings Account (HYSA) at 4-5% until April. If you owe more, you have the money ready. If you overpaid, you get a refund plus interest earned.
+                  <strong>🎯 Pro Tip:</strong> If you pay only the prior-year safe harbor in a year your income rose, set the difference aside in savings until April: the safe harbor removes the penalty, not the tax, and the balance is due with your return.
                 </p>
               </div>
             </div>
 
-            {calculations.underpaymentPenalty > 100 && (
-              <div className="mt-4 p-4 bg-red-900/30 border border-red-500/30 rounded-2xl">
-                <p className="text-xs text-red-200">
-                  <strong className="text-red-100">⚠️ Estimated Underpayment Penalty:</strong> ${calculations.underpaymentPenalty.toLocaleString()}
-                  {' '}if you don't meet safe harbor. This assumes {((calculations.underpaymentPenalty / (calculations.totalTax - calculations.recommendedSafeHarbor)) * 100 || 0).toFixed(1)}% annual penalty rate on the shortfall.
-                </p>
-              </div>
-            )}
+            <div className="mt-4 p-4 bg-white/5 border border-white/10 rounded-2xl">
+              <p className="text-xs text-indigo-100">
+                <strong className="text-white">If you miss the safe harbor:</strong> the penalty (Form 2210) is interest on each installment&apos;s shortfall for the days it is late, at the IRS underpayment rate: 7% for October-December 2026 and 8% from January 1, 2027.
+                Your expected 2026 balance after withholding is {usd(Math.max(0, calculations.totalTax - withholding))}{calculations.belowMinimum ? ', under the $1,000 level at which estimated payments are required.' : '.'}
+              </p>
+            </div>
           </div>
 
           {/* AI Advice Panel */}
@@ -657,7 +590,7 @@ END:VCALENDAR`;
           </h2>
           <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
             Quarterly estimated taxes are required for freelancers, self-employed individuals, and anyone with income not subject to withholding.
-            Underpayment penalties can add 8%+ to your tax bill - use safe harbor rules to avoid them.
+            The underpayment penalty is interest on late or short installments (7% a year for October-December 2026, 8% from January 2027) - the safe harbor rules avoid it.
           </p>
         </header>
 
@@ -667,7 +600,7 @@ END:VCALENDAR`;
               Safe Harbor Rules
             </h4>
             <div className="text-slate-600 text-sm leading-relaxed font-medium space-y-3">
-              <p><strong>100% Prior Year Rule:</strong> Pay 100% of last year's tax liability (110% if AGI &gt; $150k).</p>
+              <p><strong>100% Prior Year Rule:</strong> Pay 100% of the tax on your 2025 return (110% if 2025 AGI was over $150,000, or $75,000 married filing separately). The 2025 return must cover 12 months.</p>
               <p><strong>90% Current Year Rule:</strong> Pay 90% of current year's estimated tax liability.</p>
               <p><strong>No Penalty:</strong> If you meet either safe harbor, you won't face underpayment penalties even if you underpaid.</p>
             </div>
@@ -681,7 +614,7 @@ END:VCALENDAR`;
               <p><strong>Q1:</strong> April 15, 2026 (Jan-Mar income)</p>
               <p><strong>Q2:</strong> June 15, 2026 (Apr-May income)</p>
               <p><strong>Q3:</strong> September 15, 2026 (Jun-Aug income)</p>
-              <p><strong>Q4:</strong> January 15, 2026 (Sep-Dec income)</p>
+              <p><strong>Q4:</strong> January 15, 2027 (Sep-Dec income); not needed if you file and pay in full by February 1, 2027</p>
             </div>
           </div>
 
@@ -735,15 +668,15 @@ END:VCALENDAR`;
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Why use this?</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            The IRS charges underpayment penalties (currently around 8% annually) if you don't pay enough tax throughout the year.
+            The IRS charges an underpayment penalty, figured as interest (7% a year for October-December 2026, 8% from January 2027), if you don't pay enough tax throughout the year.
             This calculator helps you use <strong>safe harbor rules</strong> to legally minimize quarterly payments while avoiding penalties.
           </p>
         </div>
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How it works</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            We calculate your total tax liability (federal income + self-employment + state), then apply safe harbor rules.
-            The calculator compares <strong>100%/110% of prior year</strong> vs <strong>90% of current year</strong> and recommends the lower amount to minimize cash flow impact.
+            We estimate your 2026 federal tax (income tax after the standard deduction and, below the 2026 threshold, the 20% QBI deduction, plus self-employment tax), then apply the safe harbors:
+            <strong>100%/110% of 2025 tax</strong> vs <strong>90% of 2026 tax</strong>, less withholding, split into four payments. Credits (such as the Child Tax Credit) are not modeled; subtract them yourself.
           </p>
         </div>
         <div className="space-y-4">
@@ -795,7 +728,7 @@ END:VCALENDAR`;
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Quarterly Tax Calculator"
-        calculatorUrl="https://quantcurb.com/quarterly-tax-calculator"
+        calculatorUrl="https://quantcurb.com/quarterly-estimated-tax-calculator/"
         faqs={[
           {
             question: "Who needs to pay quarterly estimated taxes?",
@@ -803,19 +736,19 @@ END:VCALENDAR`;
           },
           {
             question: "What are quarterly tax payment deadlines?",
-            answer: "Quarterly estimated tax deadlines are: Q1 (Jan-Mar): April 15, Q2 (Apr-May): June 15, Q3 (Jun-Aug): September 15, Q4 (Sep-Dec): January 15 of the following year. If a deadline falls on a weekend or holiday, it's moved to the next business day."
+            answer: "Quarterly estimated tax deadlines are: Q1 (Jan-Mar): April 15, Q2 (Apr-May): June 15, Q3 (Jun-Aug): September 15, Q4 (Sep-Dec): January 15 of the following year. If a deadline falls on a weekend or legal holiday, it moves to the next business day. For 2026 the dates are April 15, June 15 and September 15, 2026 and January 15, 2027 (IRS 2026 Form 1040-ES)."
           },
           {
             question: "What is the safe harbor rule for quarterly taxes?",
-            answer: "Safe harbor rules let you avoid underpayment penalties if you pay either: 1) 100% of last year's tax (110% if AGI > $150,000), or 2) 90% of this year's tax. The prior year safe harbor is easier because you know the exact amount. Our calculator shows both methods."
+            answer: "Safe harbor rules let you avoid underpayment penalties if you pay either: 1) 100% of last year's tax (110% if last year's AGI was over $150,000), or 2) 90% of this year's tax, counting withholding toward either. The prior year safe harbor is easier because you know the exact amount. Our calculator shows both methods."
           },
           {
             question: "How do I calculate quarterly estimated tax payments?",
-            answer: "Calculate your total estimated tax (federal income tax + self-employment tax + state tax), then divide by 4. For example, if your total tax is $20,000, pay $5,000 per quarter. Our calculator does this automatically and accounts for safe harbor rules."
+            answer: "Estimate your federal tax for the year (income tax plus self-employment tax, minus credits), take the smaller of 90% of it or 100%/110% of last year's tax, subtract expected withholding, and divide by 4. For example, a $20,000 safe-harbor target with no withholding means $5,000 per quarter. State estimated tax is figured separately under your state's rules."
           },
           {
             question: "What happens if I miss a quarterly tax payment?",
-            answer: "Missing quarterly payments results in underpayment penalties. The penalty is calculated based on how much you underpaid and for how long. The penalty rate is typically around 5-6% annually. Paying on time and using safe harbor rules avoids penalties."
+            answer: "Missing quarterly payments results in underpayment penalties. The penalty is interest on the amount each installment was short, for the number of days it was late, at the IRS underpayment rate (7% a year for October-December 2026 and 8% from January 1, 2027). Paying a late installment as soon as possible stops the clock for that installment."
           },
           {
             question: "Do I need to pay quarterly taxes if I have a W-2 job?",
@@ -823,7 +756,7 @@ END:VCALENDAR`;
           },
           {
             question: "What is self-employment tax?",
-            answer: "Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) on net self-employment income. This is in addition to income tax. W-2 employees split this with their employer (7.65% each), but self-employed pay the full 15.3%. You can deduct 50% of SE tax on your income tax return."
+            answer: "Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net self-employment profit; the 12.4% part stops at the 2026 wage base of $184,500 (minus any W-2 wages). This is in addition to income tax. W-2 employees split this with their employer (7.65% each), but self-employed pay the full 15.3%. You can deduct 50% of SE tax on your income tax return."
           },
           {
             question: "Can I adjust my quarterly payments during the year?",

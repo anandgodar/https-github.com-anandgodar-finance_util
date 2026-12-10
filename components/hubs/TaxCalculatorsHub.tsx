@@ -22,19 +22,19 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
             "@type": "ListItem",
             "position": 1,
             "name": "Child Tax Credit Calculator 2026",
-            "url": "https://quantcurb.com/child-tax-credit-calculator"
+            "url": "https://quantcurb.com/child-tax-credit-calculator/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Quarterly Estimated Tax Calculator 2026",
-            "url": "https://quantcurb.com/quarterly-estimated-tax-calculator"
+            "url": "https://quantcurb.com/quarterly-estimated-tax-calculator/"
           },
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "ACA Health Insurance Subsidy Calculator 2026",
-            "url": "https://quantcurb.com/aca-health-insurance-subsidy-calculator"
+            "name": "ACA Health Insurance Subsidy Calculator 2026-2027",
+            "url": "https://quantcurb.com/aca-health-insurance-subsidy-calculator/"
           },
           {
             "@type": "ListItem",
@@ -70,21 +70,21 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
     {
       id: ToolType.CHILD_TAX_CREDIT,
       title: 'Child Tax Credit Calculator 2026',
-      description: 'Calculate your 2026 Child Tax Credit (CTC) and Additional Child Tax Credit (ACTC). Estimate up to $2,200 per child with phase-out analysis.',
+      description: 'Tax year 2026 Child Tax Credit: $2,200 per child, up to $1,700 refundable, phase-out above $200,000 ($400,000 joint), with worked examples.',
       icon: '👶',
-      keywords: ['CTC', 'ACTC', '$2,000 per child', 'Tax credit']
+      keywords: ['CTC', 'ACTC', '$2,200 per child', 'Tax credit']
     },
     {
       id: ToolType.QUARTERLY_TAX,
       title: 'Quarterly Estimated Tax Calculator 2026',
-      description: 'Calculate quarterly estimated tax payments for freelancers and self-employed. Avoid IRS penalties with safe harbor rules.',
+      description: '2026 Form 1040-ES payments for freelancers: 90% / 100% / 110% safe harbors, self-employment tax and the January 15, 2027 deadline.',
       icon: '📅',
       keywords: ['1040-ES', 'Quarterly taxes', 'Freelance taxes', 'Self-employment']
     },
     {
       id: ToolType.ACA_SUBSIDY,
-      title: 'ACA Health Insurance Subsidy Calculator 2026',
-      description: 'Calculate ACA marketplace subsidies and Premium Tax Credits. Determine Medicaid eligibility and healthcare costs.',
+      title: 'ACA Health Insurance Subsidy Calculator 2026-2027',
+      description: 'Premium tax credit for 2026 and 2027 coverage from the IRS tables: expected contribution, the 400% FPL cliff and Medicaid eligibility.',
       icon: '🏥',
       keywords: ['ACA', 'Obamacare', 'Health insurance', 'Premium tax credit']
     },

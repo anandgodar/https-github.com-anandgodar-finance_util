@@ -124,6 +124,13 @@ const Disclaimer = lazy(() => import('./Disclaimer'));
 
 type AppShellProps = {
   initialTool: ToolType;
+  /**
+   * Server-rendered content for the initial tool (components/ToolProse.tsx):
+   * `intro` sits above the calculator, `prose` between it and the footer.
+   * Both are in the static HTML; they hide when the user switches tools.
+   */
+  intro?: React.ReactNode;
+  prose?: React.ReactNode;
 };
 
 // Loading component
@@ -136,7 +143,7 @@ const LoadingFallback: React.FC = () => (
   </div>
 );
 
-const AppShell: React.FC<AppShellProps> = ({ initialTool }) => {
+const AppShell: React.FC<AppShellProps> = ({ initialTool, intro, prose }) => {
   const router = useRouter();
   const [activeTool, setActiveTool] = useState<ToolType>(initialTool);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -491,7 +498,9 @@ const AppShell: React.FC<AppShellProps> = ({ initialTool }) => {
 
         <div className="flex-1">
           <div className="max-w-7xl mx-auto px-4 md:px-2 lg:px-3 py-0 md:py-2 lg:py-3">
+            {activeTool === initialTool && intro}
             {renderTool()}
+            {activeTool === initialTool && prose}
           </div>
         </div>
 
