@@ -236,17 +236,17 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100">
                   <td className="p-4 text-slate-700 font-semibold">Single</td>
                   <td className="p-4 font-bold text-rose-600">$200,000</td>
-                  <td className="p-4 text-slate-600">$244,000+ (1 child)</td>
+                  <td className="p-4 text-slate-600">$243,001+ (1 child)</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 text-slate-700 font-semibold">Married Filing Jointly</td>
                   <td className="p-4 font-bold text-rose-600">$400,000</td>
-                  <td className="p-4 text-slate-600">$444,000+ (1 child)</td>
+                  <td className="p-4 text-slate-600">$443,001+ (1 child)</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 text-slate-700 font-semibold">Head of Household</td>
                   <td className="p-4 font-bold text-rose-600">$200,000</td>
-                  <td className="p-4 text-slate-600">$244,000+ (1 child)</td>
+                  <td className="p-4 text-slate-600">$243,001+ (1 child)</td>
                 </tr>
               </tbody>
             </table>
@@ -269,7 +269,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             The $200,000 and $400,000 thresholds are not indexed for inflation. Because the reduction applies to your
             combined credit, a family with more children stays partly eligible further up the income scale: with two
-            children ($4,400), a joint filer's credit is not fully phased out until MAGI exceeds $488,000.
+            children ($4,400), a joint filer's credit is not fully phased out until MAGI exceeds $487,000.
           </p>
         </section>
 

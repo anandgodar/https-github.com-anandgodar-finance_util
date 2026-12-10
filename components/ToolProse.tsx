@@ -1,7 +1,7 @@
 import React from 'react';
 import { ToolType } from '../types';
 import { COVERAGE_RULES, POVERTY_GUIDELINES, computePremiumCredit, ptcPovertyLine, type CoverageYear } from '../lib/aca-ptc';
-import { CTC_RULES, computeCtc } from '../lib/ctc-2026';
+import { CTC_RULES, computeCtc, ctcGoneAtMagi } from '../lib/ctc-2026';
 import { ESTIMATED_TAX_2026, computeEstimatedTax } from '../lib/estimated-tax-2026';
 import { computeFederalTax } from '../lib/paycheck-engine';
 
@@ -375,7 +375,6 @@ const ctcProse = (() => {
   const mid = computeCtc({ children: 2, otherDependents: 0, filingStatus: 'married', magi: 90000 });
   const midTax = computeFederalTax(90000, 'married');
   const phase = computeCtc({ children: 1, otherDependents: 0, filingStatus: 'hoh', magi: 215500 });
-  const zeroAt = (n: number) => Math.ceil((n * C.perChild) / C.phaseOutPerThousand) * 1000;
   const fullRefundEarned = (n: number) => C.earnedIncomeFloor + (n * C.refundablePerChild) / C.refundableRate;
   return (
     <>
@@ -397,7 +396,7 @@ const ctcProse = (() => {
       </Section>
       <Section title="Income limits by number of children">
         <p>
-          Computed from the 2026 rules: the MAGI at which the child tax credit reaches zero, and the earned income needed before the full
+          Computed from the 2026 rules: the lowest whole-dollar MAGI at which the child tax credit reaches zero (any part of the last {usd(1000)} counts as a full {usd(1000)}), and the earned income needed before the full
           {' '}{usd(C.refundablePerChild)}-per-child refundable amount is available (15% of earnings above {usd(C.earnedIncomeFloor)}).
         </p>
         <Table
@@ -405,8 +404,8 @@ const ctcProse = (() => {
           rows={[1, 2, 3, 4].map((n) => [
             String(n),
             usd(n * C.perChild),
-            usd(C.phaseOutThreshold.single + zeroAt(n)),
-            usd(C.phaseOutThreshold.married + zeroAt(n)),
+            usd(ctcGoneAtMagi(n, 'single')),
+            usd(ctcGoneAtMagi(n, 'married')),
             usd(Math.ceil(fullRefundEarned(n))),
           ])}
         />

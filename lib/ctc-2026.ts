@@ -74,6 +74,18 @@ export interface CtcResult {
 
 const clampInt = (n: number) => Math.max(0, Math.floor(Number.isFinite(n) ? n : 0));
 
+/**
+ * Lowest whole-dollar MAGI at which the credit for `children` qualifying
+ * children (and no other dependents) is fully phased out. Because Schedule
+ * 8812 rounds the excess UP to the next $1,000, the final $50 step is taken
+ * as soon as MAGI is $1 over the last full $1,000 before the credit runs out:
+ * one child ($2,200 = 44 steps) is gone from $243,001 single, not $244,000.
+ */
+export function ctcGoneAtMagi(children: number, filingStatus: CtcFilingStatus): number {
+  const steps = Math.ceil((clampInt(children) * CTC_RULES.perChild) / CTC_RULES.phaseOutPerThousand);
+  return CTC_RULES.phaseOutThreshold[filingStatus] + (steps - 1) * 1000 + 1;
+}
+
 export function computeCtc(input: CtcInput): CtcResult {
   const children = clampInt(input.children);
   const others = clampInt(input.otherDependents);

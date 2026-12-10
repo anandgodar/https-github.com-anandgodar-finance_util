@@ -447,7 +447,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           },
           {
             question: "What is the income limit for Child Tax Credit?",
-            answer: "The Child Tax Credit begins to phase out at modified AGI of $200,000 for single, head of household and married filing separately filers, and $400,000 for married filing jointly. The amount over the threshold is rounded up to the next $1,000 and the credit drops $50 per $1,000. One child's $2,200 is gone $44,000 over the threshold ($244,000 single, $444,000 joint)."
+            answer: "The Child Tax Credit begins to phase out at modified AGI of $200,000 for single, head of household and married filing separately filers, and $400,000 for married filing jointly. The amount over the threshold is rounded up to the next $1,000 and the credit drops $50 per $1,000. One child's $2,200 is gone once MAGI is more than $43,000 over the threshold (from $243,001 single, $443,001 joint), because any part of the last $1,000 counts as a full $1,000."
           },
           {
             question: "What is the Additional Child Tax Credit (ACTC)?",
