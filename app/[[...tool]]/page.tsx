@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 
 import AppShell from '../../components/AppShell';
-import ToolProse from '../../components/ToolProse';
+import ToolProse, { ToolIntro } from '../../components/ToolProse';
 import { TOOL_METADATA, toolSlugs } from '../../lib/tool-metadata';
 import { ToolType } from '../../types';
 import contentDates from '../../lib/content-dates.json';
@@ -215,8 +215,11 @@ export default function ToolPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
       )}
-      <AppShell initialTool={slug as ToolType} />
-      <ToolProse slug={slug} />
+      <AppShell
+        initialTool={slug as ToolType}
+        intro={<ToolIntro slug={slug} />}
+        prose={<ToolProse slug={slug} />}
+      />
     </>
   );
 }

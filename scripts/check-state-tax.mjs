@@ -35,6 +35,7 @@ function transpile(relPath) {
 }
 
 transpile('lib/paycheck-engine.ts');
+transpile('lib/ctc-2026.ts');
 for (const f of readdirSync(join(root, 'lib/state-tax-2026'))) {
   if (f.endsWith('.ts')) transpile(`lib/state-tax-2026/${f}`);
 }
@@ -341,6 +342,19 @@ for (const spec of states.SOURCED_STATES) {
     for (const fs of ['single', 'married', 'hoh']) check(spec.deduction[fs] === t[0][fs], `${spec.code}: deduction.${fs} must equal the first tier`);
   }
   check(spec.neighbors.length >= 3, `${spec.code}: fewer than 3 neighbor links`);
+}
+
+// Child tax credit: the "gone at MAGI" figures published in the income-limit
+// table must be the first whole dollar at which computeCtc returns $0.
+const ctc = await import(pathToFileURL(join(out, 'lib/ctc-2026.js')).href);
+const credit = (children, filingStatus, magi) => ctc.computeCtc({ children, otherDependents: 0, filingStatus, magi }).credit;
+check(credit(1, 'single', 243000) === 50, 'CTC: 1 child single at $243,000 must leave $50');
+check(credit(1, 'single', 243001) === 0, 'CTC: 1 child single at $243,001 must be $0');
+for (const n of [1, 2, 3, 4]) {
+  for (const fs of ['single', 'married', 'hoh']) {
+    const gone = ctc.ctcGoneAtMagi(n, fs);
+    check(credit(n, fs, gone) === 0 && credit(n, fs, gone - 1) > 0, `CTC: ${n} children ${fs} must reach $0 exactly at ${gone}`);
+  }
 }
 
 if (failed) {

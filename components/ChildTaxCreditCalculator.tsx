@@ -6,6 +6,7 @@ import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
 
 import ToolTitle from './ToolTitle';
+import { CTC_RULES, computeCtc } from '../lib/ctc-2026';
 type FilingStatus = 'single' | 'married' | 'hoh';
 
 interface ChildTaxCreditCalculatorProps {
@@ -20,75 +21,41 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
   const [advice, setAdvice] = useState<string>('');
   const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
 
-  // 2026 Tax Credit Constants (OBBBA: $2,200/child, permanent, phase-out thresholds fixed by statute)
-  const CTC_PER_CHILD = 2200;
-  const ODC_PER_DEPENDENT = 500; // Other Dependent Credit
-  const REFUNDABLE_MAX = 1700; // Additional Child Tax Credit (ACTC)
-  const PHASE_OUT_THRESHOLDS: Record<FilingStatus, number> = {
-    single: 200000,
-    married: 400000,
-    hoh: 200000
-  };
-  const PHASE_OUT_RATE = 50; // $50 per $1,000 over threshold
+  // Blank = treat all of MAGI as earned income (wages / net self-employment).
+  const [earnedInput, setEarnedInput] = useState<string>('');
 
+  // Rules and amounts live in lib/ctc-2026.ts (sourced there) so this island
+  // and the server-rendered page prose compute the same numbers.
   const calculations = useMemo(() => {
-    // Base credits
-    const baseCTC = childrenUnder17 * CTC_PER_CHILD;
-    const baseODC = otherDependents * ODC_PER_DEPENDENT;
-    const baseTotal = baseCTC + baseODC;
-
-    // Phase-out calculation
-    const threshold = PHASE_OUT_THRESHOLDS[filingStatus];
-    const excessIncome = Math.max(0, magi - threshold);
-    const incomeOverThreshold = Math.ceil(excessIncome / 1000); // Round up to nearest $1,000
-    const phaseOutAmount = incomeOverThreshold * PHASE_OUT_RATE;
-
-    // Final credit after phase-out
-    const finalCredit = Math.max(0, baseTotal - phaseOutAmount);
-
-    // Refundable portion (Additional Child Tax Credit)
-    // Simplified: 15% of earned income over $2,500, up to $1,700 per child
-    const earnedIncomeThreshold = 2500;
-    const refundableBase = Math.max(0, (magi - earnedIncomeThreshold) * 0.15);
-    const maxRefundable = Math.min(childrenUnder17 * REFUNDABLE_MAX, refundableBase);
-    const actualRefundable = Math.min(finalCredit, maxRefundable);
-    const nonRefundable = finalCredit - actualRefundable;
-
-    // EITC Eligibility Check (simplified - actual EITC is complex)
-    const eitcThresholds: Record<number, number> = {
-      0: 18591,
-      1: 49084,
-      2: 55768,
-      3: 59899
-    };
-    const childrenForEITC = Math.min(childrenUnder17, 3);
-    const eitcLimit = eitcThresholds[childrenForEITC] || eitcThresholds[3];
-    const eitcEligible = magi <= eitcLimit;
-
-    // Calculate potential savings
-    const annualSavings = finalCredit;
-    const monthlySavings = annualSavings / 12;
-
+    const earned = earnedInput.trim() === '' ? magi : Math.max(0, Number(earnedInput) || 0);
+    const r = computeCtc({ children: childrenUnder17, otherDependents, filingStatus, magi, earnedIncome: earned });
     return {
-      baseCTC,
-      baseODC,
-      baseTotal,
-      threshold,
-      excessIncome,
-      phaseOutAmount,
-      finalCredit,
-      actualRefundable,
-      nonRefundable,
-      eitcEligible,
-      eitcLimit,
-      annualSavings,
-      monthlySavings
+      baseCTC: r.baseCtc,
+      baseODC: r.baseOdc,
+      baseTotal: r.baseTotal,
+      threshold: r.threshold,
+      phaseOutAmount: Math.min(r.reduction, r.baseTotal),
+      finalCredit: r.credit,
+      actualRefundable: r.maxRefundable,
+      nonRefundable: r.nonRefundable,
+      eitcEligible: r.eitcPossible,
+      eitcLimit: r.eitcLimit,
+      earned,
     };
-  }, [childrenUnder17, otherDependents, filingStatus, magi]);
+  }, [childrenUnder17, otherDependents, filingStatus, magi, earnedInput]);
+
+  // Scenario cards, computed with the same rules (assumes all income is earned).
+  const sc = (children: number, others: number, filingStatus: 'single' | 'married' | 'hoh', magi: number) =>
+    computeCtc({ children, otherDependents: others, filingStatus, magi });
+  const scSingle = sc(2, 0, 'hoh', 60000);
+  const scMarried = sc(3, 0, 'married', 150000);
+  const scHigh = sc(1, 0, 'single', 250000);
+  const scBlended = sc(2, 1, 'married', 120000);
+  const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
   const chartData = [
-    { name: 'Refundable', value: calculations.actualRefundable, color: '#10b981' },
-    { name: 'Non-Refundable', value: calculations.nonRefundable, color: '#4f46e5' },
+    { name: 'Refundable (max)', value: calculations.actualRefundable, color: '#10b981' },
+    { name: 'Offsets tax only', value: calculations.nonRefundable, color: '#4f46e5' },
     { name: 'Phased Out', value: calculations.phaseOutAmount, color: '#f43f5e' }
   ].filter(item => item.value > 0);
 
@@ -124,8 +91,8 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           Child Tax Credit <span className="text-indigo-600">Calculator 2026</span>
         </ToolTitle>
         <p className="text-slate-500 mt-2 max-w-3xl font-medium">
-          Calculate your Child Tax Credit (CTC), Additional Child Tax Credit (ACTC), and check EITC eligibility for tax year 2026.
-          Plan for up to <strong>${calculations.finalCredit.toLocaleString()}</strong> in tax savings.
+          Calculate your Child Tax Credit (CTC), the refundable Additional Child Tax Credit (ACTC), and check the EITC income limit for tax year 2026 (returns filed in 2027). The CTC amounts and phase-out are the same for tax year 2025.
+          Your credit: <strong>{usd(calculations.finalCredit)}</strong>.
         </p>
       </header>
 
@@ -201,6 +168,25 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
                 Phase-out begins at ${calculations.threshold.toLocaleString()}
               </p>
             </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+                Earned Income (optional)
+              </label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
+                <input
+                  type="number" inputMode="decimal"
+                  min="0"
+                  step="1000"
+                  placeholder="Same as MAGI"
+                  value={earnedInput}
+                  onChange={(e) => setEarnedInput(e.target.value)}
+                  className="w-full pl-10 p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700 focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <p className="text-xs text-slate-400 mt-2">Wages plus net self-employment earnings; sets the refundable limit (15% over $2,500)</p>
+            </div>
           </div>
         </div>
 
@@ -209,21 +195,24 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           {/* Main Credit Display */}
           <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-[2.5rem] p-10 text-white relative shadow-2xl overflow-hidden">
             <p className="text-indigo-200 text-xs font-bold uppercase tracking-widest mb-2">
-              Total Tax Credit 2026
+              Child Tax Credit + Other Dependents, 2026
             </p>
             <h3 className="text-6xl font-black tracking-tighter mb-4">
-              ${calculations.finalCredit.toLocaleString()}
+              {usd(calculations.finalCredit)}
             </h3>
             <div className="flex gap-6 text-sm">
               <div>
-                <p className="text-indigo-200 text-xs uppercase">Refundable</p>
-                <p className="text-2xl font-black">${calculations.actualRefundable.toLocaleString()}</p>
+                <p className="text-indigo-200 text-xs uppercase">Refundable up to</p>
+                <p className="text-2xl font-black">{usd(calculations.actualRefundable)}</p>
               </div>
               <div>
-                <p className="text-indigo-200 text-xs uppercase">Non-Refundable</p>
-                <p className="text-2xl font-black">${calculations.nonRefundable.toLocaleString()}</p>
+                <p className="text-indigo-200 text-xs uppercase">Only offsets tax</p>
+                <p className="text-2xl font-black">{usd(calculations.nonRefundable)}</p>
               </div>
             </div>
+            <p className="text-indigo-100 text-xs mt-4 max-w-xl">
+              The credit first reduces the income tax you owe. Only what is left over can be paid as a refund, up to the refundable figure shown.
+            </p>
             <div className="absolute -right-10 -bottom-10 text-[200px] text-white/5 font-black">CTC</div>
           </div>
 
@@ -253,12 +242,12 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
               <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
-                Monthly Savings
+                Before Phase-Out
               </p>
               <p className="text-3xl font-black text-emerald-600">
-                ${calculations.monthlySavings.toFixed(0)}
+                {usd(calculations.baseTotal)}
               </p>
-              <p className="text-xs text-slate-500 mt-1">If paid monthly</p>
+              <p className="text-xs text-slate-500 mt-1">${CTC_RULES.perChild.toLocaleString()} per child + ${CTC_RULES.otherDependent} per other dependent</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
@@ -266,20 +255,20 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
                 Phase-Out
               </p>
               <p className="text-3xl font-black text-rose-500">
-                ${calculations.phaseOutAmount.toLocaleString()}
+                {usd(calculations.phaseOutAmount)}
               </p>
               <p className="text-xs text-slate-500 mt-1">Credit reduced</p>
             </div>
 
             <div className={`p-6 rounded-2xl border shadow-sm ${calculations.eitcEligible ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-100'}`}>
               <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
-                EITC Eligible
+                EITC (2026) Possible?
               </p>
               <p className={`text-3xl font-black ${calculations.eitcEligible ? 'text-emerald-600' : 'text-slate-400'}`}>
                 {calculations.eitcEligible ? 'YES' : 'NO'}
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Limit: ${calculations.eitcLimit.toLocaleString()}
+                Income must be under {usd(calculations.eitcLimit)} for this filing status and number of children (Rev. Proc. 2025-32); investment income over $12,200 disqualifies.
               </p>
             </div>
           </div>
@@ -358,31 +347,31 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           </h4>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
-              <p className="text-xs font-black text-indigo-600 uppercase mb-2">Single Parent, 2 Kids</p>
-              <p className="text-sm font-bold text-slate-800">Income: $60k</p>
-              <p className="text-2xl font-black text-emerald-600 mt-2">$4,000 CTC</p>
-              <p className="text-xs text-slate-500 mt-1">Fully refundable</p>
+              <p className="text-xs font-black text-indigo-600 uppercase mb-2">Head of Household, 2 Kids</p>
+              <p className="text-sm font-bold text-slate-800">MAGI: $60k</p>
+              <p className="text-2xl font-black text-emerald-600 mt-2">{usd(scSingle.credit)} credit</p>
+              <p className="text-xs text-slate-500 mt-1">Up to {usd(scSingle.maxRefundable)} refundable if income tax is lower than the credit</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
               <p className="text-xs font-black text-indigo-600 uppercase mb-2">Married, 3 Kids</p>
-              <p className="text-sm font-bold text-slate-800">Income: $150k</p>
-              <p className="text-2xl font-black text-emerald-600 mt-2">$6,000 CTC</p>
-              <p className="text-xs text-slate-500 mt-1">No phase-out</p>
+              <p className="text-sm font-bold text-slate-800">MAGI: $150k</p>
+              <p className="text-2xl font-black text-emerald-600 mt-2">{usd(scMarried.credit)} credit</p>
+              <p className="text-xs text-slate-500 mt-1">Under the $400k threshold: no phase-out</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
               <p className="text-xs font-black text-rose-600 uppercase mb-2">High Earner</p>
-              <p className="text-sm font-bold text-slate-800">Income: $250k, 1 Child</p>
-              <p className="text-2xl font-black text-slate-600 mt-2">$500 CTC</p>
-              <p className="text-xs text-slate-500 mt-1">$1,500 phased out</p>
+              <p className="text-sm font-bold text-slate-800">Single, MAGI $250k, 1 Child</p>
+              <p className="text-2xl font-black text-slate-600 mt-2">{usd(scHigh.credit)} credit</p>
+              <p className="text-xs text-slate-500 mt-1">$50k over $200k x $50 per $1,000 = {usd(scHigh.reduction)} reduction</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
               <p className="text-xs font-black text-purple-600 uppercase mb-2">Blended Family</p>
-              <p className="text-sm font-bold text-slate-800">2 kids + 1 teen (17)</p>
-              <p className="text-2xl font-black text-emerald-600 mt-2">$4,500 Total</p>
-              <p className="text-xs text-slate-500 mt-1">$4k CTC + $500 ODC</p>
+              <p className="text-sm font-bold text-slate-800">Married, $120k, 2 kids + 1 teen (17)</p>
+              <p className="text-2xl font-black text-emerald-600 mt-2">{usd(scBlended.credit)} total</p>
+              <p className="text-xs text-slate-500 mt-1">{usd(scBlended.baseCtc)} CTC + {usd(scBlended.baseOdc)} other-dependent credit</p>
             </div>
           </div>
         </div>
@@ -393,13 +382,13 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Why use this?</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            The Child Tax Credit can dramatically reduce your tax bill or increase your refund. Many families don't realize they can receive up to <strong>$1,700 as a refund</strong> even if they owe no taxes. This calculator helps you plan ahead and maximize your benefits.
+            The Child Tax Credit can dramatically reduce your tax bill or increase your refund. Families who owe little or no income tax can still receive up to <strong>$1,700 per child as a refund</strong> if they have earned income above $2,500. This calculator helps you plan ahead and maximize your benefits.
           </p>
         </div>
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How it works</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            We calculate your base credit ($2,200 per child under 17, $500 per other dependent), then apply income-based phase-outs. The <strong>Additional Child Tax Credit (ACTC)</strong> is calculated based on your earned income, allowing up to $1,700 per child to be refundable.
+            We calculate your base credit ($2,200 per child under 17, $500 per other dependent), round any MAGI above the threshold up to the next $1,000 and cut the credit by 5% of it, as Schedule 8812 does. The refundable <strong>Additional Child Tax Credit (ACTC)</strong> is the smallest of the remaining credit, $1,700 per child and 15% of earned income above $2,500.
           </p>
         </div>
         <div className="space-y-4">
@@ -458,7 +447,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           },
           {
             question: "What is the income limit for Child Tax Credit?",
-            answer: "The Child Tax Credit begins to phase out at: $200,000 for single filers and head of household, $400,000 for married filing jointly. For every $1,000 over the threshold, your credit is reduced by $50. The credit phases out completely at higher income levels."
+            answer: "The Child Tax Credit begins to phase out at modified AGI of $200,000 for single, head of household and married filing separately filers, and $400,000 for married filing jointly. The amount over the threshold is rounded up to the next $1,000 and the credit drops $50 per $1,000. One child's $2,200 is gone once MAGI is more than $43,000 over the threshold (from $243,001 single, $443,001 joint), because any part of the last $1,000 counts as a full $1,000."
           },
           {
             question: "What is the Additional Child Tax Credit (ACTC)?",
@@ -474,7 +463,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           },
           {
             question: "What age do children qualify for Child Tax Credit?",
-            answer: "Children must be under 17 at the end of the tax year to qualify for the $2,200 Child Tax Credit. Children 17 and older qualify for the $500 Other Dependent Credit. The child must be your dependent, related to you, and live with you for more than half the year."
+            answer: "Children must be under 17 at the end of the tax year to qualify for the $2,200 Child Tax Credit. Children 17 and older qualify for the $500 Other Dependent Credit. The child must be your dependent, related to you, live with you for more than half the year, and have a valid Social Security number; from tax year 2025 at least one parent filing the return must also have one."
           },
           {
             question: "Is Child Tax Credit refundable?",
@@ -482,7 +471,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           },
           {
             question: "How does Child Tax Credit affect my tax return?",
-            answer: "The Child Tax Credit directly reduces your tax liability dollar-for-dollar. If your credit exceeds your tax, the refundable portion (ACTC) is refunded to you. For example, if you owe $1,000 in tax and have a $2,200 CTC, you pay $0 tax and receive $1,200 as a refund (up to the ACTC limit)."
+            answer: "The Child Tax Credit directly reduces your tax liability dollar-for-dollar. If your credit exceeds your tax, the refundable portion (ACTC) is refunded to you. For example, with one child, $1,000 of income tax and $30,000 of earned income, $1,000 of the $2,200 credit wipes out the tax and the other $1,200 is refundable, because it is under both the $1,700 cap and 15% of earned income over $2,500 ($4,125)."
           }
         ]}
       />
