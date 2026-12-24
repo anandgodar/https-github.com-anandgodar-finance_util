@@ -95,7 +95,7 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Scenario</th>
@@ -125,7 +125,7 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">Owe 10% to 15% of the bonus</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -201,7 +201,7 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </ol>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Hypothetical single filer, 2026</th>
@@ -230,7 +230,7 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-rose-600">$364 owed</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-sm text-slate-600 italic">
             Assumes the standard deduction, no pre-tax deductions, no other income and no credits. Your own return may differ.

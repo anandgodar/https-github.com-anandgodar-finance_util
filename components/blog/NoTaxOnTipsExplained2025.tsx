@@ -128,7 +128,7 @@ const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Line (2026 return)</th>
@@ -163,11 +163,11 @@ const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">$2,020</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Line (2025 return)</th>
@@ -202,7 +202,7 @@ const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">$2,071.50</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl">

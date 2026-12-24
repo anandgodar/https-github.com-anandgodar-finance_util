@@ -70,7 +70,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             question you&apos;re actually asking:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Situation</th>
@@ -91,7 +91,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                   <td className="p-4 text-slate-900 font-semibold">Residency: you were a resident of state A for part of the year and state B for the rest, and each state's own part-year mechanics decide how much of your total income it gets to tax, and at what rate.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             That third row is this piece. If you also keep working remotely for an out-of-state employer after the
@@ -109,7 +109,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             checked three states&apos; own instructions:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">State</th>
@@ -130,7 +130,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                   <td className="p-4 text-slate-700"><strong>Only resident income counts.</strong> A part-year Form NJ-1040 reports only income received while you lived in New Jersey, and the brackets apply to that amount. The price is that exemptions, deductions and credits are cut to the share of the year you lived there. If you also had New Jersey wages while living elsewhere, that part goes on an NJ-1040NR.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">
             <p className="text-amber-900 font-semibold">
@@ -159,7 +159,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             here is what California charges on the $90,000:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
@@ -187,7 +187,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                   <td className="p-4 font-mono text-red-800 text-right font-bold">$1,692</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             That $1,692 isn&apos;t double taxation. It comes from the $60,000 earned before the move pushing more of the total
@@ -213,7 +213,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             withholding — payroll systems don&apos;t always catch a mid-year address change cleanly:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
@@ -236,7 +236,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                   <td className="p-4 text-slate-900 font-semibold">If you have any 1099 or self-employment income for the year, re-check your estimated tax payments. States don&apos;t pass payments to each other, so money sent to the old state after the move has to be claimed back there. The last 2026 federal payment is due January 15, 2027; check each state&apos;s own date.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </section>
 

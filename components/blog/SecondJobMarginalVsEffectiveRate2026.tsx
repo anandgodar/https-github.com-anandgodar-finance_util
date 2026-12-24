@@ -87,7 +87,7 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
             the thresholds shift a little each year for inflation, but the mechanism below doesn&apos;t change):
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Rate</th>
@@ -101,7 +101,7 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-emerald-700">24%</td><td className="p-4 font-bold text-emerald-700">$105,700 – $201,775</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">32% – 37%</td><td className="p-4 text-slate-700">$201,775 and up</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-500 text-sm">For 2027 the lines move up: a single filer&apos;s 22% rate starts above $52,025 of taxable income, 24% above
             $109,125 and 32% above $208,325, and the standard deduction is $16,600.</p>
@@ -130,7 +130,7 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
             deduction applied the same way in both rows so the comparison isn&apos;t stacking two separate errors:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Assumption</th>
@@ -150,7 +150,7 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
                   <td className="p-4 font-mono text-emerald-800 text-right font-bold">$121,466</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">
             <p className="text-amber-900 font-semibold">
@@ -171,7 +171,7 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
             <em>new</em> income actually cost me, and what do I keep.&quot; Isolate just the $50,000 second job:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
@@ -204,7 +204,7 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
                   <td className="p-4 font-mono text-emerald-800 text-right font-bold">$34,711</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             The second job&apos;s <strong>blended federal rate</strong> comes out to 22.9% — a mix of the 22% that

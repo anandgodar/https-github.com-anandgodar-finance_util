@@ -72,7 +72,7 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
           </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Option</th>
@@ -101,7 +101,7 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
                   <td className="p-4 text-slate-700">One tick on both W-4s</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">
@@ -192,7 +192,7 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
           </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
@@ -222,7 +222,7 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
                   <td className="p-4 font-mono text-emerald-800 text-right font-bold">$318.08</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl">

@@ -84,7 +84,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="numbers" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Monthly cost at 6%, 7%, and 8%</h2>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Rate</th>
@@ -137,7 +137,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">~$3,669</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             On the $400,000 loan, going from 6% to 7% adds about $263 a month, and 7% to 8% adds about $274. At these rate
@@ -189,7 +189,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             Flip the math around. Suppose your budget for principal and interest is $2,500 a month and you will put 20% down:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Rate</th>
@@ -203,7 +203,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">7%</td><td className="p-4 text-slate-700">~$375,800</td><td className="p-4 font-bold text-slate-900">~$470,000</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">8%</td><td className="p-4 text-slate-700">~$340,700</td><td className="p-4 font-bold text-slate-900">~$426,000</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Moving from 6% to 7% cuts the loan you can carry by about $41,000, or roughly 10%. On the income side, a common

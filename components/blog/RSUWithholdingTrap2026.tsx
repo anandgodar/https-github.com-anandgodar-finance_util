@@ -96,7 +96,7 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
             RSU vest in the same year, filing single, taking the $16,100 standard deduction (2026):
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Line</th>
@@ -129,7 +129,7 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-mono text-amber-800 text-right font-bold">$600</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             If that $600 is all you owe, there is no underpayment penalty, because none applies when the balance
@@ -147,7 +147,7 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
             of that. A small slice fills up the 32% band and most of it lands in the 35% band above it:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Slice of the $120,000 RSU vest</th>
@@ -179,7 +179,7 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-mono text-amber-800 text-right font-bold">$15,230</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             That's a real, five-figure balance due — not from anything going wrong, but from a flat withholding

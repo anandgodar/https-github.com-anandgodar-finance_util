@@ -74,7 +74,7 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
             The main differences in one table: </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Feature</th>
@@ -119,7 +119,7 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
                   <td className="p-4 text-slate-700">Traditional: from 73, or 75 if born in 1960 or later; Roth: none</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </section>
 

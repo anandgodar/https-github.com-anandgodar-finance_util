@@ -146,7 +146,7 @@ const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
             $850 a month. The home they want would cost $1,900 a month in PITI.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Step</th>
@@ -171,7 +171,7 @@ const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">39.3%</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             The front-end ratio fits the traditional 28% guideline, but the back-end ratio is above 36%. Working

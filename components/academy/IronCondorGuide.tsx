@@ -85,7 +85,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
             </ul>
           </div>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">XYZ at expiration</th>
@@ -101,7 +101,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$108</td><td className="p-4 font-bold text-red-600">−$100</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$110 or above</td><td className="p-4 font-bold text-red-600">−$300 (max loss)</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             Notice the asymmetry: you risk $300 to make $200. With out-of-the-money short strikes, iron condors are built to win small
@@ -118,7 +118,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
             model estimates, not quotes (the $95 / $105 row is close to the $2.00 credit used above):
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">Short strikes / wing width</th>
@@ -134,7 +134,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$97 / $103, $5 wide</td><td className="p-4 text-slate-700">$267</td><td className="p-4 font-bold text-red-600">$233</td><td className="p-4 text-slate-700">$94.33 to $105.67</td><td className="p-4 text-slate-700">48%</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$95 / $105, $10 wide</td><td className="p-4 text-slate-700">$278</td><td className="p-4 font-bold text-red-600">$722</td><td className="p-4 text-slate-700">$92.22 to $107.78</td><td className="p-4 text-slate-700">62%</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             Moving the short strikes closer to the stock price collects more and lowers the max loss, but shrinks the

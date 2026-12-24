@@ -85,7 +85,7 @@ const RothVsTraditional401k2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="compare" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Side-by-side comparison</h2>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Feature</th>
@@ -128,7 +128,7 @@ const RothVsTraditional401k2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">Usually pre-tax; Roth match only if the plan allows</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             The $24,500 limit is one bucket: you can split it any way you like between Roth and Traditional, but not contribute $24,500 to each. </p>

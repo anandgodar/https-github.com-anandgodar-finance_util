@@ -337,7 +337,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                 <button onClick={() => setActiveSchedule('none')} className="text-[10px] font-black opacity-60 hover:opacity-100 transition-opacity">CLOSE ×</button>
               </div>
               <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
-                <table className="w-full text-left text-[11px] font-mono border-collapse">
+                <div className="overflow-x-auto"><table className="w-full text-left text-[11px] font-mono border-collapse">
                   <thead className="bg-slate-50 sticky top-0 border-b border-slate-200 z-10">
                     <tr>
                       <th className="p-4 font-black text-slate-400 uppercase tracking-tighter">Mo.</th>
@@ -358,7 +358,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </div>
           )}

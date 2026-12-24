@@ -123,7 +123,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             Beta is often the most uncertain input. Holding everything else constant:
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">Beta</th>
@@ -136,7 +136,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.2</td><td className="p-4 text-slate-700">10.52%</td><td className="p-4 font-bold text-purple-600">8.27%</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.4</td><td className="p-4 text-slate-700">11.44%</td><td className="p-4 font-bold text-slate-900">8.82%</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             A 0.55-point swing in WACC looks small. Applied to the worked company in our{' '}
@@ -151,7 +151,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             Damodaran also publishes average costs of capital by industry each January. From the January 2026 file:
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">US industry</th>
@@ -165,7 +165,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Software</td><td className="p-4 font-bold text-slate-900">9.34%</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Semiconductors</td><td className="p-4 font-bold text-slate-900">10.55%</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             Treasury yields have risen since January 2026, so the same method would give somewhat higher figures today. Use the table to

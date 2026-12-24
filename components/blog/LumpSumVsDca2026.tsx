@@ -74,7 +74,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
             small batches. The debate below is about money you could invest today but are considering holding back.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Factor</th>
@@ -104,7 +104,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">Anyone who might panic after a big early loss</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </section>
 

@@ -94,7 +94,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
             the $184,500 cap on their own:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Employer</th>
@@ -126,7 +126,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                   <td className="p-4 font-mono text-emerald-800 text-right font-bold">$4,681</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Neither employer did anything wrong — each correctly withheld on the wages it paid, with no way to
@@ -154,7 +154,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
             each spouse separately: one spouse&apos;s unused room can&apos;t absorb the other&apos;s excess.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Tax year</th>
@@ -179,7 +179,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                   <td className="p-4 font-mono text-slate-900 text-right">$10,918.20</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             If a prior year&apos;s W-2s show combined Box 4 withholding above that year&apos;s cap and it was

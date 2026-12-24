@@ -79,7 +79,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             Pennsylvania and Kentucky most workers do. Elsewhere it is a handful of cities:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Where</th>
@@ -101,7 +101,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Kansas City and St. Louis, MO</td><td className="p-4 text-slate-700">Earnings tax</td><td className="p-4 font-mono text-slate-900">1%</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Denver, CO (earning $500+ a month there)</td><td className="p-4 text-slate-700">Occupational Privilege Tax</td><td className="p-4 font-mono text-slate-900">$5.75 a month</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-500 text-sm">
             Not a complete list. Wilmington, Delaware taxes earned income, some Alabama cities charge occupational taxes, and
@@ -118,7 +118,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             already models, and it stacks on top of it. For a single filer, the 2026 city bracket schedule is:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">NYC taxable income (single)</th>
@@ -131,7 +131,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">$25,000 – $50,000</td><td className="p-4 text-slate-700">3.819%</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Over $50,000</td><td className="p-4 font-bold text-indigo-600">3.876%</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Take a single NYC resident with <strong>$85,000</strong> of city taxable income (simplifying by using the
@@ -140,7 +140,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             federal or state bracket uses — comes to:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100"><td className="p-4 text-slate-700">3.078% × $12,000</td><td className="p-4 font-mono text-slate-900 text-right">$369.36</td></tr>
                 <tr className="border-b border-slate-100"><td className="p-4 text-slate-700">3.762% × $13,000</td><td className="p-4 font-mono text-slate-900 text-right">$489.06</td></tr>
@@ -148,7 +148,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-b border-slate-100"><td className="p-4 text-slate-700">3.876% × $35,000</td><td className="p-4 font-mono text-slate-900 text-right">$1,356.60</td></tr>
                 <tr className="bg-indigo-50"><td className="p-4 font-bold text-slate-900">Total NYC tax for the year</td><td className="p-4 font-mono font-bold text-slate-900 text-right">≈ $3,170</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             That&apos;s about <strong>$264 a month</strong> — an effective NYC rate of roughly 3.73% on the $85,000 —
@@ -179,7 +179,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             year-end with a refund petition and a letter from your employer. Rates change each July 1:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Filer</th>
@@ -192,7 +192,7 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Resident (all wages, any work location)</td><td className="p-4 font-mono text-slate-900">3.74%</td><td className="p-4 font-mono text-slate-900">3.735%</td><td className="p-4 font-mono text-slate-900">3.73%</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Nonresident (work in the city, plus home days by choice)</td><td className="p-4 font-mono text-slate-900">3.43%</td><td className="p-4 font-mono text-slate-900">3.425%</td><td className="p-4 font-mono text-slate-900">3.42%</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             On a <strong>$60,000</strong> salary paid evenly through 2026, a Philadelphia <strong>resident</strong> owes

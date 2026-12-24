@@ -71,7 +71,7 @@ const CostOfWaiting2026: React.FC<BlogProps> = ({ onNavigate }) => {
             Here are three hypothetical savers. Each invests $7,500 a year (the IRA limit for people under 50 in both 2026 and 2027) at the start of each year, earns an assumed 7% average annual return, and checks the balance at 65.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Saver</th>
@@ -100,7 +100,7 @@ const CostOfWaiting2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">≈ $844,000</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
             <div className="text-emerald-900 font-semibold">
@@ -115,7 +115,7 @@ const CostOfWaiting2026: React.FC<BlogProps> = ({ onNavigate }) => {
             You will often read that waiting ten years costs $1 million. With $7,500 a year that takes a return of about 7.5%. Same ages and deposits:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Average annual return</th>
@@ -150,7 +150,7 @@ const CostOfWaiting2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">$2,294,000</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             The S&amp;P 500 returned about 10.0% a year with dividends from 1928 to 2025, and ten-year Treasuries about 4.5%, so a mix of the two sits in between. These are future dollars. At 3% inflation, Emma&apos;s $1,602,000 in 40 years buys what about $491,000 buys today, and Liam&apos;s $758,000 buys about $232,000 worth. For more, read{' '}

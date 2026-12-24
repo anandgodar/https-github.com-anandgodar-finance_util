@@ -76,48 +76,48 @@ const InvestmentAcademy: React.FC = () => {
             <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-4">
               <h3 className="text-2xl font-black text-slate-900">⚓ Index funds</h3>
               <p className="text-slate-700 leading-relaxed">An index fund buys what is in a published list, such as the S&P 500, and does not try to beat it. You get the market return minus a very small fee.</p>
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-left text-sm">
                 <tbody>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Fidelity Total Market Index (FSKAX)</td><td className="py-2 font-bold text-slate-900 text-right">0.015%</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Schwab S&P 500 Index (SWPPX)</td><td className="py-2 font-bold text-slate-900 text-right">0.02%</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Vanguard 500 Index Admiral (VFIAX)</td><td className="py-2 font-bold text-slate-900 text-right">0.04%</td></tr>
                 </tbody>
-              </table>
+              </table></div>
               <p className="text-sm text-slate-600 leading-relaxed"><strong>Watch for:</strong> two funds that track nearly the same index. An S&P 500 fund plus a total market fund is mostly the same stocks twice.</p>
             </div>
             <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-4">
               <h3 className="text-2xl font-black text-slate-900">⚡ ETFs</h3>
               <p className="text-slate-700 leading-relaxed">An exchange-traded fund is a wrapper. Most track an index, some are actively managed. The way ETFs swap shares with large traders means they usually pay out fewer taxable gains than a mutual fund holding the same stocks.</p>
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-left text-sm">
                 <tbody>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Vanguard Growth (VUG)</td><td className="py-2 font-bold text-slate-900 text-right">0.03%</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">SPDR S&P 500 (SPY)</td><td className="py-2 font-bold text-slate-900 text-right">0.0945%</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Invesco QQQ, Nasdaq-100 (QQQ)</td><td className="py-2 font-bold text-slate-900 text-right">0.18%</td></tr>
                 </tbody>
-              </table>
+              </table></div>
               <p className="text-sm text-slate-600 leading-relaxed"><strong>Watch for:</strong> narrow funds. QQQ and VUG lean heavily on large technology companies, so they are not a replacement for a broad fund.</p>
             </div>
             <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-4">
               <h3 className="text-2xl font-black text-slate-900">🧠 Active mutual funds</h3>
               <p className="text-slate-700 leading-relaxed">A manager chooses stocks and charges for it. Over the 15 years to June 30, 2026, 90% of US large-company funds did worse than the S&P 500. The idea that managers do better in less-watched areas does not hold up either: 91% of small-company funds and 85% of emerging market funds trailed their index.</p>
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-left text-sm">
                 <tbody>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Growth Fund of America A (AGTHX)</td><td className="py-2 font-bold text-slate-900 text-right">0.58%</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Fidelity Contrafund (FCNTX)</td><td className="py-2 font-bold text-slate-900 text-right">0.74%</td></tr>
                 </tbody>
-              </table>
+              </table></div>
               <p className="text-sm text-slate-600 leading-relaxed"><strong>Watch for:</strong> sales charges. AGTHX class A can also cost up to 5.75% when you buy, on top of the yearly fee.</p>
             </div>
             <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-4">
               <h3 className="text-2xl font-black text-slate-900">🏢 REITs</h3>
               <p className="text-slate-700 leading-relaxed">A real estate investment trust owns or finances property and must pay out at least 90% of its taxable income. You can buy one company or a fund that holds many.</p>
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-left text-sm">
                 <tbody>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Vanguard Real Estate ETF (VNQ), many REITs</td><td className="py-2 font-bold text-slate-900 text-right">0.13%</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Realty Income (O), one company</td><td className="py-2 font-bold text-slate-900 text-right">No fund fee</td></tr>
                   <tr className="border-t border-slate-100"><td className="py-2 pr-2 text-slate-700">Prologis (PLD), one company</td><td className="py-2 font-bold text-slate-900 text-right">No fund fee</td></tr>
                 </tbody>
-              </table>
+              </table></div>
               <p className="text-sm text-slate-600 leading-relaxed"><strong>Watch for:</strong> tax and interest rates. REIT dividends usually do not get the lower dividend rate, though the 20% deduction for qualified REIT dividends softens that. Higher rates raise borrowing costs and make the payout look less attractive.</p>
             </div>
           </div>

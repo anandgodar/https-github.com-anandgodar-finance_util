@@ -107,7 +107,7 @@ const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
             December 24, 2026:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Option</th>
@@ -136,7 +136,7 @@ const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">~60 months</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             With one point, the payment-based break-even is about five years. Counting the faster principal paydown, the
@@ -144,7 +144,7 @@ const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
             the lower remaining balance, minus the $4,000) if you sell or refinance at different times:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Keep the loan for</th>
@@ -158,7 +158,7 @@ const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">10 years</td><td className="p-4 font-bold text-slate-900">+$6,091</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">30 years (full term)</td><td className="p-4 font-bold text-emerald-600">+$20,298</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             The result depends on the price you are quoted. If one point only bought an eighth of a percentage point (7.125%), the payment would drop by

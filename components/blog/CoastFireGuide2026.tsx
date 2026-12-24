@@ -76,7 +76,7 @@ const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
             people switch to part-time work, a lower-paying career they enjoy, or longer breaks between jobs.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Milestone</th>
@@ -96,7 +96,7 @@ const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">No, withdrawals can cover spending</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </section>
 
@@ -130,7 +130,7 @@ const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
             projections, not predictions.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Current age</th>
@@ -171,7 +171,7 @@ const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">$467,707</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Waiting ten years, from 25 to 35, raises the 5% coast number by about 63%. The return assumption matters just as much: at 30, the gap between 4% and 6% is nearly $185,000. Our post on the{' '}

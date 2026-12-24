@@ -134,7 +134,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h3 className="text-2xl font-black text-slate-900 mt-8">Tax Benefits</h3>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Scenario</th>
@@ -155,7 +155,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-700">Pay 12% tax on withdrawals</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
@@ -231,7 +231,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h3 className="text-2xl font-black text-slate-900 mt-8">Tax Benefits</h3>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Scenario</th>
@@ -252,7 +252,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-emerald-600">Federal income tax-free</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-xl mt-6">
@@ -270,7 +270,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h3 className="text-2xl font-black text-slate-900 mt-8">Income limits for contributions (modified AGI)</h3>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Year and filing status</th>
@@ -311,7 +311,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-red-600">$10,000+</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Example: a single filer under 50 with modified AGI of $160,500 can put $3,750 in a Roth IRA for 2026 (halfway through the range). The same income allows $6,250 for 2027.
@@ -323,7 +323,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">Contribution limits, 2026 and 2027</h2>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Account Type</th>
@@ -348,7 +348,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">$8,600</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-xl mt-6">

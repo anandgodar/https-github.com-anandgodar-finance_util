@@ -102,7 +102,7 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
             payment that a bi-weekly schedule effectively adds.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Loan &amp; rate</th>
@@ -142,7 +142,7 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">5 yrs 10 mos</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Starting later shrinks the benefit, because there is less interest left to avoid. On the $350,000 loan at 7%,

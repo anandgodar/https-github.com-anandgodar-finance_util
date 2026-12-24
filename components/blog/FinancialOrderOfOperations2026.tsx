@@ -68,7 +68,7 @@ const FinancialOrderOfOperations2026: React.FC<BlogProps> = ({ onNavigate }) => 
             Deal with the risks that can cause a crisis first, then take the highest guaranteed returns, then move to goals with lower or uncertain ones.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Step</th>
@@ -86,7 +86,7 @@ const FinancialOrderOfOperations2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">6</td><td className="p-4 text-slate-700">Increase 401(k) toward the annual limit</td><td className="p-4 text-slate-700">More tax-advantaged room</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">7</td><td className="p-4 text-slate-700">Taxable investing, extra mortgage payments, other goals</td><td className="p-4 text-slate-700">Flexible money once the basics are covered</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </section>
 

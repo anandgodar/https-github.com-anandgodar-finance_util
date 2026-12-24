@@ -151,7 +151,7 @@ const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
             not just the average.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Hypothetical retiree</th>
@@ -171,7 +171,7 @@ const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">$1,114,419</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Both start with $1,000,000, withdraw a flat $40,000 at the start of each year, and earn the same 5% average
@@ -187,7 +187,7 @@ const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
             The right rate depends on how long the money must last and how far you can cut spending in a bad year.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Withdrawal rate</th>
@@ -202,7 +202,7 @@ const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-slate-900">4.5%</td><td className="p-4 text-slate-700">$45,000</td><td className="p-4 text-slate-700">$888,889</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-slate-900">5.0%</td><td className="p-4 text-slate-700">$50,000</td><td className="p-4 text-slate-700">$800,000</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Dropping from 4% to 3% needs a third more money for the same income, which can mean several extra years of work. Our{' '}

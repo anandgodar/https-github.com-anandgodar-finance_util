@@ -72,7 +72,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             relationships are the same.
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">Measure</th>
@@ -87,7 +87,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Theta (per day)</td><td className="p-4 text-slate-700">−$0.054</td><td className="p-4 text-slate-700">−$0.041</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Vega (per 1 vol point)</td><td className="p-4 text-slate-700">$0.114</td><td className="p-4 text-slate-700">$0.114</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-600 text-sm">
             Option prices are quoted per share; one standard U.S. equity contract covers 100 shares, so multiply by 100
@@ -128,7 +128,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             $2.99, confirming the estimate. Decay is not linear: it speeds up as expiration approaches.
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">Days to expiry (ATM call)</th>
@@ -143,7 +143,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">30</td><td className="p-4 text-slate-700">$3.04</td><td className="p-4 text-slate-700">−$0.054</td><td className="p-4 text-slate-700">$0.114</td><td className="p-4 text-slate-700">0.055</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">7</td><td className="p-4 text-slate-700">$1.42</td><td className="p-4 text-slate-700">−$0.105</td><td className="p-4 text-slate-700">$0.055</td><td className="p-4 text-slate-700">0.115</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             Read across the rows and the trade-offs appear: shorter-dated options are cheaper and more sensitive to the

@@ -220,7 +220,7 @@ const InvestmentCalculator: React.FC<InvestmentCalculatorProps> = ({ onNavigate 
         </p>
         <div className="overflow-x-auto bg-white rounded-3xl border border-slate-200 p-6">
           <h3 className="text-lg font-black text-slate-900 mb-4">$500 a month from zero: what time and return do</h3>
-          <table className="w-full text-sm text-left">
+          <div className="overflow-x-auto"><table className="w-full text-sm text-left">
             <thead>
               <tr className="border-b border-slate-300 text-slate-900">
                 <th className="py-2 pr-4">Years</th><th className="py-2 pr-4">You put in</th><th className="py-2 pr-4">At 5%</th><th className="py-2 pr-4">At 8%</th><th className="py-2">8%, in today&apos;s dollars (2.5% inflation)</th>
@@ -240,7 +240,7 @@ const InvestmentCalculator: React.FC<InvestmentCalculatorProps> = ({ onNavigate 
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </section>
 

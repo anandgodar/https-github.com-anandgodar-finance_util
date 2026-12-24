@@ -108,7 +108,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">2026 Child Tax Credit Amounts</h2>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Dependent Type</th>
@@ -133,7 +133,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-400">No</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -222,7 +222,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Filing Status</th>
@@ -247,7 +247,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-600">$243,001+ (1 child)</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">

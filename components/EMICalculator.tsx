@@ -203,7 +203,7 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
 
         <div className="overflow-x-auto bg-white rounded-3xl border border-slate-200 p-6">
           <h3 className="text-lg font-black text-slate-900 mb-4">Worked example: $50,000 at 8.5% for 5 years ($1,026 a month)</h3>
-          <table className="w-full text-sm text-left">
+          <div className="overflow-x-auto"><table className="w-full text-sm text-left">
             <thead>
               <tr className="border-b border-slate-300 text-slate-900">
                 <th className="py-2 pr-4">Extra per month</th><th className="py-2 pr-4">Paid off in</th><th className="py-2 pr-4">Total interest</th><th className="py-2">Interest saved</th>
@@ -222,7 +222,7 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <p className="text-slate-600 leading-relaxed font-medium max-w-3xl">

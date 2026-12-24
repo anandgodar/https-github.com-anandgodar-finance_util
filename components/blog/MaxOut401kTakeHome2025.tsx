@@ -202,7 +202,7 @@ const MaxOut401kTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
             The same $24,500 contribution for hypothetical single filers in 2026 (standard deduction, federal tax only):
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Salary</th>
@@ -237,7 +237,7 @@ const MaxOut401kTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">$16,660</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             The higher your bracket, the less of your own spending money each dollar saved costs. At $60,000, maxing out means deferring about 41% of gross pay, which few budgets allow. A smaller percentage, or Roth contributions, may fit better.

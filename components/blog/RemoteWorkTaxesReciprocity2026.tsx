@@ -74,7 +74,7 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
             very different reasons, and mixing them up is where most of the anxiety about this comes from:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Situation</th>
@@ -94,7 +94,7 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
                   <td className="p-4 text-slate-700">Real — your resident state also taxes the same income, and the credit for taxes paid elsewhere doesn&apos;t always erase the gap</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Which one applies depends entirely on which two states are involved — not on anything about your job.
@@ -219,7 +219,7 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
             single piece of paperwork:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
@@ -234,7 +234,7 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
                   <td className="p-4 text-slate-900 font-semibold">Employer withholds Pennsylvania tax instead — one state, one withholding line, no credit calculation needed at filing</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Without the form, the employer defaults to New Jersey withholding, and the employee has to file a

@@ -99,7 +99,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             outcome, using standard amortization:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Scenario</th>
@@ -129,7 +129,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">$28,245</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Keeping the same 10-year term saves about <strong>$5,459</strong> in interest and $45 a month. The 15-year

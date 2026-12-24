@@ -149,7 +149,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             must-pay list: if you would keep paying it during a layoff, it belongs in the number.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Include</th>
@@ -182,7 +182,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">Shopping and hobbies</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             One line that people often forget: <strong>health insurance after a job loss</strong>. If your coverage comes
@@ -205,7 +205,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <strong>Example (hypothetical):</strong> a renter with one W-2 job lists her must-pay costs:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Essential expense</th>
@@ -223,7 +223,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Other essentials (medicine, toiletries)</td><td className="p-4 font-bold text-slate-900">$150</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Total</td><td className="p-4 font-bold text-indigo-600">$4,200</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
             <p className="text-emerald-900 font-semibold text-lg">
@@ -249,7 +249,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             keep 3-4 months.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Situation</th>
@@ -263,7 +263,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Freelancer, commission or seasonal income, or a cyclical industry</td><td className="p-4 font-bold text-slate-900">9–12 months</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Specialized role where job searches tend to run long</td><td className="p-4 font-bold text-slate-900">9–12 months</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             <strong>Example (hypothetical):</strong> a freelance designer with $5,000 of monthly essentials and uneven client

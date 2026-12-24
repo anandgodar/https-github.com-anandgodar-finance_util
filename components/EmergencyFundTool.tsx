@@ -240,7 +240,7 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
         </header>
         <div className="overflow-x-auto bg-white rounded-3xl border border-slate-200 p-6">
           <h3 className="text-lg font-black text-slate-900 mb-4">What each target costs</h3>
-          <table className="w-full text-sm text-left">
+          <div className="overflow-x-auto"><table className="w-full text-sm text-left">
             <thead>
               <tr className="border-b border-slate-300 text-slate-900">
                 <th className="py-2 pr-4">Monthly spending</th><th className="py-2 pr-4">3 months</th><th className="py-2 pr-4">6 months</th><th className="py-2 pr-4">12 months</th><th className="py-2">6 months, essentials at 70%</th>
@@ -253,7 +253,7 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
         <div className="grid md:grid-cols-3 gap-10">
           <div className="space-y-3">

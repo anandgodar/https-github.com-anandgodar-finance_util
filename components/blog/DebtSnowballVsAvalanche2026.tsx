@@ -114,7 +114,7 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
             and interest is charged monthly at APR ÷ 12; real card minimums usually shrink as the balance falls.)
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Debt</th>
@@ -143,10 +143,10 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">$200</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Result</th>
@@ -176,7 +176,7 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-emerald-600">$3,402</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Avalanche saves about <strong>$533</strong> and one month here. Snowball delivers its first win 16 months

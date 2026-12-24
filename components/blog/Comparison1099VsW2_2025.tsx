@@ -105,7 +105,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <div className="bg-white border-2 border-gray-200 rounded-xl overflow-hidden mb-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-purple-50">
                 <tr>
                   <th className="text-left p-4 font-black text-gray-900">Category</th>
@@ -145,7 +145,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-gray-700">You control methods & schedule</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-purple-50 border-l-4 border-purple-500 p-6 my-6 rounded-r-lg">

@@ -160,7 +160,7 @@ const PitiExplained2026: React.FC<BlogProps> = ({ onNavigate }) => {
             tax of 1.2% of value ($5,400/year) and homeowners insurance of $1,680/year.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Monthly item</th>
@@ -195,7 +195,7 @@ const PitiExplained2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">~$3,511/month</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Notice that the smaller down payment raises the bill by about $475 a month: $306 from the bigger loan and $169 of PMI. Under a 28% front-end guideline, the first
