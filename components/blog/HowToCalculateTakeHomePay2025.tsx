@@ -20,21 +20,19 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
-          <span>⏱️ 13 min read</span>
+          <span>⏱️ 8 min read</span>
           <span>•</span>
           <span>💰 Salary & Taxes</span>
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          How to Calculate Take-Home Pay After Taxes: Complete 2026 Guide
+          How to Calculate Take-Home Pay From Gross Pay (2026)
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Your gross salary and your take-home pay are very different numbers. This comprehensive guide explains
-          <strong> federal taxes, state taxes, FICA, 401(k) deductions</strong>, and how to calculate your exact
-          net pay in 2026.
+          Take-home pay (net pay) is gross pay minus pre-tax deductions, Social Security and Medicare, federal income tax, and any state and local tax. A single worker earning $100,000 in 2026 keeps about <strong>$79,180</strong> in Texas and <strong>$72,811</strong> in California before any 401(k). This guide shows how to get to numbers like that for your own pay, line by line.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -44,7 +42,7 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Calculate Your Take-Home Pay
               </h3>
               <p className="text-sm text-slate-600">
-                Get an instant estimate with federal, state, and FICA tax calculations for all 50 states
+                Estimate 2026 federal, state and FICA tax for any state from your salary, 401(k) rate and premiums
               </p>
             </div>
             <button
@@ -60,452 +58,426 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('gross-vs-net')} className="text-indigo-600 hover:underline">1. Gross Salary vs. Take-Home Pay</button></li>
-          <li><button onClick={() => scrollToSection('federal-tax')} className="text-indigo-600 hover:underline">2. Federal Income Tax (2026 Brackets)</button></li>
-          <li><button onClick={() => scrollToSection('state-tax')} className="text-indigo-600 hover:underline">3. State Income Tax by State</button></li>
-          <li><button onClick={() => scrollToSection('fica')} className="text-indigo-600 hover:underline">4. FICA Taxes (Social Security & Medicare)</button></li>
-          <li><button onClick={() => scrollToSection('401k')} className="text-indigo-600 hover:underline">5. 401(k) Contributions & Tax Benefits</button></li>
-          <li><button onClick={() => scrollToSection('calculation')} className="text-indigo-600 hover:underline">6. Step-by-Step Calculation</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Real-World Examples</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently Asked Questions</button></li>
+          <li><button onClick={() => scrollToSection('gross-vs-net')} className="text-indigo-600 hover:underline">1. Gross pay, net pay and the order of deductions</button></li>
+          <li><button onClick={() => scrollToSection('fica')} className="text-indigo-600 hover:underline">2. Social Security and Medicare</button></li>
+          <li><button onClick={() => scrollToSection('federal-tax')} className="text-indigo-600 hover:underline">3. Federal income tax</button></li>
+          <li><button onClick={() => scrollToSection('state-tax')} className="text-indigo-600 hover:underline">4. State and local tax</button></li>
+          <li><button onClick={() => scrollToSection('calculation')} className="text-indigo-600 hover:underline">5. Worked example: $100,000, step by step</button></li>
+          <li><button onClick={() => scrollToSection('paycheck')} className="text-indigo-600 hover:underline">6. Worked example: one biweekly paycheck on $60,000</button></li>
+          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Take-home pay at four salaries in four states</button></li>
+          <li><button onClick={() => scrollToSection('changes-2027')} className="text-indigo-600 hover:underline">8. What changes in January 2027</button></li>
+          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">9. Common paycheck mistakes</button></li>
+          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">10. Frequently Asked Questions</button></li>
+          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">11. Sources</button></li>
         </ol>
       </nav>
 
       <article className="prose prose-lg max-w-none space-y-12">
         <section id="gross-vs-net" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Gross Salary vs. Take-Home Pay: What's the Difference?</h2>
-
+          <h2 className="text-3xl font-black text-slate-900">Gross pay, net pay and the order of deductions</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Gross salary</strong> is your total annual income before any deductions. <strong>Take-home pay</strong>
-            (net pay) is what actually hits your bank account after taxes and deductions.
+            <strong>Gross pay</strong> is your salary or wages before anything comes out, plus overtime, bonuses, commissions and tips you report. <strong>Net pay</strong> is what lands in your account. Payroll works in this order:
           </p>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
+          <ol className="list-decimal list-inside space-y-2 text-lg text-slate-700">
+            <li>Gross pay for the period.</li>
+            <li>Minus pre-tax deductions: traditional 401(k), and health premiums or HSA contributions made through a Section 125 cafeteria plan.</li>
+            <li>Minus taxes: Social Security, Medicare, federal income tax, state and local tax.</li>
+            <li>Minus after-tax deductions: Roth 401(k), union dues, garnishments.</li>
+            <li>Equals net pay.</li>
+          </ol>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Each line is not taxed on the same base, which is where most hand calculations go wrong:
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Deduction Type</th>
-                  <th className="text-left p-4 font-black text-slate-900">What It Is</th>
-                  <th className="text-left p-4 font-black text-slate-900">Typical Amount</th>
+                  <th className="text-left p-4 font-black text-slate-900">Deduction</th>
+                  <th className="text-left p-4 font-black text-slate-900">Lowers federal income tax?</th>
+                  <th className="text-left p-4 font-black text-slate-900">Lowers Social Security and Medicare?</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">Federal Income Tax</td>
-                  <td className="p-4 text-slate-700">Progressive tax based on income brackets</td>
-                  <td className="p-4 font-bold text-slate-900">10-37% of taxable income</td>
+                  <td className="p-4 font-bold text-indigo-600">Traditional 401(k)</td>
+                  <td className="p-4 text-slate-700">Yes</td>
+                  <td className="p-4 text-slate-700">No</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">State Income Tax</td>
-                  <td className="p-4 text-slate-700">Varies by state (0-13.3%)</td>
-                  <td className="p-4 font-bold text-slate-900">0-13.3% (9 states have none)</td>
+                  <td className="p-4 font-bold text-indigo-600">Health premiums through a Section 125 plan</td>
+                  <td className="p-4 text-slate-700">Yes</td>
+                  <td className="p-4 text-slate-700">Yes</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">FICA (Social Security)</td>
-                  <td className="p-4 text-slate-700">6.2% on income up to $184,500</td>
-                  <td className="p-4 font-bold text-slate-900">6.2% (capped at $11,439)</td>
+                  <td className="p-4 font-bold text-indigo-600">HSA through payroll</td>
+                  <td className="p-4 text-slate-700">Yes</td>
+                  <td className="p-4 text-slate-700">Yes</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">FICA (Medicare)</td>
-                  <td className="p-4 text-slate-700">1.45% on all income</td>
-                  <td className="p-4 font-bold text-slate-900">1.45% (unlimited)</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">401(k) Contributions</td>
-                  <td className="p-4 text-slate-700">Pre-tax retirement savings (optional)</td>
-                  <td className="p-4 font-bold text-slate-900">0-15% (up to $24,500 in 2026)</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">Health Insurance</td>
-                  <td className="p-4 text-slate-700">Pre-tax health insurance premiums</td>
-                  <td className="p-4 font-bold text-slate-900">$200-600/month</td>
+                  <td className="p-4 font-bold text-indigo-600">Roth 401(k)</td>
+                  <td className="p-4 text-slate-700">No</td>
+                  <td className="p-4 text-slate-700">No</td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
-            <div className="text-emerald-900 font-semibold text-lg">
-              📊 <strong>Example:</strong> $100,000 gross salary in California:
-              <ul className="mt-2 space-y-1 text-base">
-                <li>• After federal tax: ~$78,000</li>
-                <li>• After state tax: ~$72,000</li>
-                <li>• After FICA: ~$65,000</li>
-                <li>• After 401(k) (10%): ~$55,000</li>
-                <li>• <strong>Take-home pay: ~$55,000/year ($4,583/month)</strong></li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="federal-tax" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Federal Income Tax: 2026 Tax Brackets</h2>
-
           <p className="text-lg text-slate-700 leading-relaxed">
-            Federal income tax uses a <strong>progressive bracket system</strong>. You pay different rates on different
-            portions of your income. The 2026 tax brackets are:
+            The size of a check also depends on how often you are paid. On $60,000 a year, gross pay per check is $1,153.85 weekly, $2,307.69 biweekly, $2,500 semimonthly or $5,000 monthly. Biweekly checks are smaller than semimonthly ones because there are 26 of them, not 24, so most years have two months with three paydays.
           </p>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
-              <thead className="bg-slate-50">
-                <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Tax Rate</th>
-                  <th className="text-left p-4 font-black text-slate-900">Single Filers</th>
-                  <th className="text-left p-4 font-black text-slate-900">Married Filing Jointly</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-emerald-600">10%</td>
-                  <td className="p-4 text-slate-700">$0 - $12,400</td>
-                  <td className="p-4 text-slate-700">$0 - $24,800</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">12%</td>
-                  <td className="p-4 text-slate-700">$12,400 - $50,400</td>
-                  <td className="p-4 text-slate-700">$24,800 - $100,800</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">22%</td>
-                  <td className="p-4 text-slate-700">$50,400 - $105,700</td>
-                  <td className="p-4 text-slate-700">$100,800 - $211,400</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-purple-600">24%</td>
-                  <td className="p-4 text-slate-700">$105,700 - $201,775</td>
-                  <td className="p-4 text-slate-700">$211,400 - $403,550</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-purple-600">32%</td>
-                  <td className="p-4 text-slate-700">$201,775 - $256,225</td>
-                  <td className="p-4 text-slate-700">$403,550 - $512,450</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-red-600">35%</td>
-                  <td className="p-4 text-slate-700">$256,225 - $640,600</td>
-                  <td className="p-4 text-slate-700">$512,450 - $768,700</td>
-                </tr>
-                <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-red-600">37%</td>
-                  <td className="p-4 text-slate-700">$640,600+</td>
-                  <td className="p-4 text-slate-700">$768,700+</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
-            <div className="text-indigo-900 font-semibold">
-              💡 <strong>How It Works:</strong> If you earn $100,000 as a single filer, your 2026 standard deduction of $16,100 leaves $83,900 taxable:
-              <ul className="mt-2 space-y-1 text-sm">
-                <li>• First $12,400: 10% = $1,240</li>
-                <li>• Next $38,000 ($12,400-$50,400): 12% = $4,560</li>
-                <li>• Next $33,500 ($50,400-$83,900): 22% = $7,370</li>
-                <li>• <strong>Total Federal Tax: $13,170</strong></li>
-                <li>• <strong>Effective Rate: 13.2%</strong> of gross pay (not 22%!)</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="state-tax" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">State Income Tax by State (2026)</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            State income tax varies significantly. <strong>Nine states have no tax on wages:</strong> Alaska, Florida,
-            Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-6 mt-6">
-            <div className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-6">
-              <h3 className="font-bold text-emerald-900 text-lg mb-4">States with No Income Tax</h3>
-              <ul className="space-y-2 text-emerald-800">
-                <li>• Alaska</li>
-                <li>• Florida</li>
-                <li>• Nevada</li>
-                <li>• New Hampshire*</li>
-                <li>• South Dakota</li>
-                <li>• Tennessee</li>
-                <li>• Texas</li>
-                <li>• Washington</li>
-                <li>• Wyoming</li>
-              </ul>
-              <p className="text-xs text-emerald-700 mt-4">*NH taxes dividends/interest only</p>
-            </div>
-
-            <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6">
-              <h3 className="font-bold text-red-900 text-lg mb-4">States with Highest Tax Rates</h3>
-              <ul className="space-y-2 text-red-800">
-                <li>• <strong>California:</strong> 1-13.3%</li>
-                <li>• <strong>Hawaii:</strong> 1.4-11%</li>
-                <li>• <strong>New York:</strong> 4-10.9%</li>
-                <li>• <strong>New Jersey:</strong> 1.4-10.75%</li>
-                <li>• <strong>Oregon:</strong> 4.75-9.9%</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
-            <p className="text-indigo-900 font-semibold">
-              💡 <strong>Impact:</strong> A $100,000 salary in California pays ~$6,000 in state tax, while the same salary
-              in Texas pays $0. That's a $6,000 difference in take-home pay!
-            </p>
-          </div>
         </section>
 
         <section id="fica" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">FICA Taxes: Social Security & Medicare</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>FICA</strong> (Federal Insurance Contributions Act) taxes fund Social Security and Medicare.
-            These are separate from income taxes and apply to almost all workers.
-          </p>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
+          <h2 className="text-3xl font-black text-slate-900">Social Security and Medicare</h2>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Tax Type</th>
-                  <th className="text-left p-4 font-black text-slate-900">Rate</th>
-                  <th className="text-left p-4 font-black text-slate-900">Wage Base Limit (2026)</th>
-                  <th className="text-left p-4 font-black text-slate-900">Max Annual Contribution</th>
+                  <th className="text-left p-4 font-black text-slate-900">Tax</th>
+                  <th className="text-left p-4 font-black text-slate-900">Employee rate</th>
+                  <th className="text-left p-4 font-black text-slate-900">Applies to (2026)</th>
+                  <th className="text-left p-4 font-black text-slate-900">Applies to (2027)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Social Security</td>
-                  <td className="p-4 font-bold text-slate-900">6.2%</td>
-                  <td className="p-4 text-slate-700">$184,500</td>
-                  <td className="p-4 font-bold text-slate-900">$11,439</td>
+                  <td className="p-4 text-slate-700">6.2%</td>
+                  <td className="p-4 text-slate-700">First $184,500 of wages (at most $11,439)</td>
+                  <td className="p-4 text-slate-700">First $192,300 (at most $11,922.60)</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Medicare</td>
-                  <td className="p-4 font-bold text-slate-900">1.45%</td>
-                  <td className="p-4 text-slate-700">Unlimited</td>
-                  <td className="p-4 font-bold text-slate-900">Unlimited</td>
+                  <td className="p-4 text-slate-700">1.45%</td>
+                  <td className="p-4 text-slate-700">All wages</td>
+                  <td className="p-4 text-slate-700">All wages</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Additional Medicare</td>
-                  <td className="p-4 font-bold text-slate-900">0.9%</td>
-                  <td className="p-4 text-slate-700">Above $200,000 (single) / $250,000 (married)</td>
-                  <td className="p-4 font-bold text-slate-900">On excess income</td>
-                </tr>
-                <tr className="border-t border-slate-100 bg-slate-50">
-                  <td className="p-4 font-bold text-slate-900">Total FICA</td>
-                  <td className="p-4 font-bold text-slate-900">7.65%</td>
-                  <td className="p-4 text-slate-700">—</td>
-                  <td className="p-4 font-bold text-slate-900">—</td>
+                  <td className="p-4 text-slate-700">0.9%</td>
+                  <td className="p-4 text-slate-700">Withheld on wages above $200,000</td>
+                  <td className="p-4 text-slate-700">Same</td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
-            <div className="text-emerald-900 font-semibold">
-              📊 <strong>Example:</strong> On a $100,000 salary:
-              <ul className="mt-2 space-y-1 text-base">
-                <li>• Social Security: $100,000 × 6.2% = $6,200</li>
-                <li>• Medicare: $100,000 × 1.45% = $1,450</li>
-                <li>• <strong>Total FICA: $7,650 (7.65%)</strong></li>
-              </ul>
-            </div>
-          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Together the first two are 7.65%. Your employer pays a matching 7.65% that never shows on your stub. The extra 0.9% is settled on your return, where the threshold is $200,000 for a single filer and $250,000 for a joint return.
+          </p>
         </section>
 
-        <section id="401k" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">401(k) Contributions & Tax Benefits</h2>
-
+        <section id="federal-tax" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Federal income tax</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>401(k) contributions are pre-tax</strong>, meaning they reduce your taxable income. In 2026, you can
-            contribute up to <strong>$24,500</strong> ($32,500 if 50+ with the $8,000 catch-up; $35,750 if you are 60-63 and your plan allows the $11,250 higher catch-up).
+            Start with gross pay, subtract pre-tax deductions, then subtract the standard deduction: <strong>$16,100</strong> single, <strong>$32,200</strong> married filing jointly, <strong>$24,150</strong> head of household for 2026. What is left goes through the brackets:
           </p>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl">
-            <p className="text-indigo-900 font-semibold text-lg">
-              💡 <strong>Tax Benefit:</strong> Contributing $10,000 to a 401(k) reduces your taxable income by $10,000.
-              If you're in the 22% tax bracket, you save $2,200 in taxes immediately!
-            </p>
-          </div>
-
-          <h3 className="text-2xl font-black text-slate-900 mt-8">401(k) Impact on Take-Home Pay</h3>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">401(k) Contribution</th>
-                  <th className="text-left p-4 font-black text-slate-900">Taxable Income Reduction</th>
-                  <th className="text-left p-4 font-black text-slate-900">Tax Savings (22% bracket)</th>
-                  <th className="text-left p-4 font-black text-slate-900">Net Cost to You</th>
+                  <th className="text-left p-4 font-black text-slate-900">Rate</th>
+                  <th className="text-left p-4 font-black text-slate-900">Single</th>
+                  <th className="text-left p-4 font-black text-slate-900">Married filing jointly</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-slate-900">$5,000</td>
-                  <td className="p-4 text-slate-700">$5,000</td>
-                  <td className="p-4 font-bold text-emerald-600">$1,100</td>
-                  <td className="p-4 font-bold text-slate-900">$3,900</td>
+                  <td className="p-4 font-bold text-indigo-600">10%</td>
+                  <td className="p-4 text-slate-700">Up to $12,400</td>
+                  <td className="p-4 text-slate-700">Up to $24,800</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-slate-900">$10,000</td>
-                  <td className="p-4 text-slate-700">$10,000</td>
-                  <td className="p-4 font-bold text-emerald-600">$2,200</td>
-                  <td className="p-4 font-bold text-slate-900">$7,800</td>
+                  <td className="p-4 font-bold text-indigo-600">12%</td>
+                  <td className="p-4 text-slate-700">$12,401 to $50,400</td>
+                  <td className="p-4 text-slate-700">$24,801 to $100,800</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-slate-900">$24,500 (max)</td>
-                  <td className="p-4 text-slate-700">$24,500</td>
-                  <td className="p-4 font-bold text-emerald-600">$5,390</td>
-                  <td className="p-4 font-bold text-slate-900">$19,110</td>
+                  <td className="p-4 font-bold text-indigo-600">22%</td>
+                  <td className="p-4 text-slate-700">$50,401 to $105,700</td>
+                  <td className="p-4 text-slate-700">$100,801 to $211,400</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">24%</td>
+                  <td className="p-4 text-slate-700">$105,701 to $201,775</td>
+                  <td className="p-4 text-slate-700">$211,401 to $403,550</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">32%</td>
+                  <td className="p-4 text-slate-700">$201,776 to $256,225</td>
+                  <td className="p-4 text-slate-700">$403,551 to $512,450</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">35%</td>
+                  <td className="p-4 text-slate-700">$256,226 to $640,600</td>
+                  <td className="p-4 text-slate-700">$512,451 to $768,700</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">37%</td>
+                  <td className="p-4 text-slate-700">Over $640,600</td>
+                  <td className="p-4 text-slate-700">Over $768,700</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Each rate applies only to the slice of income inside its bracket. Our <a href="/blog/tax-brackets-explained-2025/" className="text-indigo-600 font-semibold hover:underline">tax brackets guide</a> has the head-of-household table and more examples.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            What payroll actually takes is an estimate based on your Form W-4. The difference is settled when you file. Since 2020 the W-4 has had no &quot;allowances&quot;. You adjust it with dollar amounts for other income, deductions, credits or extra withholding. Two jobs or a working spouse is the usual cause of under-withholding: see the <a href="/blog/w4-multiple-jobs-worksheet-decoded/" className="text-indigo-600 font-semibold hover:underline">W-4 multiple jobs worksheet</a>.
+          </p>
+        </section>
+
+        <section id="state-tax" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">State and local tax</h2>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• <strong>No tax on wages:</strong> Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. New Hampshire&apos;s old tax on interest and dividends ended in 2025.</li>
+            <li>• <strong>One flat rate:</strong> for example Pennsylvania, Illinois, Arizona and North Carolina.</li>
+            <li>• <strong>Brackets:</strong> California runs from 1% to 12.3%, plus 1% over $1 million. New York runs from 3.9% to 10.9% and New Jersey from 1.4% to 10.75%.</li>
+          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Two things are easy to miss. Some states also take a payroll deduction for disability or paid leave, such as California&apos;s 1.3% SDI on all wages in 2026: see <a href="/blog/state-disability-paid-leave-payroll-tax-2026/" className="text-indigo-600 font-semibold hover:underline">state disability and paid leave taxes</a>. And some cities tax wages, New York City among them: see <a href="/blog/local-income-tax-by-city-2026/" className="text-indigo-600 font-semibold hover:underline">local income tax by city</a>.
+          </p>
         </section>
 
         <section id="calculation" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Step-by-Step Take-Home Pay Calculation</h2>
-
-          <div className="space-y-6 mt-6">
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">1</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Start with Gross Salary</h3>
-                  <p className="text-slate-700 mb-3">Example: $100,000/year</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">2</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Subtract Pre-Tax Deductions</h3>
-                  <p className="text-slate-700 mb-3">401(k): $10,000, Health Insurance: $3,600</p>
-                  <p className="font-bold text-slate-900">Adjusted Gross Income: $86,400</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate Federal Tax</h3>
-                  <p className="text-slate-700 mb-3">Using 2026 brackets and the $16,100 standard deduction: ~$10,200</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">4</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate State Tax</h3>
-                  <p className="text-slate-700 mb-3">Varies by state: ~$4,000 (CA example)</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">5</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate FICA</h3>
-                  <p className="text-slate-700 mb-3">7.65% of gross: $7,650</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">6</div>
-                <div>
-                  <h3 className="font-bold text-emerald-900 text-lg mb-2">Calculate Take-Home Pay</h3>
-                  <p className="text-emerald-800 mb-3">$100,000 - $10,000 (401k) - $3,600 (health) - $10,200 (federal) - $4,000 (state) - $7,650 (FICA)</p>
-                  <p className="font-bold text-emerald-900 text-xl">= $64,550/year ($5,379/month)</p>
-                </div>
-              </div>
-            </div>
+          <h2 className="text-3xl font-black text-slate-900">Worked example: $100,000, step by step</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Hypothetical: a single worker in Texas earns $100,000 in 2026, puts 10% in a traditional 401(k), and pays $3,600 a year in health premiums through a Section 125 plan.
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Step</th>
+                  <th className="text-left p-4 font-black text-slate-900">Math</th>
+                  <th className="text-left p-4 font-black text-slate-900">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">1. Gross pay</td>
+                  <td className="p-4 text-slate-700"></td>
+                  <td className="p-4 text-slate-700">$100,000.00</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">2. Pre-tax deductions</td>
+                  <td className="p-4 text-slate-700">$10,000 + $3,600</td>
+                  <td className="p-4 text-slate-700">-$13,600.00</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">3. Social Security and Medicare</td>
+                  <td className="p-4 text-slate-700">7.65% × ($100,000 - $3,600)</td>
+                  <td className="p-4 text-slate-700">-$7,374.60</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">4. Federal taxable income</td>
+                  <td className="p-4 text-slate-700">$86,400 - $16,100 = $70,300</td>
+                  <td className="p-4 text-slate-700"></td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">5. Federal income tax</td>
+                  <td className="p-4 text-slate-700">$1,240 + $4,560 + 22% × $19,900</td>
+                  <td className="p-4 text-slate-700">-$10,178.00</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">6. State income tax</td>
+                  <td className="p-4 text-slate-700">Texas: none</td>
+                  <td className="p-4 text-slate-700">$0.00</td>
+                </tr>
+                <tr className="border-t border-slate-100 bg-emerald-50">
+                  <td className="p-4 font-bold text-indigo-600">Take-home pay</td>
+                  <td className="p-4 font-bold text-slate-900">$5,737.28 a month</td>
+                  <td className="p-4 font-bold text-slate-900">$68,847.40</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The 401(k) money is still theirs, so taxes took $17,552.60, or 17.6% of pay. In California the same worker would also owe about $3,804 of state income tax and roughly $1,300 of SDI.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary tax estimator</a> treats the premium box the same way, as a Section 125 deduction. If your employer does not run premiums through such a plan, add 7.65% of them ($275.40 here) to your FICA.
+          </p>
+        </section>
+
+        <section id="paycheck" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Worked example: one biweekly paycheck on $60,000</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Hypothetical: single, paid every two weeks, no state income tax, 5% to a traditional 401(k), and $100 per check of pre-tax health premiums. Federal tax is the annual figure divided by 26.
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Line</th>
+                  <th className="text-left p-4 font-black text-slate-900">Per year</th>
+                  <th className="text-left p-4 font-black text-slate-900">Per paycheck</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Gross pay</td>
+                  <td className="p-4 text-slate-700">$60,000.00</td>
+                  <td className="p-4 text-slate-700">$2,307.69</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Health premiums (Section 125)</td>
+                  <td className="p-4 text-slate-700">-$2,600.00</td>
+                  <td className="p-4 text-slate-700">-$100.00</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Traditional 401(k), 5%</td>
+                  <td className="p-4 text-slate-700">-$3,000.00</td>
+                  <td className="p-4 text-slate-700">-$115.38</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Social Security, 6.2% of $57,400</td>
+                  <td className="p-4 text-slate-700">-$3,558.80</td>
+                  <td className="p-4 text-slate-700">-$136.88</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Medicare, 1.45% of $57,400</td>
+                  <td className="p-4 text-slate-700">-$832.30</td>
+                  <td className="p-4 text-slate-700">-$32.01</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Federal income tax (taxable income $38,300)</td>
+                  <td className="p-4 text-slate-700">-$4,348.00</td>
+                  <td className="p-4 text-slate-700">-$167.23</td>
+                </tr>
+                <tr className="border-t border-slate-100 bg-emerald-50">
+                  <td className="p-4 font-bold text-indigo-600">Net pay</td>
+                  <td className="p-4 font-bold text-slate-900">$45,660.90</td>
+                  <td className="p-4 font-bold text-slate-900">$1,756.19</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Net pay here is 76% of gross. The federal line is 10% of the first $12,400 ($1,240) plus 12% of the next $25,900 ($3,108).
+          </p>
         </section>
 
         <section id="examples" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Real-World Examples</h2>
-
-          <div className="space-y-6 mt-6">
-            <div className="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-6">
-              <h3 className="font-bold text-indigo-900 text-xl mb-4">Example 1: $75,000 Salary in Texas (No State Tax)</h3>
-              <div className="space-y-2 text-indigo-800">
-                <p>Gross Salary: $75,000</p>
-                <p>Federal Tax (22% bracket, after 401(k) and $16,100 standard deduction): ~$6,000</p>
-                <p>FICA (7.65%): $5,738</p>
-                <p>401(k) 10%: $7,500</p>
-                <p className="font-bold text-lg mt-2">Take-Home: ~$55,762/year ($4,647/month)</p>
-              </div>
-            </div>
-
-            <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-6">
-              <h3 className="font-bold text-purple-900 text-xl mb-4">Example 2: $150,000 Salary in California</h3>
-              <div className="space-y-2 text-purple-800">
-                <p>Gross Salary: $150,000</p>
-                <p>Federal Tax (24% bracket, after 401(k) and $16,100 standard deduction): ~$19,300</p>
-                <p>State Tax (CA): ~$9,000</p>
-                <p>FICA (7.65%): $11,475</p>
-                <p>401(k) 15%: $22,500</p>
-                <p className="font-bold text-lg mt-2">Take-Home: ~$87,725/year ($7,310/month)</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
-
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">How much will I take home from a $100,000 salary?</h3>
-              <p className="text-slate-700">
-                It depends on your state, 401(k) contributions, and other deductions. In a state with no income tax
-                (like Texas), you'd take home approximately $79,000 with no 401(k) contribution. In California, it's closer to $73,000.
-                Use our <button onClick={() => onNavigate?.(ToolType.SALARY_CALC)} className="text-indigo-600 hover:underline font-semibold">salary calculator</button> for your exact situation.
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Why is my take-home pay less than my salary?</h3>
-              <p className="text-slate-700">
-                Your take-home pay is reduced by federal taxes, state taxes (in most states), FICA taxes (Social Security
-                and Medicare), and pre-tax deductions like 401(k) and health insurance. These deductions typically reduce
-                your take-home by 25-35% depending on your income and location.
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">How do I increase my take-home pay?</h3>
-              <p className="text-slate-700">
-                You can increase take-home pay by: reducing 401(k) contributions (not recommended), claiming more allowances
-                on your W-4 (be careful with this), moving to a state with no income tax, or negotiating a higher salary.
-                However, remember that 401(k) contributions provide tax benefits and retirement security.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white text-center">
-          <h2 className="text-3xl font-black mb-4">Calculate Your Exact Take-Home Pay</h2>
-          <p className="text-xl mb-6 text-indigo-100">
-            Use our professional salary calculator with 2026 tax brackets for all 50 states to get your precise net pay.
+          <h2 className="text-3xl font-black text-slate-900">Take-home pay at four salaries in four states</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Single filer, 2026, standard deduction, no 401(k) or premiums. Figures include state payroll deductions but not New York City tax.
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg"
-          >
-            Calculate Take-Home Pay →
-          </button>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Salary</th>
+                  <th className="text-left p-4 font-black text-slate-900">Texas</th>
+                  <th className="text-left p-4 font-black text-slate-900">California</th>
+                  <th className="text-left p-4 font-black text-slate-900">New York</th>
+                  <th className="text-left p-4 font-black text-slate-900">New Jersey</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$60,000</td>
+                  <td className="p-4 text-slate-700">$50,390</td>
+                  <td className="p-4 text-slate-700">$47,879</td>
+                  <td className="p-4 text-slate-700">$47,457</td>
+                  <td className="p-4 text-slate-700">$48,180</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$75,000</td>
+                  <td className="p-4 text-slate-700">$61,593</td>
+                  <td className="p-4 text-slate-700">$57,794</td>
+                  <td className="p-4 text-slate-700">$57,784</td>
+                  <td className="p-4 text-slate-700">$58,491</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$100,000</td>
+                  <td className="p-4 text-slate-700">$79,180</td>
+                  <td className="p-4 text-slate-700">$72,811</td>
+                  <td className="p-4 text-slate-700">$73,877</td>
+                  <td className="p-4 text-slate-700">$74,390</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$150,000</td>
+                  <td className="p-4 text-slate-700">$113,791</td>
+                  <td className="p-4 text-slate-700">$102,122</td>
+                  <td className="p-4 text-slate-700">$105,538</td>
+                  <td className="p-4 text-slate-700">$105,606</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            A 401(k) contribution costs less than its face value. In the 22% bracket, $10,000 into a traditional 401(k) cuts take-home by $7,800, before any state saving. See <a href="/blog/max-out-401k-take-home-pay/" className="text-indigo-600 font-semibold hover:underline">what maxing out a 401(k) costs in take-home pay</a>. For more on two of these states, see <a href="/blog/100k-california-vs-texas-take-home-pay/" className="text-indigo-600 font-semibold hover:underline">$100k in California vs. Texas</a>.
+          </p>
         </section>
+
+        <section id="changes-2027" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">What changes in January 2027</h2>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• The standard deduction rises to $16,600 single and $33,200 joint, and every bracket moves up about 3%. On $100,000, a single filer&apos;s federal tax falls from $13,170 to $12,889.50, about $10.79 per biweekly check.</li>
+            <li>• The Social Security wage limit rises from $184,500 to $192,300. Someone above the new limit pays $483.60 more over the year.</li>
+            <li>• The 401(k) limit rises from $24,500 to $25,500.</li>
+            <li>• California SDI rises from 1.3% to 1.4% of all wages.</li>
+          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            If your first check of 2027 looks different and your salary did not change, this list and your new benefit premiums are the first places to look.
+          </p>
+        </section>
+
+        <section id="mistakes" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Common paycheck mistakes</h2>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• <strong>Dividing annual pay by 12 when you are paid biweekly.</strong> Most months bring two checks, not 2.17. Budget on two.</li>
+            <li>• <strong>Taking 7.65% off after subtracting the 401(k).</strong> Social Security and Medicare apply to 401(k) contributions.</li>
+            <li>• <strong>Multiplying your whole salary by your bracket.</strong> At $100,000 a single filer is in the 22% bracket but pays 13.2% of salary.</li>
+            <li>• <strong>Never looking at the W-4.</strong> Marriage, a second job or a child can leave withholding well off.</li>
+          </ul>
+        </section>
+
+        <section id="faq" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-xl font-black text-slate-900">How much will I take home from a $100,000 salary?</h3>
+              <p className="text-lg text-slate-700">For a single filer in 2026 with no pre-tax deductions: about $79,180 in a state with no income tax, $74,390 in New Jersey, $73,877 in New York outside New York City, and $72,811 in California.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">Is salary gross or net?</h3>
+              <p className="text-lg text-slate-700">Salary figures in offer letters and job postings are gross. Net pay is what you receive after deductions.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">Why did my net pay change when my salary didn&apos;t?</h3>
+              <p className="text-lg text-slate-700">Common reasons are new benefit premiums, a changed 401(k) percentage, a new W-4, new tax tables in January, or passing the Social Security wage limit late in the year.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">How do I convert hourly pay to annual?</h3>
+              <p className="text-lg text-slate-700">Multiply the hourly rate by hours per week and by 52. For example, $25 × 40 × 52 = $52,000 of gross pay before overtime.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">How do I increase my take-home pay?</h3>
+              <p className="text-lg text-slate-700">Without earning more: check that your W-4 matches your situation so you are not over-withheld, and run health premiums and HSA contributions through payroll, where they avoid Social Security and Medicare too. Cutting 401(k) contributions raises each check but costs you the savings and any employer match.</p>
+            </div>
+          </div>
+          <p className="text-sm text-slate-600">
+            This guide is educational and is not individualized tax advice.
+          </p>
+        </section>
+
+        <section id="sources" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Sources</h2>
+          <ul className="space-y-2 text-slate-700">
+            <li>• IRS, 2026 tax brackets and standard deduction (Rev. Proc. 2025-32): <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" className="text-indigo-600 font-semibold hover:underline">rp-25-32.pdf</a></li>
+            <li>• IRS, 2027 tax brackets and standard deduction (Rev. Proc. 2026-35): <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" className="text-indigo-600 font-semibold hover:underline">rp-26-35.pdf</a></li>
+            <li>• Social Security Administration, 2026 and 2027 taxable maximum: <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" className="text-indigo-600 font-semibold hover:underline">2027 COLA fact sheet</a></li>
+            <li>• IRS Publication 15, Employer&apos;s Tax Guide (withholding, supplemental wages, FICA): <a href="https://www.irs.gov/publications/p15" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p15</a></li>
+            <li>• California Franchise Tax Board, 2026 tax rate schedules: <a href="https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" className="text-indigo-600 font-semibold hover:underline">2026 Form 540 schedules</a></li>
+            <li>• California EDD, SDI rates for 2026 and 2027: <a href="https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding" className="text-indigo-600 font-semibold hover:underline">edd.ca.gov rates and withholding</a></li>
+            <li>• IRS, 401(k) limits for 2027: <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" className="text-indigo-600 font-semibold hover:underline">irs.gov</a></li>
+          </ul>
+          <p className="text-sm text-slate-600">
+            State income tax and payroll figures come from the sourced tables behind our <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">state paycheck pages</a>, where each rate links to its revenue department.
+          </p>
+        </section>
+
       </article>
     </div>
   );

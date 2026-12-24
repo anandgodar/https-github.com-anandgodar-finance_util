@@ -1,9 +1,10 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Cell, PieChart, Pie } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useState, useMemo } from 'react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
+import ToolSources from './ToolSources';
 import { ToolType } from '../types';
+import { clampNumber } from '../lib/clamp-number';
 
 import ToolTitle from './ToolTitle';
 interface Card {
@@ -14,23 +15,94 @@ interface Card {
   minPayment: number;
 }
 
+// #region calc
+type Strategy = 'avalanche' | 'snowball';
+type PayoffStatus = 'paid' | 'below-minimums' | 'never';
+const MAX_MONTHS = 600;
+
+/**
+ * Month-by-month payoff with one fixed monthly budget. Each month: add interest
+ * (APR / 12), pay every card its minimum, then send whatever is left to the
+ * priority card and on down the list. When a card is cleared, its minimum rolls
+ * to the next one. No new purchases, fees or rate changes.
+ */
+const simulatePayoff = (cards: Card[], monthlyBudget: number, strategy: Strategy) => {
+  const debts = cards.map((c) => ({
+    balance: clampNumber(c.balance, 0, 1e9),
+    rate: clampNumber(c.rate, 0, 1000) / 1200,
+    min: clampNumber(c.minPayment, 0, 1e9),
+  }));
+  debts.sort((a, b) => (strategy === 'avalanche' ? b.rate - a.rate : a.balance - b.balance));
+  const budget = clampNumber(monthlyBudget, 0, 1e9);
+  const total = () => debts.reduce((sum, d) => sum + d.balance, 0);
+
+  const totalDebt = total();
+  const schedule = [{ month: 0, balance: Math.round(totalDebt) }];
+  let months = 0;
+  let totalInterestPaid = 0;
+  let status: PayoffStatus = 'paid';
+
+  while (total() > 0) {
+    if (months === MAX_MONTHS) {
+      status = 'never';
+      break;
+    }
+    let required = 0;
+    let interestThisMonth = 0;
+    debts.forEach((d) => {
+      interestThisMonth += d.balance * d.rate;
+      required += Math.min(d.min, d.balance * (1 + d.rate));
+    });
+    if (budget < required - 0.005) {
+      status = 'below-minimums';
+      break;
+    }
+    months++;
+    totalInterestPaid += interestThisMonth;
+    let left = budget;
+    debts.forEach((d) => {
+      d.balance *= 1 + d.rate;
+      const pay = Math.min(d.min, d.balance);
+      d.balance -= pay;
+      left -= pay;
+    });
+    debts.forEach((d) => {
+      const pay = Math.min(Math.max(0, left), d.balance);
+      d.balance -= pay;
+      left -= pay;
+      if (d.balance < 0.005) d.balance = 0;
+    });
+    if (months % 3 === 0 || total() === 0) schedule.push({ month: months, balance: Math.round(total()) });
+  }
+
+  return { status, months, totalInterestPaid, totalDebt, schedule };
+};
+
+/** Twelve months on a transferred balance versus twelve months at the current rate, balance unchanged. */
+const balanceTransfer = (balance: number, rate: number, transferRate: number, feePct: number) => {
+  const b = clampNumber(balance, 0, 1e9);
+  const fee = b * (clampNumber(feePct, 0, 100) / 100);
+  const interestNow = b * (clampNumber(rate, 0, 1000) / 100);
+  const interestAfter = (b + fee) * (clampNumber(transferRate, 0, 1000) / 100);
+  const interestSaved = interestNow - interestAfter;
+  return { fee, interestSaved, net: interestSaved - fee, breakEvenMonths: interestSaved > 0 ? fee / (interestSaved / 12) : null };
+};
+// #endregion calc
+
 interface CreditCardPayoffProps {
   onNavigate?: (tool: ToolType) => void;
 }
 
 const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
   const [cards, setCards] = useState<Card[]>([
-    { id: '1', name: 'Sapphire Preferred', balance: 5200, rate: 24.99, minPayment: 150 },
-    { id: '2', name: 'Store Card (Tech)', balance: 1850, rate: 29.99, minPayment: 60 }
+    { id: '1', name: 'Example card A', balance: 5200, rate: 24.99, minPayment: 150 },
+    { id: '2', name: 'Example store card', balance: 1850, rate: 29.99, minPayment: 60 }
   ]);
   const [targetMonthly, setTargetMonthly] = useState<number>(600);
   const [newCard, setNewCard] = useState({ name: '', balance: '', rate: '', min: '' });
-  const [strategy, setStrategy] = useState<'avalanche' | 'snowball'>('avalanche');
+  const [strategy, setStrategy] = useState<Strategy>('avalanche');
   const [balanceTransferRate, setBalanceTransferRate] = useState<number>(0); // For balance transfer calculator
   const [balanceTransferFee, setBalanceTransferFee] = useState<number>(3); // Typical 3-5%
-  
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
 
   const addCard = () => {
     if (!newCard.name || !newCard.balance) return;
@@ -47,91 +119,27 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
 
   const removeCard = (id: string) => setCards(cards.filter(c => c.id !== id));
 
-  const stats = useMemo(() => {
-    if (cards.length === 0) return null;
-
-    // Clone and sort cards based on strategy
-    let sortedCards = [...cards].map(c => ({ ...c, currentBalance: c.balance }));
-    if (strategy === 'avalanche') {
-      sortedCards.sort((a, b) => b.rate - a.rate);
-    } else {
-      sortedCards.sort((a, b) => a.balance - b.balance);
-    }
-
-    const totalMinPayments = cards.reduce((sum, c) => sum + c.minPayment, 0);
-    const extraBudget = Math.max(0, targetMonthly - totalMinPayments);
-    
-    let months = 0;
-    let totalInterestPaid = 0;
-    const schedule = [];
-    let activeCards = sortedCards.filter(c => c.currentBalance > 0);
-
-    while (activeCards.length > 0 && months < 360) {
-      months++;
-      let monthlyInterestTotal = 0;
-      let availableExtra = extraBudget;
-
-      // 1. Pay minimums and calculate interest
-      activeCards.forEach(card => {
-        const monthlyRate = (card.rate / 100) / 12;
-        const interest = card.currentBalance * monthlyRate;
-        monthlyInterestTotal += interest;
-        totalInterestPaid += interest;
-        
-        // Subtract min payment (minus interest) from balance
-        const principalFromMin = Math.min(card.currentBalance, card.minPayment - interest);
-        card.currentBalance -= Math.max(0, principalFromMin);
-      });
-
-      // 2. Apply extra budget to the target card (first in sorted list)
-      if (activeCards.length > 0 && availableExtra > 0) {
-        const target = activeCards[0];
-        const extraToApply = Math.min(target.currentBalance, availableExtra);
-        target.currentBalance -= extraToApply;
-      }
-
-      const totalRemaining = activeCards.reduce((sum, c) => sum + c.currentBalance, 0);
-      if (months % 6 === 0 || totalRemaining === 0) {
-        schedule.push({ month: months, balance: Math.round(totalRemaining) });
-      }
-
-      activeCards = activeCards.filter(c => c.currentBalance > 0.01);
-      if (totalRemaining === 0) break;
-    }
-
-    return { 
-      months, 
-      totalInterestPaid, 
-      totalDebt: cards.reduce((sum, c) => sum + c.balance, 0),
-      schedule,
-      isBudgetTooLow: totalMinPayments > targetMonthly
+  const { stats, other } = useMemo(() => {
+    const otherStrategy: Strategy = strategy === 'avalanche' ? 'snowball' : 'avalanche';
+    return {
+      stats: cards.length ? simulatePayoff(cards, targetMonthly, strategy) : null,
+      other: cards.length ? { name: otherStrategy, ...simulatePayoff(cards, targetMonthly, otherStrategy) } : null,
     };
   }, [cards, targetMonthly, strategy]);
 
-  const fetchAdvice = async () => {
-    if (cards.length === 0) return;
-    setLoadingAdvice(true);
-    const msg = await getFinancialAdvice({ cards, targetMonthly, strategy, stats }, 'Credit Card Payoff & Interest Mitigation');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [cards, targetMonthly, strategy]);
+  const duration = (m: number) => (m >= 12 ? `${Math.floor(m / 12)}y ${m % 12}m` : `${m}m`);
 
   return (
     <div className="max-w-7xl mx-auto space-y-10 animate-in fade-in duration-500 pb-24">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
           <ToolTitle className="text-3xl font-black text-slate-900 leading-tight">Credit Card <span className="text-rose-600">Payoff Calculator</span></ToolTitle>
-          <p className="text-slate-500 mt-2 max-w-lg font-medium">Algorithmic multi-card payoff optimizer using Snowball and Avalanche methodology.</p>
+          <p className="text-slate-500 mt-2 max-w-lg font-medium">See how long several cards take to clear on one monthly budget, and what they cost in interest, paying the highest rate first (avalanche) or the smallest balance first (snowball).</p>
         </div>
         <div className="bg-rose-600 px-8 py-5 rounded-[2.5rem] shadow-2xl text-white">
-           <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-1">Estimated Debt-Free Date</p>
+           <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-1">Time to Debt-Free</p>
            <p className="text-3xl font-black tracking-tighter">
-             {stats?.months ? `${Math.floor(stats.months / 12)}y ${stats.months % 12}m` : '---'}
+             {stats?.status === 'paid' && stats.months > 0 ? duration(stats.months) : stats?.status === 'never' ? 'Never at this pace' : '---'}
            </p>
         </div>
       </header>
@@ -150,7 +158,8 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase mb-3">Total Monthly Payment ($)</label>
               <input type="number" inputMode="decimal" value={targetMonthly} onChange={e => setTargetMonthly(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-2xl text-rose-600 focus:ring-2 focus:ring-rose-500" />
-              {stats?.isBudgetTooLow && <p className="mt-2 text-[10px] font-bold text-rose-500 uppercase">Warning: Budget is below minimum payments!</p>}
+              {stats?.status === 'below-minimums' && <p className="mt-2 text-xs font-bold text-rose-500">This budget does not cover the minimum payments, so no payoff time is shown.</p>}
+              {stats?.status === 'never' && <p className="mt-2 text-xs font-bold text-rose-500">At this payment the interest keeps the debt going for more than 50 years. Raise the budget.</p>}
             </div>
           </section>
 
@@ -161,9 +170,9 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
                 <div key={card.id} className="p-5 bg-slate-50 rounded-2xl flex justify-between items-center group relative border border-transparent hover:border-rose-100 hover:bg-white transition-all">
                   <div>
                     <h4 className="font-black text-slate-800">{card.name}</h4>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${card.balance.toLocaleString()} • {card.rate}% APR</p>
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${card.balance.toLocaleString()} • {card.rate}% APR • ${card.minPayment.toLocaleString()} min</p>
                   </div>
-                  <button onClick={() => removeCard(card.id)} className="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">×</button>
+                  <button onClick={() => removeCard(card.id)} className="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center transition-opacity" aria-label={`Remove ${card.name}`}>×</button>
                 </div>
               ))}
             </div>
@@ -175,7 +184,7 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
                 <input placeholder="APR %" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.rate} onChange={e => setNewCard({...newCard, rate: e.target.value})} />
                 <input placeholder="Min $" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.min} onChange={e => setNewCard({...newCard, min: e.target.value})} />
               </div>
-              <button onClick={addCard} className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-rose-600 transition-colors">Add Debt Source</button>
+              <button onClick={addCard} className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-rose-600 transition-colors">Add Card</button>
             </div>
           </section>
         </div>
@@ -185,15 +194,15 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-slate-900 p-8 rounded-[3rem] text-white shadow-xl relative overflow-hidden flex flex-col justify-center">
                <p className="text-rose-400 text-[10px] font-black uppercase tracking-widest mb-1">Total Interest Paid</p>
-               <h3 className="text-4xl font-black text-white">${Math.round(stats?.totalInterestPaid || 0).toLocaleString()}</h3>
+               <h3 className="text-4xl font-black text-white">{stats?.status === 'paid' ? `$${Math.round(stats.totalInterestPaid).toLocaleString()}` : '---'}</h3>
                <div className="absolute -right-6 -bottom-6 text-[100px] font-black text-white/5 select-none pointer-events-none tracking-tighter">APR</div>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center">
-               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Interest Bleed / Mo</p>
+               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Interest This Month</p>
                <h4 className="text-3xl font-black text-slate-900">
-                 ${cards.reduce((sum, c) => sum + (c.balance * (c.rate/100)/12), 0).toFixed(2)}
+                 ${cards.reduce((sum, c) => sum + (c.balance * (c.rate/100)/12), 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                </h4>
-               <p className="text-[9px] font-bold text-rose-500 uppercase mt-2">Money lost to banks monthly</p>
+               <p className="text-[9px] font-bold text-rose-500 uppercase mt-2">At today's balances</p>
             </div>
           </div>
 
@@ -212,100 +221,61 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
              </div>
           </div>
 
-          <div className="bg-slate-50 p-10 rounded-[3rem] border border-slate-100 flex items-start gap-8">
-             <div className="text-5xl">🤖</div>
-             <div className="flex-1">
-                <h4 className="text-rose-600 font-black uppercase text-[10px] tracking-widest mb-4">Gemini Strategic Triage</h4>
-                {loadingAdvice ? (
-                  <div className="space-y-2 animate-pulse"><div className="h-4 bg-slate-200 rounded w-full"></div><div className="h-4 bg-slate-200 rounded w-2/3"></div></div>
-                ) : (
-                  <p className="text-lg text-slate-700 italic font-medium leading-relaxed">
-                    {advice || 'Analyzing your debt profile for high-interest leakage...'}
-                  </p>
-                )}
-             </div>
-          </div>
+          {stats?.status === 'paid' && other?.status === 'paid' && stats.months > 0 && (
+            <div className="bg-slate-50 p-8 rounded-[3rem] border border-slate-100">
+              <h4 className="text-rose-600 font-black uppercase text-[10px] tracking-widest mb-3">Avalanche vs Snowball on Your Cards</h4>
+              <p className="text-slate-700 font-medium leading-relaxed">
+                <span className="capitalize">{strategy}</span>: {duration(stats.months)} and ${Math.round(stats.totalInterestPaid).toLocaleString()} of interest.{' '}
+                <span className="capitalize">{other.name}</span>: {duration(other.months)} and ${Math.round(other.totalInterestPaid).toLocaleString()} of interest.
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* SEO Expert Knowledge Base Section */}
-      <section className="mt-20 pt-16 border-t border-slate-200 space-y-16">
-        <header className="max-w-3xl">
-          <h3 className="text-[10px] font-black text-rose-500 uppercase tracking-[0.3em] mb-4">Educational Grounding</h3>
-          <h2 className="text-4xl font-black text-slate-900 leading-tight">Mastering the <span className="text-rose-600">Debt Payoff</span> Lifecycle</h2>
-          <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
-            Eliminating high-interest debt is the fastest way to improve your net worth. Understanding the math behind interest compounding is critical for long-term financial freedom.
-          </p>
-        </header>
-
-        <div className="grid md:grid-cols-3 gap-12">
-          <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-rose-600 pl-6">The Avalanche Method</h4>
+      <section className="mt-20 pt-16 border-t border-slate-200 space-y-10">
+        <h2 className="text-3xl font-black text-slate-900 leading-tight">How the payoff is worked out</h2>
+        <div className="grid md:grid-cols-3 gap-10">
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-rose-600 pl-6">Each month</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Avalanche is the mathematically optimal choice. By sorting debts by APR (Annual Percentage Rate) and paying the highest first, you minimize the total interest paid to lenders. This is best for large balances with high interest rates.
+              Every card is charged its APR divided by 12, then gets its minimum payment. Whatever is left of your budget goes to the
+              priority card. When a card is cleared, its minimum moves to the next one, so the total you pay stays the same until the last bill.
             </p>
           </div>
-          <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-slate-900 pl-6">The Snowball Effect</h4>
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-slate-900 pl-6">Avalanche or snowball</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              The Snowball method focuses on psychological wins. By paying off the smallest balances first, regardless of interest rate, you create quick "victories" that build momentum and keep you committed to your budget plan.
+              Avalanche targets the highest APR and never costs more interest than snowball on the same budget. Snowball targets the
+              smallest balance, which closes the first account sooner. If your smallest balance also has the highest rate, the two plans are identical.
             </p>
           </div>
-          <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-indigo-600 pl-6">Balance Transfers</h4>
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-indigo-600 pl-6">What it leaves out</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Moving debt from a 25% APR card to a 0% introductory APR card can save thousands in months. However, be wary of "transfer fees" (typically 3-5%) and ensure the balance is cleared before the promotional window expires.
+              New purchases, late fees, annual fees and rate changes. Many issuers charge interest daily rather than monthly, so a real
+              bill can run slightly higher. Minimums stay at the figure you enter; on a real card they usually fall as the balance falls.
             </p>
           </div>
         </div>
 
-        <div className="bg-rose-50 p-12 rounded-[3rem] border border-rose-100 flex flex-col md:flex-row items-center gap-12">
-          <div className="flex-1 space-y-4">
-            <h4 className="text-2xl font-black text-slate-900">Why Your APR Matters</h4>
-            <p className="text-slate-600 font-medium">
-              Average credit card interest rates currently hover between 20-28%. On a $10,000 balance, a 25% APR means you are paying <strong>$2,500 every year</strong> just for the privilege of carrying that debt. This is "inverse investing"—banks are profiting from your future self.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-6 w-full md:w-auto">
-             <div className="bg-white p-6 rounded-3xl text-center shadow-sm">
-                <p className="text-[10px] font-black text-rose-500 uppercase mb-1">Good DTI</p>
-                <p className="text-xl font-black text-slate-800">&lt; 36%</p>
-             </div>
-             <div className="bg-white p-6 rounded-3xl text-center shadow-sm">
-                <p className="text-[10px] font-black text-rose-500 uppercase mb-1">Danger Zone</p>
-                <p className="text-xl font-black text-slate-800">&gt; 50%</p>
-             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="grid md:grid-cols-3 gap-12 pt-12 border-t border-slate-100">
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Calculated Logic</h4>
-          <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            We use a month-by-month simulation. First, minimum payments are satisfied to prevent late fees. Then, 100% of the surplus budget is "targeted" at the prioritized card according to your chosen strategy.
+        <div className="bg-rose-50 p-10 rounded-[3rem] border border-rose-100 space-y-3">
+          <h3 className="text-2xl font-black text-slate-900">What a typical APR costs</h3>
+          <p className="text-slate-600 font-medium">
+            In the third quarter of 2026, card accounts that were charged interest paid an average of 22.36%, according to the Federal
+            Reserve. At that rate a $10,000 balance that never shrinks costs about $186 a month, or $2,236 a year.
           </p>
-        </div>
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How to use</h4>
-          <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            Input every card you own, even if the balance is low. Set your 'Total Monthly Budget' to the maximum you can afford. The tool will tell you exactly where to send every dollar for maximum efficiency.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Expert Tips</h4>
-          <ul className="text-sm text-slate-500 space-y-2 font-medium">
-            <li>• Negotiate rates: Call your bank to request an APR lower</li>
-            <li>• Automate min payments: Never miss a due date</li>
-            <li>• Use AI: Gemini analyzes your "bleed" rate</li>
-          </ul>
         </div>
       </section>
 
       {/* Balance Transfer Calculator Section */}
       {cards.length > 0 && (
         <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
-          <h2 className="text-2xl font-black text-slate-900 mb-6">Balance Transfer Calculator</h2>
+          <h2 className="text-2xl font-black text-slate-900 mb-2">Balance Transfer Calculator</h2>
+          <p className="text-sm text-slate-600 mb-6">
+            Compares 12 months of interest at the current rate with 12 months at the transfer rate, with the balance unchanged and the fee added to it.
+            If the promotional rate lasts less than 12 months, the saving is smaller.
+          </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2">Transfer Rate (APR %)</label>
@@ -335,32 +305,27 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
           {balanceTransferRate >= 0 && cards.length > 0 && (
             <div className="mt-6 bg-white rounded-2xl p-6 border border-indigo-200">
               {cards.map(card => {
-                const transferFee = card.balance * (balanceTransferFee / 100);
-                const currentAnnualInterest = card.balance * (card.rate / 100);
-                const newAnnualInterest = (card.balance + transferFee) * (balanceTransferRate / 100);
-                const annualSavings = currentAnnualInterest - newAnnualInterest;
-                const breakEvenMonths = transferFee / Math.max(0.01, (currentAnnualInterest / 12 - newAnnualInterest / 12));
-                
+                const t = balanceTransfer(card.balance, card.rate, balanceTransferRate, balanceTransferFee);
                 return (
                   <div key={card.id} className="mb-4 pb-4 border-b border-slate-100 last:border-0">
                     <h4 className="font-bold text-slate-900 mb-2">{card.name}</h4>
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
                         <p className="text-slate-600">Transfer Fee</p>
-                        <p className="font-bold text-slate-900">${Math.round(transferFee).toLocaleString()}</p>
+                        <p className="font-bold text-slate-900">${Math.round(t.fee).toLocaleString()}</p>
                       </div>
                       <div>
-                        <p className="text-slate-600">Annual Savings</p>
-                        <p className="font-bold text-emerald-600">${Math.round(annualSavings).toLocaleString()}</p>
+                        <p className="text-slate-600">Interest Saved in 12 Months</p>
+                        <p className="font-bold text-slate-900">{t.interestSaved < 0 ? '-' : ''}${Math.round(Math.abs(t.interestSaved)).toLocaleString()}</p>
                       </div>
                       <div>
-                        <p className="text-slate-600">Break-Even</p>
-                        <p className="font-bold text-slate-900">{breakEvenMonths > 0 && breakEvenMonths < 120 ? `${Math.round(breakEvenMonths)} months` : 'Check manually'}</p>
+                        <p className="text-slate-600">Months to Recover the Fee</p>
+                        <p className="font-bold text-slate-900">{t.breakEvenMonths === null ? 'Never' : t.breakEvenMonths.toFixed(1)}</p>
                       </div>
                       <div>
-                        <p className="text-slate-600">Worth It?</p>
-                        <p className={`font-bold ${annualSavings > transferFee ? 'text-emerald-600' : 'text-red-600'}`}>
-                          {annualSavings > transferFee ? '✅ Yes' : '❌ No'}
+                        <p className="text-slate-600">Net After Fee</p>
+                        <p className={`font-bold ${t.net > 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                          {t.net < 0 ? '-' : ''}${Math.round(Math.abs(t.net)).toLocaleString()}
                         </p>
                       </div>
                     </div>
@@ -395,14 +360,14 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">⚖️ Loan Comparison Tool</h3>
-            <p className="text-sm text-slate-600">Compare different loan offers and refinancing options.</p>
+            <p className="text-sm text-slate-600">Compare two loans, or check a refinance break-even.</p>
           </button>
           <button
             onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
-            <p className="text-sm text-slate-600">See how investing the money you save from debt payoff can grow.</p>
+            <p className="text-sm text-slate-600">See what the same monthly amount could grow to once the cards are clear.</p>
           </button>
         </div>
       </section>
@@ -414,36 +379,45 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
         faqs={[
           {
             question: "What's the difference between Avalanche and Snowball debt payoff methods?",
-            answer: "Avalanche method pays off debts with the highest interest rates first, saving the most money in interest. Snowball method pays off smallest balances first for psychological wins and momentum. Avalanche is mathematically optimal, but Snowball works better for some people who need motivation. Our calculator shows both strategies so you can compare."
+            answer: "Both pay every minimum and put the spare money on one card at a time. Avalanche picks the card with the highest APR, which gives the lowest total interest. Snowball picks the card with the smallest balance, which clears an account sooner. The calculator shows months and interest for both on your own cards."
           },
           {
             question: "How do I calculate how long it will take to pay off my credit cards?",
-            answer: "Use our calculator! Enter all your credit cards (balance, APR, minimum payment), set your monthly budget, and choose Avalanche or Snowball strategy. The calculator shows exactly how many months until debt-free, total interest paid, and your payoff timeline. It accounts for minimum payments, interest compounding, and extra payments."
+            answer: "For one card with a fixed payment: months = -log(1 - balance x r / payment) / log(1 + r), where r is APR / 12. A $5,000 balance at 25% with $150 a month takes 58 months. With several cards there is no single formula, so the calculator runs the balances month by month."
           },
           {
             question: "Should I do a balance transfer to pay off credit card debt?",
-            answer: "Balance transfers can save money if you move high-interest debt to a 0% APR card. However, consider: 1) Transfer fees (typically 3-5%), 2) Promotional period length, 3) Whether you can pay off before the rate increases. Use our balance transfer calculator to see if it's worth it. Generally, if you can pay off within the promotional period, it's a good move."
+            answer: "It helps when the interest you avoid is more than the fee and you can clear the balance before the promotional rate ends. Moving $5,000 from 25% to 0% with a 3% fee costs $150 and avoids about $104 of interest a month, so the fee is recovered in under two months. To finish inside a 15-month offer you would need to pay about $343 a month. Check what rate applies afterwards."
           },
           {
             question: "How much should I pay toward credit card debt each month?",
-            answer: "Pay as much as possible above minimum payments. The more you pay, the faster you become debt-free and the less interest you pay. Our calculator shows the impact of different monthly budgets. Aim to pay at least 2-3x the minimum payment if possible. Every extra dollar saves significant interest over time."
+            answer: "As much as you can after essentials and a small cash buffer, because the effect is large. On $5,000 at 25%, $150 a month takes 58 months and costs $3,625 of interest; $300 a month takes 21 months and costs $1,206. Change the monthly budget above to see your own figures."
           },
           {
             question: "What happens if I only make minimum payments?",
-            answer: "Making only minimum payments means you'll pay thousands in interest and take years (or decades) to pay off debt. For example, a $5,000 balance at 25% APR with $150 minimum payment takes ~4 years and costs ~$2,000 in interest. Our calculator shows the true cost of minimum payments vs aggressive payoff."
+            answer: "Real minimums usually shrink as the balance falls, which stretches the payoff out for years. Even if you keep paying a flat $150 on a $5,000 balance at 25%, it takes 58 months and about $3,625 of interest. Your card statement must also show how long payoff takes if you pay only the minimum."
           },
           {
             question: "Can I negotiate my credit card interest rate?",
-            answer: "Yes! Call your credit card company and ask for a lower rate. Mention competitor offers, your payment history, and financial hardship if applicable. Many companies will reduce rates to keep you as a customer. Even a 2-3% reduction can save hundreds in interest. If they refuse, consider balance transfer or debt consolidation."
+            answer: "You can ask; the issuer does not have to agree. Call, mention your payment history and any lower offers you have, and ask about hardship programs if you are struggling. On a $5,000 balance, a rate 3 points lower saves about $150 a year in interest."
           },
           {
             question: "Should I pay off credit cards or invest?",
-            answer: "Generally, if your credit card APR is higher than expected investment returns (7-8%), pay off debt first. Credit card rates (20-30%) are much higher than stock market returns. However, if you have low-rate debt (<5%) and high investment returns expected, investing might make sense. Use our 'Should I Pay Off Debt or Invest' calculator to see the math."
+            answer: "Paying off a card saves its APR for certain. At 22% that is well above the 9.9% a year that US large-company stocks returned on average from 1928 to 2024, and stock returns are not guaranteed. The usual exception is an employer 401(k) match, which is worth taking first."
           },
           {
             question: "How does credit card interest work?",
-            answer: "Credit card interest compounds daily based on your average daily balance. The APR (Annual Percentage Rate) is divided by 365 to get the daily rate, then applied to your balance each day. This means interest charges grow quickly. Paying more than the minimum reduces the principal faster, saving significant interest over time."
+            answer: "Many issuers calculate it daily: the APR divided by 365, applied to your average daily balance. If you pay the full statement balance by the due date and have a grace period, purchases cost no interest. Once you carry a balance, paying earlier in the month lowers the charge. This calculator uses APR / 12 once a month, which is close but slightly lower."
           }
+        ]}
+      />
+
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'Federal Reserve G.19 Consumer Credit, December 7, 2026: average card rates', url: 'https://www.federalreserve.gov/releases/g19/current/' },
+          { label: 'CFPB: How does my credit card company calculate the amount of interest I owe?', url: 'https://www.consumerfinance.gov/ask-cfpb/how-does-my-credit-card-company-calculate-the-amount-of-interest-i-owe-en-51/' },
+          { label: 'Aswath Damodaran, NYU Stern: historical returns on stocks, bonds and bills, 1928-2024', url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html' },
         ]}
       />
     </div>

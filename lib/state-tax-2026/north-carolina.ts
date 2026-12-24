@@ -8,6 +8,12 @@ const NCDOR_RATES = {
   retrievedAt: RETRIEVED,
 };
 
+const NC_SB257 = {
+  source: 'EY Tax News 2026-1630 (July 28, 2026): S.B. 257, signed July 7, 2026, sets the rate at 3.49% for 2027 to 2029, 3.24% for 2030 to 2032 and 2.99% for 2033 and 2034',
+  sourceUrl: 'https://taxnews.ey.com/news/2026-1630-north-carolina-law-progressively-lowers-personal-income-tax-rate-over-several-years',
+  retrievedAt: '2026-12-24',
+};
+
 const NCDOR_STD = {
   source: 'North Carolina Department of Revenue, N.C. Standard Deduction or N.C. Itemized Deductions',
   sourceUrl:
@@ -33,7 +39,7 @@ export const NORTH_CAROLINA: StateTaxSpec = {
       rateText: '3.99% flat (2026)',
       computed: true,
       detail:
-        'NCDOR: "For Taxable Years after 2025, the North Carolina individual income tax rate is 3.99% (0.0399)." The 2025 rate was 4.25%; rate-reduction triggers may lower it again from 2027.',
+        'NCDOR: "For Taxable Years after 2025, the North Carolina individual income tax rate is 3.99% (0.0399)." The 2025 rate was 4.25%, and the rate falls again to 3.49% for 2027.',
       ...NCDOR_RATES,
     },
     {
@@ -55,8 +61,8 @@ export const NORTH_CAROLINA: StateTaxSpec = {
     {
       title: 'The rate keeps stepping down',
       body:
-        'North Carolina\'s flat rate has fallen every year since 2022: 4.99% (2022), 4.75% (2023), 4.50% (2024), 4.25% (2025) and 3.99% for 2026. NCDOR notes that additional reductions may apply from 2027 if revenue triggers are met. A paycheck calculator still using 4.25% overstates 2026 tax by about $120 a year for a single filer on a $60,000 salary (0.26% of $47,250 taxable).',
-      ...NCDOR_RATES,
+        'North Carolina\'s flat rate has fallen every year since 2022: 4.99% (2022), 4.75% (2023), 4.50% (2024), 4.25% (2025) and 3.99% for 2026. S.B. 257, signed in July 2026, sets the next steps: 3.49% for 2027 to 2029, 3.24% for 2030 to 2032 and 2.99% for 2033 and 2034. A paycheck calculator still using 4.25% overstates 2026 tax by about $120 a year for a single filer on a $60,000 salary (0.26% of $47,250 taxable).',
+      ...NC_SB257,
     },
     {
       title: 'No reciprocal agreements',

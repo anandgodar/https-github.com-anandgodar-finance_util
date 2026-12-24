@@ -17,7 +17,7 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -25,20 +25,19 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          Inflation Calculator: What $1 Million Will Be Worth When You Retire
+          What $1 Million Will Be Worth When You Retire: Inflation Table and Formula
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Inflation quietly erodes purchasing power. What feels like $1 million today could feel like half that by the
-          time you retire.
+          At 3% inflation, $1,000,000 in 25 years buys what about $478,000 buys today. That is close to what happened: $1,000,000 in November 2026 bought about what $528,000 did in November 2001.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Adjust for inflation</h3>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Project a balance in today&apos;s dollars</h3>
               <p className="text-sm text-slate-600">
-                Use the Wealth Projector to see future dollars in today&apos;s terms.
+                The Wealth Projector shows the future balance and, at the inflation rate you enter, what it is worth in today&apos;s dollars.
               </p>
             </div>
             <button
@@ -70,19 +69,54 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="erosion" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Inflation is a slow leak</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Even at 3% inflation, purchasing power halves roughly every 24 years. That&apos;s why retirement math needs an
-            inflation adjustment.
-          </p>
-          <p className="text-lg text-slate-700 leading-relaxed">
+            
             The quick shortcut is the <strong>Rule of 72</strong>: divide 72 by the inflation rate to estimate how many
             years it takes prices to double (and a dollar&apos;s buying power to halve). At 2% that&apos;s about 36 years; at
-            3%, 24 years; at 4%, just 18 years. Someone who is 40 today and plans to retire at 65 could easily see prices
-            double before their retirement ends.
+            3%, 24 years; at 4%, just 18 years. The rate you plug in matters, so here is what U.S. prices did, measured by the Consumer Price Index (CPI-U) to November 2026:
           </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Period to November 2026</th>
+                  <th className="text-left p-4 font-black text-slate-900">Average inflation per year</th>
+                  <th className="text-left p-4 font-black text-slate-900">What $1,000,000 now bought at the start</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Last 10 years (from 2016)</td>
+                  <td className="p-4 text-slate-700">3.4%</td>
+                  <td className="p-4 text-slate-700">$718,000</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Last 20 years (from 2006)</td>
+                  <td className="p-4 text-slate-700">2.6%</td>
+                  <td className="p-4 text-slate-700">$600,000</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Last 25 years (from 2001)</td>
+                  <td className="p-4 text-slate-700">2.6%</td>
+                  <td className="p-4 text-slate-700">$528,000</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Last 30 years (from 1996)</td>
+                  <td className="p-4 text-slate-700">2.5%</td>
+                  <td className="p-4 text-slate-700">$472,000</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Last 40 years (from 1986)</td>
+                  <td className="p-4 text-slate-700">2.8%</td>
+                  <td className="p-4 text-slate-700">$329,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="text-xs text-slate-500 p-4 italic">Our calculation from the BLS index: 336.040 in November 2026, against 241.353, 201.5, 177.4, 158.6 and 110.4.</p>
+          </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Inflation is not steady. The Federal Reserve targets 2% inflation over the longer run, but actual U.S.
-            consumer price inflation has swung widely — year-over-year CPI topped 9% in mid-2022. Long-range plans
-            usually assume a single average rate, so it&apos;s worth testing more than one.
+            Prices rose 3.7% over the 12 months to November 2026, and 9.1% over the 12 months to June 2022. The Federal Reserve aims
+            for 2% over the longer run, but on a different index (personal consumption expenditures). A base case of 2.5% to 3% matches
+            the long record; 3.5% to 4% is a fair stress test.
           </p>
         </section>
 
@@ -107,7 +141,7 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">What $1 million might feel like</h2>
           <div className="bg-white border border-slate-200 rounded-2xl p-6">
             <p className="text-lg text-slate-700">
-              At 3% inflation for 25 years, $1,000,000 is closer to about $477,000 in today&apos;s dollars.
+              At 3% inflation for 25 years, $1,000,000 is worth about $478,000 in today&apos;s dollars.
             </p>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -189,7 +223,7 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</div>
                 <div>
                   <h3 className="font-bold text-slate-900 text-lg mb-2">Apply a withdrawal rate</h3>
-                  <p className="text-slate-700">At 4%: $125,600 ÷ 0.04 ≈ $3.14 million in future dollars — about $1.5 million in today&apos;s terms.</p>
+                  <p className="text-slate-700">At 4%: $125,600 ÷ 0.04 ≈ $3.14 million in future dollars, the same as $1.5 million in today&apos;s dollars.</p>
                 </div>
               </div>
             </div>
@@ -198,26 +232,23 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <div className="flex-shrink-0 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">4</div>
                 <div>
                   <h3 className="font-bold text-emerald-900 text-lg mb-2">Subtract other income</h3>
-                  <p className="text-emerald-800">Social Security benefits receive annual cost-of-living adjustments, so expected benefits (from your SSA statement) can reduce how much the portfolio must cover.</p>
+                  <p className="text-emerald-800">Social Security rises with prices each year (3.6% for 2027), so your expected benefit, in today&apos;s dollars on your SSA statement, reduces how much the portfolio must cover.</p>
                 </div>
               </div>
             </div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The 4% figure traces back to the 1998 Trinity study, which found a 4% initial withdrawal, raised each year
-            for inflation, lasted about 95% of historical 30-year periods for a 50/50 stock/bond portfolio. For the
-            caveats, see{' '}
+            The 4% figure comes from William Bengen&apos;s 1994 research on 30-year retirements. A longer retirement needs a lower rate. See{' '}
             <a href="/blog/4-percent-rule-dead-safe-withdrawal-rates/" className="text-indigo-600 font-semibold hover:underline">is the 4% rule dead?</a>{' '}
             and{' '}
-            <a href="/blog/fi-number-math-financial-independence/" className="text-indigo-600 font-semibold hover:underline">how to calculate your FI number</a>.
+            <a href="/blog/fire-calculator-guide-2025/" className="text-indigo-600 font-semibold hover:underline">how to calculate your FIRE number</a>.
           </p>
         </section>
 
         <section id="real" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Nominal vs. real projections: a worked example</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Most investment calculators show <strong>nominal</strong> balances — the number that will appear on a future
-            statement. That number can look reassuring while hiding how little it buys.
+            Most investment calculators show <strong>nominal</strong> balances, the number that will appear on a future statement.
           </p>
           <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
             <div className="text-indigo-900 font-semibold">
@@ -231,9 +262,7 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Both figures are &quot;right&quot; — they just answer different questions. The nominal figure tells you what the
-            account will say; the real figure tells you what kind of life it can fund. When you compare a projection to
-            a goal, make sure both are in the same units. Taxes add another layer: withdrawals from pre-tax accounts are
+            Both figures are right. The first is what the account will say, the second is what it will buy. Compare a projection to a goal only when both are in the same kind of dollar. Taxes add another layer: withdrawals from pre-tax accounts are
             taxed as income, so a $2.71 million Traditional 401(k) balance is worth less to you than the same balance in
             a Roth.
           </p>
@@ -248,23 +277,19 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="protect" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Protecting purchasing power</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Stocks, real estate, and inflation-adjusted assets can help offset inflation, but you still need to run
-            conservative projections.
-          </p>
+            What has helped, and what adjusts by design: </p>
           <ul className="space-y-3 text-slate-700">
-            <li>• <strong>Growth assets:</strong> Over long periods, a diversified stock portfolio has historically outpaced inflation, though with large short-term swings.</li>
-            <li>• <strong>Inflation-linked bonds:</strong> Treasury Inflation-Protected Securities (TIPS) and Series I savings bonds adjust with CPI.</li>
+            <li>• <strong>Growth assets:</strong> From 1928 to 2025 the S&amp;P 500 returned about 10.0% a year with dividends, about 6.8% after inflation, with large losses along the way. Ten-year Treasuries returned about 1.5% after inflation.</li>
+            <li>• <strong>Inflation-linked bonds:</strong> Treasury Inflation-Protected Securities (TIPS) and Series I savings bonds adjust with consumer prices.</li>
             <li>• <strong>Delaying Social Security:</strong> A larger inflation-adjusted benefit acts like an inflation-protected annuity.</li>
-            <li>• <strong>Plan in real terms:</strong> Project using real returns, or use a tool that shows results in today&apos;s dollars, such as our{' '}
-              <a href="/early-retirement-fire-planner/" className="text-indigo-600 font-semibold hover:underline">FIRE planner</a> or other{' '}
-              <a href="/retirement-calculators/" className="text-indigo-600 font-semibold hover:underline">retirement calculators</a>.</li>
+            <li>• <strong>Plan in real terms:</strong> Enter an after-inflation return (about 3.9% for a 7% return and 3% inflation) in our{' '}<a href="/early-retirement-fire-planner/" className="text-indigo-600 font-semibold hover:underline">FIRE planner</a>{' '}or any other calculator, and the result comes out in today&apos;s dollars.</li>
           </ul>
         </section>
 
         <section id="mistakes" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Common mistakes</h2>
           <ul className="space-y-3 text-slate-700">
-            <li>• <strong>Mixing nominal and real numbers.</strong> Pair a nominal return with nominal goals, or a real return with today&apos;s-dollar goals — never one of each.</li>
+            <li>• <strong>Mixing nominal and real numbers.</strong> Pair a nominal return with nominal goals, or a real return with today&apos;s-dollar goals.</li>
             <li>• <strong>Assuming inflation stops at retirement.</strong> A 30-year retirement needs rising withdrawals.</li>
             <li>• <strong>Using one national average for every expense.</strong> Healthcare and housing costs can rise at different rates than overall CPI.</li>
             <li>• <strong>Holding too much cash long-term.</strong> Cash is useful for emergencies, but a savings yield below inflation loses purchasing power.</li>
@@ -277,14 +302,14 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">What inflation rate should I use for retirement planning?</h3>
               <p className="text-slate-700">
-                Many planners test 2.5%–3% as a base case and 4% as a stress case. Running more than one rate matters more than picking the &quot;right&quot; one.
+                Consumer prices rose 2.5% to 2.8% a year over the last 20, 25, 30 and 40 years, and 3.4% over the last 10. Test 2.5% or 3% as a base and 4% as a stress case.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Is $1 million enough to retire?</h3>
               <p className="text-slate-700">
                 It depends on your spending, other income, and timeline. At a 4% withdrawal rate it supports about
-                $40,000 a year to start — before taxes — which may be plenty for some households and too little for others.
+                $40,000 a year to start, before taxes. The average retired worker&apos;s Social Security benefit adds about $26,000 a year in 2027 ($2,170 a month).
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
@@ -296,8 +321,7 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Where does official inflation data come from?</h3>
               <p className="text-slate-700">
-                The Bureau of Labor Statistics publishes the Consumer Price Index (CPI) monthly; it&apos;s the measure
-                used for Social Security COLAs and TIPS adjustments.
+                The Bureau of Labor Statistics publishes the Consumer Price Index every month. The headline number is CPI-U. Social Security raises use a close relative, CPI-W, which covers wage earners.
               </p>
             </div>
           </div>
@@ -305,12 +329,15 @@ const InflationMillionWorth2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-slate-700">
-            <li>• <a href="https://www.bls.gov/cpi/" className="text-indigo-600 font-semibold hover:underline">U.S. Bureau of Labor Statistics — Consumer Price Index</a></li>
-            <li>• <a href="https://www.federalreserve.gov/" className="text-indigo-600 font-semibold hover:underline">Federal Reserve Board</a> (longer-run 2% inflation goal)</li>
-            <li>• <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">Investor.gov (SEC) — compound interest and investing basics</a></li>
+          <ul className="list-disc list-inside space-y-2 text-slate-700">
+            <li><a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" className="text-indigo-600 hover:underline">BLS, Consumer Price Index for November 2026</a></li>
+            <li><a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202412.pdf" className="text-indigo-600 hover:underline">BLS, historical CPI-U index</a> and <a href="https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm" className="text-indigo-600 hover:underline">2016 to 2026 table</a></li>
+            <li><a href="https://www.federalreserve.gov/faqs/economy_14400.htm" className="text-indigo-600 hover:underline">Federal Reserve, why it aims for 2% inflation</a></li>
+            <li><a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" className="text-indigo-600 hover:underline">Social Security Administration, 2027 cost-of-living adjustment</a></li>
+            <li><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" className="text-indigo-600 hover:underline">Aswath Damodaran, NYU Stern: annual returns on stocks, bonds and bills</a> (averages are our calculation)</li>
+            <li><a href="https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf" className="text-indigo-600 hover:underline">Bengen, &quot;Determining Withdrawal Rates Using Historical Data&quot;</a> (Journal of Financial Planning, 1994; 2004 reprint)</li>
           </ul>
-          <p className="text-sm text-slate-600 italic">
+          <p className="text-sm text-slate-500 italic">
             This article is educational and is not individualized financial advice. All examples are hypothetical and use assumed rates.
           </p>
         </section>

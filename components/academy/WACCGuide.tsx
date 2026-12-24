@@ -17,12 +17,12 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             ← Back to Academy
           </button>
           <h1 className="text-5xl font-black mb-6">
-            WACC Explained: The Cost of Capital Demystified
+            WACC Explained: Formula, Current Inputs and a Worked Example
           </h1>
           <div className="flex gap-6 text-sm text-purple-200">
             <span>📚 6 min read</span>
             <span>📊 Intermediate</span>
-            <span>Updated: October 2026</span>
+            <span>Updated: December 2026</span>
           </div>
         </div>
       </div>
@@ -30,8 +30,8 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
       <article className="max-w-4xl mx-auto px-6 py-16">
         <div className="bg-purple-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex items-center justify-between">
           <div>
-            <p className="font-black text-xl mb-2">Calculate WACC in 60 Seconds</p>
-            <p className="text-purple-200">Our WACC Wizard includes CAPM calculator and one-click DCF integration</p>
+            <p className="font-black text-xl mb-2">Run the numbers for a company</p>
+            <p className="text-purple-200">The WACC wizard in our DCF modeler takes beta, rates and debt-to-equity. Type over its default rates with today&apos;s.</p>
           </div>
           <button
             onClick={() => setActiveTool(ToolType.EXCEL_MODELER)}
@@ -44,19 +44,13 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
         <section className="mb-12">
           <h2 className="text-3xl font-black text-slate-900 mb-4">What is WACC?</h2>
           <p className="text-slate-700 leading-relaxed mb-4">
-            WACC (Weighted Average Cost of Capital) is the <strong>average rate a company pays to
-            finance its assets</strong>. It's the blended cost of both equity and debt, weighted by
-            how much of each the company uses.
+            WACC (weighted average cost of capital) is the <strong>blended return a company&apos;s
+            shareholders and lenders require</strong>, weighted by how much of the money each group supplied.
           </p>
-          <div className="bg-slate-100 border-l-4 border-purple-600 p-6 rounded-r-xl my-6">
-            <p className="text-lg font-bold text-slate-900 italic">
-              "WACC is the minimum return a company must earn on its investments to satisfy all its
-              investors - both shareholders and creditors."
-            </p>
-          </div>
           <p className="text-slate-700">
-            In DCF valuation, WACC is your <strong>discount rate</strong> - the hurdle that future
-            cash flows must clear to create value today.
+            In DCF valuation, WACC is your <strong>discount rate</strong>: a higher WACC makes the
+            same future cash flow worth less today. In our worked example a 0.55-point change moves the value of the
+            business by about 9% to 11%.
           </p>
         </section>
 
@@ -92,9 +86,9 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             <p className="text-lg font-bold text-slate-900">Re = Risk-free rate + Beta × Equity risk premium</p>
           </div>
           <ul className="list-disc list-inside space-y-2 text-slate-700 mb-4">
-            <li><strong>Risk-free rate:</strong> usually the current yield on a 10-year U.S. Treasury. Look it up on the day you value the company; it changes.</li>
+            <li><strong>Risk-free rate:</strong> usually the current yield on a 10-year U.S. Treasury. It was <strong>5.02%</strong> on December 22, 2026. Look it up on the day you value the company.</li>
             <li><strong>Beta:</strong> how much the stock has historically moved relative to the market. Beta 1.0 moves with the market; 1.5 swings about 50% more.</li>
-            <li><strong>Equity risk premium (ERP):</strong> the extra return investors demand for owning stocks over Treasuries. Practitioners commonly use estimates in roughly the 4%–6% range, and reasonable people disagree.</li>
+            <li><strong>Equity risk premium (ERP):</strong> the extra return investors demand for owning stocks over Treasuries. Aswath Damodaran of NYU Stern publishes an estimate each month; it was <strong>4.62%</strong> on December 1, 2026. His other versions for the same day ran from 3.55% to 6.08%, which shows how much judgment is in this number.</li>
           </ul>
         </section>
 
@@ -103,22 +97,24 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
           <p className="text-slate-700 leading-relaxed mb-4">
             The best estimate of Rd is the yield to maturity on the company&apos;s existing bonds, since that is what
             lenders demand today. If the company has no traded bonds, a rough proxy is interest expense divided by average
-            debt, or the yield on bonds with a similar credit rating. Then multiply by (1 − T).
+            debt, or the yield on bonds with a similar credit rating. As a reference point, US corporate bonds rated BBB
+            yielded <strong>6.21%</strong> on average on December 22, 2026. Then multiply by (1 − T).
           </p>
         </section>
 
         <section className="mb-12">
           <h2 className="text-3xl font-black text-slate-900 mb-4">Worked Example</h2>
           <p className="text-slate-700 leading-relaxed mb-4">
-            <strong>Hypothetical company:</strong> $600M market value of equity, $400M of debt, beta 1.2. We assume an
-            illustrative 4.5% risk-free rate, a 5% equity risk premium, a 6% pre-tax cost of debt, and a 21% tax rate.
+            <strong>Hypothetical company:</strong> $600M market value of equity, $400M of debt, beta 1.2. Using the
+            December 2026 readings above, rounded: a 5.0% risk-free rate, a 4.6% equity risk premium, a 6.2% pre-tax cost
+            of debt, and the 21% federal tax rate.
           </p>
           <div className="bg-white rounded-xl p-6 shadow-lg mb-6">
             <ol className="list-decimal list-inside space-y-2 text-slate-700">
               <li>Weights: E/V = 600 ÷ 1,000 = <strong>60%</strong>; D/V = 400 ÷ 1,000 = <strong>40%</strong></li>
-              <li>Cost of equity: 4.5% + 1.2 × 5% = <strong>10.5%</strong></li>
-              <li>After-tax cost of debt: 6% × (1 − 0.21) = <strong>4.74%</strong></li>
-              <li>WACC = 0.60 × 10.5% + 0.40 × 4.74% = 6.30% + 1.90% = <strong>8.20%</strong></li>
+              <li>Cost of equity: 5.0% + 1.2 × 4.6% = <strong>10.52%</strong></li>
+              <li>After-tax cost of debt: 6.2% × (1 − 0.21) = <strong>4.90%</strong></li>
+              <li>WACC = 0.60 × 10.52% + 0.40 × 4.90% = 6.31% + 1.96% = <strong>8.27%</strong></li>
             </ol>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
@@ -134,16 +130,44 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.0</td><td className="p-4 text-slate-700">9.5%</td><td className="p-4 font-bold text-slate-900">7.60%</td></tr>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.2</td><td className="p-4 text-slate-700">10.5%</td><td className="p-4 font-bold text-purple-600">8.20%</td></tr>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.4</td><td className="p-4 text-slate-700">11.5%</td><td className="p-4 font-bold text-slate-900">8.80%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.0</td><td className="p-4 text-slate-700">9.60%</td><td className="p-4 font-bold text-slate-900">7.72%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.2</td><td className="p-4 text-slate-700">10.52%</td><td className="p-4 font-bold text-purple-600">8.27%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1.4</td><td className="p-4 text-slate-700">11.44%</td><td className="p-4 font-bold text-slate-900">8.82%</td></tr>
               </tbody>
             </table>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
-            A 0.6-point swing in WACC may look small, but in the hypothetical DCF from our guide it moves enterprise value by roughly 10%–12% in either direction, because the
-            rate compounds over every forecast year and drives the terminal value. See the worked sensitivity table in our{' '}
-            <a href="/blog/dcf-valuation-modeling-guide-2025/" className="text-indigo-600 font-semibold hover:underline">simple DCF valuation guide</a>.
+            A 0.55-point swing in WACC looks small. Applied to the worked company in our{' '}
+            <a href="/academy/dcf-valuation-complete-guide/" className="text-indigo-600 font-semibold hover:underline">DCF guide</a>,
+            it moves the value of the whole business from $1,980M to $2,191M (up 11%) or down to $1,806M (down 9%).
+          </p>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-slate-900 mb-4">What Is a Normal WACC? Industry Averages</h2>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            Damodaran also publishes average costs of capital by industry each January. From the January 2026 file:
+          </p>
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+            <table className="w-full text-left">
+              <thead className="bg-slate-100">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">US industry</th>
+                  <th className="p-4 font-black text-slate-900">Average WACC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Electric and general utilities</td><td className="p-4 font-bold text-slate-900">4.36%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Grocery and food retail</td><td className="p-4 font-bold text-slate-900">7.24%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">All US companies except financials</td><td className="p-4 font-bold text-slate-900">7.72%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Software</td><td className="p-4 font-bold text-slate-900">9.34%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Semiconductors</td><td className="p-4 font-bold text-slate-900">10.55%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            Treasury yields have risen since January 2026, so the same method would give somewhat higher figures today. Use the table to
+            check whether your own answer is in a sensible place, not as a replacement for working it out.
           </p>
         </section>
 
@@ -189,7 +213,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             <li><strong>Using the coupon rate</strong> on old debt instead of today&apos;s yield.</li>
             <li><strong>Mismatching cash flows:</strong> WACC discounts unlevered free cash flow; levered (equity) cash flows use the cost of equity.</li>
             <li><strong>Forgetting the tax shield</strong>, or applying it to a company that has no taxable profit to shield.</li>
-            <li><strong>False precision:</strong> treat WACC as a range (for example 7.5%–9%) and test your valuation across it.</li>
+            <li><strong>False precision:</strong> treat WACC as a range (for example 7.5% to 9%) and test your valuation across it.</li>
           </ul>
         </section>
 
@@ -198,7 +222,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
           <div className="space-y-4">
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <h3 className="font-black text-slate-900 mb-2">What is a &quot;good&quot; WACC?</h3>
-              <p className="text-slate-700">There is no universal good number. WACC depends on interest rates, the business&apos;s risk and its financing. What matters is whether the company earns returns on invested capital above its WACC.</p>
+              <p className="text-slate-700">There is no universal good number. The January 2026 average for US companies outside finance was 7.72%, with utilities near 4% and chip makers above 10%. What matters is whether the company earns returns on invested capital above its WACC.</p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <h3 className="font-black text-slate-900 mb-2">Where do I find beta?</h3>
@@ -215,10 +239,11 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
           </div>
           <p className="text-slate-500 text-sm mt-6">
             Educational only, not investment advice. Sources:{' '}
-            <a href="https://home.treasury.gov/" className="text-indigo-600 font-semibold hover:underline">U.S. Treasury</a>,{' '}
-            <a href="https://www.sec.gov/" className="text-indigo-600 font-semibold hover:underline">SEC (company filings)</a>,{' '}
-            <a href="https://www.irs.gov/publications/p542" className="text-indigo-600 font-semibold hover:underline">IRS Publication 542 (Corporations)</a>,{' '}
-            <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">Investor.gov</a>.
+            <a href="https://www.federalreserve.gov/releases/h15/" className="text-indigo-600 font-semibold hover:underline">Federal Reserve H.15 (10-year Treasury yield)</a>,{' '}
+            <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm" className="text-indigo-600 font-semibold hover:underline">Damodaran, NYU Stern (equity risk premium)</a>,{' '}
+            <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wacc.html" className="text-indigo-600 font-semibold hover:underline">Damodaran (cost of capital by industry, January 2026)</a>,{' '}
+            <a href="https://fred.stlouisfed.org/series/BAMLC0A4CBBBEY" className="text-indigo-600 font-semibold hover:underline">FRED (BBB corporate bond yield)</a>,{' '}
+            <a href="https://www.irs.gov/publications/p542" className="text-indigo-600 font-semibold hover:underline">IRS Publication 542 (corporate tax rate)</a>.
             For the full valuation workflow, continue to the{' '}
             <a href="/academy/dcf-valuation-complete-guide/" className="text-indigo-600 font-semibold hover:underline">complete DCF valuation guide</a>.
           </p>
@@ -226,9 +251,9 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
 
         <section className="mb-12">
           <div className="bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-2xl p-12 text-center">
-            <h2 className="text-4xl font-black mb-4">Calculate WACC in 60 Seconds</h2>
+            <h2 className="text-4xl font-black mb-4">Try your own inputs</h2>
             <p className="text-xl text-purple-100 mb-8">
-              Our WACC Wizard walks you through CAPM, capital structure, and one-click DCF integration
+              Enter beta, rates and debt-to-equity, then apply the result to a five-year DCF
             </p>
             <button
               onClick={() => setActiveTool(ToolType.EXCEL_MODELER)}
@@ -248,7 +273,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-black text-slate-900 mb-2">DCF Valuation Guide</h3>
-              <p className="text-slate-600 text-sm">Complete stock valuation walkthrough</p>
+              <p className="text-slate-600 text-sm">Value a company step by step</p>
             </button>
             <button
               onClick={() => setActiveTool(ToolType.ACADEMY_GREEKS_GUIDE)}
@@ -256,7 +281,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-black text-slate-900 mb-2">Options Greeks</h3>
-              <p className="text-slate-600 text-sm">Master Delta, Theta, Vega, Gamma</p>
+              <p className="text-slate-600 text-sm">Delta, theta, vega and gamma</p>
             </button>
             <button
               onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}

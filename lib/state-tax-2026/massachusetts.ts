@@ -14,11 +14,10 @@ const MA_FORM_1ES_2026 = {
   retrievedAt: RETRIEVED,
 };
 
-const MA_FORM_1_2024 = {
-  source: 'Massachusetts Department of Revenue, 2024 Form 1, line 2a personal exemption ($4,400 single / $6,800 head of household / $8,800 married filing jointly)',
-  sourceUrl: 'https://www.mass.gov/doc/2024-form-1-massachusetts-resident-income-tax-return/download',
-  retrievedAt: RETRIEVED,
-  note: 'The personal exemption is fixed in M.G.L. c. 62 § 3 and not indexed; the 2024 return is the latest form read.',
+const MA_FORM_1_2026 = {
+  source: 'Massachusetts Department of Revenue, 2026 Form 1 instructions (draft), line 2a personal exemption ($4,400 single / $6,800 head of household / $8,800 married filing jointly)',
+  sourceUrl: 'https://www.mass.gov/doc/draft-2026-form-1-instructions/download',
+  retrievedAt: '2026-12-24',
 };
 
 const MA_PFML = {
@@ -56,7 +55,7 @@ export const MASSACHUSETTS: StateTaxSpec = {
     single: 4400,
     married: 8800,
     hoh: 6800,
-    ...MA_FORM_1_2024,
+    ...MA_FORM_1_2026,
   },
   payrollDeductions: [
     {
@@ -87,7 +86,7 @@ export const MASSACHUSETTS: StateTaxSpec = {
       rateText: '$4,400 single / $6,800 head of household / $8,800 married filing jointly',
       computed: true,
       detail: 'Massachusetts has no standard deduction; the personal exemption is subtracted before the 5% rate applies. Dependent exemptions are not modelled.',
-      ...MA_FORM_1_2024,
+      ...MA_FORM_1_2026,
     },
     {
       label: 'Paid Family and Medical Leave (employee share)',
@@ -134,10 +133,7 @@ export const MASSACHUSETTS: StateTaxSpec = {
   _meta: {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
-    priorYearFigures: [
-      'Personal exemption amounts ($4,400 / $6,800 / $8,800) are from the 2024 Form 1; they are set in statute and not indexed',
-    ],
     description:
-      '5% rate and the $1,107,750 surtax threshold for 2026 from the DOR tax-rates page and 2026 Form 1-ES instructions. Personal exemption from Form 1 line 2a (2024). PFML employee share 0.46% to the Social Security wage base from the Department of Family and Medical Leave 2026 rate page. Dependent exemptions are not computed.',
+      '5% rate and the $1,107,750 surtax threshold for 2026 from the DOR tax-rates page and 2026 Form 1-ES instructions. Personal exemption from the draft 2026 Form 1 instructions, line 2a. PFML employee share 0.46% to the Social Security wage base from the Department of Family and Medical Leave 2026 rate page. Dependent exemptions are not computed.',
   },
 };

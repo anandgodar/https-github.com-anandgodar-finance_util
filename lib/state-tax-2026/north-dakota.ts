@@ -1,12 +1,11 @@
 import type { StateTaxSpec } from './types';
 
-const RETRIEVED = '2026-10-24';
+const RETRIEVED = '2026-12-24';
 
 const ND_RATES = {
-  source: 'North Dakota Office of State Tax Commissioner, Individual Income Tax — 2025 tax rate schedules (0% / 1.95% / 2.50%)',
-  sourceUrl: 'https://www.tax.nd.gov/individual-income-tax',
+  source: 'North Dakota Office of State Tax Commissioner, 2026 Form ND-1ES: 2026 tax rate schedules (0% / 1.95% / 2.50%)',
+  sourceUrl: 'https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf',
   retrievedAt: RETRIEVED,
-  note: '2025 schedules; the 2026 indexed brackets were not yet published.',
 };
 
 const ND_FORM = {
@@ -28,22 +27,22 @@ export const NORTH_DAKOTA: StateTaxSpec = {
   taxYear: 2026,
   rateLead: '0%–2.5% state tax',
   summary:
-    'North Dakota starts from federal taxable income and taxes nothing up to $48,475 for a single filer ($80,975 joint), then 1.95% and 2.5% above $244,825, so a single worker earning up to about $64,575 owes no North Dakota income tax (2025 brackets; 2026 amounts not yet published).',
+    'North Dakota starts from federal taxable income and taxes nothing up to $49,575 for a single filer ($82,800 joint), then 1.95% and 2.5% above $250,400, so a single worker earning up to about $65,675 owes no North Dakota income tax.',
   wageTax: {
     kind: 'brackets',
     single: [
-      { upTo: 48475, rate: 0 },
-      { upTo: 244825, rate: 0.0195 },
+      { upTo: 49575, rate: 0 },
+      { upTo: 250400, rate: 0.0195 },
       { upTo: null, rate: 0.025 },
     ],
     married: [
-      { upTo: 80975, rate: 0 },
-      { upTo: 298075, rate: 0.0195 },
+      { upTo: 82800, rate: 0 },
+      { upTo: 304850, rate: 0.0195 },
       { upTo: null, rate: 0.025 },
     ],
     hoh: [
-      { upTo: 64950, rate: 0 },
-      { upTo: 271450, rate: 0.0195 },
+      { upTo: 66400, rate: 0 },
+      { upTo: 277600, rate: 0.0195 },
       { upTo: null, rate: 0.025 },
     ],
     ...ND_RATES,
@@ -56,7 +55,7 @@ export const NORTH_DAKOTA: StateTaxSpec = {
       rateText: '0% / 1.95% / 2.50%',
       computed: true,
       detail:
-        'Single: 0% to $48,475, 1.95% to $244,825, 2.5% above. Married filing jointly: $80,975 / $298,075. Head of household: $64,950 / $271,450. These are the 2025 brackets; North Dakota indexes them each year.',
+        'Single: 0% to $49,575, 1.95% to $250,400, 2.5% above. Married filing jointly: $82,800 / $304,850. Head of household: $66,400 / $277,600. North Dakota adjusts these brackets each year.',
       ...ND_RATES,
     },
     {
@@ -77,13 +76,13 @@ export const NORTH_DAKOTA: StateTaxSpec = {
     {
       title: 'A large zero bracket',
       body:
-        'With the federal standard deduction applied first, a single filer pays no North Dakota tax until wages exceed about $64,575 ($16,100 + $48,475). On $80,000 the tax is 1.95% of $15,425, about $301.',
+        'With the federal standard deduction applied first, a single filer pays no North Dakota tax until wages exceed about $65,675 ($16,100 + $49,575). On $80,000 the tax is 1.95% of $14,325, about $279.',
       ...ND_RATES,
     },
     {
-      title: 'Why 2025 brackets',
+      title: 'Married couples: nothing owed to about $115,000',
       body:
-        'The Tax Commissioner had published only the 2025 schedules at review. Indexing raises the thresholds, so the 2026 tax on the same wages will be slightly lower than shown.',
+        'On a joint return the $32,200 federal standard deduction and the $82,800 zero bracket add up to $115,000 of wages before any North Dakota tax is due. Above that the rate is 1.95% until taxable income reaches $304,850.',
       ...ND_RATES,
     },
   ],
@@ -95,8 +94,7 @@ export const NORTH_DAKOTA: StateTaxSpec = {
   _meta: {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
-    priorYearFigures: ['brackets are the 2025 schedules from the Tax Commissioner'],
     description:
-      'North Dakota 2025 rate schedules applied to income after the 2026 federal standard deduction (ND-1 starts from federal taxable income). Reciprocity with Minnesota and Montana per the Tax Commissioner.',
+      'North Dakota 2026 rate schedules (Form ND-1ES) applied to income after the 2026 federal standard deduction (ND-1 starts from federal taxable income). Reciprocity with Minnesota and Montana per the Tax Commissioner.',
   },
 };

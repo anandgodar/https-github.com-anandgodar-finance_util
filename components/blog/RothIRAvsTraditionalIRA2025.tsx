@@ -20,7 +20,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 7 min read</span>
           <span>•</span>
@@ -28,23 +28,21 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          Roth IRA vs Traditional IRA 2026: Which is Better? Complete Comparison
+          Roth IRA vs. Traditional IRA: 2026 and 2027 Rules Compared
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Choosing between a <strong>Roth IRA and Traditional IRA</strong> is one of the most important retirement
-          planning decisions. This comprehensive guide compares tax benefits, contribution limits, withdrawal rules,
-          and helps you choose the right account for 2026.
+          Both IRAs share one limit: <strong>$7,500</strong> for 2026 and again for 2027 ($8,600 from age 50). The difference is when you pay tax, and whether your income lets you use the tax break at all. You can still make 2026 contributions until April 15, 2027.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">
-                Compare Retirement Account Strategies
+                Project an IRA balance
               </h3>
               <p className="text-sm text-slate-600">
-                Use our retirement optimizer to find the best strategy for your situation
+                The optimizer projects a 401(k), a traditional IRA and a Roth IRA side by side. It uses one tax rate for now and later, so it cannot show what a rate change does.
               </p>
             </div>
             <button
@@ -63,10 +61,10 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <li><button onClick={() => scrollToSection('key-differences')} className="text-indigo-600 hover:underline">1. Key Differences at a Glance</button></li>
           <li><button onClick={() => scrollToSection('traditional-ira')} className="text-indigo-600 hover:underline">2. Traditional IRA: Tax Deduction Now</button></li>
           <li><button onClick={() => scrollToSection('roth-ira')} className="text-indigo-600 hover:underline">3. Roth IRA: Tax-Free Withdrawals</button></li>
-          <li><button onClick={() => scrollToSection('contribution-limits')} className="text-indigo-600 hover:underline">4. Contribution Limits 2026</button></li>
+          <li><button onClick={() => scrollToSection('contribution-limits')} className="text-indigo-600 hover:underline">4. Contribution limits, 2026 and 2027</button></li>
           <li><button onClick={() => scrollToSection('which-is-better')} className="text-indigo-600 hover:underline">5. Which is Better for You?</button></li>
           <li><button onClick={() => scrollToSection('withdrawal-rules')} className="text-indigo-600 hover:underline">6. Withdrawal Rules & Penalties</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Real-World Examples</button></li>
+          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Worked examples</button></li>
           <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently Asked Questions</button></li>
           <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
         </ol>
@@ -82,7 +80,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <ul className="space-y-3 text-indigo-800">
                 <li className="flex items-start gap-2">
                   <span className="font-bold">✓</span>
-                  <span><strong>Tax Deduction:</strong> Contributions reduce taxable income now</span>
+                  <span><strong>Tax Deduction:</strong> Contributions can reduce taxable income now, if your income allows it</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold">✓</span>
@@ -94,7 +92,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold">✗</span>
-                  <span><strong>RMDs:</strong> Required Minimum Distributions generally starting at age 73</span>
+                  <span><strong>RMDs:</strong> Required withdrawals start at 73, or 75 if born in 1960 or later</span>
                 </li>
               </ul>
             </div>
@@ -125,7 +123,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
             <p className="text-emerald-900 font-semibold text-lg">
               💡 <strong>Simple Rule:</strong> Choose Traditional IRA if you expect to be in a <strong>lower tax bracket in retirement</strong>.
-              Choose Roth IRA if you expect to be in a <strong>higher or equal tax bracket in retirement</strong>.
+              Choose Roth IRA if you expect a <strong>higher bracket</strong>. If the rates are equal the tax result is a tie, and the Roth&apos;s lack of required withdrawals tips it.
             </p>
           </div>
         </section>
@@ -134,8 +132,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">Traditional IRA: Tax Deduction Now</h2>
 
           <p className="text-lg text-slate-700 leading-relaxed">
-            A <strong>Traditional IRA</strong> allows you to contribute pre-tax money, reducing your taxable income
-            in the year you contribute. You pay taxes when you withdraw in retirement.
+            A <strong>Traditional IRA</strong> can give you a deduction in the year you contribute. You pay income tax when you withdraw.
           </p>
 
           <h3 className="text-2xl font-black text-slate-900 mt-8">Tax Benefits</h3>
@@ -180,40 +177,51 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h3 className="text-2xl font-black text-slate-900 mt-8">Who Can Deduct a Traditional IRA Contribution?</h3>
 
           <p className="text-lg text-slate-700 leading-relaxed">
-            Anyone with earned income can contribute to a Traditional IRA, but whether you can <strong>deduct</strong> it
-            depends on whether you (or your spouse) are covered by a workplace retirement plan and on your modified AGI.
-            The exact phase-out ranges are adjusted for inflation each year — check IRS Publication 590-A for the
-            current figures.
+            Anyone with taxable compensation can contribute to a Traditional IRA. Whether you can <strong>deduct</strong> it depends on your income and on whether you or your spouse is covered by a retirement plan at work.
           </p>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Your Situation</th>
-                  <th className="text-left p-4 font-black text-slate-900">Deduction</th>
+                  <th className="text-left p-4 font-black text-slate-900">Your situation</th>
+                  <th className="text-left p-4 font-black text-slate-900">2026 deduction phases out</th>
+                  <th className="text-left p-4 font-black text-slate-900">2027 deduction phases out</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Neither you nor your spouse has a workplace plan</td>
-                  <td className="p-4 font-bold text-emerald-600">Full deduction at any income</td>
+                  <td className="p-4 font-bold text-slate-900">Neither you nor your spouse has a workplace plan</td>
+                  <td className="p-4 text-slate-700">No limit: full deduction at any income</td>
+                  <td className="p-4 text-slate-700">No limit</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">You are covered by a workplace plan</td>
-                  <td className="p-4 font-bold text-yellow-600">Phases out at moderate incomes (see Pub 590-A)</td>
+                  <td className="p-4 font-bold text-slate-900">Single or head of household, covered at work</td>
+                  <td className="p-4 text-slate-700">$81,000 to $91,000</td>
+                  <td className="p-4 text-slate-700">$83,000 to $93,000</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Only your spouse is covered (married filing jointly)</td>
-                  <td className="p-4 font-bold text-yellow-600">Phases out at a higher income range</td>
+                  <td className="p-4 font-bold text-slate-900">Married filing jointly, you are covered at work</td>
+                  <td className="p-4 text-slate-700">$129,000 to $149,000</td>
+                  <td className="p-4 text-slate-700">$133,000 to $153,000</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Income above the phase-out</td>
-                  <td className="p-4 font-bold text-red-600">No deduction; non-deductible contribution still allowed</td>
+                  <td className="p-4 font-bold text-slate-900">Married filing jointly, only your spouse is covered</td>
+                  <td className="p-4 text-slate-700">$242,000 to $252,000</td>
+                  <td className="p-4 text-slate-700">$250,000 to $260,000</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Married filing separately, covered at work</td>
+                  <td className="p-4 text-slate-700">$0 to $10,000</td>
+                  <td className="p-4 text-slate-700">$0 to $10,000</td>
                 </tr>
               </tbody>
             </table>
+            <p className="text-xs text-slate-500 p-4 italic">Ranges are modified AGI. Below the range you deduct the full contribution; above it, nothing. You can still contribute without a deduction and report it on Form 8606.</p>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Example: a single filer with a 401(k) at work and modified AGI of $86,000 is halfway through the 2026 range, so half of the $7,500 ($3,750) is deductible. With the same income in 2027, $5,250 is.
+          </p>
         </section>
 
         <section id="roth-ira" className="space-y-6">
@@ -263,13 +271,13 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <h3 className="text-2xl font-black text-slate-900 mt-8">Income Limits for Contributions (2026, based on MAGI)</h3>
+          <h3 className="text-2xl font-black text-slate-900 mt-8">Income limits for contributions (modified AGI)</h3>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Filing Status</th>
+                  <th className="text-left p-4 font-black text-slate-900">Year and filing status</th>
                   <th className="text-left p-4 font-black text-slate-900">Full Contribution</th>
                   <th className="text-left p-4 font-black text-slate-900">Reduced Contribution</th>
                   <th className="text-left p-4 font-black text-slate-900">No Contribution</th>
@@ -277,24 +285,46 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Single/Head of Household</td>
+                  <td className="p-4 text-slate-700">2026: single or head of household</td>
                   <td className="p-4 font-bold text-emerald-600">Under $153,000</td>
-                  <td className="p-4 font-bold text-yellow-600">$153,000 - $168,000</td>
+                  <td className="p-4 font-bold text-yellow-600">$153,000 to $168,000</td>
                   <td className="p-4 font-bold text-red-600">$168,000+</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Married Filing Jointly</td>
+                  <td className="p-4 text-slate-700">2026: married filing jointly</td>
                   <td className="p-4 font-bold text-emerald-600">Under $242,000</td>
-                  <td className="p-4 font-bold text-yellow-600">$242,000 - $252,000</td>
+                  <td className="p-4 font-bold text-yellow-600">$242,000 to $252,000</td>
                   <td className="p-4 font-bold text-red-600">$252,000+</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">2027: single or head of household</td>
+                  <td className="p-4 font-bold text-emerald-600">Under $158,000</td>
+                  <td className="p-4 font-bold text-yellow-600">$158,000 to $173,000</td>
+                  <td className="p-4 font-bold text-red-600">$173,000+</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">2027: married filing jointly</td>
+                  <td className="p-4 font-bold text-emerald-600">Under $250,000</td>
+                  <td className="p-4 font-bold text-yellow-600">$250,000 to $260,000</td>
+                  <td className="p-4 font-bold text-red-600">$260,000+</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Both years: married filing separately (lived together)</td>
+                  <td className="p-4 font-bold text-emerald-600">None</td>
+                  <td className="p-4 font-bold text-yellow-600">$0 to $10,000</td>
+                  <td className="p-4 font-bold text-red-600">$10,000+</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Example: a single filer under 50 with modified AGI of $160,500 can put $3,750 in a Roth IRA for 2026 (halfway through the range). The same income allows $6,250 for 2027.
+          </p>
+
         </section>
 
         <section id="contribution-limits" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Contribution Limits 2026</h2>
+          <h2 className="text-3xl font-black text-slate-900">Contribution limits, 2026 and 2027</h2>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
             <table className="w-full">
@@ -328,9 +358,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-xl mt-6">
             <p className="text-yellow-900 font-semibold">
               ⚠️ <strong>Important:</strong> The $7,500 limit applies to your <strong>combined</strong> Traditional and Roth IRA
-              contributions. You can't contribute $7,500 to each—it's $7,500 total across both accounts ($8,600 if you&apos;re
-              50 or older). Contributions also can&apos;t exceed your taxable compensation, and 2026 contributions can be made
-              until the tax filing deadline, April 15, 2027.
+              contributions. You can&apos;t put $7,500 in each. Contributions also can&apos;t exceed your taxable compensation, though a working spouse&apos;s pay can support a spousal IRA on a joint return. The limits are the same for 2026 and 2027. Contributions for 2026 can be made until April 15, 2027.
             </p>
           </div>
         </section>
@@ -343,32 +371,27 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-indigo-900 text-xl mb-3">Choose Traditional IRA If:</h3>
               <ul className="space-y-2 text-indigo-800">
                 <li>• You expect to be in a <strong>lower tax bracket in retirement</strong></li>
-                <li>• You need the <strong>tax deduction now</strong> to reduce current tax burden</li>
-                <li>• You're in a <strong>high tax bracket</strong> (24%+) and want immediate savings</li>
-                <li>• You want to <strong>maximize current take-home pay</strong></li>
-                <li>• You're close to retirement and want to defer taxes</li>
+                <li>• You can actually <strong>deduct</strong> it. A single filer with a plan at work gets no deduction above $91,000 of modified AGI in 2026, which is well below the 24% bracket</li>
+                <li>• You are in the 22% bracket or higher now and expect to draw modest income later</li>
               </ul>
             </div>
 
             <div className="bg-purple-50 border-l-4 border-purple-500 rounded-r-xl p-6">
               <h3 className="font-bold text-purple-900 text-xl mb-3">Choose Roth IRA If:</h3>
               <ul className="space-y-2 text-purple-800">
-                <li>• You expect to be in a <strong>higher or equal tax bracket in retirement</strong></li>
+                <li>• You expect to be in a <strong>higher tax bracket in retirement</strong></li>
                 <li>• You're <strong>young and early in your career</strong> (lower current tax bracket)</li>
                 <li>• You want <strong>tax-free withdrawals</strong> in retirement</li>
                 <li>• You want <strong>no required minimum distributions</strong> (RMDs)</li>
                 <li>• You want to <strong>leave tax-free money to heirs</strong></li>
-                <li>• You're ineligible for Traditional IRA deduction (income too high)</li>
+                <li>• Your income is too high for the Traditional deduction but within the Roth range: for a single filer with a plan at work, $91,000 to $153,000 in 2026</li>
               </ul>
             </div>
 
             <div className="bg-emerald-50 border-l-4 border-emerald-500 rounded-r-xl p-6">
               <h3 className="font-bold text-emerald-900 text-xl mb-3">Consider Both (Split Strategy):</h3>
               <p className="text-emerald-800 mb-3">
-                A common approach is a <strong>split strategy</strong>: contribute to both Traditional and Roth IRAs
-                to create tax diversification. This gives you flexibility in retirement to choose which account to
-                withdraw from based on your tax situation.
-              </p>
+                If you can&apos;t guess your future bracket, splitting gives you a pre-tax and a tax-free balance to draw from. </p>
               <p className="text-emerald-800">
                 <strong>Example:</strong> Contribute $3,750 to Traditional IRA (for tax deduction) and $3,750 to Roth IRA
                 (for tax-free growth). Total: $7,500 across both accounts.
@@ -393,8 +416,8 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <ul className="space-y-3 text-slate-700">
                 <li>• <strong>Age 59½:</strong> Can withdraw without penalty</li>
                 <li>• <strong>Age 73:</strong> Required Minimum Distributions (RMDs) generally begin (75 if born in 1960 or later)</li>
-                <li>• <strong>Early Withdrawal:</strong> 10% penalty + income tax</li>
-                <li>• <strong>Exceptions:</strong> First-time home purchase (up to $10,000 lifetime), higher education, certain medical expenses, disability</li>
+                <li>• <strong>Early withdrawal:</strong> income tax plus a 10% additional tax</li>
+                <li>• <strong>Exceptions:</strong> first home (up to $10,000), higher education, health premiums while unemployed, medical costs above 7.5% of AGI, birth or adoption (up to $5,000 per child), one emergency withdrawal a year (up to $1,000), disability</li>
               </ul>
             </div>
 
@@ -404,14 +427,14 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li>• <strong>Contributions:</strong> Can withdraw anytime, tax-free</li>
                 <li>• <strong>Earnings:</strong> Tax-free after age 59½ + 5-year rule</li>
                 <li>• <strong>No RMDs:</strong> No required distributions during lifetime</li>
-                <li>• <strong>Early Withdrawal:</strong> Contributions come out first (no penalty)</li>
+                <li>• <strong>Early withdrawal:</strong> Contributions come out before earnings. Earnings taken early are taxed, plus 10% unless an exception applies</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section id="examples" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Real-World Examples</h2>
+          <h2 className="text-3xl font-black text-slate-900">Worked examples (hypothetical)</h2>
 
           <div className="space-y-6 mt-6">
             <div className="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-6">
@@ -420,7 +443,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <p><strong>Current Tax Bracket:</strong> 12% ($43,900 taxable after the $16,100 standard deduction)</p>
                 <p><strong>Expected Retirement Bracket:</strong> 22% (assumed, as income grows over a career)</p>
                 <p className="font-bold text-lg mt-2">✅ Recommendation: Roth IRA</p>
-                <p className="text-sm">Pay taxes now at 12%, withdraw tax-free in retirement when you'd be in 22% bracket.</p>
+                <p className="text-sm">Paying 12% now beats paying 22% later. If the retirement bracket turned out to be 12% as well, the two would tie.</p>
               </div>
             </div>
 
@@ -428,9 +451,9 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-purple-900 text-xl mb-4">Example 2: Peak Earner Without a Workplace Plan (50 years old, $140,000, single)</h3>
               <div className="space-y-2 text-purple-800">
                 <p><strong>Current Tax Bracket:</strong> 24% ($123,900 taxable after the standard deduction)</p>
-                <p><strong>Expected Retirement Bracket:</strong> 12-22% (assumed lower)</p>
+                <p><strong>Expected Retirement Bracket:</strong> 12% to 22% (assumed lower)</p>
                 <p className="font-bold text-lg mt-2">✅ Leans Traditional IRA</p>
-                <p className="text-sm">With no workplace plan, the deduction is available at any income. Deducting the full $8,600 (with catch-up) saves about $2,064 of federal tax now; if withdrawals are later taxed at 12–22%, Traditional comes out ahead.</p>
+                <p className="text-sm">With no workplace plan, the deduction is available at any income. Deducting the full $8,600 (with catch-up) saves about $2,064 of federal tax now; if withdrawals are later taxed at 12% to 22%, Traditional comes out ahead.</p>
               </div>
             </div>
 
@@ -438,10 +461,10 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-indigo-900 text-xl mb-4">Example 3: High Earner With a 401(k) (45 years old, $200,000, single)</h3>
               <div className="space-y-2 text-indigo-800">
                 <p><strong>Current Tax Bracket:</strong> 24% ($183,900 taxable)</p>
-                <p><strong>Roth IRA:</strong> Not allowed directly — MAGI is above the $168,000 cutoff</p>
-                <p><strong>Traditional IRA deduction:</strong> Not available — covered by a workplace plan at this income</p>
+                <p><strong>Roth IRA:</strong> Not allowed directly. MAGI is above the 2026 cutoff of $168,000 (and the 2027 cutoff of $173,000)</p>
+                <p><strong>Traditional IRA deduction:</strong> Not available. Covered by a workplace plan at this income</p>
                 <p className="font-bold text-lg mt-2">✅ Options: 401(k) first, then a backdoor Roth</p>
-                <p className="text-sm">Max the 401(k) ($24,500 in 2026, Roth or pre-tax), then consider a non-deductible Traditional IRA contribution converted to Roth — keeping the pro-rata rule in mind (see FAQ below).</p>
+                <p className="text-sm">Max the 401(k) ($24,500 in 2026, Roth or pre-tax), then consider a non-deductible Traditional IRA contribution converted to Roth. Check the pro-rata rule first (see FAQ below).</p>
               </div>
             </div>
           </div>
@@ -454,16 +477,14 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Can I contribute to both Traditional and Roth IRA?</h3>
               <p className="text-slate-700">
-                Yes, but the combined contribution limit for 2026 is $7,500 ($8,600 if 50+). You can split this between both
-                accounts (e.g., $3,750 to each).
+                Yes, but the combined limit is $7,500 a year ($8,600 from age 50) for both 2026 and 2027.
               </p>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Which has better returns: Roth or Traditional IRA?</h3>
               <p className="text-slate-700">
-                The returns are the same—the difference is when you pay taxes. Traditional gives you a tax break now,
-                Roth gives you tax-free withdrawals later. Choose based on your expected tax bracket in retirement.
+                Neither. An IRA is a wrapper, and the same fund earns the same return in both. Only the tax timing differs.
               </p>
             </div>
 
@@ -481,7 +502,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-slate-900 text-lg mb-2">What is the Roth IRA 5-year rule?</h3>
               <p className="text-slate-700">
                 Earnings come out tax-free only if you&apos;re 59½ or older (or meet another exception) and it has been at
-                least five tax years since your first Roth IRA contribution. Your original contributions can always be
+                least five tax years since the year of your first Roth IRA contribution. Your original contributions can always be
                 withdrawn tax- and penalty-free. Converted amounts have their own five-year clock for the penalty.
               </p>
             </div>
@@ -490,7 +511,7 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-slate-900 text-lg mb-2">Should I use a Roth IRA or a Roth 401(k)?</h3>
               <p className="text-slate-700">
                 Both are funded with after-tax dollars. The Roth 401(k) has no income limit and a much higher limit
-                ($24,500 in 2026), while the IRA usually offers more investment choice. Many people use both. See{' '}
+                ($24,500 in 2026, $25,500 in 2027), while the IRA usually offers more investment choice. Many people use both. See{' '}
                 <a href="/blog/roth-vs-traditional-401k-tax-bracket-bet/" className="text-indigo-600 font-semibold hover:underline">Roth vs. Traditional 401(k): the tax bracket bet</a>.
               </p>
             </div>
@@ -499,21 +520,24 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-slate-700">
-            <li>• IRS Notice 2025-67 (2026 IRA limits and Roth income ranges) — <a href="https://www.irs.gov/retirement-plans" className="text-indigo-600 font-semibold hover:underline">IRS Retirement Plans</a></li>
-            <li>• IRS Rev. Proc. 2025-32 (2026 tax brackets and standard deduction) — <a href="https://www.irs.gov/" className="text-indigo-600 font-semibold hover:underline">irs.gov</a></li>
-            <li>• <a href="https://www.irs.gov/publications/p590a" className="text-indigo-600 font-semibold hover:underline">IRS Publication 590-A, Contributions to IRAs</a></li>
-            <li>• <a href="https://www.irs.gov/publications/p590b" className="text-indigo-600 font-semibold hover:underline">IRS Publication 590-B, Distributions from IRAs</a></li>
+          <ul className="list-disc list-inside space-y-2 text-slate-700">
+            <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" className="text-indigo-600 hover:underline">IRS, 2026 401(k) and IRA limits</a> (Notice 2025-67)</li>
+            <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" className="text-indigo-600 hover:underline">IRS, 2027 401(k) and IRA limits</a> (Notice 2026-66)</li>
+            <li><a href="https://www.irs.gov/publications/p590a" className="text-indigo-600 hover:underline">IRS Publication 590-A, Contributions to IRAs</a></li>
+            <li><a href="https://www.irs.gov/publications/p590b" className="text-indigo-600 hover:underline">IRS Publication 590-B, Distributions from IRAs</a></li>
+            <li><a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions" className="text-indigo-600 hover:underline">IRS, exceptions to the 10% early distribution tax</a></li>
+            <li><a href="https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs" className="text-indigo-600 hover:underline">IRS, required minimum distribution FAQs</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2024-07-19/html/2024-14542.htm" className="text-indigo-600 hover:underline">Treasury final RMD regulations, July 2024</a> (age 75 for people born in 1960 or later)</li>
+            <li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" className="text-indigo-600 hover:underline">IRS, 2026 tax brackets and standard deduction</a> (Rev. Proc. 2025-32)</li>
           </ul>
-          <p className="text-sm text-slate-600 italic">
+          <p className="text-sm text-slate-500 italic">
             This article is educational and is not individualized tax or investment advice. Examples are hypothetical.
           </p>
         </section>
 
         <section className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white text-center">
-          <h2 className="text-3xl font-black mb-4">Optimize Your Retirement Strategy</h2>
+          <h2 className="text-3xl font-black mb-4">Compare the account balances</h2>
           <p className="text-xl mb-6 text-indigo-100">
-            Use our retirement account optimizer to compare Traditional vs Roth IRA and find the best strategy for your situation.
+            The retirement account optimizer projects a 401(k), a traditional IRA and a Roth IRA from the same monthly contribution.
           </p>
           <button
             onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}

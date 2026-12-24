@@ -17,12 +17,12 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
             ← Back to Academy
           </button>
           <h1 className="text-5xl font-black mb-6">
-            Iron Condor Strategy: When and How to Use It
+            Iron Condor Strategy: Max Loss, Breakevens and Odds
           </h1>
           <div className="flex gap-6 text-sm text-purple-200">
             <span>📚 6 min read</span>
             <span>📊 Intermediate</span>
-            <span>Updated: October 2026</span>
+            <span>Updated: December 2026</span>
           </div>
         </div>
       </div>
@@ -30,7 +30,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
       <article className="max-w-4xl mx-auto px-6 py-16">
         <div className="bg-purple-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex items-center justify-between">
           <div>
-            <p className="font-black text-xl mb-2">Build Your First Iron Condor</p>
+            <p className="font-black text-xl mb-2">Draw the payoff chart</p>
             <p className="text-purple-200">Visualize profit/loss, breakevens, and max risk at expiration</p>
           </div>
           <button
@@ -44,7 +44,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
         <section className="mb-12">
           <h2 className="text-3xl font-black text-slate-900 mb-4">What is an Iron Condor?</h2>
           <p className="text-slate-700 leading-relaxed mb-4">
-            An Iron Condor is a <strong>neutral income strategy</strong> that profits when the underlying
+            An iron condor is a <strong>four-option trade</strong> that profits when the underlying
             stock stays within a range. It is a defined-risk strategy: you know your maximum gain and maximum loss the moment you open it. It is
             also a short-volatility trade, so it can lose money quickly when the stock makes a large move.
           </p>
@@ -57,7 +57,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
               <li><strong>Buy 1 Further OTM Call</strong> (protection)</li>
             </ul>
             <p className="text-slate-600 mt-4 text-sm">
-              Result: You collect net premium upfront and profit if the stock stays between the two sold strikes.
+              Result: you collect a net premium upfront. You keep all of it if the stock finishes between the two sold strikes, and part of it a little beyond them.
             </p>
           </div>
         </section>
@@ -123,19 +123,22 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
                   <th className="p-4 font-black text-slate-900">Model credit</th>
                   <th className="p-4 font-black text-slate-900">Max loss</th>
                   <th className="p-4 font-black text-slate-900">Breakevens</th>
+                  <th className="p-4 font-black text-slate-900">Model chance of any profit</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$93 / $107, $5 wide</td><td className="p-4 text-slate-700">$142</td><td className="p-4 font-bold text-red-600">$358</td><td className="p-4 text-slate-700">$91.58 – $108.42</td></tr>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$95 / $105, $5 wide</td><td className="p-4 text-slate-700">$198</td><td className="p-4 font-bold text-red-600">$302</td><td className="p-4 text-slate-700">$93.02 – $106.98</td></tr>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$97 / $103, $5 wide</td><td className="p-4 text-slate-700">$267</td><td className="p-4 font-bold text-red-600">$233</td><td className="p-4 text-slate-700">$94.33 – $105.67</td></tr>
-                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$95 / $105, $10 wide</td><td className="p-4 text-slate-700">$278</td><td className="p-4 font-bold text-red-600">$722</td><td className="p-4 text-slate-700">$92.22 – $107.78</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$93 / $107, $5 wide</td><td className="p-4 text-slate-700">$142</td><td className="p-4 font-bold text-red-600">$358</td><td className="p-4 text-slate-700">$91.58 to $108.42</td><td className="p-4 text-slate-700">66%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$95 / $105, $5 wide</td><td className="p-4 text-slate-700">$198</td><td className="p-4 font-bold text-red-600">$302</td><td className="p-4 text-slate-700">$93.02 to $106.98</td><td className="p-4 text-slate-700">57%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$97 / $103, $5 wide</td><td className="p-4 text-slate-700">$267</td><td className="p-4 font-bold text-red-600">$233</td><td className="p-4 text-slate-700">$94.33 to $105.67</td><td className="p-4 text-slate-700">48%</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">$95 / $105, $10 wide</td><td className="p-4 text-slate-700">$278</td><td className="p-4 font-bold text-red-600">$722</td><td className="p-4 text-slate-700">$92.22 to $107.78</td><td className="p-4 text-slate-700">62%</td></tr>
               </tbody>
             </table>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             Moving the short strikes closer to the stock price collects more and lowers the max loss, but shrinks the
-            range where you profit, so a loss becomes more likely. Widening the wings raises the credit a little and the
+            range where you profit, so a loss becomes more likely. The last column shows the catch: the setup with the best
+            odds, 66%, risks $358 to make $142. At fair prices the wins and losses balance out to about zero before
+            trading costs, so a high win rate on its own is not an edge. Widening the wings raises the credit a little and the
             max loss a lot. The formula never changes: <strong>max loss = (width − net credit) × 100 per contract</strong>.
           </p>
         </section>
@@ -178,7 +181,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
           <ul className="list-disc list-inside space-y-2 text-slate-700 mb-4">
             <li><strong>Decide exits in advance.</strong> Some traders close when they have captured a set share of the credit, or when a loss reaches a set multiple of it, rather than holding to expiration.</li>
             <li><strong>Watch the tested side.</strong> If the stock approaches one short strike, you can close the whole position or just that spread. Rolling to later dates usually adds time and risk, not certainty.</li>
-            <li><strong>Avoid holding into expiration day near a short strike.</strong> Pin risk means you may not know until after the close whether you will be assigned.</li>
+            <li><strong>Avoid holding into expiration day near a short strike.</strong> You may not know until after the close whether you will be assigned, and an unexpected assignment leaves you holding stock over the weekend.</li>
             <li><strong>Know early-assignment rules.</strong> Most U.S. single-stock options are American-style and can be assigned early, especially short calls before an ex-dividend date.</li>
           </ul>
         </section>
@@ -198,7 +201,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
           <div className="space-y-4">
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <h3 className="font-black text-slate-900 mb-2">How much margin does an iron condor need?</h3>
-              <p className="text-slate-700">Brokers generally require collateral equal to the maximum loss: the wider spread&apos;s width minus the credit, times 100. Check your broker&apos;s rules and options approval level.</p>
+              <p className="text-slate-700">Brokers generally require collateral equal to the maximum loss: the wider spread&apos;s width minus the credit, times 100. Firms may ask for more than the exchange minimum, so check your broker&apos;s rules and approval level.</p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <h3 className="font-black text-slate-900 mb-2">Can both sides lose at once?</h3>
@@ -213,9 +216,10 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
             Options involve substantial risk, including the loss of the full amount at risk, and are not suitable for
             every investor. This guide is educational, not investment advice. Read the options disclosure document from
             your broker before trading. Sources:{' '}
-            <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">Investor.gov (SEC)</a>,{' '}
-            <a href="https://www.theocc.com/" className="text-indigo-600 font-semibold hover:underline">The Options Clearing Corporation</a>,{' '}
-            <a href="https://www.finra.org/" className="text-indigo-600 font-semibold hover:underline">FINRA</a>.
+            <a href="https://www.optionseducation.org/strategies/all-strategies/short-condor" className="text-indigo-600 font-semibold hover:underline">Options Industry Council, Short Condor (Iron Condor)</a>,{' '}
+            <a href="https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document" className="text-indigo-600 font-semibold hover:underline">OCC options disclosure document</a>,{' '}
+            <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf" className="text-indigo-600 font-semibold hover:underline">Cboe Margin Manual</a>.
+            Credits and odds are our own Black-Scholes calculations.
             Model your own strikes in the{' '}
             <a href="/options-strategy-visualizer/" className="text-indigo-600 font-semibold hover:underline">options strategy visualizer</a>.
           </p>
@@ -223,9 +227,9 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
 
         <section className="mb-12">
           <div className="bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-2xl p-12 text-center">
-            <h2 className="text-4xl font-black mb-4">Try Building Your First Iron Condor</h2>
+            <h2 className="text-4xl font-black mb-4">Draw this trade yourself</h2>
             <p className="text-xl text-purple-100 mb-8">
-              Our visualizer shows P/L at expiration, breakevens, and risk metrics
+              Enter the four strikes and premiums to see profit and loss at expiration
             </p>
             <button
               onClick={() => setActiveTool(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
@@ -245,7 +249,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-black text-slate-900 mb-2">Options Greeks</h3>
-              <p className="text-slate-600 text-sm">Master Delta, Theta, Vega, Gamma</p>
+              <p className="text-slate-600 text-sm">Delta, theta, vega and gamma</p>
             </button>
             <button
               onClick={() => setActiveTool(ToolType.ACADEMY_DCF_GUIDE)}

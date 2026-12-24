@@ -1,30 +1,30 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
 
 import ToolTitle from './ToolTitle';
-const STATE_TAX_DATA: Record<string, { name: string; rate: number }> = {
-  AL: { name: 'Alabama', rate: 0.05 }, AK: { name: 'Alaska', rate: 0.00 }, AZ: { name: 'Arizona', rate: 0.025 },
-  AR: { name: 'Arkansas', rate: 0.047 }, CA: { name: 'California', rate: 0.093 }, CO: { name: 'Colorado', rate: 0.044 },
-  CT: { name: 'Connecticut', rate: 0.05 }, DE: { name: 'Delaware', rate: 0.066 }, FL: { name: 'Florida', rate: 0.00 },
-  GA: { name: 'Georgia', rate: 0.0575 }, HI: { name: 'Hawaii', rate: 0.0825 }, ID: { name: 'Idaho', rate: 0.058 },
-  IL: { name: 'Illinois', rate: 0.0495 }, IN: { name: 'Indiana', rate: 0.0323 }, IA: { name: 'Iowa', rate: 0.06 },
-  KS: { name: 'Kansas', rate: 0.057 }, KY: { name: 'Kentucky', rate: 0.05 }, LA: { name: 'Louisiana', rate: 0.0425 },
-  ME: { name: 'Maine', rate: 0.0715 }, MD: { name: 'Maryland', rate: 0.0475 }, MA: { name: 'Massachusetts', rate: 0.05 },
-  MI: { name: 'Michigan', rate: 0.0425 }, MN: { name: 'Minnesota', rate: 0.07 }, MS: { name: 'Mississippi', rate: 0.05 },
-  MO: { name: 'Missouri', rate: 0.054 }, MT: { name: 'Montana', rate: 0.0675 }, NE: { name: 'Nebraska', rate: 0.068 },
-  NV: { name: 'Nevada', rate: 0.00 }, NH: { name: 'New Hampshire', rate: 0.00 }, NJ: { name: 'New Jersey', rate: 0.0637 },
-  NM: { name: 'New Mexico', rate: 0.059 }, NY: { name: 'New York', rate: 0.065 }, NC: { name: 'North Carolina', rate: 0.0475 },
-  ND: { name: 'North Dakota', rate: 0.029 }, OH: { name: 'Ohio', rate: 0.0399 }, OK: { name: 'Oklahoma', rate: 0.0475 },
-  OR: { name: 'Oregon', rate: 0.0875 }, PA: { name: 'Pennsylvania', rate: 0.0307 }, RI: { name: 'Rhode Island', rate: 0.0599 },
-  SC: { name: 'South Carolina', rate: 0.07 }, SD: { name: 'South Dakota', rate: 0.00 }, TN: { name: 'Tennessee', rate: 0.00 },
-  TX: { name: 'Texas', rate: 0.00 }, UT: { name: 'Utah', rate: 0.0485 }, VT: { name: 'Vermont', rate: 0.0875 },
-  VA: { name: 'Virginia', rate: 0.0575 }, WA: { name: 'Washington', rate: 0.00 }, WV: { name: 'West Virginia', rate: 0.065 },
-  WI: { name: 'Wisconsin', rate: 0.053 }, WY: { name: 'Wyoming', rate: 0.00 },
-};
+import { SOURCED_STATES, getSourcedStateTax } from '../lib/state-tax-2026';
+import { computeFreelance } from '../lib/freelance-2026';
+import type { FilingStatus } from '../lib/state-tax-2026/types';
+
+// Tax rules live in lib/freelance-2026.ts so this island and the
+// server-rendered prose on the page compute the same numbers.
+const STATE_OPTIONS = [...SOURCED_STATES].sort((a, b) => a.code.localeCompare(b.code));
+const usd = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
+
+/** Example cards: single filer, no expenses unless stated, Florida (no state income tax) unless stated. */
+const example = (monthlyRevenue: number, monthlyHours: number, monthlyExpenses = 0, state = 'FL') =>
+  computeFreelance({
+    monthlyRevenue,
+    monthlyHours,
+    monthlyExpenses,
+    monthlyHealthInsurance: 0,
+    monthlyRetirement: 0,
+    filingStatus: 'single',
+    state: getSourcedStateTax(state),
+  });
 
 interface FreelanceHubProps {
   onNavigate?: (tool: ToolType) => void;
@@ -43,65 +43,60 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
   const [expRetirement, setExpRetirement] = useState<number>(1000);
   const [expOffice, setExpOffice] = useState<number>(400);
 
-  const [federalTaxRate, setFederalTaxRate] = useState<number>(22);
-  const [seTaxRate, setSeTaxRate] = useState<number>(15.3);
+  const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
 
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
+  const stats = useMemo(
+    () => {
+      const monthlyExpenses = [expSoftware, expMarketing, expHardware, expOffice].reduce((s, n) => s + Math.max(0, n || 0), 0);
+      const r = computeFreelance({
+        monthlyRevenue: grossIncome,
+        monthlyHours: hoursWorked,
+        monthlyExpenses,
+        monthlyHealthInsurance: expHealthcare,
+        monthlyRetirement: expRetirement,
+        filingStatus,
+        state: getSourcedStateTax(stateCode),
+      });
+      return { ...r, monthlyExpenses, monthlyBenefits: Math.max(0, expHealthcare || 0) + Math.max(0, expRetirement || 0) };
+    },
+    [grossIncome, hoursWorked, stateCode, filingStatus, expSoftware, expMarketing, expHardware, expHealthcare, expRetirement, expOffice]
+  );
 
-  const stats = useMemo(() => {
-    const businessExpenses = expSoftware + expMarketing + expHardware + expOffice;
-    const personalBenefits = expHealthcare + expRetirement;
-    const totalDeductions = businessExpenses + personalBenefits;
-    const adjustedGross = Math.max(0, grossIncome - businessExpenses);
-    const stateRate = STATE_TAX_DATA[stateCode]?.rate || 0;
-    const federalTaxAmount = (adjustedGross * federalTaxRate) / 100;
-    const stateTaxAmount = (adjustedGross * stateRate);
-    const seTaxAmount = (adjustedGross * seTaxRate) / 100;
-    const totalTax = federalTaxAmount + stateTaxAmount + seTaxAmount;
-    const netIncome = grossIncome - totalTax - totalDeductions;
-    const fteBenefitValue = 1100; 
-    const corporateEquivalentAnnual = (netIncome + fteBenefitValue) * 12 / 0.75;
-
-    return { netIncome, realHourlyRate: hoursWorked > 0 ? netIncome / hoursWorked : 0, efficiency: grossIncome > 0 ? (netIncome / grossIncome) * 100 : 0, totalTax, totalExpenses: businessExpenses, totalBenefits: personalBenefits, federalTaxAmount, stateTaxAmount, seTaxAmount, corporateEquivalentAnnual };
-  }, [grossIncome, hoursWorked, stateCode, federalTaxRate, seTaxRate, expSoftware, expMarketing, expHardware, expHealthcare, expRetirement, expOffice]);
+  const examples = useMemo(
+    () => ({
+      a: example(18000, 120),
+      b: example(15200, 160),
+      c: example(12000, 160, 2000),
+      fl: example(16000, 160),
+      ca: example(16000, 160, 0, 'CA'),
+    }),
+    []
+  );
 
   const chartData = [
-    { name: 'Take Home', value: Math.max(0, stats.netIncome), color: '#10b981' },
-    { name: 'Taxes', value: Math.max(0, stats.totalTax), color: '#4f46e5' },
-    { name: 'Op-Ex', value: Math.max(0, stats.totalExpenses), color: '#f43f5e' },
-    { name: 'Benefits', value: Math.max(0, stats.totalBenefits), color: '#fbbf24' },
+    { name: 'Take Home', value: Math.max(0, stats.monthlyNet), color: '#10b981' },
+    { name: 'Taxes', value: Math.max(0, stats.monthlyTax), color: '#4f46e5' },
+    { name: 'Expenses', value: Math.max(0, stats.monthlyExpenses), color: '#f43f5e' },
+    { name: 'Health + retirement', value: Math.max(0, stats.monthlyBenefits), color: '#fbbf24' },
   ];
-
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const msg = await getFinancialAdvice(stats, 'Detailed Freelance Strategy');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [grossIncome, hoursWorked, stateCode]);
 
   return (
     <div className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-500 pb-24">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
           <ToolTitle className="text-3xl font-black text-slate-900 leading-tight">Freelance Tax &amp; <span className="text-indigo-600">Profit Calculator</span></ToolTitle>
-          <p className="text-slate-500 mt-2 max-w-lg font-medium">Analyze net earnings, self-employment taxes, and corporate salary equivalents for independent contractors.</p>
+          <p className="text-slate-500 mt-2 max-w-lg font-medium">Enter a typical month. The calculator annualizes it, applies the 2026 self-employment tax, federal brackets and your state&apos;s rates, and shows what you keep, your real hourly rate and the W-2 salary with the same take-home pay.</p>
         </div>
         <div className="bg-slate-900 px-8 py-5 rounded-[2.5rem] shadow-2xl text-white border border-slate-800">
-           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-1">FTE Salary Equivalent</p>
-           <p className="text-3xl font-black tracking-tighter">${Math.round(stats.corporateEquivalentAnnual).toLocaleString()}<span className="text-sm font-bold text-slate-400 ml-1">/yr</span></p>
+           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400 mb-1">Equivalent W-2 Salary</p>
+           <p className="text-3xl font-black tracking-tighter">{usd(stats.equivalentSalary)}<span className="text-sm font-bold text-slate-400 ml-1">/yr</span></p>
         </div>
       </header>
 
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4 space-y-6">
           <section className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-8">
-            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Revenue Config</h3>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Income</h3>
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-3">Gross Monthly Revenue</label>
@@ -116,17 +111,25 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
                   <input type="number" inputMode="decimal" value={hoursWorked} onChange={e => setHoursWorked(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">State Nexus</label>
+                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">State</label>
                   <select value={stateCode} onChange={e => setStateCode(e.target.value)} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700 appearance-none">
-                    {Object.keys(STATE_TAX_DATA).map(code => <option key={code} value={code}>{code}</option>)}
+                    {STATE_OPTIONS.map((s) => <option key={s.code} value={s.code}>{s.code}</option>)}
                   </select>
                 </div>
+              </div>
+              <div>
+                <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Filing Status</label>
+                <select value={filingStatus} onChange={e => setFilingStatus(e.target.value as FilingStatus)} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700 appearance-none">
+                  <option value="single">Single</option>
+                  <option value="married">Married filing jointly (no other income)</option>
+                  <option value="hoh">Head of household</option>
+                </select>
               </div>
             </div>
           </section>
 
           <section className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
-            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Operating & Benefits</h3>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Monthly Costs</h3>
             <div className="grid grid-cols-2 gap-4">
                <div>
                  <label className="block text-[9px] font-black text-slate-400 uppercase mb-1">Software</label>
@@ -137,7 +140,7 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
                  <input type="number" inputMode="decimal" value={expMarketing} onChange={e => setExpMarketing(Number(e.target.value))} className="w-full p-3 bg-slate-50 border-none rounded-xl font-bold" />
                </div>
                <div>
-                 <label className="block text-[9px] font-black text-slate-400 uppercase mb-1">Coworking</label>
+                 <label className="block text-[9px] font-black text-slate-400 uppercase mb-1">Workspace</label>
                  <input type="number" inputMode="decimal" value={expOffice} onChange={e => setExpOffice(Number(e.target.value))} className="w-full p-3 bg-slate-50 border-none rounded-xl font-bold" />
                </div>
                <div>
@@ -151,7 +154,7 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
                  <input type="number" inputMode="decimal" value={expHealthcare} onChange={e => setExpHealthcare(Number(e.target.value))} className="w-full p-3 bg-indigo-50 border-none rounded-xl font-bold" />
                </div>
                <div>
-                 <label className="block text-[9px] font-black text-indigo-500 uppercase mb-1">Solo 401k / SEP IRA</label>
+                 <label className="block text-[9px] font-black text-indigo-500 uppercase mb-1">Solo 401(k) / SEP IRA</label>
                  <input type="number" inputMode="decimal" value={expRetirement} onChange={e => setExpRetirement(Number(e.target.value))} className="w-full p-3 bg-indigo-50 border-none rounded-xl font-bold" />
                </div>
             </div>
@@ -161,16 +164,17 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
         <div className="lg:col-span-8 space-y-8">
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-indigo-600 p-8 rounded-[3rem] text-white shadow-xl flex flex-col justify-center">
-               <p className="text-white/60 text-[10px] font-black uppercase tracking-widest mb-1">Monthly Net Profit</p>
-               <h3 className="text-4xl font-black text-white">${Math.round(stats.netIncome).toLocaleString()}</h3>
+               <p className="text-white/60 text-[10px] font-black uppercase tracking-widest mb-1">Monthly Take-Home</p>
+               <h3 className="text-4xl font-black text-white">{usd(stats.monthlyNet)}</h3>
+               <p className="text-white/70 text-xs mt-2">after tax, expenses, health and retirement</p>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm text-center flex flex-col justify-center">
                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Real Hourly Rate</p>
-               <h4 className="text-3xl font-black text-slate-900">${stats.realHourlyRate.toFixed(2)}</h4>
+               <h4 className="text-3xl font-black text-slate-900">{stats.hourlyRate < 0 ? '-' : ''}${Math.abs(stats.hourlyRate).toFixed(2)}</h4>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm text-center flex flex-col justify-center">
-               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Annual Tax Burden</p>
-               <h4 className="text-3xl font-black text-rose-500">${Math.round(stats.totalTax * 12).toLocaleString()}</h4>
+               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Tax for the Year</p>
+               <h4 className="text-3xl font-black text-rose-500">{usd(stats.totalTax)}</h4>
             </div>
           </div>
 
@@ -181,104 +185,93 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
                     <Pie data={chartData} cx="50%" cy="50%" innerRadius={70} outerRadius={90} paddingAngle={8} dataKey="value">
                       {chartData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                     </Pie>
-                    <Tooltip />
+                    <Tooltip formatter={(value: number) => usd(value)} />
                     <Legend verticalAlign="bottom" align="center" iconType="circle" />
                   </PieChart>
                 </ResponsiveContainer>
              </div>
              <div className="flex-1 space-y-6">
-                <div>
-                  <h4 className="text-indigo-600 font-black uppercase text-[10px] tracking-widest mb-4 flex items-center gap-2">
-                    <span className="text-lg">🤖</span> Gemini Dynamic Advisory
-                  </h4>
-                  {loadingAdvice ? (
-                    <div className="space-y-2 animate-pulse"><div className="h-4 bg-slate-50 rounded w-full"></div><div className="h-4 bg-slate-50 rounded w-2/3"></div></div>
-                  ) : (
-                    <p className="text-lg text-slate-700 italic font-medium leading-relaxed">{advice}</p>
-                  )}
-                </div>
+                <h4 className="text-slate-900 font-black uppercase text-[10px] tracking-widest">Your 2026 tax, by part (full year)</h4>
+                <dl className="space-y-3 text-sm">
+                  <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500 font-medium">Self-employment tax</dt><dd className="font-black text-slate-900">{usd(stats.seTax)}</dd></div>
+                  <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500 font-medium">Federal income tax</dt><dd className="font-black text-slate-900">{usd(stats.federalIncomeTax)}</dd></div>
+                  <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500 font-medium">State income tax (rough guide)</dt><dd className="font-black text-slate-900">{usd(stats.stateTax)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-slate-500 font-medium">Set aside, as a share of revenue</dt><dd className="font-black text-indigo-600">{(stats.taxShareOfRevenue * 100).toFixed(1)}%</dd></div>
+                </dl>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Federal income tax is after the standard deduction{stats.federal.qbiDeduction > 0 ? `, half the self-employment tax and a ${usd(stats.federal.qbiDeduction)} QBI deduction` : ' and half the self-employment tax'}. Twelve months like this one are assumed, with no other income and no tax credits.
+                </p>
              </div>
           </div>
         </div>
       </div>
 
-      {/* SEO-Optimized Expert Knowledge Base - Static Section */}
       <section className="mt-20 pt-16 border-t border-slate-200 space-y-16">
         <header className="max-w-3xl">
-          <h3 className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.3em] mb-4">Strategic Framework</h3>
-          <h2 className="text-4xl font-black text-slate-900 leading-tight">Optimizing <span className="text-indigo-600">Self-Employed</span> Net Profitability</h2>
+          <h2 className="text-4xl font-black text-slate-900 leading-tight">From <span className="text-indigo-600">invoice total</span> to money you keep</h2>
           <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
-            Understanding the transition from W2 employee to 1099 independent contractor requires a rigorous analysis of taxes, overhead, and the real value of time.
+            Going from a W-2 job to 1099 work changes three things: you pay both halves of Social Security and Medicare, you buy your own benefits, and some of your hours are unpaid.
           </p>
         </header>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
           <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-indigo-600 pl-6">The 15.3% SE Tax Reality</h4>
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-indigo-600 pl-6">Self-employment tax</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Freelancers are responsible for both the employer and employee portions of FICA (Social Security and Medicare). While employees pay 7.65%, freelancers must pay 15.3% on their net profit. This "tax drag" is the primary reason why gross hourly rates must be significantly higher than corporate salaries.
+              The rate is 15.3% (12.4% Social Security plus 2.9% Medicare), charged on 92.35% of net profit. In 2026 the Social Security part stops at $184,500 of earnings. An employee pays 7.65% and the employer pays the other 7.65%. Half of your self-employment tax is deducted before income tax.
             </p>
           </div>
           <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-emerald-500 pl-6">Schedule C Optimization</h4>
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-emerald-500 pl-6">Business costs and personal benefits</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Every dollar spent on business operations (Op-Ex) like software, hardware, and marketing is a deduction that lowers your taxable income. However, personal benefits like health insurance and retirement contributions are handled differently depending on your business structure (LLC vs S-Corp).
+              Software, marketing, hardware and workspace go on Schedule C and lower both self-employment tax and income tax. Your own health insurance and solo 401(k) or SEP contributions lower income tax only, so the calculator takes them off after self-employment tax.
             </p>
           </div>
           <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-amber-500 pl-6">Real Hourly Rate Logic</h4>
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-amber-500 pl-6">Real hourly rate</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Your "Real Hourly Rate" is your net income divided by total hours worked (including non-billable hours like admin and sales). If your real rate is lower than your previous corporate hourly wage, you are effectively paying to work for yourself.
+              This is monthly take-home divided by every hour you work. Enter total hours, including quotes, invoicing and admin, not only the hours you bill, or the rate will look better than it is.
             </p>
           </div>
         </div>
 
         <div className="bg-slate-50 p-12 rounded-[3rem] border border-slate-100">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-8">FTE Benchmarking Examples</h4>
+          <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-3">What a rate is worth as a salary</h3>
+          <p className="text-sm text-slate-600 mb-8">Computed by this calculator for a single filer in Florida (no state income tax) with every hour billed. The salary is the one with the same 2026 take-home pay; it ignores benefits an employer would add.</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
-               <p className="text-[10px] font-black text-indigo-600 uppercase mb-2">High Efficiency</p>
-               <p className="text-sm font-bold text-slate-800">$150/hr @ 120 hrs</p>
-               <p className="text-[10px] text-slate-500 mt-1">Equivalent to $185k FTE Salary</p>
+               <p className="text-sm font-bold text-slate-800">$150/hr, 120 hrs a month</p>
+               <p className="text-xs text-slate-500 mt-1">Same take-home as a {usd(examples.a.equivalentSalary)} salary</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
-               <p className="text-[10px] font-black text-indigo-600 uppercase mb-2">Mid Range</p>
-               <p className="text-sm font-bold text-slate-800">$95/hr @ 160 hrs</p>
-               <p className="text-[10px] text-slate-500 mt-1">Equivalent to $115k FTE Salary</p>
+               <p className="text-sm font-bold text-slate-800">$95/hr, 160 hrs a month</p>
+               <p className="text-xs text-slate-500 mt-1">Same take-home as a {usd(examples.b.equivalentSalary)} salary</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
-               <p className="text-[10px] font-black text-rose-600 uppercase mb-2">High Overhead</p>
-               <p className="text-sm font-bold text-slate-800">$75/hr + $2k OpEx</p>
-               <p className="text-[10px] text-slate-500 mt-1">Equivalent to $72k FTE Salary</p>
+               <p className="text-sm font-bold text-slate-800">$75/hr, 160 hrs, $2,000 costs</p>
+               <p className="text-xs text-slate-500 mt-1">Same take-home as a {usd(examples.c.equivalentSalary)} salary</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-slate-100">
-               <p className="text-[10px] font-black text-emerald-600 uppercase mb-2">Tax Haven</p>
-               <p className="text-sm font-bold text-slate-800">$100/hr in Florida</p>
-               <p className="text-[10px] text-slate-500 mt-1">+9.3% Higher Net than CA</p>
+               <p className="text-sm font-bold text-slate-800">$100/hr, 160 hrs: Florida or California</p>
+               <p className="text-xs text-slate-500 mt-1">{usd(examples.fl.annualNet)} a year in Florida, {usd(examples.ca.annualNet)} in California</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="grid md:grid-cols-3 gap-12 pt-12 border-t border-slate-100">
+      <section className="grid md:grid-cols-2 gap-12 pt-12 border-t border-slate-100">
         <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Why use this?</h4>
+          <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">How it works</h3>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            Freelancing involves many 'invisible' costs. Without factoring in <strong>Self-Employment Tax</strong>, business overhead, and <strong>State Income Tax</strong>, your gross rate might be dangerously misleading. This hub reveals your <strong>True Hourly Rate</strong>.
+            1. Revenue minus business costs, times 12, is net profit. 2. Self-employment tax on 92.35% of it. 3. Federal income tax on profit less half that tax, health insurance, retirement contributions, the standard deduction and the QBI deduction. 4. State tax from our 2026 state tables. 5. What is left, divided by 12 and by your hours.
           </p>
         </div>
         <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How it works</h4>
-          <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            We use a multi-stage logic: 1. Subtract Business Op-Ex from Gross. 2. Calculate SE Tax (15.3%) and Income Taxes on Profit. 3. Deduct Personal Benefits (Health/Retire). 4. Benchmark the result against a standard W2 corporate compensation package.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Related Tools</h4>
+          <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Related Tools</h3>
           <ul className="text-sm text-slate-500 space-y-2 font-medium">
-            <li>• <strong>Quarterly Tax Calculator</strong> - Plan your 1040-ES estimated payments</li>
-            <li>• <strong>ACA Health Subsidy</strong> - Calculate healthcare costs for self-employed</li>
-            <li>• <strong>Child Tax Credit</strong> - Reduce tax liability with family credits</li>
+            <li>• <a href="/quarterly-estimated-tax-calculator/" className="font-bold text-indigo-600 hover:underline">Quarterly Tax Calculator</a>: turn the tax above into 1040-ES payments</li>
+            <li>• <a href="/aca-health-insurance-subsidy-calculator/" className="font-bold text-indigo-600 hover:underline">ACA Subsidy Calculator</a>: marketplace credit for the self-employed</li>
+            <li>• <a href="/salary-tax-estimator/" className="font-bold text-indigo-600 hover:underline">Salary Calculator</a>: take-home pay on a W-2 offer</li>
           </ul>
         </div>
       </section>
@@ -292,29 +285,29 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
             onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">📖 Tax Deductions for Freelancers 2025</h3>
-            <p className="text-sm text-slate-600">Complete guide to maximizing tax deductions including home office, mileage, equipment, and more.</p>
+            <h3 className="font-bold text-slate-900 mb-2">📖 Tax Deductions for Freelancers 2026</h3>
+            <p className="text-sm text-slate-600">Home office, mileage, equipment, health insurance and other Schedule C write-offs, with examples.</p>
           </button>
           <button
             onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📊 Quarterly Tax Calculator</h3>
-            <p className="text-sm text-slate-600">Calculate your estimated quarterly tax payments and avoid IRS penalties.</p>
+            <p className="text-sm text-slate-600">Work out the 1040-ES payment that meets the safe harbor.</p>
           </button>
           <button
             onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 Self-Employment Tax Guide 2026</h3>
-            <p className="text-sm text-slate-600">Learn about the 15.3% self-employment tax, deductions, and how to minimize your tax burden.</p>
+            <p className="text-sm text-slate-600">How the 15.3% rate, the wage base and the half deduction work.</p>
           </button>
           <button
             onClick={() => onNavigate?.(ToolType.BLOG_1099_W2)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">📖 1099 vs W-2 Comparison 2025</h3>
-            <p className="text-sm text-slate-600">Compare 1099 contractor vs W-2 employee to understand the financial implications.</p>
+            <h3 className="font-bold text-slate-900 mb-2">📖 1099 vs W-2 in 2026</h3>
+            <p className="text-sm text-slate-600">Taxes, benefits and the rate you need to break even.</p>
           </button>
         </div>
       </section>
@@ -325,36 +318,32 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
         calculatorUrl="https://quantcurb.com/freelance-profit-hub"
         faqs={[
           {
-            question: "How do I calculate my freelance net profit?",
-            answer: "Net profit = Gross income - Business expenses - Taxes. Business expenses (software, marketing, hardware, office) are deductible and reduce your taxable income. After subtracting federal tax, state tax, and self-employment tax (15.3%), you get your net profit. Our calculator does this automatically."
+            question: "How do I calculate my freelance take-home pay?",
+            answer: "Start with revenue, subtract business costs to get net profit, then subtract self-employment tax, federal income tax and state income tax. Take off the health insurance and retirement contributions you pay yourself, and what is left is your take-home pay. The calculator does this for a full year and divides by 12."
           },
           {
             question: "What is self-employment tax and how much is it?",
-            answer: "Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) on your net profit. W-2 employees split this with their employer (7.65% each), but freelancers pay the full 15.3%. You can deduct 50% of SE tax on your income tax return. This is in addition to income tax."
+            answer: "It is Social Security and Medicare for people who work for themselves: 15.3% (12.4% plus 2.9%) of 92.35% of net profit, or about 14.13% of profit. The 12.4% part stops at $184,500 of earnings in 2026 ($192,300 in 2027). You deduct half of it before figuring income tax. It is in addition to income tax."
           },
           {
             question: "What business expenses can I deduct as a freelancer?",
-            answer: "You can deduct ordinary and necessary business expenses: software subscriptions, marketing/advertising, hardware/equipment, office supplies, home office (if you qualify), mileage, professional development, and more. Keep receipts and track expenses throughout the year. Our calculator helps you see how deductions reduce your tax burden."
+            answer: "Ordinary and necessary costs of the business: software, advertising, equipment, supplies, professional fees, business mileage and a qualifying home office, among others. They go on Schedule C and lower both self-employment tax and income tax. Keep records for each one."
           },
           {
             question: "How do I calculate my real hourly rate as a freelancer?",
-            answer: "Real hourly rate = Net income / Total hours worked (including non-billable hours like admin, sales, and marketing). If you bill $100/hour but only work 20 billable hours out of 40 total hours, your real rate is $50/hour. Compare this to your previous corporate wage to see if freelancing is financially viable."
+            answer: "Divide take-home pay by all the hours you worked, including admin and sales. If you bill $100 an hour but only 20 of your 40 weekly hours are billable, you gross $50 for each hour worked before any tax or costs."
           },
           {
-            question: "What's the difference between gross and net income?",
-            answer: "Gross income is your total revenue before any deductions. Net income (net profit) is what you take home after subtracting business expenses and taxes. For example, if you earn $10,000/month gross, have $2,000 in expenses, and pay $2,500 in taxes, your net income is $5,500/month."
-          },
-          {
-            question: "Should I be a 1099 contractor or W-2 employee?",
-            answer: "1099 contractors have more flexibility but pay 15.3% self-employment tax and must pay quarterly estimated taxes. W-2 employees have taxes withheld and get benefits. Generally, you need to earn 20-30% more as a 1099 contractor to match a W-2 salary after taxes and benefits. Use our calculator to compare."
+            question: "How is the equivalent W-2 salary worked out?",
+            answer: "It is the salary whose 2026 take-home pay (after federal tax, FICA and state tax, same filing status and state) equals your freelance take-home. Because your take-home here is after your own health insurance and retirement contributions, the comparison assumes the employer would cover those same amounts. Paid leave, bonuses and job security are not priced in."
           },
           {
             question: "How much should I set aside for taxes as a freelancer?",
-            answer: "Set aside 25-30% of your gross income for taxes (federal + state + self-employment tax). For example, if you earn $10,000/month, set aside $2,500-$3,000. Pay quarterly estimated taxes to avoid penalties. Our Quarterly Tax Calculator shows exactly how much to pay each quarter."
+            answer: `Use the "set aside" percentage in your result; it depends on profit, state and filing status. As examples from this calculator, a single filer in Florida with $15,200 of monthly revenue and no costs owes ${(examples.b.taxShareOfRevenue * 100).toFixed(0)}% of revenue for 2026, and one with $16,000 in California owes ${(examples.ca.taxShareOfRevenue * 100).toFixed(0)}%. Most freelancers pay it in quarterly installments.`
           },
           {
             question: "What is the home office deduction for freelancers?",
-            answer: "If you use part of your home exclusively for business, you can deduct home office expenses. You can use the simplified method ($5 per square foot, up to 300 sq ft = $1,500) or the actual expense method (percentage of home expenses). The home office must be your principal place of business or used regularly for client meetings."
+            answer: "If you use part of your home regularly and only for business, as your principal place of business or to meet clients, you can deduct it. The simplified method is $5 per square foot up to 300 square feet ($1,500). The regular method uses the business share of your actual home costs."
           }
         ]}
       />

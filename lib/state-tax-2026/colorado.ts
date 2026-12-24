@@ -30,6 +30,12 @@ const CO_TABOR_MECH = {
   note: 'Used for the mechanism only; the rate on this page comes from the DOR\'s 2026 DR 1098.',
 };
 
+const CO_A87 = {
+  source: 'EY Tax News 2026-2482 (November 19, 2026): Amendment 87, approved November 3, 2026, sets graduated rates from January 1, 2027; the 4.4% flat rate applies through the end of 2026',
+  sourceUrl: 'https://taxnews.ey.com/news/2026-2482',
+  retrievedAt: '2026-12-24',
+};
+
 const CO_FAMLI = {
   source: 'Colorado FAMLI Division, Premium and Benefits Calculator (2026 premium 0.88% of wages, 0.44% paid by the employee, up to the $184,500 Social Security wage cap)',
   sourceUrl: 'https://famli.colorado.gov/individuals-and-families/how-famli-works/premium-and-benefits-calculator',
@@ -113,9 +119,15 @@ export const COLORADO: StateTaxSpec = {
       ...CO_TABOR_MECH,
     },
     {
+      title: 'The flat tax ends with 2026',
+      body:
+        'Voters approved Amendment 87 on November 3, 2026. For tax years starting in 2027 it replaces the flat 4.4% with 3.7% on the first $25,000 of taxable income, 4.2% to $100,000, 4.4% to $500,000, and 7.4% to 8.4% above that. A lawsuit is challenging the measure. The figures on this page are for 2026, when 4.4% still applies.',
+      ...CO_A87,
+    },
+    {
       title: 'No TABOR cut for tax year 2026',
       body:
-        'Whether a cut applies for 2026 depends on the State Controller\'s certification of FY2026 revenue against the TABOR cap. Press reporting of the Controller\'s reissued FY2026 report (20 Oct 2026) says revenue came in under the cap, so there is no surplus and the 4.4% rate stands for 2026. This is a secondary report of the result; no figure from it is used. Check again each autumn.',
+        'Whether a cut applies for 2026 depends on the State Controller\'s certification of FY2026 revenue against the TABOR cap. Press reporting of the Controller\'s reissued FY2026 report (20 Oct 2026) says revenue came in under the cap, so there is no surplus and the 4.4% rate stands for 2026. This is a secondary report of the result; no figure from it is used.',
       ...CO_TABOR_FY26,
     },
     {

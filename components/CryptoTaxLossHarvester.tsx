@@ -1,7 +1,7 @@
-import React, { useMemo, useState, useEffect } from 'react';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useMemo, useState } from 'react';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
+import { computeHarvest, holdingPeriod } from '../lib/crypto-loss';
 
 type AssetRow = {
   id: string;
@@ -16,7 +16,7 @@ interface CryptoTaxLossHarvesterProps {
   onNavigate?: (tool: ToolType) => void;
 }
 
-// 2025 Federal Tax Brackets (Ordinary Income = Short-Term Capital Gains)
+// Federal marginal rates: ordinary income and short-term gains
 const FEDERAL_TAX_BRACKETS = [
   { rate: 0.10, label: '10%' },
   { rate: 0.12, label: '12%' },
@@ -27,35 +27,14 @@ const FEDERAL_TAX_BRACKETS = [
   { rate: 0.37, label: '37%' },
 ];
 
-// Long-Term Capital Gains Tax Brackets
+// Long-term capital gains rates
 const LONG_TERM_TAX_BRACKETS = [
   { rate: 0.00, label: '0%' },
   { rate: 0.15, label: '15%' },
   { rate: 0.20, label: '20%' },
 ];
 
-// State Tax Rates (simplified - major states)
-const STATE_TAX_RATES: Record<string, number> = {
-  'None': 0,
-  'CA': 0.133, // California - highest bracket
-  'NY': 0.109, // New York
-  'TX': 0, // No state income tax
-  'FL': 0, // No state income tax
-  'WA': 0, // No state income tax (but has capital gains tax)
-  'IL': 0.0495, // Illinois - flat rate
-  'PA': 0.0307, // Pennsylvania - flat rate
-  'NJ': 0.1075, // New Jersey
-  'MA': 0.05, // Massachusetts - flat rate
-  'GA': 0.0575, // Georgia
-  'NC': 0.0499, // North Carolina - flat rate
-  'VA': 0.0575, // Virginia
-  'OH': 0.0399, // Ohio
-  'MI': 0.0425, // Michigan
-  'CO': 0.044, // Colorado - flat rate
-  'OR': 0.099, // Oregon
-};
-
-const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavigate }) => {
+const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
   const [rows, setRows] = useState<AssetRow[]>([
     {
       id: 'row-1',
@@ -68,23 +47,9 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
   ]);
   const [federalTaxBracket, setFederalTaxBracket] = useState<number>(0.22);
   const [longTermRate, setLongTermRate] = useState<number>(0.15);
-  const [stateCode, setStateCode] = useState<string>('None');
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
-  // Calculate holding period for an asset
-  const getHoldingPeriod = (purchaseDate: string): { days: number; isLongTerm: boolean } => {
-    if (!purchaseDate) return { days: 0, isLongTerm: false };
-    const purchase = new Date(purchaseDate);
-    const today = new Date();
-    const diffTime = today.getTime() - purchase.getTime();
-    const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    return {
-      days,
-      isLongTerm: days > 365, // Long-term if held over 365 days
-    };
-  };
-
+  const [stateRate, setStateRate] = useState<number>(0);
+  const [shortTermGains, setShortTermGains] = useState<number>(0);
+  const [longTermGains, setLongTermGains] = useState<number>(0);
   const updateRow = (id: string, field: keyof AssetRow, value: string) => {
     setRows((prev) =>
       prev.map((row) =>
@@ -121,134 +86,64 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
   };
 
   const calculations = useMemo(() => {
+    const today = new Date();
     const rowData = rows.map((row) => {
-      const loss =
-        row.currentPrice < row.purchasePrice
-          ? (row.purchasePrice - row.currentPrice) * row.quantity
-          : 0;
-
-      const holdingPeriod = getHoldingPeriod(row.purchaseDate);
-      const taxRate = holdingPeriod.isLongTerm ? longTermRate : federalTaxBracket;
-      const stateTax = STATE_TAX_RATES[stateCode] || 0;
-      const combinedRate = taxRate + stateTax;
-      const savings = loss * combinedRate;
-
-      return {
-        ...row,
-        loss,
-        holdingPeriod,
-        taxRate,
-        combinedRate,
-        savings
-      };
+      const quantity = Math.max(0, row.quantity || 0);
+      const loss = Math.max(0, ((row.purchasePrice || 0) - (row.currentPrice || 0)) * quantity);
+      return { ...row, loss, holdingPeriod: holdingPeriod(row.purchaseDate, today) };
     });
+    const sum = (longTerm: boolean) =>
+      rowData.filter((row) => row.holdingPeriod.isLongTerm === longTerm).reduce((total, row) => total + row.loss, 0);
+    const shortTermLoss = sum(false);
+    const longTermLoss = sum(true);
 
-    const totalLoss = rowData.reduce((sum, row) => sum + row.loss, 0);
-    const shortTermLoss = rowData
-      .filter(row => !row.holdingPeriod.isLongTerm)
-      .reduce((sum, row) => sum + row.loss, 0);
-    const longTermLoss = rowData
-      .filter(row => row.holdingPeriod.isLongTerm)
-      .reduce((sum, row) => sum + row.loss, 0);
-    const totalSavings = rowData.reduce((sum, row) => sum + row.savings, 0);
-
-    // $3,000 annual limit for offsetting ordinary income
-    const usableThisYear = Math.min(totalLoss, 3000);
-    const carryforward = Math.max(0, totalLoss - 3000);
-
-    return {
-      rowData,
-      totalLoss,
+    // Netting follows Schedule D (lib/crypto-loss.ts): losses offset gains
+    // first, then up to $3,000 of other income, and the rest carries forward.
+    const harvest = computeHarvest({
       shortTermLoss,
       longTermLoss,
-      totalSavings,
-      usableThisYear,
-      carryforward
-    };
-  }, [rows, federalTaxBracket, longTermRate, stateCode]);
+      shortTermGains,
+      longTermGains,
+      ordinaryRate: federalTaxBracket,
+      longTermRate,
+      stateRate: Math.min(20, Math.max(0, stateRate || 0)) / 100,
+    });
+    return { rowData, shortTermLoss, longTermLoss, ...harvest };
+  }, [rows, federalTaxBracket, longTermRate, stateRate, shortTermGains, longTermGains]);
 
   const formatCurrency = (value: number) =>
-    value.toLocaleString(undefined, { style: 'currency', currency: 'USD' });
+    value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    try {
-      const context = {
-        ...calculations,
-        federalTaxBracket,
-        longTermRate,
-        stateCode,
-        rowCount: rows.length
-      };
-      const msg = await getFinancialAdvice(context, 'Crypto Tax Loss Harvesting Strategy & Capital Gains Optimization');
-      setAdvice(msg || '');
-    } catch (error) {
-      console.error('Failed to fetch crypto tax advice:', error);
-      setAdvice('Unable to load tax strategy advice at this time. Please try again later.');
-    } finally {
-      setLoadingAdvice(false);
-    }
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [rows, federalTaxBracket, longTermRate, stateCode]);
-
-  // Add HowTo Schema
-  // Add FAQPage Schema
   return (
     <div className="max-w-7xl mx-auto space-y-10 pb-24 animate-in fade-in duration-500">
       <header className="space-y-4">
-        <p className="text-emerald-500 text-xs font-bold uppercase tracking-[0.3em]">Crypto Tax Desk 2025</p>
+        <p className="text-emerald-500 text-xs font-bold uppercase tracking-[0.3em]">Tax year 2026</p>
         <h1 className="text-4xl md:text-5xl font-black text-slate-900">
-          Crypto <span className="text-emerald-500">Tax Loss Harvester</span>
+          Crypto <span className="text-emerald-500">Tax Loss Harvesting Calculator</span>
         </h1>
         <p className="text-slate-600 max-w-3xl text-lg font-medium">
-          Simulate harvesting losses across your crypto positions to estimate tax savings. Calculate short-term vs long-term
-          capital gains rates, track holding periods, and optimize your crypto tax strategy.
+          Enter positions that are down and any gains you have already taken this year. The calculator nets them the way
+          Schedule D does and shows the 2026 tax saved and the loss left to carry forward. The numbers in the table are an example.
         </p>
       </header>
 
-      {/* Wash Sale Rule Banner */}
-      <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-3xl p-8 relative overflow-hidden shadow-lg">
-        <div className="absolute top-0 right-0 text-[200px] text-emerald-500/5 font-black leading-none">✓</div>
-        <div className="relative z-10 space-y-4">
-          <div className="flex items-start gap-4">
-            <div className="text-5xl">🚀</div>
-            <div className="flex-1">
-              <h3 className="text-2xl font-black text-emerald-900 mb-2">
-                No Wash Sale Rule for Crypto!
-              </h3>
-              <p className="text-slate-700 text-lg font-medium leading-relaxed mb-4">
-                Unlike stocks and bonds, <strong>cryptocurrency is NOT subject to the IRS wash sale rule</strong>.
-                This means you can sell crypto at a loss, claim the tax deduction, and <strong>immediately rebuy</strong> the
-                same cryptocurrency without waiting 30 days.
-              </p>
-              <div className="grid md:grid-cols-2 gap-4 mt-6">
-                <div className="bg-white rounded-2xl p-5 border border-emerald-200">
-                  <p className="text-sm font-bold text-emerald-700 uppercase tracking-wider mb-2">✗ Stocks (Wash Sale Rule)</p>
-                  <p className="text-sm text-slate-600">Sell at loss → Wait 30 days → Rebuy. Loss disallowed if you rebuy within 30 days.</p>
-                </div>
-                <div className="bg-emerald-600 rounded-2xl p-5 text-white">
-                  <p className="text-sm font-bold uppercase tracking-wider mb-2">✓ Crypto (No Wash Sale)</p>
-                  <p className="text-sm text-emerald-50">Sell at loss → Claim tax deduction → Immediately rebuy. Loss is 100% valid!</p>
-                </div>
-              </div>
-              <p className="text-xs text-slate-500 mt-4 italic">
-                ⚠️ Note: Proposed legislation may change this. Consult a tax professional for your specific situation.
-              </p>
-            </div>
-          </div>
-        </div>
+      {/* Wash sale status */}
+      <div className="bg-amber-50 border-2 border-amber-300 rounded-3xl p-8 space-y-4">
+        <h2 className="text-2xl font-black text-slate-900">Can you sell and buy straight back?</h2>
+        <p className="text-slate-700 text-lg font-medium leading-relaxed">
+          Under the law in force in late December 2026, yes for coins you own directly. The wash sale rule (section 1091) covers &quot;stock or securities&quot;, and the IRS treats ordinary crypto as property. It does apply to tokenized stocks and other tokens that are securities.
+        </p>
+        <p className="text-slate-700 font-medium leading-relaxed">
+          <strong>A pending bill could change that backwards in time.</strong> H.R. 10357 would extend the rule to traded digital assets. The House Ways and Means Committee approved it on September 16, 2026, and as approved it would reach sales after September 14, 2026. It is not law. If you want the loss to stand either way, wait 31 days before buying the same coin again. <a href="/blog/no-wash-sale-rule-crypto-tax-loss-harvesting/" className="text-indigo-600 font-semibold hover:underline">Details and options</a>.
+        </p>
       </div>
 
       {/* Portfolio Loss Table */}
       <section className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold">Portfolio Loss Table</p>
-            <p className="text-sm text-slate-500 mt-1">Enter positions with unrealized losses (purchase date required for tax rate).</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold">Your Positions</p>
+            <p className="text-sm text-slate-500 mt-1">Purchase price and current price are per coin. The date sets short-term or long-term, as if you sold today.</p>
           </div>
           <button
             type="button"
@@ -270,13 +165,11 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
                 <th className="text-right px-6 py-3 font-bold">Quantity</th>
                 <th className="text-right px-6 py-3 font-bold">Holding Period</th>
                 <th className="text-right px-6 py-3 font-bold">Loss</th>
-                <th className="text-right px-6 py-3 font-bold">Tax Savings</th>
                 <th className="text-center px-6 py-3 font-bold">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {calculations.rowData.map((row) => {
-                const hasLoss = row.loss > 0;
                 return (
                   <tr key={row.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4">
@@ -335,13 +228,6 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
                     <td className="px-6 py-4 text-right font-semibold text-slate-700">
                       {formatCurrency(row.loss)}
                     </td>
-                    <td
-                      className={`px-6 py-4 text-right font-black text-lg ${
-                        hasLoss ? 'text-emerald-600' : 'text-slate-400'
-                      }`}
-                    >
-                      {formatCurrency(row.savings)}
-                    </td>
                     <td className="px-6 py-4 text-center">
                       <button
                         onClick={() => deleteRow(row.id)}
@@ -363,7 +249,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
       <section className="grid md:grid-cols-3 gap-6">
         <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-8 shadow-2xl relative overflow-hidden">
           <div className="absolute -right-10 -bottom-10 text-[180px] text-white/5 font-black">Σ</div>
-          <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Total Harvestable Loss</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Total Unrealized Loss</p>
           <p className="text-5xl font-black text-emerald-400 mb-4">
             {formatCurrency(calculations.totalLoss)}
           </p>
@@ -381,37 +267,41 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
 
         <div className="bg-white border-2 border-emerald-200 rounded-3xl p-8 shadow-sm space-y-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Estimated Tax Savings</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Estimated 2026 Tax Saved</p>
             <p className="text-4xl font-black text-emerald-600">
               {formatCurrency(calculations.totalSavings)}
             </p>
-            <p className="text-xs text-slate-500 mt-2">Combined federal + state rate</p>
+            <p className="text-xs text-slate-500 mt-2">Federal {formatCurrency(calculations.federalSavings)} + state {formatCurrency(calculations.stateSavings)}</p>
           </div>
 
           <div className="pt-4 border-t border-slate-200">
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">$3,000 Annual Limit</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Where the loss goes</p>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-600 font-medium">Usable This Year:</span>
-                <span className="font-bold text-emerald-600">{formatCurrency(calculations.usableThisYear)}</span>
+                <span className="text-slate-600 font-medium">Against this year&apos;s gains:</span>
+                <span className="font-bold text-emerald-600">{formatCurrency(calculations.offsetsGains)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-600 font-medium">Against other income:</span>
+                <span className="font-bold text-emerald-600">{formatCurrency(calculations.offsetsIncome)}</span>
               </div>
               {calculations.carryforward > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-slate-600 font-medium">Carryforward:</span>
+                  <span className="text-slate-600 font-medium">Carried to 2027:</span>
                   <span className="font-bold text-blue-600">{formatCurrency(calculations.carryforward)}</span>
                 </div>
               )}
             </div>
             <p className="text-xs text-slate-500 mt-3 italic">
-              Capital losses offset gains 1:1. Remaining losses can offset up to $3K of ordinary income per year.
+              Losses cancel gains first. After that, up to $3,000 a year ($1,500 if married filing separately; not modeled) reduces other income.
             </p>
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Federal Tax Bracket</p>
-            <div className="text-sm text-slate-600 mb-3 font-medium">Short-Term (≤365 days):</div>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">Your Tax Rates</p>
+            <div className="text-sm text-slate-600 mb-3 font-medium">Income and short-term gains:</div>
             <div className="grid grid-cols-4 gap-2 mb-4">
               {FEDERAL_TAX_BRACKETS.map((bracket) => (
                 <button
@@ -429,7 +319,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
               ))}
             </div>
 
-            <div className="text-sm text-slate-600 mb-3 font-medium">Long-Term {'>'}365 days:</div>
+            <div className="text-sm text-slate-600 mb-3 font-medium">Long-term gains (held over one year):</div>
             <div className="grid grid-cols-3 gap-2">
               {LONG_TERM_TAX_BRACKETS.map((bracket) => (
                 <button
@@ -448,226 +338,92 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
             </div>
           </div>
 
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 font-bold mb-3">State Tax</p>
-            <select
-              value={stateCode}
-              onChange={(e) => setStateCode(e.target.value)}
-              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500"
-            >
-              {Object.entries(STATE_TAX_RATES).map(([code, rate]) => (
-                <option key={code} value={code}>
-                  {code} {rate > 0 ? `(${(rate * 100).toFixed(2)}%)` : '(0%)'}
-                </option>
-              ))}
-            </select>
+          <div className="grid grid-cols-1 gap-3">
+            {[
+              { label: 'Short-term gains taken in 2026 ($)', value: shortTermGains, set: setShortTermGains },
+              { label: 'Long-term gains taken in 2026 ($)', value: longTermGains, set: setLongTermGains },
+              { label: 'State income tax rate (%)', value: stateRate, set: setStateRate },
+            ].map((f) => (
+              <label key={f.label} className="block text-xs text-slate-500 font-bold">
+                {f.label}
+                <input
+                  type="number" inputMode="decimal"
+                  min="0"
+                  value={f.value}
+                  onChange={(event) => f.set(Number(event.target.value))}
+                  className="mt-1 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:ring-2 focus:ring-emerald-500"
+                />
+              </label>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* AI Tax Advice */}
-      <section className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
-        <div className="flex items-start gap-4">
-          <div className="text-4xl">🤖</div>
-          <div className="flex-1">
-            <h3 className="text-indigo-600 font-black uppercase text-sm tracking-widest mb-4">
-              AI Tax Strategy Insights
-            </h3>
-            {loadingAdvice ? (
-              <div className="space-y-3 animate-pulse">
-                <div className="h-4 bg-indigo-200 rounded w-full"></div>
-                <div className="h-4 bg-indigo-200 rounded w-5/6"></div>
-                <div className="h-4 bg-indigo-200 rounded w-4/6"></div>
-              </div>
-            ) : (
-              <p className="text-lg text-slate-700 italic font-medium leading-relaxed">{advice}</p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Educational Content */}
+      {/* Explainer */}
       <section className="mt-16 pt-12 border-t border-slate-200 space-y-12">
         <header className="max-w-3xl">
-          <h2 className="text-xs font-black text-emerald-500 uppercase tracking-widest mb-4">
-            Understanding Crypto Tax Loss Harvesting
+          <h2 className="text-4xl font-black text-slate-900 leading-tight">
+            What a crypto loss is <span className="text-emerald-600">worth</span>
           </h2>
-          <h3 className="text-4xl font-black text-slate-900 leading-tight">
-            How Crypto <span className="text-emerald-600">Tax Loss Harvesting</span> Works
-          </h3>
           <p className="text-slate-600 mt-4 text-lg font-medium leading-relaxed">
-            Cryptocurrency tax loss harvesting is a powerful strategy to reduce your tax bill by selling crypto assets
-            at a loss. Unlike stock tax loss harvesting, crypto harvesting has a massive advantage: <strong>no wash sale rule</strong>.
+            The value of a loss depends on what it cancels, not on how long you held the coin. That is why the calculator asks for the gains you have already taken this year.
           </p>
         </header>
 
         <div className="grid md:grid-cols-3 gap-10">
           <div className="space-y-4">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-emerald-600 pl-6">
-              Short-Term vs Long-Term
-            </h4>
-            <div className="text-slate-600 text-sm leading-relaxed font-medium space-y-3 pl-6">
-              <p><strong>Short-Term (≤365 days):</strong> Taxed as ordinary income at your marginal tax bracket (10%-37%). Higher tax rate but losses save more per dollar.</p>
-              <p><strong>Long-Term {'>'}365 days:</strong> Taxed at preferential capital gains rates (0%, 15%, or 20%). Lower tax rate, so losses save less per dollar.</p>
-              <p>The calculator automatically determines holding period and applies the correct rate.</p>
-            </div>
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-emerald-600 pl-6">1. Losses meet gains</h3>
+            <p className="text-slate-600 text-sm leading-relaxed font-medium pl-6">
+              Short-term losses cancel short-term gains and long-term losses cancel long-term gains. If one side is still negative it is set against the other. Cancelling a short-term gain saves your income tax rate (10% to 37%); cancelling a long-term gain saves 0%, 15% or 20%. Gains on stocks and most NFTs count too.
+            </p>
           </div>
-
           <div className="space-y-4">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-blue-600 pl-6">
-              The $3,000 Deduction Limit
-            </h4>
-            <div className="text-slate-600 text-sm leading-relaxed font-medium space-y-3 pl-6">
-              <p><strong>Offset Gains First:</strong> Use losses to offset capital gains (from crypto, stocks, NFTs, etc.) dollar-for-dollar with no limit.</p>
-              <p><strong>$3K Against Income:</strong> If losses exceed gains, deduct up to $3,000 per year against ordinary income (wages, self-employment).</p>
-              <p><strong>Carryforward Indefinitely:</strong> Remaining losses carry forward to future years until fully used.</p>
-            </div>
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-blue-600 pl-6">2. Then $3,000 of income</h3>
+            <p className="text-slate-600 text-sm leading-relaxed font-medium pl-6">
+              If losses are bigger than gains, up to $3,000 of the rest reduces wages and other income at your ordinary rate, whether the loss was short-term or long-term. In the 22% bracket that is worth $660 of federal tax.
+            </p>
           </div>
-
           <div className="space-y-4">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-purple-600 pl-6">
-              No Wash Sale Rule Advantage
-            </h4>
-            <div className="text-slate-600 text-sm leading-relaxed font-medium space-y-3 pl-6">
-              <p><strong>Stocks:</strong> Sell at loss, wait 30 days before rebuying or loss is disallowed.</p>
-              <p><strong>Crypto:</strong> Sell at loss and immediately rebuy the same asset. Loss is 100% valid!</p>
-              <p>This means you can harvest losses year-round without worrying about wash sales or losing your position.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-slate-50 p-10 rounded-[3rem] border border-slate-200">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-8">
-            Common Tax Loss Harvesting Strategies
-          </h4>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 space-y-3">
-              <div className="text-3xl">📅</div>
-              <h5 className="text-sm font-black text-emerald-600 uppercase">Year-End Harvesting</h5>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Traditional strategy: Review portfolio in December and harvest losses before Dec 31st to apply to current tax year.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 space-y-3">
-              <div className="text-3xl">🔄</div>
-              <h5 className="text-sm font-black text-blue-600 uppercase">Continuous Harvesting</h5>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Since there's no wash sale rule, harvest losses whenever they appear and immediately rebuy to maintain position exposure.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 space-y-3">
-              <div className="text-3xl">🎯</div>
-              <h5 className="text-sm font-black text-purple-600 uppercase">Offset NFT Gains</h5>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Sold NFTs for a profit? Use crypto losses to offset those gains and reduce capital gains tax liability to $0.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 space-y-3">
-              <div className="text-3xl">🔍</div>
-              <h5 className="text-sm font-black text-orange-600 uppercase">Specific Identification</h5>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Choose which specific crypto units to sell (by purchase date/price) to optimize short-term vs long-term tax treatment.
-              </p>
-            </div>
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-purple-600 pl-6">3. The rest waits</h3>
+            <p className="text-slate-600 text-sm leading-relaxed font-medium pl-6">
+              Anything left carries forward with no expiry date and keeps its short-term or long-term character. If you buy back at a lower price, your future gain is larger, so part of the saving is a delay rather than a cut.
+            </p>
           </div>
         </div>
       </section>
 
       {/* How to Report */}
       <section className="bg-white border border-slate-200 rounded-3xl p-10 space-y-6">
-        <h4 className="text-2xl font-black text-slate-900">
-          How to Report Crypto Losses on Your Tax Return
-        </h4>
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="space-y-4">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
-              <div>
-                <h5 className="font-bold text-slate-900 mb-1">Track All Transactions</h5>
-                <p className="text-sm text-slate-600">Use crypto tax software (CoinLedger, Koinly, TokenTax) to import transactions from all exchanges, wallets, and DeFi protocols.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
-              <div>
-                <h5 className="font-bold text-slate-900 mb-1">Generate Form 8949</h5>
-                <p className="text-sm text-slate-600">Form 8949 lists every crypto sale: date acquired, date sold, proceeds, cost basis, and gain/loss. Separate short-term and long-term.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
-              <div>
-                <h5 className="font-bold text-slate-900 mb-1">Complete Schedule D</h5>
-                <p className="text-sm text-slate-600">Transfer Form 8949 totals to Schedule D (Capital Gains and Losses), which calculates your net capital gain or loss.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">4</div>
-              <div>
-                <h5 className="font-bold text-slate-900 mb-1">Apply $3,000 Limit</h5>
-                <p className="text-sm text-slate-600">If net loss exceeds $3,000, only $3,000 reduces this year's income. Remaining loss carries forward to Schedule D line 14.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold">5</div>
-              <div>
-                <h5 className="font-bold text-slate-900 mb-1">Transfer to Form 1040</h5>
-                <p className="text-sm text-slate-600">Schedule D total flows to Form 1040 line 7. This reduces your adjusted gross income and tax liability.</p>
-              </div>
-            </div>
-
-            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
-              <p className="text-sm font-bold text-emerald-900 mb-2">💡 Pro Tip:</p>
-              <p className="text-sm text-emerald-800">
-                Use specific identification (not FIFO) to choose which coins to sell for optimal tax outcome. Document your specific lot selection at the time of sale.
-              </p>
-            </div>
-          </div>
-        </div>
+        <h2 className="text-2xl font-black text-slate-900">Reporting the sale on your 2026 return</h2>
+        <ol className="list-decimal pl-6 space-y-3 text-sm text-slate-600 leading-relaxed">
+          <li><strong>Sell by December 31, 2026</strong> for the loss to count on the 2026 return. Moving coins between your own wallets is not a sale.</li>
+          <li><strong>Form 8949:</strong> list each sale with the dates, proceeds, cost basis and gain or loss, short-term and long-term separately. Brokers report sales to you and the IRS on Form 1099-DA; check their basis figure against your own records.</li>
+          <li><strong>Schedule D:</strong> carry the totals over. The net loss allowed (up to $3,000) goes to Form 1040.</li>
+          <li><strong>Next year:</strong> the unused loss goes on the 2027 Schedule D as a short-term or long-term carryover.</li>
+          <li><strong>Form 1040 question:</strong> answer &quot;Yes&quot; to the digital asset question if you sold or exchanged any.</li>
+        </ol>
       </section>
 
       {/* Related Resources Section */}
       <section className="mt-16 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all"
-          >
-            <h3 className="font-bold text-slate-900 mb-2">📊 Quarterly Tax Calculator</h3>
-            <p className="text-sm text-slate-600">Calculate estimated tax payments including crypto capital gains and losses.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all"
-          >
-            <h3 className="font-bold text-slate-900 mb-2">💰 Investment Calculator</h3>
-            <p className="text-sm text-slate-600">Calculate long-term investment returns and compare to crypto strategies.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all"
-          >
-            <h3 className="font-bold text-slate-900 mb-2">💵 Salary Calculator</h3>
-            <p className="text-sm text-slate-600">Determine your tax bracket for accurate crypto tax loss savings calculation.</p>
-          </button>
-          <div className="text-left bg-white rounded-2xl p-6 border border-emerald-200">
-            <h3 className="font-bold text-slate-900 mb-2">🔗 Crypto Tax Software</h3>
-            <div className="space-y-2 text-sm text-slate-600">
-              <p>• <strong>CoinLedger</strong> - Full tax reports</p>
-              <p>• <strong>Koinly</strong> - Multi-exchange tracking</p>
-              <p>• <strong>TokenTax</strong> - DeFi specialist</p>
-            </div>
-          </div>
+          <a href="/blog/no-wash-sale-rule-crypto-tax-loss-harvesting/" className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all">
+            <h3 className="font-bold text-slate-900 mb-2">Crypto wash sale rule in 2026</h3>
+            <p className="text-sm text-slate-600">What is law, what the pending bill would change, and three ways to handle it.</p>
+          </a>
+          <a href="/blog/tax-brackets-explained-2025/" className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all">
+            <h3 className="font-bold text-slate-900 mb-2">Tax brackets 2026</h3>
+            <p className="text-sm text-slate-600">Find the rate your first $3,000 of net loss is worth.</p>
+          </a>
+          <a href="/quarterly-estimated-tax-calculator/" className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all">
+            <h3 className="font-bold text-slate-900 mb-2">Quarterly Tax Calculator</h3>
+            <p className="text-sm text-slate-600">Estimated payments on self-employment income. It does not include capital gains.</p>
+          </a>
+          <a href="/salary-tax-estimator/" className="text-left bg-white rounded-2xl p-6 border border-emerald-200 hover:shadow-lg transition-all">
+            <h3 className="font-bold text-slate-900 mb-2">Salary Calculator</h3>
+            <p className="text-sm text-slate-600">Find your federal bracket from a salary.</p>
+          </a>
         </div>
       </section>
 
@@ -678,56 +434,30 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = ({ onNavig
         faqs={[
           {
             question: "Does the wash sale rule apply to cryptocurrency?",
-            answer: "No! As of 2024, the IRS wash sale rule does NOT apply to cryptocurrency. The wash sale rule (which prohibits claiming a loss if you rebuy the same security within 30 days) only applies to stocks, bonds, and traditional securities. For crypto, you can sell at a loss, claim the tax deduction, and immediately rebuy the same cryptocurrency. However, proposed legislation may change this in the future."
+            answer: "Not to coins you hold directly, under the law in force in late December 2026: section 1091 covers stock and securities. It does cover tokenized securities. H.R. 10357, approved by the House Ways and Means Committee on September 16, 2026, would extend it to traded digital assets for sales after September 14, 2026. It had not become law when we checked on December 24, 2026."
           },
           {
-            question: "How do I calculate crypto tax loss harvesting savings?",
-            answer: "Calculate your loss per position: (Purchase Price - Current Price) × Quantity. Your tax savings = Total Loss × Tax Rate. Short-term losses (held ≤365 days) are taxed at ordinary income rates (10-37%). Long-term losses (held >365 days) are taxed at capital gains rates (0%, 15%, or 20%). Add your state tax rate for total savings. Use our calculator to see exact savings by entering your positions and tax bracket."
+            question: "How is the tax saving calculated?",
+            answer: "The calculator works out the tax on your year's net gains with and without the loss, and the difference is the saving. For example, a $10,000 loss with no gains in the 22% bracket saves $660 this year (22% of $3,000) and carries $7,000 forward. The same loss against $10,000 of long-term gains taxed at 15% saves $1,500."
           },
           {
-            question: "What is the $3,000 capital loss deduction limit?",
-            answer: "You can use capital losses to offset capital gains dollar-for-dollar with no limit. If your losses exceed your gains, you can deduct up to $3,000 per year ($1,500 if married filing separately) against ordinary income like wages. Any remaining losses carry forward indefinitely to future tax years. For example, if you have $10,000 in crypto losses and no gains, you deduct $3,000 this year and carry forward $7,000 to next year."
+            question: "Is my crypto short-term or long-term?",
+            answer: "Long-term means held for more than one year. The IRS counts from the day after you bought to the day you sell, so coins bought on December 24, 2025 become long-term if sold on December 25, 2026 or later. One year or less is short-term."
           },
           {
-            question: "Do I pay short-term or long-term capital gains on crypto?",
-            answer: "It depends on your holding period. If you held the cryptocurrency for 365 days or less, it's short-term capital gains taxed at ordinary income rates (10%-37%). If you held over 365 days, it's long-term capital gains taxed at preferential rates (0%, 15%, or 20%). The IRS uses FIFO (first-in, first-out) by default, but you can elect specific identification to choose which coins to sell."
+            question: "Which coins am I selling if I bought at different prices?",
+            answer: "If you do not choose, the earliest units in that wallet or account are treated as sold first. You can pick a higher-cost lot instead if you identify it in your records no later than the time of the sale. For example, with lots bought at $30,000, $40,000 and $50,000 and a price of $35,000, selling the $50,000 lot gives a $15,000 loss, while the oldest lot would give a $5,000 gain. For coins held at a broker, choosing in your own records is temporary relief for sales through December 31, 2026 (IRS Notice 2026-20)."
           },
           {
-            question: "Can I harvest crypto losses throughout the year?",
-            answer: "Yes! Unlike stock tax loss harvesting (which is often done in December due to the 30-day wash sale rule), crypto tax loss harvesting can be done year-round. Since there's no wash sale rule for crypto, you can sell for a loss and immediately rebuy to maintain your position while locking in the tax benefit. Many investors harvest losses quarterly or whenever significant losses appear."
+            question: "Can crypto losses offset stock or NFT gains?",
+            answer: "Yes. Crypto, stocks and NFTs held as investments are all capital assets, so the results meet on Schedule D. Some NFTs may be collectibles, whose long-term gains are taxed at up to 28%; the calculator does not model that rate."
           },
           {
-            question: "What is specific identification for cryptocurrency?",
-            answer: "Specific identification lets you choose exactly which crypto units (coins/tokens) you're selling, rather than using FIFO (first-in, first-out). This is powerful for tax optimization. You must identify the specific units at the time of sale (by date and price). For example, if you bought BTC at $30k, $40k, and $50k, and current price is $35k, you can specifically sell the $50k lot to harvest a $15k loss while keeping the $30k lot."
-          },
-          {
-            question: "How do I report crypto losses on my tax return?",
-            answer: "Report cryptocurrency sales on Form 8949 (Sales and Other Dispositions of Capital Assets), then transfer totals to Schedule D (Capital Gains and Losses). For each sale, report: description (e.g., '0.5 BTC'), date acquired, date sold, proceeds (sale price), cost basis (purchase price), and gain/loss. Use crypto tax software (CoinLedger, Koinly, TokenTax) to automatically generate these forms from your exchange transaction history."
-          },
-          {
-            question: "Can I offset NFT gains with crypto losses?",
-            answer: "Yes! Both cryptocurrencies and NFTs are treated as property by the IRS. Capital losses from selling crypto can offset capital gains from selling NFTs (or vice versa). For example, if you have a $5,000 gain from selling an NFT and a $5,000 loss from selling crypto, they offset each other and you owe $0 in capital gains tax. This makes tax loss harvesting especially valuable if you have gains from NFT flips or DeFi trading."
+            question: "What does the calculator leave out?",
+            answer: "The 3.8% net investment income tax, the 28% collectibles rate, the $1,500 limit for married people filing separately, earlier years' carryovers, trading fees, and states with their own rules for capital losses. It assumes one tax rate for the whole amount."
           }
         ]}
       />
-
-      {/* Bottom Metadata */}
-      <footer className="text-center pt-16 border-t border-slate-200">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em] mb-8">
-          QuantCurb Crypto Tax Hub v2.0 • No Wash Sale Rule Advantage
-        </p>
-        <div className="flex flex-wrap justify-center gap-3 max-w-5xl mx-auto">
-          {[
-            'Crypto Tax Loss Harvesting', 'No Wash Sale Rule', 'Short-Term vs Long-Term', 'Capital Gains Tax',
-            '$3000 Deduction Limit', 'Form 8949', 'Schedule D', 'Specific Identification',
-            'Tax Optimization', 'Carryforward Losses', 'NFT Offset', 'Holding Period Calculator'
-          ].map(tag => (
-            <span key={tag} className="px-5 py-2 bg-emerald-50 text-emerald-700 rounded-xl text-[10px] font-bold border border-emerald-200/50">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </footer>
     </div>
   );
 };

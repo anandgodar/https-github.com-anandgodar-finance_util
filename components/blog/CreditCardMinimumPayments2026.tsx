@@ -17,7 +17,7 @@ const CreditCardMinimumPayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -25,7 +25,7 @@ const CreditCardMinimumPayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          Credit Card Minimum Payments: Why You Will Be in Debt for 20 Years
+          Credit Card Minimum Payments: Why They Can Take 20 Years
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
@@ -38,7 +38,7 @@ const CreditCardMinimumPayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">See how fast you can be debt-free</h3>
               <p className="text-sm text-slate-600">
-                Add just $50/month and watch the payoff timeline shrink.
+                Enter your balance, rate and a fixed monthly amount to see your payoff date.
               </p>
             </div>
             <button
@@ -113,7 +113,7 @@ const CreditCardMinimumPayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </p>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Hypothetical example:</strong> $5,000 on a card with an illustrative 22% APR, no new purchases, a $25
+            <strong>Hypothetical example:</strong> $5,000 on a card with a 22% APR (cards that charged interest averaged 22.36% in the third quarter of 2026), no new purchases, a $25
             minimum floor, and interest calculated monthly at APR ÷ 12 (issuers typically use a daily rate, so real
             results differ slightly).
           </p>
@@ -184,9 +184,9 @@ const CreditCardMinimumPayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="statement" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">The warning box on your statement</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Under the federal Credit CARD Act of 2009, card statements include a minimum payment warning. It shows how
-            long it would take to pay off your current balance making only minimum payments, the total you would pay,
-            and the monthly payment needed to pay the balance off in three years (and what that would cost in total).
+            Federal rules require a minimum payment warning on most card statements. It shows how long your current balance would take to pay off with
+            only minimum payments and what that would cost. If that is longer than three years, it must also show the monthly payment that would clear
+            the balance in 36 months. You may not see the box if you paid in full for the last two months.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             In the example above, a 36-month payoff at 22% would take about <strong>$190.95 a month</strong> and roughly
@@ -249,10 +249,11 @@ const CreditCardMinimumPayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-slate-700">
-            <li>• <a href="https://www.consumerfinance.gov/" className="text-indigo-600 hover:underline">Consumer Financial Protection Bureau</a>: credit card statements, minimum payment disclosures, and credit counseling</li>
-            <li>• <a href="https://www.federalreserve.gov/" className="text-indigo-600 hover:underline">Federal Reserve</a>: consumer credit and credit card information</li>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• <a href="https://www.law.cornell.edu/cfr/text/12/1026.7" className="text-indigo-600 font-semibold hover:underline">Regulation Z, 12 CFR 1026.7(b)(12)</a>: the minimum payment warning</li>
+            <li>• <a href="https://www.federalreserve.gov/releases/g19/20261207/" className="text-indigo-600 font-semibold hover:underline">Federal Reserve G.19, December 7, 2026</a>: average credit card, car loan and personal loan rates</li>
           </ul>
+          <p className="text-sm text-slate-500">Payoff examples are computed month by month from the assumptions shown.</p>
         </section>
       </article>
     </div>

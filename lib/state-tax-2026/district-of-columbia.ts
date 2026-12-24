@@ -1,6 +1,6 @@
 import type { StateTaxSpec } from './types';
 
-const RETRIEVED = '2026-10-24';
+const RETRIEVED = '2026-12-24';
 
 const DC_OTR = {
   source: 'DC Office of Tax and Revenue, DC Individual and Fiduciary Income Tax Rates — rates for tax years beginning after 31 December 2021',
@@ -8,9 +8,9 @@ const DC_OTR = {
   retrievedAt: RETRIEVED,
 };
 
-const DC_CODE = {
-  source: 'DC Code §47-1801.04 — for taxable years beginning after 31 December 2017, "the standard deduction as prescribed in section 63(c) of the Internal Revenue Code"',
-  sourceUrl: 'https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04',
+const DC_STD = {
+  source: 'DC Office of Tax and Revenue, Notice of October 1, 2026 Tax Changes: 2026 basic standard deduction $15,000 single or married filing separately, $22,500 head of household, $30,000 joint',
+  sourceUrl: 'https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes',
   retrievedAt: RETRIEVED,
 };
 
@@ -44,9 +44,9 @@ export const DISTRICT_OF_COLUMBIA: StateTaxSpec = {
   taxYear: 2026,
   rateLead: '4%–10.75% income tax',
   summary:
-    'The District of Columbia taxes residents\' income at 4% to 10.75% — 6.5% on income between $40,000 and $60,000 and 8.5% up to $250,000 — after the federal standard deduction, with one schedule for every filing status; employees who live outside DC file Form D-4A and are not subject to DC withholding.',
+    'The District of Columbia taxes residents\' income at 4% to 10.75% — 6.5% on income between $40,000 and $60,000 and 8.5% up to $250,000 — after DC\'s own standard deduction ($15,000 single, $30,000 joint for 2026), with one schedule for every filing status; employees who live outside DC file Form D-4A and are not subject to DC withholding.',
   wageTax: { kind: 'brackets', single: DC_BRACKETS, married: DC_BRACKETS, hoh: DC_BRACKETS, ...DC_OTR },
-  deduction: { kind: 'standard', single: 16100, married: 32200, hoh: 24150, ...DC_CODE },
+  deduction: { kind: 'standard', single: 15000, married: 30000, hoh: 22500, ...DC_STD },
   payrollDeductions: [],
   lines: [
     {
@@ -58,11 +58,12 @@ export const DISTRICT_OF_COLUMBIA: StateTaxSpec = {
       ...DC_OTR,
     },
     {
-      label: 'Standard deduction (federal amount)',
-      rateText: '$16,100 single / $32,200 joint / $24,150 head of household (2026)',
+      label: 'Standard deduction (DC amount)',
+      rateText: '$15,000 single / $30,000 joint / $22,500 head of household (2026)',
       computed: true,
-      detail: 'DC Code §47-1801.04 defines the DC standard deduction as the one prescribed in IRC §63(c), so the 2026 federal amounts are used.',
-      ...DC_CODE,
+      detail:
+        'DC no longer follows the federal figure ($16,100 single). For tax years 2026 through 2029 the District sets its own amount. DC\'s 2026 estimated-tax booklet, issued in April, still printed the federal amounts; the October notice replaces them.',
+      ...DC_STD,
     },
   ],
   notes: [
@@ -81,7 +82,7 @@ export const DISTRICT_OF_COLUMBIA: StateTaxSpec = {
     {
       title: 'Where a typical salary lands',
       body:
-        'A single DC resident earning $60,000 has $43,900 of taxable income after the federal standard deduction and owes $2,200 on the first $40,000 plus 6.5% of $3,900, or $2,453.50.',
+        'A single DC resident earning $60,000 has $45,000 of taxable income after the $15,000 standard deduction and owes $2,200 on the first $40,000 plus 6.5% of $5,000, or $2,525.',
       ...DC_OTR,
     },
   ],
@@ -94,6 +95,6 @@ export const DISTRICT_OF_COLUMBIA: StateTaxSpec = {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
     description:
-      'DC rates for tax years after 2021 (OTR) applied after the federal standard deduction, which DC Code §47-1801.04 adopts. Nonresident rule from Form D-4A; Virginia reciprocity from Virginia Tax.',
+      'DC rates for tax years after 2021 (OTR) applied after the District\'s own 2026 standard deduction (OTR notice of October 1, 2026). Nonresident rule from Form D-4A; Virginia reciprocity from Virginia Tax.',
   },
 };

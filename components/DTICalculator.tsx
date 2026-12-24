@@ -1,10 +1,42 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
 import CalculatorFAQ from './CalculatorFAQ';
-import RecommendedTools from './RecommendedTools';
 import AdPlacement from './AdPlacement';
+import ToolSources from './ToolSources';
 import { ToolType } from '../types';
+import { clampNumber } from '../lib/clamp-number';
+
+// #region calc
+/** Front-end and back-end debt-to-income ratios. `ratio` is null when debts exist but income is zero. */
+const computeDti = (income: number, housing: number, otherDebts: number[]) => {
+  const totalMonthlyIncome = clampNumber(income, 0, 1e9);
+  const housingPayment = clampNumber(housing, 0, 1e9);
+  const totalMonthlyDebts = housingPayment + otherDebts.reduce((sum, d) => sum + clampNumber(d, 0, 1e9), 0);
+  const ratio = (amount: number) =>
+    totalMonthlyIncome > 0 ? (amount / totalMonthlyIncome) * 100 : amount > 0 ? null : 0;
+  return {
+    totalMonthlyIncome,
+    totalMonthlyDebts,
+    frontEndRatio: ratio(housingPayment),
+    backEndRatio: ratio(totalMonthlyDebts),
+  };
+};
+
+/** Bands follow the 36% guideline, the 43% FHA standard and the 50% Fannie Mae automated limit. */
+const dtiBand = (backEndRatio: number | null) => {
+  if (backEndRatio === null)
+    return { status: 'no income', statusColor: 'red', statusMessage: 'Enter your gross monthly income to get a ratio.' };
+  if (backEndRatio > 50)
+    return { status: 'very high', statusColor: 'red', statusMessage: 'Above 50%, the ceiling in Fannie Mae\'s automated system and FHA manual underwriting. Expect to need less debt, more income or a smaller loan.' };
+  if (backEndRatio > 43)
+    return { status: 'high', statusColor: 'orange', statusMessage: 'Between 43% and 50%. Some programs still allow this, usually with strong credit, reserves or automated approval.' };
+  if (backEndRatio > 36)
+    return { status: 'elevated', statusColor: 'yellow', statusMessage: 'Between 36% and 43%. Above the traditional guideline, but inside the standard 43% FHA limit.' };
+  if (backEndRatio > 28)
+    return { status: 'within guideline', statusColor: 'blue', statusMessage: 'At or under the traditional 36% guideline for total debt.' };
+  return { status: 'low', statusColor: 'emerald', statusMessage: 'Your debt payments take a small share of your gross income.' };
+};
+// #endregion calc
 
 interface DTICalculatorProps {
   onNavigate?: (tool: ToolType) => void;
@@ -23,80 +55,30 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
   const [personalLoans, setPersonalLoans] = useState<number>(0);
   const [otherDebts, setOtherDebts] = useState<number>(0);
 
-  // AI Advice
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState(false);
-
   const calculations = useMemo(() => {
-    const totalMonthlyIncome = grossMonthlyIncome + additionalIncome;
-    const totalMonthlyDebts = mortgageOrRent + carPayments + studentLoans + creditCards + personalLoans + otherDebts;
-
-    // Front-end ratio (housing only)
-    const frontEndRatio = totalMonthlyIncome > 0 ? (mortgageOrRent / totalMonthlyIncome) * 100 : 0;
-
-    // Back-end ratio (all debts)
-    const backEndRatio = totalMonthlyIncome > 0 ? (totalMonthlyDebts / totalMonthlyIncome) * 100 : 0;
-
-    // Determine DTI health status
-    let status = 'excellent';
-    let statusColor = 'emerald';
-    let statusMessage = 'Excellent! You have very low debt relative to income.';
-
-    if (backEndRatio > 50) {
-      status = 'critical';
-      statusColor = 'red';
-      statusMessage = 'Critical: Your DTI is too high. Lenders will likely deny loans.';
-    } else if (backEndRatio > 43) {
-      status = 'poor';
-      statusColor = 'orange';
-      statusMessage = 'Poor: Your DTI exceeds most lender limits. Reduce debt before applying for loans.';
-    } else if (backEndRatio > 36) {
-      status = 'fair';
-      statusColor = 'yellow';
-      statusMessage = 'Fair: Your DTI is manageable but leaves little room for emergencies. Consider reducing debt.';
-    } else if (backEndRatio > 28) {
-      status = 'good';
-      statusColor = 'blue';
-      statusMessage = 'Good: Your DTI is within acceptable range. Most lenders will approve you.';
-    }
-
-    // Calculate maximum affordable debt at different DTI targets
-    const maxDebtAt28 = (totalMonthlyIncome * 0.28);
-    const maxDebtAt36 = (totalMonthlyIncome * 0.36);
-    const maxDebtAt43 = (totalMonthlyIncome * 0.43);
-
+    const dti = computeDti(grossMonthlyIncome + additionalIncome, mortgageOrRent, [
+      carPayments,
+      studentLoans,
+      creditCards,
+      personalLoans,
+      otherDebts,
+    ]);
+    const maxDebtAt36 = dti.totalMonthlyIncome * 0.36;
     return {
-      totalMonthlyIncome,
-      totalMonthlyDebts,
-      frontEndRatio,
-      backEndRatio,
-      status,
-      statusColor,
-      statusMessage,
-      maxDebtAt28,
+      ...dti,
+      ...dtiBand(dti.backEndRatio),
+      maxHousingAt28: dti.totalMonthlyIncome * 0.28,
       maxDebtAt36,
-      maxDebtAt43,
-      remainingDebtCapacity: maxDebtAt36 - totalMonthlyDebts,
-      annualIncome: totalMonthlyIncome * 12,
-      annualDebtPayments: totalMonthlyDebts * 12
+      maxDebtAt43: dti.totalMonthlyIncome * 0.43,
+      remainingDebtCapacity: maxDebtAt36 - dti.totalMonthlyDebts,
     };
   }, [grossMonthlyIncome, additionalIncome, mortgageOrRent, carPayments, studentLoans, creditCards, personalLoans, otherDebts]);
 
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const prompt = `User has ${calculations.backEndRatio.toFixed(1)}% DTI ratio (${calculations.status}). Monthly income: $${calculations.totalMonthlyIncome.toLocaleString()}, monthly debts: $${calculations.totalMonthlyDebts.toLocaleString()}. Housing: $${mortgageOrRent}, car: $${carPayments}, student loans: $${studentLoans}, credit cards: $${creditCards}. Provide 2-3 sentence actionable advice on improving DTI or qualification strategies.`;
-    const msg = await getFinancialAdvice(prompt, 'general');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [grossMonthlyIncome, additionalIncome, mortgageOrRent, carPayments, studentLoans, creditCards, personalLoans, otherDebts]);
+  const pct = (ratio: number | null) => (ratio === null ? 'n/a' : `${ratio.toFixed(1)}%`);
+  const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
   const pieData = [
-    { name: 'Available Income', value: Math.max(0, calculations.totalMonthlyIncome - calculations.totalMonthlyDebts), color: '#10b981' },
+    { name: 'Income Left Before Tax', value: Math.max(0, calculations.totalMonthlyIncome - calculations.totalMonthlyDebts), color: '#10b981' },
     { name: 'Debt Payments', value: calculations.totalMonthlyDebts, color: '#ef4444' }
   ];
 
@@ -117,18 +99,18 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-4">
             <span className="px-4 py-1.5 bg-blue-500 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg">Mortgage Qualifier</span>
-            <span className="text-blue-200 font-bold text-[10px] uppercase tracking-widest">28/36 Rule Calculator</span>
+            <span className="text-blue-200 font-bold text-[10px] uppercase tracking-widest">28/36 Guideline</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4">
             Debt-to-Income <span className="text-blue-300">Ratio Calculator</span>
           </h1>
           <p className="text-lg text-blue-100 max-w-3xl font-medium leading-relaxed">
-            Calculate your DTI ratio to see if you qualify for a mortgage or loan. Lenders use the 28/36 rule: housing costs ≤28%, total debt ≤36% of gross income.
+            Add up your monthly debt payments and compare them with your gross income, the way mortgage lenders do. The traditional guideline is housing at or under 28% and all debt at or under 36%; many loan programs allow more.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <div className="bg-white/10 backdrop-blur px-6 py-3 rounded-2xl">
               <div className="text-blue-200 text-xs font-bold uppercase tracking-wider mb-1">Your DTI Ratio</div>
-              <div className="text-3xl font-black">{calculations.backEndRatio.toFixed(1)}%</div>
+              <div className="text-3xl font-black">{pct(calculations.backEndRatio)}</div>
             </div>
             <div className="bg-white/10 backdrop-blur px-6 py-3 rounded-2xl">
               <div className="text-blue-200 text-xs font-bold uppercase tracking-wider mb-1">Status</div>
@@ -174,13 +156,14 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">Mortgage/Rent Payment</label>
+                <label className="block text-sm font-bold text-slate-700 mb-2">Housing Payment</label>
                 <input
                   type="number" inputMode="decimal"
                   value={mortgageOrRent}
                   onChange={(e) => setMortgageOrRent(Number(e.target.value))}
                   className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all text-lg font-semibold"
                 />
+                <p className="text-xs text-slate-500 mt-1">Applying for a mortgage? Use the new payment including tax, insurance and HOA</p>
               </div>
 
               <div>
@@ -250,14 +233,14 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div className="bg-white p-6 rounded-2xl border border-slate-200">
                 <div className="text-sm font-bold text-slate-600 mb-2">Front-End Ratio (Housing Only)</div>
-                <div className="text-4xl font-black text-indigo-600 mb-2">{calculations.frontEndRatio.toFixed(1)}%</div>
-                <div className="text-xs text-slate-500">Lenders prefer ≤28%</div>
+                <div className="text-4xl font-black text-indigo-600 mb-2">{pct(calculations.frontEndRatio)}</div>
+                <div className="text-xs text-slate-500">Guideline: 28% or less</div>
               </div>
 
               <div className="bg-white p-6 rounded-2xl border border-slate-200">
                 <div className="text-sm font-bold text-slate-600 mb-2">Back-End Ratio (All Debt)</div>
-                <div className="text-4xl font-black text-rose-600 mb-2">{calculations.backEndRatio.toFixed(1)}%</div>
-                <div className="text-xs text-slate-500">Lenders prefer ≤36%</div>
+                <div className="text-4xl font-black text-rose-600 mb-2">{pct(calculations.backEndRatio)}</div>
+                <div className="text-xs text-slate-500">Guideline: 36% or less</div>
               </div>
             </div>
 
@@ -318,23 +301,23 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
           {/* Maximum Affordable Debt */}
           <section className="bg-gradient-to-br from-indigo-50 to-white p-8 rounded-3xl border border-indigo-200 shadow-sm">
-            <h3 className="text-xl font-black text-slate-900 mb-6">Maximum Affordable Debt by DTI Target</h3>
+            <h3 className="text-xl font-black text-slate-900 mb-6">What Each Limit Allows on Your Income</h3>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="bg-white p-6 rounded-2xl border-2 border-emerald-300">
-                <div className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">Excellent (28%)</div>
-                <div className="text-3xl font-black text-emerald-600">${calculations.maxDebtAt28.toFixed(0)}</div>
+                <div className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">Housing (28%)</div>
+                <div className="text-3xl font-black text-emerald-600">{usd(calculations.maxHousingAt28)}</div>
                 <div className="text-xs text-slate-500 mt-2">per month</div>
               </div>
 
               <div className="bg-white p-6 rounded-2xl border-2 border-blue-300">
-                <div className="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Good (36%)</div>
-                <div className="text-3xl font-black text-blue-600">${calculations.maxDebtAt36.toFixed(0)}</div>
+                <div className="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">All debt (36%)</div>
+                <div className="text-3xl font-black text-blue-600">{usd(calculations.maxDebtAt36)}</div>
                 <div className="text-xs text-slate-500 mt-2">per month</div>
               </div>
 
               <div className="bg-white p-6 rounded-2xl border-2 border-orange-300">
-                <div className="text-xs font-bold text-orange-700 uppercase tracking-wider mb-2">Max (43%)</div>
-                <div className="text-3xl font-black text-orange-600">${calculations.maxDebtAt43.toFixed(0)}</div>
+                <div className="text-xs font-bold text-orange-700 uppercase tracking-wider mb-2">All debt, FHA standard (43%)</div>
+                <div className="text-3xl font-black text-orange-600">{usd(calculations.maxDebtAt43)}</div>
                 <div className="text-xs text-slate-500 mt-2">per month</div>
               </div>
             </div>
@@ -342,35 +325,38 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
             <div className="mt-6 bg-indigo-100 border-2 border-indigo-300 rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-2xl">💡</span>
-                <span className="font-black text-indigo-900">Remaining Debt Capacity</span>
+                <span className="font-black text-indigo-900">Room Under the 36% Guideline</span>
               </div>
               <p className="text-slate-700">
-                {calculations.remainingDebtCapacity > 0 ? (
-                  <>You can afford up to <strong>${calculations.remainingDebtCapacity.toFixed(0)}/month</strong> in additional debt while staying within the 36% guideline.</>
+                {calculations.remainingDebtCapacity >= 0 ? (
+                  <>Your payments are <strong>{usd(calculations.remainingDebtCapacity)}/month</strong> under the 36% guideline for total debt.</>
                 ) : (
-                  <>You're currently <strong>${Math.abs(calculations.remainingDebtCapacity).toFixed(0)}/month</strong> over the 36% guideline. Pay down debt before taking on more.</>
+                  <>Your payments are <strong>{usd(-calculations.remainingDebtCapacity)}/month</strong> over the 36% guideline for total debt.</>
                 )}
               </p>
             </div>
           </section>
 
-          {/* AI Advice */}
-          {advice && (
-            <section className="bg-gradient-to-br from-purple-50 to-white p-8 rounded-3xl border border-purple-200 shadow-sm">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-2xl">🤖</span>
-                <h3 className="text-xl font-black text-slate-900">AI-Powered Advice</h3>
-              </div>
-              {loadingAdvice ? (
-                <div className="flex items-center gap-3 text-slate-500">
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-purple-600"></div>
-                  <span>Analyzing your DTI ratio...</span>
-                </div>
-              ) : (
-                <p className="text-slate-700 leading-relaxed whitespace-pre-wrap">{advice}</p>
-              )}
-            </section>
-          )}
+          {/* Program limits */}
+          <section className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <h3 className="text-xl font-black text-slate-900 mb-4">DTI Limits by Loan Program</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left">
+                <thead>
+                  <tr className="border-b border-slate-300 text-slate-900">
+                    <th className="py-2 pr-4">Program</th><th className="py-2 pr-4">Standard (housing / total)</th><th className="py-2">How far it can stretch</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-700">
+                  <tr className="border-b border-slate-100"><td className="py-2 pr-4">Fannie Mae conventional</td><td className="py-2 pr-4">36% total</td><td className="py-2">45% with set credit score and reserves; 50% through its automated system</td></tr>
+                  <tr className="border-b border-slate-100"><td className="py-2 pr-4">FHA (manual underwriting)</td><td className="py-2 pr-4">31% / 43%</td><td className="py-2">Up to 40% / 50% with a 580+ score and two compensating factors</td></tr>
+                  <tr className="border-b border-slate-100"><td className="py-2 pr-4">VA</td><td className="py-2 pr-4">41% total</td><td className="py-2">Can be exceeded; the lender also tests residual income</td></tr>
+                  <tr><td className="py-2 pr-4">USDA guaranteed</td><td className="py-2 pr-4">29% / 41%</td><td className="py-2">Up to 32% / 44% on manual purchase files with a 680+ score and a compensating factor</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-500 mt-3">Individual lenders can set stricter limits than the program.</p>
+          </section>
         </div>
       </div>
 
@@ -384,41 +370,48 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
         faqs={[
           {
             question: "What is debt-to-income ratio and how do I calculate it?",
-            answer: "Debt-to-income (DTI) ratio is your total monthly debt payments divided by your gross monthly income, expressed as a percentage. For example, if you have $2,500 in monthly debt payments and $7,500 in monthly income, your DTI is 33% ($2,500 / $7,500 = 0.33). Lenders use this to determine if you can afford a loan."
+            answer: "Debt-to-income ratio is your total monthly debt payments divided by your gross (before tax) monthly income. With $2,500 of payments and $7,500 of income it is $2,500 / $7,500 = 33.3%. Lenders use it, with your credit and savings, to judge whether you can carry a new loan."
           },
           {
             question: "What is a good debt-to-income ratio?",
-            answer: "A good DTI ratio is 36% or lower. Excellent is below 28%, good is 28-36%, fair is 36-43%, and poor is above 43%. Most lenders prefer 36% or less, though FHA loans allow up to 43%. The lower your DTI, the better your chances of loan approval and favorable interest rates."
+            answer: "The traditional guideline is 36% or less for all debt, with 28% or less going to housing. That is not a hard cut-off: Fannie Mae's automated system accepts up to 50%, and FHA's standard manual limit is 43%. A lower ratio leaves you more room in the budget whatever a lender would approve."
           },
           {
             question: "What is the 28/36 rule for debt-to-income ratio?",
-            answer: "The 28/36 rule states that your housing costs should not exceed 28% of gross monthly income (front-end ratio), and your total debt payments should not exceed 36% (back-end ratio). For example, with $7,500 monthly income, housing should be below $2,100 and total debts below $2,700."
+            answer: "It is a rule of thumb: housing costs at or under 28% of gross monthly income (the front-end ratio) and all debt payments at or under 36% (the back-end ratio). On $7,500 a month that is $2,100 for housing and $2,700 for all debt, so $600 would be left for car, student loan and card payments."
           },
           {
             question: "What debts are included in DTI ratio?",
-            answer: "DTI includes all recurring monthly debt payments: mortgage or rent, car loans, student loans, credit card minimum payments, personal loans, and other installment debts. It does NOT include utilities, groceries, insurance premiums (except mortgage insurance), or other living expenses."
+            answer: "Count the housing payment, car loans and leases, student loans, minimum credit card payments, personal loans, and alimony or child support you pay. For a mortgage, the housing part includes property tax, homeowners insurance, mortgage insurance and HOA dues. Leave out groceries, utilities, phone bills, health or car insurance and income tax."
           },
           {
             question: "What is the maximum DTI ratio for a mortgage?",
-            answer: "Maximum DTI for mortgages: Conventional loans typically allow 43-45%, FHA loans allow 43% (up to 50% with compensating factors), VA loans allow 41%, and USDA loans allow 41%. Some lenders may go higher with excellent credit and compensating factors."
+            answer: "It depends on the program. Fannie Mae: 36% on manually underwritten loans, 45% with higher credit and reserves, 50% through its automated system. FHA manual underwriting: 43%, up to 50% with two compensating factors. VA: 41% is the standard, but it can be exceeded when residual income is strong. USDA guaranteed loans: 41%, up to 44% with a waiver."
           },
           {
             question: "How can I lower my debt-to-income ratio?",
-            answer: "To lower DTI: 1) Pay off high-interest debt first, 2) Increase income through raises, side jobs, or bonuses, 3) Avoid taking on new debt, 4) Make extra payments on existing debt, 5) Consider debt consolidation, 6) Refinance high-interest loans to lower payments, 7) Ask for credit card limit increases without increasing spending."
+            answer: "Only two things move it: smaller monthly payments or higher gross income. Paying off a loan with a small balance and a large payment helps most per dollar, because the whole payment disappears. Paying extra on a loan without finishing it does not change the ratio, since the required payment stays the same. A lower-priced home or a larger down payment cuts the housing part. Asking for a higher card limit helps your credit utilization, not your DTI."
           },
           {
             question: "Does DTI include rent or just mortgage?",
-            answer: "DTI includes both rent and mortgage. If you're renting, your monthly rent payment is included. If you're applying for a mortgage, lenders use your proposed mortgage payment (including principal, interest, taxes, insurance, and HOA fees) in the DTI calculation, not your current rent."
+            answer: "For a personal budget, count your rent. When you apply for a mortgage on a home you will live in, the lender replaces your rent with the proposed housing payment (principal, interest, property tax, insurance and HOA dues). Enter that figure in the Housing Payment box to see the ratio a lender would see."
           },
           {
             question: "What is front-end vs back-end DTI ratio?",
-            answer: "Front-end DTI is housing costs only (mortgage, taxes, insurance, HOA) divided by income. Lenders prefer 28% or less. Back-end DTI is ALL debt payments (housing + car loans + student loans + credit cards, etc.) divided by income. Lenders prefer 36% or less. Back-end DTI is what's typically referred to as 'DTI ratio'."
+            answer: "Front-end is the housing payment alone divided by gross income. Back-end is every debt payment, housing included, divided by gross income. When someone says DTI without saying which, they usually mean the back-end ratio."
           }
         ]}
       />
 
-      {/* Recommended Tools */}
-      <RecommendedTools calculatorType="mortgage" />
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'Fannie Mae Selling Guide B3-6-02: Debt-to-Income Ratios', url: 'https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios' },
+          { label: 'HUD Mortgagee Letter 2014-02: FHA manual underwriting ratios', url: 'https://www.hud.gov/sites/documents/14-02ml.pdf' },
+          { label: '38 CFR 36.4340: VA underwriting standards', url: 'https://www.law.cornell.edu/cfr/text/38/36.4340' },
+          { label: 'USDA Rural Development HB-1-3555, Chapter 11: Ratio Analysis', url: 'https://www.rd.usda.gov/files/3555-1chapter11.pdf' },
+        ]}
+      />
     </article>
   );
 };

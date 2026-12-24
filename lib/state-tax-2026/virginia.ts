@@ -8,6 +8,12 @@ const VA_WITHHOLDING = {
   retrievedAt: RETRIEVED,
 };
 
+const VA_2026_LAWS = {
+  source: 'Virginia Tax, 2026 Legislative Summary, "Standard Deduction Extended and Increased" (HB 30, 2026 Special Session I, Chapter 1)',
+  sourceUrl: 'https://www.tax.virginia.gov/sites/default/files/inline-files/2026-legislative-summary.pdf',
+  retrievedAt: '2026-12-24',
+};
+
 const VA_RECIPROCITY = {
   source: 'Virginia Tax, Reciprocity (District of Columbia, Kentucky, Maryland, Pennsylvania, West Virginia; Form VA-4)',
   sourceUrl: 'https://tax.virginia.gov/reciprocity',
@@ -21,7 +27,7 @@ export const VIRGINIA: StateTaxSpec = {
   taxYear: 2026,
   rateLead: '2%–5.75% state tax',
   summary:
-    'Virginia taxes wages on four brackets — 2% to $3,000, 3% to $5,000, 5% to $17,000 and 5.75% above — so nearly all of a full-time salary is taxed at 5.75% after the $8,750 standard deduction for a single filer ($17,500 joint) that applies through tax year 2026; there are no local income taxes or employee payroll contributions.',
+    'Virginia taxes wages on four brackets — 2% to $3,000, 3% to $5,000, 5% to $17,000 and 5.75% above — so nearly all of a full-time salary is taxed at 5.75% after an $8,750 standard deduction and $930 personal exemption for a single filer ($17,500 and $1,860 joint); there are no local income taxes or employee payroll contributions.',
   wageTax: {
     kind: 'brackets',
     single: [
@@ -46,12 +52,13 @@ export const VIRGINIA: StateTaxSpec = {
   },
   deduction: {
     kind: 'standard',
-    single: 8750,
-    married: 17500,
+    // $8,750 / $17,500 standard deduction plus $930 per personal exemption (one single, two joint).
+    single: 9680,
+    married: 19360,
     // Virginia has no head-of-household filing status; an unmarried filer uses Filing Status 1 (single).
-    hoh: 8750,
+    hoh: 9680,
     ...VA_WITHHOLDING,
-    note: 'The $930 personal exemption per person is not applied, so the state figure is slightly conservative (about $53 a year per exemption at 5.75%).',
+    note: 'Standard deduction plus the $930 personal exemption for each filer; dependents are not counted.',
   },
   payrollDeductions: [],
   lines: [
@@ -64,11 +71,11 @@ export const VIRGINIA: StateTaxSpec = {
       ...VA_WITHHOLDING,
     },
     {
-      label: 'Standard deduction',
-      rateText: '$8,750 single / $17,500 married filing jointly (2025–2026)',
+      label: 'Standard deduction and personal exemption',
+      rateText: '$8,750 + $930 single / $17,500 + $1,860 married filing jointly (2026)',
       computed: true,
       detail:
-        'The increased deduction is scheduled to sunset after tax year 2026, reverting to $3,000 / $6,000 unless the General Assembly extends it again. Virginia also allows a $930 personal exemption per person and $800 for age 65+ or blind, not modelled here.',
+        'The 2026 budget act extended the increased deduction through tax year 2029. The $930 exemptions for dependents and $800 for age 65 or blindness are not counted here.',
       ...VA_WITHHOLDING,
     },
     {
@@ -89,14 +96,14 @@ export const VIRGINIA: StateTaxSpec = {
     {
       title: 'Almost a flat tax in practice',
       body:
-        'Because the 5.75% bracket starts at $17,000 of taxable income and the lower brackets are tiny, a single filer on $60,000 owes $2,689 of Virginia tax, about 4.5% of gross — the three lower brackets save only $257.50 a year compared with a flat 5.75% on the same taxable income. Raising or lowering the standard deduction therefore moves Virginia tax almost one-for-one at 5.75%.',
+        'Because the 5.75% bracket starts at $17,000 of taxable income and the lower brackets are tiny, a single filer on $60,000 owes $2,636 of Virginia tax, about 4.4% of gross — the three lower brackets save only $257.50 a year compared with a flat 5.75% on the same taxable income. Raising or lowering the standard deduction therefore moves Virginia tax almost one-for-one at 5.75%.',
       ...VA_WITHHOLDING,
     },
     {
-      title: 'The deduction sunset to watch',
+      title: 'The deduction goes up again in 2027',
       body:
-        'The $8,750 / $17,500 standard deduction applies to tax years 2025 and 2026 only. If it lapses as scheduled, a single filer\'s deduction falls by $5,750 for 2027, adding about $331 a year of Virginia tax at 5.75%. Figures on this page are for 2026 and do not assume either outcome.',
-      ...VA_WITHHOLDING,
+        'The higher deduction was due to end after 2026. The General Assembly extended and raised it instead: $9,200 single and $18,400 joint for 2027, then $9,300 and $18,600 for 2028 and 2029. The 2027 step saves a single filer about $26 a year at 5.75%. It is now set to fall back to $3,000 and $6,000 after 2029.',
+      ...VA_2026_LAWS,
     },
   ],
   neighbors: [
@@ -110,6 +117,6 @@ export const VIRGINIA: StateTaxSpec = {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
     description:
-      'Brackets, standard deduction ($8,750 / $17,500 through tax year 2026) and $930 exemption from Virginia Tax\'s withholding tables for wages paid after 1 July 2025. Reciprocity rules from Virginia Tax\'s reciprocity page. The personal exemption is not applied.',
+      'Brackets, standard deduction ($8,750 / $17,500 for tax year 2026) and $930 exemption from Virginia Tax\'s withholding tables for wages paid after 1 July 2025. Reciprocity rules from Virginia Tax\'s reciprocity page. One $930 exemption is applied per filer.',
   },
 };

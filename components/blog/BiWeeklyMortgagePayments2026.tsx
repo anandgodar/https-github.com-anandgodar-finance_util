@@ -17,7 +17,7 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -25,12 +25,12 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          Bi-Weekly Mortgage Payments: The &quot;Secret&quot; to Saving $50,000 in Interest
+          Bi-Weekly Mortgage Payments: How Much Interest They Really Save
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Bi-weekly payments feel like a hack because 26 half-payments equal 13 full payments each year. That extra
-          payment goes straight to principal and can cut years off your loan.
+          Paying half your mortgage every two weeks makes 13 full payments a year instead of 12. On a $350,000 loan at 7%, that one extra payment
+          saves about $119,500 of interest and ends the loan about six years early. You can get the same result for free, without a program.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -38,14 +38,14 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Simulate the impact of extra payments</h3>
               <p className="text-sm text-slate-600">
-                Model bi-weekly payments and see how much interest you save.
+                Enter your loan and add one-twelfth of your payment as the extra monthly amount.
               </p>
             </div>
             <button
               onClick={() => onNavigate?.(ToolType.EMI_CALC)}
               className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
             >
-              Use Loan EMI Pro →
+              Open Loan Calculator →
             </button>
           </div>
         </div>
@@ -76,21 +76,20 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             There is no magic in the calendar itself. The savings come almost entirely from paying one extra monthly payment
             per year, and every extra dollar of principal stops accruing interest for the rest of the loan. That is why you can
-            get nearly the same result by adding 1/12 of your payment to each regular monthly payment — no special program
-            required.
+            get nearly the same result by adding 1/12 of your payment to each regular monthly payment. No special program is required.
           </p>
         </section>
 
         <section id="savings" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Interest savings example</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Hypothetical: a $350,000 30-year fixed loan at an illustrative 7% rate.
+            Hypothetical: a $350,000 30-year fixed loan at 7%. (Freddie Mac&apos;s average was 7.21% in the week of December 24, 2026.)
           </p>
           <ul className="space-y-2 text-lg text-slate-700">
             <li>• Regular monthly payment (principal + interest): <strong>$2,329</strong></li>
             <li>• Total interest if you pay monthly for 30 years: <strong>about $488,300</strong></li>
             <li>• Bi-weekly equivalent: $1,164 every two weeks, which is like adding <strong>$194</strong> a month</li>
-            <li>• Payoff time: about <strong>23 years 9 months</strong> — roughly 6 years 3 months sooner</li>
+            <li>• Payoff time: about <strong>23 years 9 months</strong>, roughly 6 years 3 months sooner</li>
             <li>• Interest saved: about <strong>$119,500</strong></li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -152,7 +151,7 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             Starting later shrinks the benefit, because there is less interest left to avoid. On the $350,000 loan at 7%,
             starting the extra payments in year six instead of month one saves about $76,300 and pays the loan off about
-            4 years 5 months early — still meaningful, but well below the $119,500 from starting on day one.
+            4 years 5 months early. That is still meaningful, but well below the $119,500 from starting on day one.
           </p>
         </section>
 
@@ -163,7 +162,7 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
             statement in hand:
           </p>
           <ol className="space-y-2 text-lg text-slate-700">
-            <li>1. Find your current principal balance, interest rate and the principal-and-interest part of your payment (leave out escrow — extra money for taxes and insurance doesn&apos;t reduce your loan).</li>
+            <li>1. Find your current principal balance, interest rate and the principal-and-interest part of your payment (leave out escrow, because extra money for taxes and insurance doesn&apos;t reduce your loan).</li>
             <li>2. Divide the P&amp;I payment by 12. That is the extra principal a bi-weekly schedule effectively adds each month.</li>
             <li>3. Rebuild the amortization schedule with that extra amount added every month, starting from your current balance, and note the month the balance hits zero.</li>
             <li>4. Compare total interest with and without the extra payment. The difference is your estimated savings; the month difference is how much sooner you&apos;ll be debt-free.</li>
@@ -171,8 +170,8 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             The{' '}
             <a href="/loan-emi-calculator/" className="text-indigo-600 font-semibold hover:underline">loan payment calculator</a>{' '}
-            can help with steps 3 and 4. Try a few extra-payment amounts — even $50 or $100 a month shows how sensitive the
-            payoff date is to small, consistent prepayments.
+            can help with steps 3 and 4. Even small amounts count: on the $350,000 loan at 7%, an extra $50 a month saves about $39,000 and 23 months, and $100 saves about $71,300
+            and 44 months.
           </p>
         </section>
 
@@ -181,17 +180,17 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             Many mortgage servicers don&apos;t accept partial payments as payments. If you send half, they may hold it in a
             &quot;suspense&quot; or &quot;unapplied funds&quot; account until the other half arrives, then apply one full monthly
-            payment. In that case the extra principal only shows up when enough has accumulated, and you get less benefit than
-            the tables above suggest. Before you start, ask your servicer three questions:
+            payment. Your monthly statement must show any money held this way. In that case the extra principal only shows up when enough has accumulated, so
+            you get a little less than the tables show. If the 13th payment is applied once a year in our example, the saving is about $115,000
+            instead of $119,500. Before you start, ask your servicer three questions:
           </p>
           <ol className="space-y-2 text-lg text-slate-700">
             <li>1. Do you offer an official bi-weekly plan, and is there any fee?</li>
-            <li>2. How are partial payments handled — applied immediately or held?</li>
+            <li>2. How are partial payments handled: applied immediately or held?</li>
             <li>3. How do I mark an additional payment as &quot;principal only&quot;?</li>
           </ol>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Also confirm your loan has no prepayment penalty. They are uncommon on standard residential mortgages today, but
-            your note and closing disclosure will say for sure.
+            Also confirm your loan has no prepayment penalty. Your note and Closing Disclosure will say.
           </p>
         </section>
 
@@ -210,13 +209,12 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="worth-it" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">When it isn&apos;t the best use of cash</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Paying down a mortgage early earns a guaranteed return equal to your interest rate, which is attractive — but money
-            sent to the lender is hard to get back. It usually makes sense to handle these first:
+            Paying down a mortgage early earns a guaranteed return equal to your interest rate, which is attractive. But money sent to the lender is hard to get back. It usually makes sense to handle these first:
           </p>
           <ul className="space-y-2 text-lg text-slate-700">
             <li>• An emergency fund of several months of expenses.</li>
             <li>• Any employer 401(k) match, which is an immediate return on your contribution.</li>
-            <li>• High-interest debt such as credit cards.</li>
+            <li>• High-interest debt such as credit cards, which averaged 22.36% in the third quarter of 2026.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
             After that, the choice between prepaying the mortgage and investing depends on your rate, tax situation and risk
@@ -266,13 +264,12 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• Consumer Financial Protection Bureau — mortgage servicing and prepayment: <a href="https://www.consumerfinance.gov/" className="text-indigo-600 font-semibold hover:underline">consumerfinance.gov</a></li>
-            <li>• IRS Publication 936, Home Mortgage Interest Deduction: <a href="https://www.irs.gov/publications/p936" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p936</a></li>
+            <li>• <a href="https://www.consumerfinance.gov/rules-policy/regulations/1026/2026-04-08/41/" className="text-indigo-600 font-semibold hover:underline">Regulation Z, 12 CFR 1026.41</a>: how statements must show partial payments held in suspense</li>
+            <li>• <a href="https://www.freddiemac.com/pmms" className="text-indigo-600 font-semibold hover:underline">Freddie Mac Primary Mortgage Market Survey</a>: average mortgage rates</li>
+            <li>• <a href="https://www.federalreserve.gov/releases/g19/20261207/" className="text-indigo-600 font-semibold hover:underline">Federal Reserve G.19, December 7, 2026</a>: average credit card, car loan and personal loan rates</li>
+            <li>• <a href="https://www.irs.gov/pub/irs-dft/p936--dft.pdf" className="text-indigo-600 font-semibold hover:underline">IRS Publication 936, 2026 draft</a>: mortgage interest, points and mortgage insurance premiums</li>
           </ul>
-          <p className="text-sm text-slate-500">
-            Figures are hypothetical, use illustrative rates, and are computed with the standard amortization formula. This
-            article is educational and is not individualized financial advice.
-          </p>
+          <p className="text-sm text-slate-500">Figures are hypothetical and computed with the standard amortization formula. This article is educational and is not individualized financial advice.</p>
         </section>
       </article>
     </div>

@@ -17,7 +17,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -29,23 +29,22 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Lump sum investing wins more often in the long run, but dollar cost averaging can reduce regret and volatility.
-          Here&apos;s what the data says and how to choose a strategy.
+          Investing it all at once beat spreading it over three months 68% of the time in Vanguard&apos;s study of 1976 to 2022. The typical cost of spreading it out was small, about 2% after one year. Here is what that means for your own windfall.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Model lump sum vs DCA</h3>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">See what a lump sum could grow to</h3>
               <p className="text-sm text-slate-600">
-                Compare both strategies with your timeline and contribution plan.
+                The Wealth Projector takes a starting amount and a monthly amount at a steady return. It does not model phasing a lump sum in; use the examples below for that.
               </p>
             </div>
             <button
               onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
               className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
             >
-              Use Wealth SIP Tool →
+              Use Wealth Projector →
             </button>
           </div>
         </div>
@@ -69,11 +68,9 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="definitions" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Two ways to invest a windfall</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            This question only comes up when you already have a pile of cash — an inheritance, a bonus, a home sale, or
-            savings that have been sitting idle. <strong>Lump-sum investing</strong> means putting it all into your target
+            This question only comes up when you already have the cash: an inheritance, a bonus, a home sale, or idle savings. <strong>Lump-sum investing</strong> means putting it all into your target
             portfolio at once. <strong>Dollar-cost averaging (DCA)</strong> means splitting it into equal pieces and
-            investing one piece at a time on a fixed schedule — for example, monthly over six or twelve months — while
-            the rest waits in cash.
+            investing one piece at a time on a fixed schedule, for example monthly over three or six months, while the rest waits in cash.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             Investing a slice of every paycheck into a 401(k) is sometimes called DCA too, but it isn&apos;t a real choice
@@ -97,8 +94,8 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Historical win rate</td>
-                  <td className="p-4 text-slate-700">Ahead about two-thirds of the time</td>
-                  <td className="p-4 text-slate-700">Ahead about one-third of the time</td>
+                  <td className="p-4 text-slate-700">Ahead 68% of the time (world stocks, 1976 to 2022)</td>
+                  <td className="p-4 text-slate-700">Ahead 32% of the time</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Worst-case regret</td>
@@ -116,24 +113,55 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </section>
 
         <section id="data" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Lump sum wins more often</h2>
+          <h2 className="text-3xl font-black text-slate-900">What the data shows</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Over long periods, investing earlier typically outperforms spreading money over time. Time in the market is
-            the main advantage.
+            Vanguard compared investing a sum at once with splitting it into three equal monthly purchases, then checked the balances after
+            one year. These are its historical results:
           </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Market or portfolio</th>
+                  <th className="text-left p-4 font-black text-slate-900">Period</th>
+                  <th className="text-left p-4 font-black text-slate-900">Lump sum ahead</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">World stocks (MSCI World)</td>
+                  <td className="p-4 text-slate-700">1976 to 2022</td>
+                  <td className="p-4 text-slate-700">68%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">U.S. stocks (Russell 3000)</td>
+                  <td className="p-4 text-slate-700">1979 to 2022</td>
+                  <td className="p-4 text-slate-700">66%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">World stocks, with the waiting cash earning T-bill interest</td>
+                  <td className="p-4 text-slate-700">1976 to 2022</td>
+                  <td className="p-4 text-slate-700">65%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Vanguard&apos;s widely cited 2012 research compared the two approaches across historical market data and found
-            that lump-sum investing beat dollar-cost averaging about <strong>two-thirds of the time</strong>. The logic is
-            simple: stock markets have risen in more periods than they have fallen, so cash that waits on the sidelines
-            usually misses some gains. DCA only wins when prices fall during the investing window.
+            The gap was modest. Starting with $100,000 in an all-stock portfolio, the middle result after a year was $111,940 for lump sum and
+            $109,580 for cost averaging, a difference of about $2,360. With 60% stocks and 40% bonds it was about $1,900.
+            Waiting longer costs more: in Vanguard&apos;s simulations of a 60/40 portfolio, a three-month schedule gave up $504 per
+            $100,000 after one year, and a six-month schedule $1,491.
           </p>
           <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
             <div className="text-indigo-900 font-semibold">
-              💡 <strong>Key point:</strong> &quot;Two-thirds of the time&quot; also means lump sum <em>lost</em> about one time
-              in three. DCA is not irrational — it trades a lower expected return for a smaller chance of a painful
-              start.
+              The more expensive mistake is staying in cash. Cost averaging beat doing nothing 69% of the time in the same study. If
+              splitting the money is what gets you invested, it is a reasonable price to pay.
             </div>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Prices rise in more months than they fall, so money that waits usually buys at a higher price. Cost averaging wins when the
+            average price you pay over the schedule ends up below the price on day one.
+          </p>
         </section>
 
         <section id="example" className="space-y-6">
@@ -163,26 +191,21 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The pattern generalizes: lump sum wins modestly in the more common rising markets, while DCA wins when
-            prices dip early. You can&apos;t know in advance which scenario you&apos;re in — which is exactly why the
-            decision is partly about behavior, not just math. Try different paths and horizons in our{' '}
-            <a href="/wealth-investment-projector/" className="text-indigo-600 font-semibold hover:underline">investment growth projector</a>.
+            In the second case the market only came back to where it started, and DCA still won, because its average cost was $92.07 a share instead of $100. You can&apos;t know in advance which case you are in.
           </p>
         </section>
 
         <section id="when" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">When DCA makes sense</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            DCA helps if you&apos;re nervous about market timing, or if you&apos;re investing from income rather than a lump sum.
-          </p>
+            Three situations where the small expected cost can be worth it: </p>
           <ul className="space-y-3 text-slate-700">
             <li>• <strong>The amount is large relative to your net worth.</strong> A 30% drop on a sum that doubles your portfolio feels very different from one on a small bonus.</li>
-            <li>• <strong>You have never been through a bear market with real money.</strong> If an early loss would make you sell, DCA&apos;s lower expected return is a fair price for staying invested.</li>
+            <li>• <strong>You have never been through a bear market with real money.</strong> If an early loss would make you sell, a slower start is cheaper than selling in a panic.</li>
             <li>• <strong>You are changing strategy</strong>, such as moving a long-held cash position into stocks for the first time.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>When neither applies:</strong> money you&apos;ll need within a few years — a down payment, tuition, or your
-            emergency fund — generally shouldn&apos;t go into stocks by either method. Build your{' '}
+            <strong>When neither applies:</strong> money you&apos;ll need within a few years (a down payment, tuition, or your emergency fund) generally shouldn&apos;t go into stocks by either method. Build your{' '}
             <a href="/emergency-fund-guard/" className="text-indigo-600 font-semibold hover:underline">emergency fund</a>{' '}
             and pay down high-interest debt first; our{' '}
             <a href="/blog/financial-order-of-operations/" className="text-indigo-600 font-semibold hover:underline">financial order of operations</a>{' '}
@@ -193,9 +216,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="hybrid" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">A simple hybrid strategy</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Invest a portion immediately, then spread the rest over a few months. This balances discipline with risk
-            control.
-          </p>
+            Invest part now and spread the rest over a few months: </p>
           <div className="space-y-6 mt-6">
             <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
               <div className="flex gap-4 items-start">
@@ -211,7 +232,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">2</div>
                 <div>
                   <h3 className="font-bold text-slate-900 text-lg mb-2">Keep the window short</h3>
-                  <p className="text-slate-700">Three to twelve months is typical. The longer the window, the more expected return you give up.</p>
+                  <p className="text-slate-700">Three months is the schedule Vanguard tested. Doubling it to six roughly tripled the expected cost in its simulations.</p>
                 </div>
               </div>
             </div>
@@ -220,7 +241,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</div>
                 <div>
                   <h3 className="font-bold text-slate-900 text-lg mb-2">Park the waiting cash productively</h3>
-                  <p className="text-slate-700">An insured high-yield savings account or a money market fund narrows DCA&apos;s cash drag.</p>
+                  <p className="text-slate-700">An insured high-yield savings account or a money market fund earns something while you wait. In the study, T-bill interest cut lump sum&apos;s win rate from 68% to 65%.</p>
                 </div>
               </div>
             </div>
@@ -240,7 +261,7 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">Common mistakes</h2>
           <ul className="space-y-3 text-slate-700">
             <li>• <strong>Open-ended waiting.</strong> &quot;I&apos;ll invest after the next dip&quot; has no end date and often leaves money in cash for years.</li>
-            <li>• <strong>Ignoring account limits.</strong> A windfall can&apos;t all go into an IRA at once — the 2026 limit is $7,500 ($8,600 at 50+) — so plan which account each dollar goes into.</li>
+            <li>• <strong>Ignoring account limits.</strong> A windfall can&apos;t all go into an IRA. The limit is $7,500 a year ($8,600 at 50 and over), though between January 1 and April 15, 2027 you can fund both 2026 and 2027, up to $15,000.</li>
             <li>• <strong>Forgetting taxes in taxable accounts.</strong> Each purchase creates its own tax lot with its own cost basis; keep good records.</li>
             <li>• <strong>Judging the choice by one outcome.</strong> A lump sum invested before a drop was still a reasonable decision given the odds.</li>
           </ul>
@@ -259,14 +280,13 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Is it a bad time to invest a lump sum when markets are at all-time highs?</h3>
               <p className="text-slate-700">
-                Markets spend a lot of time near all-time highs because they tend to rise over long periods. A record high
-                on its own has not been a reliable signal to wait.
+                The 68% figure covers starting points over 47 years, record highs among them. If a high still worries you, a three-month schedule limits the regret at a small expected cost.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">How long should a DCA schedule be?</h3>
               <p className="text-slate-700">
-                Commonly three to twelve months. Pick a period you will actually stick to, and write down the dates.
+                Short. Three months cost about 0.5% in Vanguard&apos;s 60/40 simulation and six months about 1.5%. Write down the dates and keep to them.
               </p>
             </div>
           </div>
@@ -274,12 +294,12 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-slate-700">
-            <li>• Vanguard Research (2012), comparison of lump-sum investing and dollar-cost averaging using historical market data</li>
-            <li>• <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">Investor.gov (SEC) — investing basics and dollar-cost averaging</a></li>
-            <li>• <a href="https://www.irs.gov/publications/p550" className="text-indigo-600 font-semibold hover:underline">IRS Publication 550, Investment Income and Expenses</a> (cost basis)</li>
+          <ul className="list-disc list-inside space-y-2 text-slate-700">
+            <li><a href="https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf" className="text-indigo-600 hover:underline">Vanguard, &quot;Cost averaging: Invest now or temporarily hold your cash?&quot;</a> (2023)</li>
+            <li><a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging" className="text-indigo-600 hover:underline">Investor.gov (SEC), dollar-cost averaging</a></li>
+            <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" className="text-indigo-600 hover:underline">IRS, 2026 401(k) and IRA limits</a> (Notice 2025-67) and <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" className="text-indigo-600 hover:underline">IRS, 2027 401(k) and IRA limits</a> (Notice 2026-66)</li>
           </ul>
-          <p className="text-sm text-slate-600 italic">
+          <p className="text-sm text-slate-500 italic">
             This article is educational and is not individualized investment advice. Examples are hypothetical; past performance does not guarantee future results.
           </p>
         </section>

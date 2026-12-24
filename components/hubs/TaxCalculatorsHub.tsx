@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ToolType } from '../../types';
+import ToolSources from '../ToolSources';
 
 interface TaxCalculatorsHubProps {
   onNavigate?: (tool: ToolType) => void;
@@ -12,11 +13,11 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "name": "Tax Calculators Hub - Free Tax Tools 2026",
-      "description": "Complete collection of free tax calculators for 2026. Calculate child tax credit, quarterly taxes, ACA subsidies, self-employment taxes, and more. All tools are free and include detailed guides.",
-      "url": "https://quantcurb.com/tax-calculators",
+      "description": "Six free US tax calculators for tax year 2026: take-home pay, 1099 income, quarterly estimated tax, child tax credit, ACA subsidy and crypto losses.",
+      "url": "https://quantcurb.com/tax-calculators/",
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 5,
+        "numberOfItems": 6,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -39,14 +40,20 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "Salary Tax Calculator 2026",
-            "url": "https://quantcurb.com/salary-tax-estimator"
+            "name": "Salary Calculator 2026",
+            "url": "https://quantcurb.com/salary-tax-estimator/"
           },
           {
             "@type": "ListItem",
             "position": 5,
-            "name": "Freelance Tax Hub",
-            "url": "https://quantcurb.com/freelance-profit-hub"
+            "name": "1099 Tax Calculator 2026",
+            "url": "https://quantcurb.com/freelance-profit-hub/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Crypto Tax Loss Harvesting Calculator 2026",
+            "url": "https://quantcurb.com/crypto-tax-loss-harvester/"
           }
         ]
       }
@@ -90,50 +97,57 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
     },
     {
       id: ToolType.SALARY_CALC,
-      title: 'Take Home Pay Calculator 2026',
-      description: 'Calculate your take-home pay after federal tax, state tax, FICA, and 401(k) deductions. All 50 states supported.',
+      title: 'Salary and Take-Home Pay Calculator 2026',
+      description: 'Take-home pay per paycheck after 2026 federal tax, state tax, Social Security, Medicare, 401(k) and health premiums, for all 50 states and DC.',
       icon: '💰',
       keywords: ['Take home pay', 'Net pay', 'Salary after taxes', 'Paycheck calculator']
     },
     {
       id: ToolType.FREELANCE_PROFIT,
-      title: 'Freelance Tax Hub',
-      description: 'Calculate your true hourly rate as a contractor. Factor in self-employment taxes, health insurance, and expenses.',
+      title: '1099 Tax Calculator 2026',
+      description: 'What a freelancer keeps after self-employment, federal and state tax, the real hourly rate, and the W-2 salary with the same take-home pay.',
       icon: '💼',
       keywords: ['1099 taxes', 'Self-employment tax', 'Freelance calculator', 'Contractor rate']
+    },
+    {
+      id: ToolType.CRYPTO_TAX_LOSS,
+      title: 'Crypto Tax Loss Harvesting Calculator 2026',
+      description: 'Nets coin losses against your gains the way Schedule D does: tax saved in 2026, the $3,000 limit and the loss carried forward.',
+      icon: '🪙',
+      keywords: ['Schedule D', 'Form 8949', 'Capital loss', 'Wash sale']
     }
   ];
 
   const taxBlogPosts = [
     {
       id: ToolType.BLOG_CTC_2025,
-      title: 'Child Tax Credit 2025: Complete Guide',
-      description: 'Comprehensive guide to CTC, ACTC, eligibility, and tax savings strategies.'
+      title: 'Child Tax Credit 2026',
+      description: 'The $2,200 credit, the Social Security number rule and worked refund examples.'
     },
     {
       id: ToolType.BLOG_QUARTERLY_TAX,
-      title: 'Quarterly Estimated Taxes 2025 Guide',
-      description: 'Master quarterly tax payments, safe harbor rules, and penalty avoidance.'
+      title: 'Quarterly Estimated Taxes 2026',
+      description: 'Deadlines, the safe harbors and how the underpayment penalty is figured.'
     },
     {
       id: ToolType.BLOG_ACA_FREELANCERS,
-      title: 'ACA Health Insurance for Freelancers 2025',
-      description: 'Complete guide to ACA subsidies, Premium Tax Credits, and marketplace enrollment.'
+      title: 'ACA Health Insurance for Freelancers 2026',
+      description: 'The 400% cliff, MAGI planning and the self-employed health insurance deduction.'
     },
     {
       id: ToolType.BLOG_SE_TAX,
       title: 'Self-Employment Tax Guide 2026',
-      description: 'Understand the 15.3% SE tax rate, Schedule SE, and deduction strategies.'
+      description: 'How the 15.3% rate works on Schedule SE, and what lowers it.'
     },
     {
       id: ToolType.BLOG_TAX_DEDUCTIONS,
-      title: 'Tax Deductions for Freelancers 2025',
-      description: 'Maximize your freelance tax deductions including home office, mileage, and more.'
+      title: 'Tax Deductions for Freelancers 2026',
+      description: 'Home office, mileage, equipment, health insurance and other write-offs.'
     },
     {
       id: ToolType.BLOG_TAX_BRACKETS,
-      title: 'Tax Brackets Explained 2025',
-      description: 'Complete guide to federal income tax brackets and progressive taxation.'
+      title: 'Tax Brackets 2026',
+      description: 'The 2026 brackets for single and joint filers, with marginal and effective rates.'
     }
   ];
 
@@ -145,7 +159,7 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
           Free Tax Calculators <span className="text-indigo-600">2026</span>
         </h1>
         <p className="text-xl text-slate-600 max-w-3xl leading-relaxed font-medium">
-          Complete collection of free tax calculators for 2026. Calculate child tax credits, quarterly taxes, ACA subsidies, take-home pay, and self-employment taxes. All tools are free, accurate, and include comprehensive guides.
+          Six calculators for tax year 2026, the return you file in early 2027. Each one states the rule it applies, what it leaves out and where its figures come from.
         </p>
       </header>
 
@@ -183,7 +197,7 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
 
       {/* Tax Guides Section */}
       <section>
-        <h2 className="text-3xl font-black text-slate-900 mb-8">Tax Guides & Resources</h2>
+        <h2 className="text-3xl font-black text-slate-900 mb-8">Tax Guides</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {taxBlogPosts.map((post) => (
             <button
@@ -198,28 +212,45 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
         </div>
       </section>
 
-      {/* SEO Content Section */}
       <section className="bg-slate-50 rounded-3xl p-12 border border-slate-200">
-        <h2 className="text-2xl font-black text-slate-900 mb-6">About Our Tax Calculators</h2>
+        <h2 className="text-2xl font-black text-slate-900 mb-6">Which calculator do you need?</h2>
         <div className="prose prose-slate max-w-none space-y-4 text-slate-700">
-          <p>
-            QuantCurb provides free, accurate tax calculators for 2026. Our tax tools are designed for individuals, families, freelancers, and self-employed professionals who need to understand their tax obligations and maximize their tax savings.
-          </p>
-          <p>
-            All calculators use the latest 2026 tax brackets, rates, and regulations from the IRS. Whether you're calculating your child tax credit, planning quarterly tax payments, or estimating your take-home pay, our tools provide instant, accurate results.
-          </p>
-          <p>
-            <strong>Key Features:</strong>
-          </p>
-          <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>All 50 US states supported for state tax calculations</li>
-            <li>2026 tax brackets and rates updated</li>
-            <li>Free to use - no registration required</li>
-            <li>Comprehensive guides and FAQs included</li>
-            <li>Mobile-friendly and accessible</li>
+          <ul className="list-disc list-inside space-y-2">
+            <li><strong>You have a salary:</strong> the salary calculator shows tax and take-home pay per paycheck.</li>
+            <li><strong>You are paid on a 1099:</strong> start with the 1099 calculator for what you keep, then the quarterly calculator for what to send the IRS and when. The last 2026 payment is due January 15, 2027.</li>
+            <li><strong>You have children:</strong> the child tax credit calculator gives the credit and the part that can be refunded. The salary and quarterly tools show tax before credits.</li>
+            <li><strong>You buy your own health insurance:</strong> the ACA calculator covers 2027 plans and the 2026 credit you reconcile on this year&apos;s return.</li>
+            <li><strong>You sold coins at a loss:</strong> the crypto calculator shows how much of it counts this year.</li>
           </ul>
+          <h3 className="text-xl font-black text-slate-900">2026 and 2027 figures used most often</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead><tr className="border-b border-slate-300"><th className="py-2 pr-4">Item</th><th className="py-2 pr-4">2026</th><th className="py-2 pr-4">2027</th></tr></thead>
+              <tbody>
+                {[
+                  ['Standard deduction, single', '$16,100', '$16,600'],
+                  ['Standard deduction, married filing jointly', '$32,200', '$33,200'],
+                  ['Standard deduction, head of household', '$24,150', '$24,925'],
+                  ['22% bracket starts, single (taxable income)', '$50,400', '$52,025'],
+                  ['Social Security wage base', '$184,500', '$192,300'],
+                  ['Child tax credit per child (refundable part)', '$2,200 ($1,700)', '$2,300 ($1,800)'],
+                ].map(([item, y26, y27]) => (
+                  <tr key={item} className="border-b border-slate-200"><td className="py-2 pr-4">{item}</td><td className="py-2 pr-4">{y26}</td><td className="py-2 pr-4">{y27}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
+
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'IRS Rev. Proc. 2025-32 (tax year 2026 amounts)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+          { label: 'IRS Rev. Proc. 2026-35 (tax year 2027 amounts)', url: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf' },
+          { label: 'SSA 2027 fact sheet (wage base for 2026 and 2027)', url: 'https://www.ssa.gov/news/en/cola/factsheets/2027.html' },
+        ]}
+      />
     </article>
   );
 };

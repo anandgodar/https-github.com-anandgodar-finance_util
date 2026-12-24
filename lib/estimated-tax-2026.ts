@@ -16,6 +16,10 @@
  *    income; applied only below the 2026 threshold ($201,750; $403,500 joint,
  *    Rev. Proc. 2025-32 sec. 4.26). Above it the W-2-wage and service-business
  *    limits can cut it, so it is left out (the estimate then runs high).
+ *    From 2026 a taxpayer with at least $1,000 of active QBI gets at least
+ *    $400 (26 U.S.C. 199A(i)).
+ *  - A net loss is carried into AGI (Schedule C loss offsets W-2 pay); no SE
+ *    tax is due on it. The section 461(l) excess-loss limit is not modeled.
  *  - Required annual payment: the smaller of 90% of 2026 tax or 100% of 2025
  *    tax (110% if 2025 AGI was over $150,000); no estimates are required if
  *    you expect to owe under $1,000 after withholding (2026 Form 1040-ES).
@@ -37,6 +41,8 @@ export const ESTIMATED_TAX_2026 = {
   seSocialSecurityRate: 0.124,
   seMedicareRate: 0.029,
   qbiRate: 0.2,
+  qbiMinimumDeduction: 400,
+  qbiMinimumIncome: 1000,
   qbiThreshold: { single: 201750, married: 403500, hoh: 201750 } as Record<FilingStatus, number>,
   currentYearPct: 0.9,
   priorYearPct: 1.0,
@@ -75,6 +81,12 @@ export interface EstimatedTaxInput {
   priorYearTax: number;
   priorYearAgi: number;
   filingStatus: FilingStatus;
+  /**
+   * Self-employed health insurance plus SEP / solo 401(k) contributions
+   * (Schedule 1). They reduce AGI and QBI but not self-employment tax, and
+   * cannot exceed net profit less half the SE tax.
+   */
+  selfEmployedDeductions?: number;
 }
 
 export interface EstimatedTaxResult {
@@ -82,6 +94,7 @@ export interface EstimatedTaxResult {
   seEarnings: number;
   seTax: number;
   seTaxDeduction: number;
+  selfEmployedDeductions: number;
   additionalMedicare: number;
   agi: number;
   standardDeduction: number;
@@ -107,7 +120,8 @@ export function computeEstimatedTax(input: EstimatedTaxInput): EstimatedTaxResul
   const R = ESTIMATED_TAX_2026;
   const fs = input.filingStatus;
   const w2 = Math.max(0, input.w2Income || 0);
-  const netProfit = Math.max(0, (input.selfEmploymentIncome || 0) - (input.businessExpenses || 0));
+  const profitOrLoss = Math.max(0, input.selfEmploymentIncome || 0) - Math.max(0, input.businessExpenses || 0);
+  const netProfit = Math.max(0, profitOrLoss);
 
   // Schedule SE (no SE tax under $400 of net earnings).
   const seEarnings = netProfit * R.seNetEarningsFactor;
@@ -117,17 +131,19 @@ export function computeEstimatedTax(input: EstimatedTaxInput): EstimatedTaxResul
   const additionalMedicare =
     Math.max(0, w2 + (seEarnings < 400 ? 0 : seEarnings) - FICA_2026.medicare.additionalThreshold[fs]) * FICA_2026.medicare.additionalRate;
 
-  const agi = Math.max(0, w2 + netProfit - seTaxDeduction);
+  const selfEmployedDeductions = Math.min(Math.max(0, input.selfEmployedDeductions || 0), Math.max(0, netProfit - seTaxDeduction));
+  const agi = Math.max(0, w2 + profitOrLoss - seTaxDeduction - selfEmployedDeductions);
   const standardDeduction = FEDERAL_2026.standardDeduction[fs];
   const beforeQbi = Math.max(0, agi - standardDeduction);
-  const qbi = Math.max(0, netProfit - seTaxDeduction);
+  const qbi = Math.max(0, netProfit - seTaxDeduction - selfEmployedDeductions);
   const qbiApplied = beforeQbi <= R.qbiThreshold[fs];
-  const qbiDeduction = qbiApplied ? Math.min(qbi * R.qbiRate, beforeQbi * R.qbiRate) : 0;
+  const qbiFloor = qbi >= R.qbiMinimumIncome ? Math.min(R.qbiMinimumDeduction, beforeQbi) : 0;
+  const qbiDeduction = qbiApplied ? Math.max(Math.min(qbi, beforeQbi) * R.qbiRate, qbiFloor) : 0;
   const taxableIncome = Math.max(0, beforeQbi - qbiDeduction);
   const incomeTax = taxFromBrackets(taxableIncome, FEDERAL_2026.brackets[fs]);
   const totalTax = incomeTax + seTax + additionalMedicare;
 
-  const priorYearPct = input.priorYearAgi > R.highIncomeAgi ? R.priorYearHighPct : R.priorYearPct;
+  const priorYearPct = (input.priorYearAgi || 0) > R.highIncomeAgi ? R.priorYearHighPct : R.priorYearPct;
   const currentYearTarget = totalTax * R.currentYearPct;
   const priorYearTarget = Math.max(0, input.priorYearTax || 0) * priorYearPct;
   const requiredAnnual = Math.min(currentYearTarget, priorYearTarget);
@@ -140,6 +156,7 @@ export function computeEstimatedTax(input: EstimatedTaxInput): EstimatedTaxResul
     seEarnings,
     seTax,
     seTaxDeduction,
+    selfEmployedDeductions,
     additionalMedicare,
     agi,
     standardDeduction,

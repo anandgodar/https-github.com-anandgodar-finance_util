@@ -65,7 +65,7 @@ export const LOUISIANA: StateTaxSpec = {
   neighbors: [
     { slug: 'texas', name: 'Texas', why: 'borders Louisiana; no income tax' },
     { slug: 'mississippi', name: 'Mississippi', why: 'borders Louisiana; 4% above $10,000' },
-    { slug: 'arkansas', name: 'Arkansas', why: 'borders Louisiana; up to 3.9%' },
+    { slug: 'arkansas', name: 'Arkansas', why: 'borders Louisiana; up to 3.7%' },
     { slug: 'alabama', name: 'Alabama', why: 'Gulf Coast; 2%–5%' },
   ],
   _meta: {

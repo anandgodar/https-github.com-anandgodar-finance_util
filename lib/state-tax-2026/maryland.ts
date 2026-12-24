@@ -35,7 +35,7 @@ export const MARYLAND: StateTaxSpec = {
   taxYear: 2026,
   rateLead: '2%–6.5% state tax (county tax extra)',
   summary:
-    'Maryland taxes wages on ten brackets from 2% to 6.5%, with 4.75% covering most of a typical salary (taxable income from $3,000 to $100,000 single, $150,000 joint), after a $3,350 standard deduction for a single filer ($6,700 joint); every Maryland county and Baltimore City adds a local income tax of 2.25% to 3.3% that this calculator does not include.',
+    'Maryland taxes wages on ten brackets from 2% to 6.5%, with 4.75% covering most of a typical salary (taxable income from $3,000 to $100,000 single, $150,000 joint), after a $3,350 standard deduction and $3,200 exemption for a single filer ($6,700 and $6,400 joint); every Maryland county and Baltimore City adds a local income tax of 2.25% to 3.3% that this calculator does not include.',
   wageTax: {
     kind: 'brackets',
     single: [
@@ -79,11 +79,20 @@ export const MARYLAND: StateTaxSpec = {
   },
   deduction: {
     kind: 'standard',
-    single: 3350,
-    married: 6700,
-    hoh: 6700,
+    // Standard deduction ($3,350 / $6,700) plus the $3,200 personal exemption (two on a joint return), which phases out by federal AGI.
+    single: 6550,
+    married: 13100,
+    hoh: 9900,
+    tiers: [
+      { upTo: 100000, single: 6550, married: 13100, hoh: 9900 },
+      { upTo: 125000, single: 4950, married: 13100, hoh: 9900 },
+      { upTo: 150000, single: 4150, married: 13100, hoh: 9900 },
+      { upTo: 175000, single: 3350, married: 9900, hoh: 8300 },
+      { upTo: 200000, single: 3350, married: 8300, hoh: 7500 },
+      { upTo: null, single: 3350, married: 6700, hoh: 6700 },
+    ],
     ...MD_TAX_ALERT,
-    note: 'The $3,200 personal exemption (which phases out above $100,000 of federal AGI) is not applied, so the state figure is conservative by up to $3,200 × your bracket.',
+    note: 'Includes the $3,200 personal exemption for each filer, with the income phase-out in the 2026 MW507 instructions; dependents are not counted.',
   },
   payrollDeductions: [],
   lines: [
@@ -105,10 +114,10 @@ export const MARYLAND: StateTaxSpec = {
     },
     {
       label: 'Personal exemption',
-      rateText: '$3,200 per exemption, phased out above $100,000 federal AGI — not applied',
-      computed: false,
+      rateText: '$3,200 per filer, phased out above $100,000 of federal AGI (single)',
+      computed: true,
       detail:
-        'Worth the full $3,200 at or below $100,000 of federal AGI for a single filer, $1,600 to $125,000, $800 to $150,000 and nothing above; joint filers keep the full amount to $150,000, then $1,600 to $175,000 and $800 to $200,000. Not modelled here because the phase-out depends on total household income.',
+        'Worth the full $3,200 at or below $100,000 of federal AGI for a single filer, $1,600 to $125,000, $800 to $150,000 and nothing above; joint filers keep the full amount to $150,000, then $1,600 to $175,000 and $800 to $200,000. The calculator uses the wages you enter as that income and counts one exemption single, two joint; dependents are not counted.',
       ...MD_MW507_2026,
     },
     {
@@ -130,7 +139,7 @@ export const MARYLAND: StateTaxSpec = {
     {
       title: 'The county line is as big as the state line',
       body:
-        'For a single filer on $60,000, Maryland state tax is $2,638 while the county tax at the common 3.20% rate on the same taxable income is $1,813 — and in Dorchester or Kent (3.30%) slightly more. Add your county\'s rate from the list above to the state figure on this page to see the full Maryland deduction. Counties may raise their rate up to 3.30% from tax year 2026.',
+        'For a single filer on $60,000, Maryland state tax is $2,486 while the county tax at the common 3.20% rate on the same taxable income is $1,710 — and in Dorchester or Kent (3.30%) slightly more. Add your county\'s rate from the list above to the state figure on this page to see the full Maryland deduction. Counties may raise their rate up to 3.30% from tax year 2026.',
       ...MD_TAX_ALERT,
     },
     {
@@ -153,6 +162,6 @@ export const MARYLAND: StateTaxSpec = {
       'Standard deduction $3,350 / $6,700 is the 2025 amount from the Comptroller\'s tax alert (indexed; the 2026 withholding guide uses $3,400 for single filers, and no 2026 joint amount was published)',
     ],
     description:
-      '2026 state brackets, county rates and the 7% nonresident rate from the Comptroller\'s Central Payroll Bureau memo of 4 Feb 2026. Standard deduction from the Comptroller\'s tax alert on Chapter 604 of 2025. Exemption phase-out and reciprocal states from the 2026 MW507 instructions. County taxes and the personal exemption are not computed.',
+      '2026 state brackets, county rates and the 7% nonresident rate from the Comptroller\'s Central Payroll Bureau memo of 4 Feb 2026. Standard deduction from the Comptroller\'s tax alert on Chapter 604 of 2025. Exemption phase-out and reciprocal states from the 2026 MW507 instructions. County taxes are not computed.',
   },
 };

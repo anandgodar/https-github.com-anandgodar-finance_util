@@ -11,6 +11,50 @@ import {
   Legend,
 } from 'recharts';
 
+import { clampNumber } from '../lib/clamp-number';
+
+// #region calc
+/**
+ * Yearly projection. Each year: add the contribution, pay the dividend on that
+ * balance, take off tax, then apply price growth. With DRIP the after-tax
+ * dividend is reinvested; without it the cash is counted separately.
+ */
+const projectDrip = (
+  principal: number,
+  annualContribution: number,
+  dividendYield: number,
+  priceGrowth: number,
+  taxRate: number,
+  years: number
+) => {
+  const add = clampNumber(annualContribution, 0, 1e9);
+  const growth = 1 + clampNumber(priceGrowth, -99, 100) / 100;
+  const netYield = (clampNumber(dividendYield, 0, 100) / 100) * (1 - clampNumber(taxRate, 0, 100) / 100);
+  const horizon = Math.round(clampNumber(years, 1, 60));
+  let withDrip = clampNumber(principal, 0, 1e12);
+  let withoutDrip = withDrip;
+  let cashTaken = 0;
+  const rows = [];
+  for (let year = 0; year <= horizon; year += 1) {
+    rows.push({
+      year,
+      label: year === 0 ? 'Today' : `Year ${year}`,
+      withDrip: Math.round(withDrip),
+      withoutDrip: Math.round(withoutDrip),
+      cashTaken: Math.round(cashTaken),
+    });
+    cashTaken += (withoutDrip + add) * netYield;
+    withDrip = (withDrip + add) * (1 + netYield) * growth;
+    withoutDrip = (withoutDrip + add) * growth;
+  }
+  return rows;
+};
+
+/** Three evenly spaced years to show income for, ending at the horizon. */
+const incomeYears = (horizon: number) =>
+  Array.from(new Set([Math.max(1, Math.round(horizon / 3)), Math.max(1, Math.round((2 * horizon) / 3)), horizon]));
+// #endregion calc
+
 interface DividendReinvestmentCalculatorProps {
   initialPrincipal?: number;
   initialDividendYield?: number;
@@ -26,8 +70,8 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
 }) => {
   const [initialPrincipal, setInitialPrincipal] = useState<number>(initialPrincipalProp ?? 50000);
   const [annualContribution, setAnnualContribution] = useState<number>(12000);
-  const [dividendYield, setDividendYield] = useState<number>(initialDividendYieldProp ?? 3.5);
-  const [stockAppreciation, setStockAppreciation] = useState<number>(initialStockAppreciationProp ?? 7);
+  const [dividendYield, setDividendYield] = useState<number>(initialDividendYieldProp ?? 3);
+  const [stockAppreciation, setStockAppreciation] = useState<number>(initialStockAppreciationProp ?? 6);
   const [timeHorizon, setTimeHorizon] = useState<number>(initialTimeHorizonProp ?? 30);
   const [taxRate, setTaxRate] = useState<number>(15);
   const [reinvestDividends, setReinvestDividends] = useState<boolean>(true);
@@ -56,60 +100,19 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
     }
   }, [initialTimeHorizonProp]);
 
-  const { chartData, withDripFinal, withoutDripFinal } = useMemo(() => {
-    const data: { year: number; label: string; withDrip: number; withoutDrip: number }[] = [];
-    const dividendRate = dividendYield / 100;
-    const appreciationRate = stockAppreciation / 100;
-    const taxRateDecimal = taxRate / 100;
-
-    const growBalance = (balance: number, reinvest: boolean) => {
-      const startingBalance = balance + annualContribution;
-      const dividendCash = startingBalance * dividendRate;
-      const dividendAfterTax = dividendCash * (1 - taxRateDecimal);
-      let nextBalance = startingBalance;
-      if (reinvest) {
-        nextBalance += dividendAfterTax;
-      }
-      const appreciationGain = nextBalance * appreciationRate;
-      nextBalance += appreciationGain;
-      return nextBalance;
-    };
-
-    let withDripBalance = initialPrincipal;
-    let withoutDripBalance = initialPrincipal;
-
-    for (let year = 0; year <= timeHorizon; year += 1) {
-      data.push({
-        year,
-        label: year === 0 ? 'Today' : `Year ${year}`,
-        withDrip: Math.round(withDripBalance),
-        withoutDrip: Math.round(withoutDripBalance),
-      });
-
-      if (year < timeHorizon) {
-        withDripBalance = growBalance(withDripBalance, true);
-        withoutDripBalance = growBalance(withoutDripBalance, false);
-      }
-    }
-
-    return {
-      chartData: data,
-      withDripFinal: data[data.length - 1]?.withDrip ?? 0,
-      withoutDripFinal: data[data.length - 1]?.withoutDrip ?? 0,
-    };
-  }, [annualContribution, dividendYield, initialPrincipal, stockAppreciation, taxRate, timeHorizon]);
+  const chartData = useMemo(
+    () => projectDrip(initialPrincipal, annualContribution, dividendYield, stockAppreciation, taxRate, timeHorizon),
+    [annualContribution, dividendYield, initialPrincipal, stockAppreciation, taxRate, timeHorizon]
+  );
+  const final = chartData[chartData.length - 1];
 
   const formatCurrency = (value: number) =>
     `$${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
-  const costOfWaiting = Math.max(withDripFinal - withoutDripFinal, 0);
-
-  const incomeForYear = (targetYear: number) => {
-    const dividendRate = dividendYield / 100;
-    const taxRateDecimal = taxRate / 100;
-    const selectedSeries = chartData[Math.min(targetYear, chartData.length - 1)];
-    const base = reinvestDividends ? selectedSeries.withDrip : selectedSeries.withoutDrip;
-    return (base * dividendRate * (1 - taxRateDecimal)) / 12;
+  const incomeForYear = (year: number) => {
+    const row = chartData[Math.min(year, chartData.length - 1)];
+    const base = reinvestDividends ? row.withDrip : row.withoutDrip;
+    return (base * (dividendYield / 100) * (1 - taxRate / 100)) / 12;
   };
 
   const sliderClass =
@@ -118,13 +121,12 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
   return (
     <div className="max-w-6xl mx-auto space-y-10 pb-24">
       <header className="space-y-3">
-        <p className="text-emerald-400 text-xs font-bold uppercase tracking-[0.3em]">Dividend Reinvestment Lab</p>
-        <ToolTitle className="text-4xl font-black text-white">
-          Dividend Reinvestment <span className="text-emerald-500">(DRIP)</span> Calculator
+        <p className="text-emerald-600 text-xs font-bold uppercase tracking-[0.3em]">Dividend Reinvestment</p>
+        <ToolTitle className="text-4xl font-black text-slate-900">
+          Dividend Reinvestment <span className="text-emerald-600">(DRIP)</span> Calculator
         </ToolTitle>
-        <p className="text-slate-300 max-w-3xl">
-          Model dividend reinvestment vs cash payouts in a Bloomberg-terminal dark mode interface.
-          See the compounding curve, the cost of waiting, and your projected passive income.
+        <p className="text-slate-600 max-w-3xl">
+          Compare reinvesting dividends with taking them in cash, using a yield, price growth, tax rate and time span you choose.
         </p>
       </header>
 
@@ -182,7 +184,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-[0.3em] text-slate-400">Stock Appreciation (%)</label>
+            <label className="block text-xs uppercase tracking-[0.3em] text-slate-400">Share Price Growth (% a year)</label>
             <div className="mt-3 flex items-baseline justify-between text-slate-200">
               <span className="text-2xl font-bold">{stockAppreciation.toFixed(2)}%</span>
               <span className="text-xs text-slate-500">0% - 15%</span>
@@ -216,7 +218,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-[0.3em] text-slate-400">Tax Rate (%)</label>
+            <label className="block text-xs uppercase tracking-[0.3em] text-slate-400">Tax on Dividends (%)</label>
             <div className="mt-3 flex items-baseline justify-between text-slate-200">
               <span className="text-2xl font-bold">{taxRate.toFixed(1)}%</span>
               <span className="text-xs text-slate-500">0% - 37%</span>
@@ -233,7 +235,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
           </div>
 
           <div className="pt-4 border-t border-slate-800">
-            <label className="block text-xs uppercase tracking-[0.3em] text-slate-400 mb-3">Reinvest Dividends?</label>
+            <label className="block text-xs uppercase tracking-[0.3em] text-slate-400 mb-3">Show Income With Reinvesting?</label>
             <div className="flex gap-3">
               <button
                 type="button"
@@ -264,28 +266,29 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
         <section className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-2xl">
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Cost of Waiting</p>
-              <p className="mt-4 text-4xl font-black text-emerald-500">{formatCurrency(costOfWaiting)}</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">What Reinvesting Adds</p>
+              <p className="mt-4 text-4xl font-black text-emerald-500">{formatCurrency(final.withDrip - final.withoutDrip - final.cashTaken)}</p>
               <p className="mt-3 text-sm text-slate-400">
-                Difference between with-DRIP and without-DRIP portfolios at year {timeHorizon}.
+                Extra value at year {final.year} from reinvesting, after counting the cash you would have received without it.
               </p>
             </div>
             <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-2xl">
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Portfolio Snapshot</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Value at Year {final.year}</p>
               <div className="mt-4 space-y-2 text-slate-200">
                 <p className="text-lg font-semibold">
-                  With DRIP: <span className="text-emerald-400">{formatCurrency(withDripFinal)}</span>
+                  With DRIP: <span className="text-emerald-400">{formatCurrency(final.withDrip)}</span>
                 </p>
                 <p className="text-lg font-semibold">
-                  Without DRIP: <span className="text-rose-400">{formatCurrency(withoutDripFinal)}</span>
+                  Without DRIP: <span className="text-rose-400">{formatCurrency(final.withoutDrip)}</span>
                 </p>
+                <p className="text-sm text-slate-400">plus {formatCurrency(final.cashTaken)} of after-tax dividends taken as cash</p>
               </div>
-              <p className="mt-3 text-sm text-slate-400">Snowball compounding modeled annually.</p>
+              <p className="mt-3 text-sm text-slate-400">Calculated once a year at a constant yield and growth rate.</p>
             </div>
           </div>
 
           <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-2xl h-[360px]">
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 mb-4">Snowball Chart</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400 mb-4">Portfolio Value Over Time</p>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ left: 8, right: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1f2937" />
@@ -324,9 +327,9 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
           </div>
 
           <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-2xl">
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Monthly Passive Income</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Monthly Dividend Income</p>
             <div className="mt-4 grid md:grid-cols-3 gap-4 text-slate-200">
-              {[10, 20, 30].map((year) => (
+              {incomeYears(final.year).map((year) => (
                 <div key={year} className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                   <p className="text-xs uppercase tracking-[0.2em] text-slate-500">Year {year}</p>
                   <p className="mt-2 text-2xl font-bold text-emerald-400">

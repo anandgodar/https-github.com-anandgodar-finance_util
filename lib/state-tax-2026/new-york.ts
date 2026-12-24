@@ -15,10 +15,62 @@ const NY_WITHHOLDING_CHANGES = {
 };
 
 const NY_STD_DEDUCTION = {
-  source: 'New York State Department of Taxation and Finance, Standard deductions (2025 table, last updated 23 Oct 2025)',
+  source: 'New York State Department of Taxation and Finance, 2026 standard deductions',
   sourceUrl: 'https://www.tax.ny.gov/pit/file/standard_deductions.htm',
   retrievedAt: RETRIEVED,
-  note: 'New York\'s standard deduction is fixed in statute (Tax Law § 614) and is not indexed; the Department\'s page lists the 2025 amounts.',
+  note: 'New York\'s standard deduction is fixed in statute (Tax Law § 614) and is not indexed; the Department\'s page lists these amounts for 2026.',
+};
+
+const NY_IT2105 = {
+  source: 'New York State Department of Taxation and Finance, 2026 Form IT-2105 instructions: tax computation worksheets for New York AGI above $107,650',
+  sourceUrl: 'https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf',
+  retrievedAt: '2026-12-24',
+};
+
+/**
+ * Supplemental tax (Tax Law § 601(d)): above $107,650 of New York AGI the
+ * benefit of the lower brackets is taken back, each layer phased in over the
+ * next $50,000 of income. A layer that belongs to a higher bracket applies only
+ * once TAXABLE income passes that bracket's floor, which for a wage earner is
+ * the floor plus the standard deduction. `base` = tax benefit already recaptured,
+ * `add` = benefit phased in from `start`. Built as $250 income steps, each priced
+ * at its midpoint, so the result is within about $10 of the worksheet for
+ * incomes under $400,000. The 10.9% flat worksheet above $25 million is not modelled.
+ */
+type NyLayer = { start: number; from: number; base: number; add: number };
+const nyRecapture = (layers: NyLayer[]) => {
+  const out: Array<{ upTo: number | null; value: number }> = [{ upTo: layers[0].from, value: 0 }];
+  layers.forEach((l, i) => {
+    const end = layers[i + 1]?.from ?? Infinity;
+    const full = Math.min(l.start + 50000, end);
+    for (let lo = l.from; lo < full; lo += 250) {
+      const hi = Math.min(lo + 250, full);
+      out.push({ upTo: hi, value: l.base + l.add * Math.min(1, ((lo + hi) / 2 - l.start) / 50000) });
+    }
+    if (full < end) out.push({ upTo: end === Infinity ? null : end, value: l.base + l.add });
+  });
+  return out;
+};
+const NY_RECAPTURE = {
+  single: nyRecapture([
+    { start: 107650, from: 107650, base: 0, add: 568 },
+    { start: 215400, from: 223400, base: 568, add: 2047 },
+    { start: 1077550, from: 1085550, base: 2615, add: 30172 },
+    { start: 5000000, from: 5008000, base: 32787, add: 32500 },
+  ]),
+  married: nyRecapture([
+    { start: 107650, from: 107650, base: 0, add: 333 },
+    { start: 161550, from: 177600, base: 333, add: 807 },
+    { start: 323200, from: 339250, base: 1140, add: 3071 },
+    { start: 2155350, from: 2171400, base: 4211, add: 60350 },
+    { start: 5000000, from: 5016050, base: 64561, add: 32500 },
+  ]),
+  hoh: nyRecapture([
+    { start: 107650, from: 118850, base: 0, add: 787 },
+    { start: 269300, from: 280500, base: 787, add: 2559 },
+    { start: 1616450, from: 1627650, base: 3346, add: 45260 },
+    { start: 5000000, from: 5011200, base: 48606, add: 32500 },
+  ]),
 };
 
 const NY_PFL = {
@@ -91,6 +143,9 @@ export const NEW_YORK: StateTaxSpec = {
     hoh: 11200,
     ...NY_STD_DEDUCTION,
   },
+  adjustments: {
+    addOns: [{ id: 'ny-supplemental-tax', basis: 'income', tiers: NY_RECAPTURE, ...NY_IT2105 }],
+  },
   payrollDeductions: [
     {
       id: 'ny-pfl',
@@ -115,14 +170,22 @@ export const NEW_YORK: StateTaxSpec = {
       rateText: '3.9% to 10.9% (nine brackets) for 2026',
       computed: true,
       detail:
-        'Single filers: 3.9% to $8,500, 4.4% to $11,700, 5.15% to $13,900, 5.4% to $80,650, 5.9% to $215,400, 6.85% to $1,077,550, 9.65% to $5 million, 10.3% to $25 million, 10.9% above. Joint filers: 3.9% to $17,150, 4.4% to $23,600, 5.15% to $27,900, 5.4% to $161,550, 5.9% to $323,200, 6.85% to $2,155,350. The five lowest rates each fell 0.1 point from 2025 under Chapter 59 of 2025 and fall another 0.1 point in 2027. The "tax benefit recapture" supplemental tax that phases out the lower brackets above $107,650 is not modelled.',
+        'Single filers: 3.9% to $8,500, 4.4% to $11,700, 5.15% to $13,900, 5.4% to $80,650, 5.9% to $215,400, 6.85% to $1,077,550, 9.65% to $5 million, 10.3% to $25 million, 10.9% above. Joint filers: 3.9% to $17,150, 4.4% to $23,600, 5.15% to $27,900, 5.4% to $161,550, 5.9% to $323,200, 6.85% to $2,155,350. The five lowest rates each fell 0.1 point from 2025 under Chapter 59 of 2025 and fall another 0.1 point in 2027.',
       ...NY_TAX_LAW_601,
+    },
+    {
+      label: 'Supplemental tax above $107,650 of income',
+      rateText: 'Up to $568 single, phased in to $157,650',
+      computed: true,
+      detail:
+        'Above $107,650 of New York adjusted gross income the state takes back the benefit of the lower brackets over the next $50,000. A single filer on $150,000 pays about $481 more than the bracket table alone shows. Higher brackets add further layers, starting at $161,550 on a joint return and $215,400 single.',
+      ...NY_IT2105,
     },
     {
       label: 'Standard deduction',
       rateText: '$8,000 single / $16,050 joint / $11,200 head of household',
       computed: true,
-      detail: 'Fixed in statute and unchanged for years; the Department\'s table shows the same amounts for 2025.',
+      detail: 'Fixed in statute and unchanged for years; the Department\'s table lists these amounts for 2026.',
       ...NY_STD_DEDUCTION,
     },
     {
@@ -184,10 +247,7 @@ export const NEW_YORK: StateTaxSpec = {
   _meta: {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
-    priorYearFigures: [
-      'Standard deduction amounts are from the Department\'s 2025 table; they are set in statute and not indexed',
-    ],
     description:
-      '2026 brackets read from Tax Law § 601 clause (vii) (taxable years beginning in 2026) for joint, head of household and single filers. Standard deduction from the Department\'s standard deductions page. PFL 0.432% / $411.91 cap from paidfamilyleave.ny.gov; DBL 0.5% to 60 cents a week from the Workers\' Compensation Board. NYC and Yonkers taxes and the tax benefit recapture are not computed.',
+      '2026 brackets read from Tax Law § 601 clause (vii) (taxable years beginning in 2026) for joint, head of household and single filers. Standard deduction from the Department\'s standard deductions page. PFL 0.432% / $411.91 cap from paidfamilyleave.ny.gov; DBL 0.5% to 60 cents a week from the Workers\' Compensation Board. Supplemental tax above $107,650 from the 2026 IT-2105 worksheets, in $250 steps. NYC and Yonkers taxes are not computed.',
   },
 };

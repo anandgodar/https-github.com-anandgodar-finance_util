@@ -20,32 +20,26 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated February 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
-          <span>⏱️ 20 min read</span>
+          <span>⏱️ 6 min read</span>
           <span>•</span>
           <span>🪙 Crypto Taxes</span>
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          Why Crypto Tax Loss Harvesting is 10X Better Than Stocks: The No Wash Sale Rule Loophole
+          Crypto Wash Sale Rule: Can You Sell at a Loss and Rebuy in 2026?
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Here&apos;s the truth: the biggest tax mistake crypto investors make isn&apos;t a bad trade—it&apos;s skipping tax loss harvesting.
-          The <strong>no wash sale rule for crypto</strong> creates a rare edge that stock investors simply don&apos;t get. If you
-          understand it, you can harvest losses, immediately rebuy, and stay invested while lowering your tax bill.
+          Today the wash sale rule does not cover coins you own directly, so you can sell at a loss and buy straight back. But a bill already through a House committee would end that for sales after September 14, 2026. Here is what is law, what is only proposed, and what the loss is really worth.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-2">
-                Estimate Your Crypto Tax Savings Instantly
-              </h3>
-              <p className="text-sm text-slate-600">
-                Use our free calculator to model harvestable losses and see your potential tax reduction.
-              </p>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Add up your unrealized losses</h3>
+              <p className="text-sm text-slate-600">Enter each coin, what you paid and today&apos;s price to see the total loss and the most it could save.</p>
             </div>
             <button
               onClick={() => onNavigate?.(ToolType.CRYPTO_TAX_LOSS)}
@@ -60,340 +54,229 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-10k-mistake')} className="text-indigo-600 hover:underline">1. The $10,000 mistake crypto investors make</button></li>
-          <li><button onClick={() => scrollToSection('what-is-tlh')} className="text-indigo-600 hover:underline">2. What is tax loss harvesting? (Quick explainer)</button></li>
-          <li><button onClick={() => scrollToSection('stock-wash-sale')} className="text-indigo-600 hover:underline">3. The stock problem: the 30-day wash sale rule</button></li>
-          <li><button onClick={() => scrollToSection('crypto-advantage')} className="text-indigo-600 hover:underline">4. The crypto advantage: no wash sale rule</button></li>
-          <li><button onClick={() => scrollToSection('stocks-vs-crypto')} className="text-indigo-600 hover:underline">5. Stocks vs crypto: side-by-side comparison</button></li>
-          <li><button onClick={() => scrollToSection('50k-example')} className="text-indigo-600 hover:underline">6. Real example: harvesting $50k in losses</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">7. Common mistakes to avoid</button></li>
-          <li><button onClick={() => scrollToSection('reporting')} className="text-indigo-600 hover:underline">8. How to report crypto losses (Form 8949 & Schedule D)</button></li>
-          <li><button onClick={() => scrollToSection('software')} className="text-indigo-600 hover:underline">9. Best crypto tax software for harvesting</button></li>
-          <li><button onClick={() => scrollToSection('calculator-cta')} className="text-indigo-600 hover:underline">10. Use our free crypto tax loss calculator</button></li>
+          <li><button onClick={() => scrollToSection('today')} className="text-indigo-600 hover:underline">1. Where the law stands in December 2026</button></li>
+          <li><button onClick={() => scrollToSection('compare')} className="text-indigo-600 hover:underline">2. Stocks, coins and crypto funds side by side</button></li>
+          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">3. What a $50,000 loss is worth</button></li>
+          <li><button onClick={() => scrollToSection('choices')} className="text-indigo-600 hover:underline">4. Three ways to handle the pending bill</button></li>
+          <li><button onClick={() => scrollToSection('basis')} className="text-indigo-600 hover:underline">5. Form 1099-DA and your cost basis</button></li>
+          <li><button onClick={() => scrollToSection('report')} className="text-indigo-600 hover:underline">6. How to report the loss</button></li>
+          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
+          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
         </ol>
       </nav>
 
       <article className="prose prose-lg max-w-none space-y-12">
-        <section id="the-10k-mistake" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">The $10,000 mistake crypto investors make</h2>
-
+        <section id="today" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Where the law stands in December 2026</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Imagine you bought $100,000 of crypto, watched it drop to $50,000, and held on because you "don&apos;t want to lock
-            in a loss." That instinct is normal—but it&apos;s often a <strong>$10,000+ tax mistake</strong>. If you sold at the low,
-            you could claim a $50,000 capital loss. That loss can offset gains and even reduce ordinary income. If you then
-            immediately rebuy the crypto, your market exposure barely changes—but your tax bill does.
+            The wash sale rule is section 1091 of the tax code. It blocks a loss when you sell &quot;stock or securities&quot; at a loss and buy substantially identical ones within 30 days before or after the sale. The IRS treats cryptocurrency as property. The staff of the Joint Committee on Taxation, which advises Congress, puts it this way: digital assets &quot;are not expressly within the scope of section 1091&quot;, and the IRS has not issued guidance on the question.
           </p>
-
           <p className="text-lg text-slate-700 leading-relaxed">
-            This is the core of <strong>crypto tax loss harvesting</strong>: realize a loss on paper, keep your portfolio
-            position intact, and use the loss to cut taxes. The reason it works so well in crypto is simple:
-            <strong> there&apos;s no wash sale rule for crypto (yet)</strong>. Stock investors don&apos;t get this advantage.
+            So under the law as it stands, a loss on coins you own directly is not blocked just because you bought the same coin back. That is why people sell and rebuy the same day.
           </p>
-
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-xl">
-            <p className="text-yellow-900 font-semibold text-lg mb-2">⚠️ Quick Reality Check</p>
-            <p className="text-yellow-800">
-              The IRS can change rules over time, and Congress has discussed extending wash sale rules to crypto. Always
-              check current guidance or consult a tax professional. This guide is educational, not tax advice.
-            </p>
+            <p className="text-yellow-900 text-lg"><strong>The catch for sales made since September.</strong> H.R. 10357, the Digital Asset Tax Certainty Act, would extend the wash sale rule to traded digital assets other than qualified US dollar stablecoins. The House Ways and Means Committee approved it 38 to 5 on September 16, 2026. As approved, it would reach back to sales after <strong>September 14, 2026</strong>. The latest reports we found, from mid-December, show no vote by the full House, so it is not law. If it passes with that date, a loss you took in the last months of 2026 and rebought within 30 days could be disallowed.</p>
           </div>
         </section>
 
-        <section id="what-is-tlh" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">What is tax loss harvesting? (Quick explainer)</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Tax loss harvesting</strong> is the strategy of selling assets at a loss to offset capital gains.
-            In the U.S., you can also use up to <strong>$3,000 of net losses</strong> per year to reduce ordinary income,
-            with unused losses carried forward indefinitely.
-          </p>
-
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <h3 className="text-xl font-black text-slate-900 mb-4">Why it matters in crypto</h3>
-            <ul className="space-y-2 text-slate-700">
-              <li>• Crypto is volatile, creating frequent loss opportunities.</li>
-              <li>• Losses can offset crypto gains, stock gains, or other capital gains.</li>
-              <li>• You can rebuy immediately without triggering a wash sale (for now).</li>
-            </ul>
-          </div>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Think of it like a tax coupon. If you&apos;re down on a position, you can turn that paper loss into a real tax asset
-            without changing your long-term investment thesis.
-          </p>
-        </section>
-
-        <section id="stock-wash-sale" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">The stock problem: the 30-day wash sale rule</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Stocks are governed by the <strong>wash sale rule</strong>. If you sell a stock at a loss and buy the same or a
-            substantially identical stock within 30 days, the IRS disallows the loss. The loss is added to your cost basis
-            instead of being deductible right away.
-          </p>
-
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <h3 className="text-xl font-black text-slate-900 mb-4">Why this hurts stock investors</h3>
-            <ul className="space-y-2 text-slate-700">
-              <li>• You must wait 31 days to rebuy the same stock if you want the loss.</li>
-              <li>• Waiting 31 days means missing market rebounds.</li>
-              <li>• Using a "similar" stock adds tracking risk.</li>
-            </ul>
-          </div>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            In practice, the wash sale rule forces stock investors to choose: harvest the loss and risk being out of the
-            market, or stay invested and miss the deduction. Crypto investors, for now, don&apos;t face that tradeoff.
-          </p>
-        </section>
-
-        <section id="crypto-advantage" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">The crypto advantage: no wash sale rule</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            The IRS currently treats cryptocurrency as <strong>property</strong>, not a security. That classification means
-            the wash sale rule—written for stocks and securities—does not explicitly apply to crypto. As a result, you can:
-          </p>
-
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
-            <ul className="space-y-2 text-emerald-900 font-semibold">
-              <li>✅ Sell crypto at a loss</li>
-              <li>✅ Immediately rebuy the same coin</li>
-              <li>✅ Keep your market exposure</li>
-              <li>✅ Still claim the tax loss</li>
-            </ul>
-          </div>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            This is the loophole investors talk about when they search "<strong>can you immediately rebuy crypto after selling</strong>."
-            The answer, under current rules: <strong>yes</strong>. That single difference makes crypto tax loss harvesting
-            dramatically more efficient than stocks.
-          </p>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl">
-            <p className="text-indigo-900 font-semibold text-lg mb-2">💡 Pro Tip</p>
-            <p className="text-indigo-800">
-              The best time to harvest is when volatility creates sharp dips. You can sell, rebuy, and keep your position
-              while resetting your cost basis lower.
-            </p>
-          </div>
-        </section>
-
-        <section id="stocks-vs-crypto" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Stocks vs crypto: side-by-side comparison</h2>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+        <section id="compare" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Stocks, coins and crypto funds side by side</h2>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full text-left">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Feature</th>
-                  <th className="text-left p-4 font-black text-slate-900">Stocks</th>
-                  <th className="text-left p-4 font-black text-slate-900">Crypto</th>
+                  <th className="p-4 font-black text-slate-900">What you sell at a loss</th>
+                  <th className="p-4 font-black text-slate-900">Buy it back within 30 days</th>
+                  <th className="p-4 font-black text-slate-900">If H.R. 10357 becomes law as written</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Wash Sale Rule</td>
-                  <td className="p-4 text-slate-700">Applies (30-day wait)</td>
-                  <td className="p-4 font-bold text-emerald-600">Does not apply (for now)</td>
+                  <td className="p-4 text-slate-700">Stocks, mutual funds, ordinary ETFs</td>
+                  <td className="p-4 text-slate-700">Loss disallowed now and added to the cost of the new shares</td>
+                  <td className="p-4 text-slate-700">No change</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Rebuy after selling</td>
-                  <td className="p-4 text-slate-700">Wait 31 days</td>
-                  <td className="p-4 font-bold text-emerald-600">Immediate rebuy allowed</td>
+                  <td className="p-4 text-slate-700">Shares of crypto companies</td>
+                  <td className="p-4 text-slate-700">Same as any other stock: loss disallowed</td>
+                  <td className="p-4 text-slate-700">No change</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Market exposure risk</td>
-                  <td className="p-4 text-slate-700">High (out of market)</td>
-                  <td className="p-4 font-bold text-emerald-600">Low (stay invested)</td>
+                  <td className="p-4 text-slate-700">Bitcoin, ether and other coins you hold directly</td>
+                  <td className="p-4 text-slate-700">Loss allowed under current law</td>
+                  <td className="p-4 text-slate-700">Loss disallowed for sales after September 14, 2026</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700">Harvesting efficiency</td>
-                  <td className="p-4 text-slate-700">Limited</td>
-                  <td className="p-4 font-bold text-emerald-600">High</td>
+                  <td className="p-4 text-slate-700">Spot bitcoin or ether funds</td>
+                  <td className="p-4 text-slate-700">Not settled. They trade like shares but most are trusts holding coins. The cautious choice is to treat them like stock</td>
+                  <td className="p-4 text-slate-700">Not named in the bill. Expect them to be covered</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Qualified US dollar stablecoins</td>
+                  <td className="p-4 text-slate-700">Rarely a loss to claim</td>
+                  <td className="p-4 text-slate-700">Excluded from the new rule</td>
                 </tr>
               </tbody>
             </table>
           </div>
-
           <p className="text-lg text-slate-700 leading-relaxed">
-            This is why the keyword <strong>"crypto tax loss harvesting vs stocks"</strong> keeps trending. Crypto offers
-            a clean, repeatable way to harvest losses without changing your exposure. Stocks can&apos;t do that without a
-            31-day gap.
+            A disallowed loss is postponed, not destroyed. The amount is added to the cost of the replacement, so you recover it when you finally sell for good.
           </p>
         </section>
 
-        <section id="50k-example" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Real example: harvesting $50K in losses (step-by-step)</h2>
-
+        <section id="example" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">What a $50,000 loss is worth</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Here&apos;s a realistic scenario. You bought $120,000 of ETH. It drops to $70,000. You still believe in ETH
-            long-term, but you want the tax benefit now.
+            <strong>Example (hypothetical):</strong> you are single, bought ETH for $120,000 and it is now worth $70,000. You sell and record a $50,000 long-term loss. The tax saved depends on what else is on your return:
           </p>
-
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <h3 className="text-xl font-black text-slate-900 mb-4">Step-by-step walkthrough</h3>
-            <ol className="space-y-3 text-slate-700">
-              <li><strong>1) Sell your ETH position</strong> at $70,000. Realized loss: $50,000.</li>
-              <li><strong>2) Immediately rebuy ETH</strong> for $70,000 (same day).</li>
-              <li><strong>3) Record the realized loss</strong> on Form 8949 and Schedule D.</li>
-              <li><strong>4) Use the loss</strong> to offset gains or reduce taxable income by up to $3,000 this year.</li>
-              <li><strong>5) Carry forward</strong> any leftover loss into future years.</li>
-            </ol>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">Your year</th>
+                  <th className="p-4 font-black text-slate-900">What the loss does in 2026</th>
+                  <th className="p-4 font-black text-slate-900">Federal tax saved for 2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">No other gains, 22% bracket</td>
+                  <td className="p-4 text-slate-700">Offsets $3,000 of ordinary income; $47,000 carries forward</td>
+                  <td className="p-4 text-slate-700"><strong>$660</strong></td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">$50,000 of long-term gains taxed at 15%</td>
+                  <td className="p-4 text-slate-700">Cancels the whole gain</td>
+                  <td className="p-4 text-slate-700"><strong>$7,500</strong></td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">$50,000 of long-term gains taxed at 20%</td>
+                  <td className="p-4 text-slate-700">Cancels the whole gain</td>
+                  <td className="p-4 text-slate-700"><strong>$10,000</strong></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-
-          <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-6">
-            <h3 className="text-xl font-black text-indigo-900 mb-3">How much could you save?</h3>
-            <p className="text-indigo-800">
-              If your effective capital gains rate is 20%, a $50,000 harvested loss could reduce taxes by around
-              <strong> $10,000</strong>. That&apos;s real money—without changing your portfolio.
-            </p>
-          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The $10,000 figure you often see needs a taxable income above $545,500 for a single filer in 2026 ($563,200 in 2027), because that is where the 20% rate starts. With no gains to offset, using up the other $47,000 at $3,000 a year takes more than 15 years.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            There is also a cost later. After rebuying at $70,000, that is your new cost. If ETH goes back to $120,000 you will have a $50,000 gain that you would not have had by holding, and the holding period restarts, so selling within a year means short-term rates. Harvesting mostly <strong>delays</strong> tax. It saves money outright when the loss offsets income taxed at a higher rate than the later gain.
+          </p>
         </section>
 
-        <section id="mistakes" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Common mistakes to avoid</h2>
+        <section id="choices" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Three ways to handle the pending bill</h2>
+          <ul className="list-disc list-inside space-y-2 text-lg text-slate-700">
+            <li><strong>Rebuy at once.</strong> Fine under current law. If the bill passes with its September date, you would have to give up the loss for now and add it to your new cost.</li>
+            <li><strong>Wait 31 days.</strong> Works under either version of the law. For a sale on December 31, 2026, the 30-day window runs through January 30, 2027. The risk is that the price moves while you are out.</li>
+            <li><strong>Buy a different coin.</strong> You stay in the market, but in something that may not move the same way. The bill treats a wrapped or tokenized version with the same value as the same asset, so swapping ETH for wrapped ETH would not help.</li>
+          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            For the loss to count on your 2026 return, the sale has to happen by December 31, 2026. A sale on January 1 or later belongs to 2027. Moving coins between your own wallets is not a sale and creates no loss.
+          </p>
+        </section>
 
+        <section id="basis" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Form 1099-DA: what your exchange reports, and what it leaves to you</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            US brokers send Form 1099-DA for digital asset sales. For 2025 sales they only had to report what you received. From 2026 sales onward, cost basis is reported for some coins but not others:
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">Coins sold in 2026</th>
+                  <th className="p-4 font-black text-slate-900">Does the broker have to report your cost?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Bought after 2025 and kept in the same custodial account until sold</td>
+                  <td className="p-4 text-slate-700">Yes</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Bought before 2026</td>
+                  <td className="p-4 text-slate-700">No. The broker may fill it in voluntarily</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Moved in from another exchange or your own wallet</td>
+                  <td className="p-4 text-slate-700">No. You supply the cost</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            If the cost is blank, the IRS sees only the sale price, so your own records matter. Since January 1, 2025 cost is tracked <strong>wallet by wallet</strong>: you cannot sell from one account and use the purchase price of coins sitting in another. If you do not identify which units you sold, the earliest ones in that account are treated as sold first, which may not be the ones with the biggest loss.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            For 2026 sales you may pick the units in your own records, as long as you do it before or at the moment of sale. That relief (Notice 2026-20) ends on December 31, 2026. From January 1, 2027 you have to tell the exchange which units to sell, by the time of the sale, or it defaults to the oldest.
+          </p>
+        </section>
+
+        <section id="report" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">How to report the loss</h2>
+          <ol className="list-decimal list-inside space-y-2 text-lg text-slate-700">
+            <li>List each sale on <strong>Form 8949</strong>. Digital assets have their own boxes: G, H or I for coins held one year or less, J, K or L for longer.</li>
+            <li>Carry the totals to <strong>Schedule D</strong>, where losses offset gains of the same type first and then the other type.</li>
+            <li>Any net loss up to $3,000 ($1,500 if married filing separately) reduces other income. The rest carries forward with no expiry date.</li>
+            <li>Answer the digital asset question near the top of Form 1040.</li>
+          </ol>
+        </section>
+
+        <section id="faq" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">FAQ</h2>
           <div className="space-y-6">
             <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-xl font-black text-slate-900 mb-3">1. Forgetting to track cost basis</h3>
-              <p className="text-slate-700">
-                You need accurate cost basis data to claim losses. Missing records can erase your deduction or create audit
-                risk. Use a tax tool that pulls in exchange data automatically.
-              </p>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Can I sell crypto at a loss and buy it back immediately?</h3>
+              <p className="text-slate-700">Under the law in force in late December 2026, yes, for coins you own directly. A pending House bill would block that for sales after September 14, 2026. If you want certainty, wait 31 days before buying back.</p>
             </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-xl font-black text-slate-900 mb-3">2. Harvesting without a plan</h3>
-              <p className="text-slate-700">
-                Harvesting losses without considering your overall tax picture can waste deductions. If you have no gains
-                this year, you might only use $3,000 of losses now and carry the rest forward.
-              </p>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Does the wash sale rule count purchases before the sale?</h3>
+              <p className="text-slate-700">Yes. Where the rule applies, the window is 30 days before and 30 days after the sale, 61 days in total counting the day of sale. Regular automatic purchases can trigger it.</p>
             </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-xl font-black text-slate-900 mb-3">3. Overlooking short-term vs long-term rates</h3>
-              <p className="text-slate-700">
-                Short-term gains are taxed at higher ordinary income rates. If you have short-term gains, harvesting losses
-                against them can be especially valuable.
-              </p>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Can crypto losses offset stock gains?</h3>
+              <p className="text-slate-700">Yes. Both are capital gains and losses and meet on Schedule D.</p>
             </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-xl font-black text-slate-900 mb-3">4. Assuming the rule is permanent</h3>
-              <p className="text-slate-700">
-                The no-wash-sale advantage might change. Treat it as a current opportunity, not a forever rule. Keep
-                monitoring tax law updates.
-              </p>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">What does the QuantCurb calculator assume?</h3>
+              <p className="text-slate-700">It multiplies your whole loss by the rate you choose. That is the saving if you have enough gains to use all of it this year. If you do not, only $3,000 counts against other income in 2026.</p>
             </div>
           </div>
+          <p className="text-sm text-slate-500">Educational only, not tax advice. The status of H.R. 10357 was checked on December 24, 2026; check it again before you file.</p>
         </section>
 
-        <section id="reporting" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">How to report crypto losses (Form 8949 & Schedule D)</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Reporting crypto losses isn&apos;t complicated, but you need the right forms. Most taxpayers will use:
-          </p>
-
-          <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <h3 className="text-xl font-black text-slate-900 mb-4">The two core forms</h3>
-            <ul className="space-y-2 text-slate-700">
-              <li>• <strong>Form 8949</strong>: List each crypto sale, with dates, proceeds, and cost basis.</li>
-              <li>• <strong>Schedule D</strong>: Summarize total capital gains and losses from Form 8949.</li>
-            </ul>
-          </div>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            If you use a crypto tax platform, it will generate these forms for you automatically. The key is making sure
-            every transaction is captured with accurate timestamps and cost basis.
-          </p>
-        </section>
-
-        <section id="software" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Best crypto tax software for harvesting</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            You can do this manually, but it&apos;s painful. Most active traders rely on software to sync exchange data,
-            calculate cost basis, and generate tax forms. These tools are consistently popular:
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-lg font-black text-slate-900 mb-2">CoinLedger</h3>
-              <p className="text-sm text-slate-600">Easy import, clear reporting, and strong tax form generation.</p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-lg font-black text-slate-900 mb-2">Koinly</h3>
-              <p className="text-sm text-slate-600">Wide exchange support, portfolio tracking, and flexible cost basis.</p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="text-lg font-black text-slate-900 mb-2">TokenTax</h3>
-              <p className="text-sm text-slate-600">Premium support, tax professional add-ons, and DeFi handling.</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="calculator-cta" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Use our free crypto tax loss calculator</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Don&apos;t guess. Our calculator lets you input your positions, see potential losses, and estimate your tax savings
-            in minutes. It&apos;s the fastest way to quantify whether harvesting is worth it right now.
-          </p>
-
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h3 className="text-2xl font-black mb-2">Calculate Your Savings Now</h3>
-                <p className="text-indigo-100">
-                  See how much tax you could save by harvesting crypto losses this year.
-                </p>
-              </div>
-              <button
-                onClick={() => onNavigate?.(ToolType.CRYPTO_TAX_LOSS)}
-                className="bg-white text-indigo-600 font-bold py-3 px-6 rounded-xl hover:bg-indigo-50 transition"
-              >
-                Launch Calculator →
-              </button>
-            </div>
-          </div>
+        <section id="sources" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Sources</h2>
+          <ul className="list-disc list-inside space-y-2 text-slate-700">
+            <li>Joint Committee on Taxation, <a href="https://www.jct.gov/getattachment/757c3ae9-8e2e-4dbb-9d18-c3cf62a56783/x-47-26.pdf" className="text-indigo-600 font-semibold hover:underline">Description of H.R. 10357 (JCX-47-26)</a>, present law on section 1091 and the proposal</li>
+            <li><a href="https://www.govinfo.gov/content/pkg/BILLS-119hr10357ih/html/BILLS-119hr10357ih.htm" className="text-indigo-600 font-semibold hover:underline">Text of H.R. 10357, section 301</a> as introduced, and the <a href="https://waysandmeans.house.gov/wp-content/uploads/2026/09/JCT-Description-of-AINS-to-HR-10357.pdf" className="text-indigo-600 font-semibold hover:underline">committee substitute that fixes the September 14, 2026 date</a>; committee vote: <a href="https://www.pwc.com/us/en/services/tax/library/ways-and-means-committee-advances-digital-asset-tax-legislation.html" className="text-indigo-600 font-semibold hover:underline">PwC summary</a></li>
+            <li>IRS, <a href="https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions" className="text-indigo-600 font-semibold hover:underline">Digital asset FAQs</a> and <a href="https://www.irs.gov/pub/irs-drop/n-26-20.pdf" className="text-indigo-600 font-semibold hover:underline">Notice 2026-20</a> (identifying which units you sold)</li>
+            <li>IRS, <a href="https://www.irs.gov/pub/irs-pdf/i1099da--2026.pdf" className="text-indigo-600 font-semibold hover:underline">2026 Instructions for Form 1099-DA</a> and <a href="https://www.irs.gov/instructions/i8949" className="text-indigo-600 font-semibold hover:underline">Instructions for Form 8949</a></li>
+            <li>IRS, <a href="https://www.irs.gov/taxtopics/tc409" className="text-indigo-600 font-semibold hover:underline">Topic 409, capital gains and losses</a>; <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" className="text-indigo-600 font-semibold hover:underline">Rev. Proc. 2025-32</a> and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" className="text-indigo-600 font-semibold hover:underline">Rev. Proc. 2026-35</a> for the 2026 and 2027 rate thresholds</li>
+          </ul>
         </section>
       </article>
-
 
       <AdPlacement size="responsive" position="bottom" />
 
       <div className="mt-12 space-y-6">
-        <h3 className="text-2xl font-black text-slate-900">Related Calculators & Guides</h3>
+        <h3 className="text-2xl font-black text-slate-900">Related calculators and guides</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <button
             onClick={() => onNavigate?.(ToolType.CRYPTO_TAX_LOSS)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🧮 Crypto Tax Loss Harvester</h4>
-            <p className="text-sm text-slate-600">Model harvestable losses and estimate your tax bill reduction.</p>
+            <p className="text-sm text-slate-600">Add up unrealized losses and see the most they could save.</p>
           </button>
           <button
-            onClick={() => onNavigate?.(ToolType.BLOG_TAX_BRACKETS)}
+            onClick={() => onNavigate?.(ToolType.BLOG_CAPITAL_GAINS)}
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h4 className="font-bold text-slate-900 mb-2">📖 Tax Brackets Explained 2025</h4>
-            <p className="text-sm text-slate-600">Understand the brackets that determine your capital gains tax rate.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
-          >
-            <h4 className="font-bold text-slate-900 mb-2">📊 Self-Employment Tax Guide</h4>
-            <p className="text-sm text-slate-600">Learn how taxes are calculated when you&apos;re self-employed.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_INDEX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
-          >
-            <h4 className="font-bold text-slate-900 mb-2">🗂️ QuantCurb Blog Index</h4>
-            <p className="text-sm text-slate-600">Browse our full library of tax and investing guides.</p>
+            <h4 className="font-bold text-slate-900 mb-2">📖 Capital Gains Tax Guide</h4>
+            <p className="text-sm text-slate-600">The 0%, 15% and 20% rates your losses are measured against.</p>
           </button>
         </div>
       </div>

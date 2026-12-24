@@ -17,13 +17,6 @@ const OH_ORC_5747_02 = {
   retrievedAt: RETRIEVED,
 };
 
-const OH_ANNUAL_RATES = {
-  source: 'Ohio Department of Taxation, Annual Tax Rates (individual income tax)',
-  sourceUrl: 'https://tax.ohio.gov/individual/file-now/annual-tax-rates',
-  retrievedAt: RETRIEVED,
-  note: 'At retrieval the page listed schedules through tax year 2025 ($342.00 + 2.75% over $26,050 to $100,000; $2,394.32 + 3.125% above). No 2026 table yet; the 2026 schedule is read from the statute.',
-};
-
 /**
  * See also only (secondary): EY's summary of the Department's 2026 withholding
  * release. Not spread into any figure, line or note — ORC 5747.02 is the source.
@@ -40,17 +33,13 @@ const OH_EY_SEE_ALSO = {
  * Personal exemption: ORC 5747.025 sets $2,350 / $2,100 / $1,850 per exemption
  * by modified AGI tier ($40,000 or less / to $80,000 / above), indexed each
  * August and rounded UP to the nearest $50, with no exemption at MAGI of
- * $750,000+ (2025) or $500,000+ (2026 and later). The Department's 2025 IT 1040
- * booklet prints the indexed 2025 amounts: $2,400 / $2,150 / $1,900. The 2026
- * indexed amounts were not published at retrieval; the 2025 amounts are applied
- * as prior-year figures (indexing can only raise them, so any error overstates
- * tax by at most 2.75% of the increase per exemption).
+ * $750,000+ (2025) or $500,000+ (2026 and later). The Department's 2026 IT
+ * 1040 booklet (draft) prints $2,400 / $2,150 / $1,900, the same as 2025.
  */
 const OH_EXEMPTION_BOOKLET = {
-  source: 'Ohio Department of Taxation, 2025 IT 1040 / SD 100 instruction booklet, line 4 personal and dependent exemption table ($2,400 / $2,150 / $1,900 by modified AGI)',
-  sourceUrl: 'https://dam.assets.ohio.gov/image/upload/v1767095693/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf',
-  retrievedAt: RETRIEVED,
-  note: '2025 amounts; ORC 5747.025(C) indexes them upward each August for the following year and the 2026 figures were not yet published. 2026 MAGI cap is $500,000 (5747.025(A)).',
+  source: 'Ohio Department of Taxation, 2026 IT 1040 instruction booklet (draft): personal and dependent exemption table ($2,400 / $2,150 / $1,900 by modified AGI, $0 from $500,000) and the 2026 schedule',
+  sourceUrl: 'https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf',
+  retrievedAt: '2026-12-24',
 };
 
 const OH_ORC_5747_025 = {
@@ -65,7 +54,7 @@ const OH_FINDER = {
   retrievedAt: RETRIEVED,
 };
 
-// Per-exemption amounts (2025 booklet) × exemptions claimed: single = 1,
+// Per-exemption amounts (2026 booklet) × exemptions claimed: single = 1,
 // married filing jointly = 2 (taxpayer + spouse), head of household = 2
 // (taxpayer + the one dependent the status requires). Additional dependents
 // are not modelled. Tiers are keyed to wages after pre-tax deductions, the
@@ -117,10 +106,10 @@ export const OHIO: StateTaxSpec = {
     },
     {
       label: 'Personal exemption',
-      rateText: '$2,400 / $2,150 / $1,900 per person by income (2025 amounts)',
+      rateText: '$2,400 / $2,150 / $1,900 per person by income (2026)',
       computed: true,
       detail:
-        'Subtracted before the schedule applies: $2,400 per exemption at modified AGI of $40,000 or less, $2,150 to $80,000, $1,900 above that, and $0 from $500,000 (2026 limit). The calculator claims one exemption for a single filer and two for joint or head-of-household filers; dependents beyond that are not counted. Ohio indexes the amounts each August and had not published the 2026 figures at review.',
+        'Subtracted before the schedule applies: $2,400 per exemption at modified AGI of $40,000 or less, $2,150 to $80,000, $1,900 above that, and $0 from $500,000 (2026 limit). The calculator claims one exemption for a single filer and two for joint or head-of-household filers; dependents beyond that are not counted. These are the amounts in the Department\'s 2026 booklet, unchanged from 2025.',
       ...OH_EXEMPTION_BOOKLET,
     },
     {
@@ -169,7 +158,7 @@ export const OHIO: StateTaxSpec = {
     {
       title: 'The exemption shrinks as income rises',
       body:
-        'Ohio\'s personal exemption is tiered by modified adjusted gross income: $2,400 per person at $40,000 or less, $2,150 up to $80,000, $1,900 above that, and nothing once MAGI reaches $500,000 (2026). The statute indexes these each August, rounding up to the next $50, so the 2026 amounts will be at or slightly above the 2025 figures used here.',
+        'Ohio\'s personal exemption is tiered by modified adjusted gross income: $2,400 per person at $40,000 or less, $2,150 up to $80,000, $1,900 above that, and nothing once MAGI reaches $500,000 (2026). Before 2026 the cutoff was $750,000.',
       ...OH_ORC_5747_025,
     },
   ],
@@ -181,12 +170,8 @@ export const OHIO: StateTaxSpec = {
   ],
   _meta: {
     taxYear: 2026,
-    retrievedAt: RETRIEVED,
-    priorYearFigures: [
-      'personal exemption amounts $2,400 / $2,150 / $1,900 are the 2025 IT 1040 booklet figures; ORC 5747.025 indexes them upward for 2026 and the Department had not published the 2026 amounts',
-      'tax.ohio.gov Annual Tax Rates listed 2025 as its latest schedule; the 2026 schedule ($332 + 2.75% over $26,050) is read from ORC 5747.02(A)(3)(c)',
-    ],
+    retrievedAt: '2026-12-24',
     description:
-      '2026 Ohio schedule per ORC 5747.02(A)(3)(c): $0 to $26,050, then $332.00 plus 2.75% of the excess. Personal exemption (2025 amounts, one for single, two for joint/HoH) is subtracted first. Municipal and school-district taxes are not computed. Primary source: ORC 5747.02 (authenticated text). See also (secondary, not relied on): EY Tax News 2026-1619, which omits the $332 base.',
+      '2026 Ohio schedule per ORC 5747.02(A)(3)(c): $0 to $26,050, then $332.00 plus 2.75% of the excess. Personal exemption (2026 draft booklet, one for single, two for joint/HoH) is subtracted first. Municipal and school-district taxes are not computed. Primary source: ORC 5747.02 (authenticated text). See also (secondary, not relied on): EY Tax News 2026-1619, which omits the $332 base.',
   },
 };

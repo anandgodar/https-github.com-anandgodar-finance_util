@@ -17,51 +17,47 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated September 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
-          <span>⏱️ 10 min read</span>
+          <span>⏱️ 7 min read</span>
           <span>•</span>
           <span>🩺 Salary & Taxes</span>
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          The Payroll Tax Your Calculator Doesn&apos;t Model: State Disability &amp; Paid Family Leave
+          State Disability &amp; Paid Leave Payroll Taxes: 2026 and 2027 Rates by State
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Federal tax, state income tax and FICA are the three line items every paycheck calculator shows. In at
-          least ten states, there&apos;s a fourth: a payroll deduction that funds state disability insurance and
-          paid family leave. It&apos;s not FICA, it&apos;s not state income tax, and most calculators — including
-          the one on this site — don&apos;t ask about it at all. If you work in California, New York, New Jersey,
-          Washington, Colorado, Massachusetts, Connecticut, Oregon, Minnesota or Maine, your real take-home pay is
-          lower than a federal-plus-state-plus-FICA number suggests. Here&apos;s exactly how much, per state, with
-          real 2026 rates — with worked examples for the six longest-running, highest-population programs.
+          In thirteen states a paycheck carries one more deduction after federal tax, state tax and FICA: a contribution
+          to state disability insurance or paid family and medical leave. It ranges from about $320 to $1,110 a year on an
+          $80,000 salary. Maryland becomes the fourteenth on January 1, 2027, and California, New York, New Jersey,
+          Washington and Rhode Island all raise their rates that day. Here is each state&apos;s employee rate and wage cap
+          for both years.
         </p>
 
-        <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-6">
-          <p className="text-amber-900 font-semibold">
-            ⚠️ Full disclosure: quantcurb&apos;s own Salary Tax Estimator computes federal tax, state income tax
-            and FICA — it does not have a field for state disability or paid-leave withholding. If you work in
-            one of the ten states below, you&apos;ll need to subtract the amount yourself using the numbers in
-            this piece. We&apos;d rather say that plainly than let the calculator&apos;s silence read as
-            &quot;nothing else is owed.&quot;
+        <div className="bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl p-6">
+          <p className="text-slate-800 font-semibold">
+            Our salary calculator already includes these deductions at 2026 rates for all thirteen states. They sit inside
+            its state figure, labelled &quot;State Tax + Payroll Contributions&quot;, so don&apos;t subtract them a second
+            time. It doesn&apos;t use the 2027 rates or Maryland&apos;s new contribution yet.
           </p>
         </div>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Get your federal + state + FICA number first</h3>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">See the whole paycheck, contribution included</h3>
               <p className="text-sm text-slate-600">
-                Run your salary through the estimator for that baseline, then come back here to subtract the
-                disability/paid-leave withholding if you work in one of these ten states.
+                Pick your state and salary to see 2026 take-home pay after federal tax, state tax, FICA and the state
+                contributions listed below.
               </p>
             </div>
             <button
               onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
               className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
             >
-              Use Salary Tax Estimator →
+              Use the Salary Calculator →
             </button>
           </div>
         </div>
@@ -70,25 +66,22 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-six-states')} className="text-indigo-600 hover:underline">1. Ten states, and what each program is called</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. Worked example: the same salary in all six states</button></li>
-          <li><button onClick={() => scrollToSection('wage-caps')} className="text-indigo-600 hover:underline">3. Why the gap widens at higher income — wage caps, and California's lack of one</button></li>
-          <li><button onClick={() => scrollToSection('washington-two-deductions')} className="text-indigo-600 hover:underline">4. Washington is two separate deductions, not one</button></li>
-          <li><button onClick={() => scrollToSection('how-to-adjust')} className="text-indigo-600 hover:underline">5. How to adjust the calculator's output by hand</button></li>
+          <li><button onClick={() => scrollToSection('the-six-states')} className="text-indigo-600 hover:underline">1. Employee rates and wage caps, 2026 and 2027</button></li>
+          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. What it costs at $80,000, $150,000 and $250,000</button></li>
+          <li><button onClick={() => scrollToSection('maryland')} className="text-indigo-600 hover:underline">3. Maryland&apos;s new deduction in January 2027</button></li>
+          <li><button onClick={() => scrollToSection('washington-two-deductions')} className="text-indigo-600 hover:underline">4. Washington is two separate deductions</button></li>
+          <li><button onClick={() => scrollToSection('two-employers')} className="text-indigo-600 hover:underline">5. Two employers in one year: who can get money back</button></li>
           <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
         </ol>
       </nav>
 
       <article className="prose prose-lg max-w-none space-y-12">
         <section id="the-six-states" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Ten states, and what each program is called</h2>
+          <h2 className="text-3xl font-black text-slate-900">Employee rates and wage caps, 2026 and 2027</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Most states fund disability and paid-family-leave benefits through employer-only payroll taxes, or
-            don&apos;t run a state program at all — in either case, nothing comes out of your paycheck for it and
-            a calculator that skips it isn&apos;t missing anything. At least ten states are different: they fund
-            some or all of the program through a deduction from <strong>your</strong> wages, on top of whatever
-            federal and state income tax you already owe. All figures below are 2026 rates, sourced directly from
-            each state&apos;s own labor or tax agency.
+            These are the shares that can come out of <strong>your</strong> pay, not the total premium. Where it says
+            &quot;up to&quot;, the employer may choose to cover some or all of it. The arrow in the last column is the cap for
+            2026, then 2027.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden overflow-x-auto">
             <table className="w-full">
@@ -96,145 +89,128 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">State</th>
                   <th className="text-left p-4 font-black text-slate-900">Program</th>
-                  <th className="text-left p-4 font-black text-slate-900">Employee rate (2026)</th>
-                  <th className="text-left p-4 font-black text-slate-900">2026 wage cap</th>
+                  <th className="text-left p-4 font-black text-slate-900">Employee rate, 2026</th>
+                  <th className="text-left p-4 font-black text-slate-900">Employee rate, 2027</th>
+                  <th className="text-left p-4 font-black text-slate-900">Wage cap</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">California</td><td className="p-4 text-slate-700">SDI (funds both disability &amp; PFL together)</td><td className="p-4 font-mono text-slate-900">1.3%</td><td className="p-4 font-mono text-slate-900">None</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New York</td><td className="p-4 text-slate-700">Paid Family Leave (PFL)</td><td className="p-4 font-mono text-slate-900">0.432%</td><td className="p-4 font-mono text-slate-900">$411.91/yr max</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New Jersey</td><td className="p-4 text-slate-700">TDI + FLI (two separate lines)</td><td className="p-4 font-mono text-slate-900">0.19% + 0.23%</td><td className="p-4 font-mono text-slate-900">$171,100 wages</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Washington</td><td className="p-4 text-slate-700">PFML + WA Cares (two separate programs)</td><td className="p-4 font-mono text-slate-900">≈0.808% + 0.58%</td><td className="p-4 font-mono text-slate-900">$184,500 / None</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Colorado</td><td className="p-4 text-slate-700">FAMLI</td><td className="p-4 font-mono text-slate-900">0.44%</td><td className="p-4 font-mono text-slate-900">$184,500 wages</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Massachusetts</td><td className="p-4 text-slate-700">PFML</td><td className="p-4 font-mono text-slate-900">up to 0.46%</td><td className="p-4 font-mono text-slate-900">$184,500 wages</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Connecticut</td><td className="p-4 text-slate-700">CT Paid Leave (CTPL)</td><td className="p-4 font-mono text-slate-900">0.5%</td><td className="p-4 font-mono text-slate-900">$184,500 wages</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Oregon</td><td className="p-4 text-slate-700">Paid Leave Oregon</td><td className="p-4 font-mono text-slate-900">0.6%</td><td className="p-4 font-mono text-slate-900">$184,500 wages</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Minnesota</td><td className="p-4 text-slate-700">Minnesota Paid Leave</td><td className="p-4 font-mono text-slate-900">up to 0.44%</td><td className="p-4 font-mono text-slate-900">$185,000 wages</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Maine</td><td className="p-4 text-slate-700">Paid Family &amp; Medical Leave</td><td className="p-4 font-mono text-slate-900">0.5%*</td><td className="p-4 font-mono text-slate-900">no published cap</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">California</td><td className="p-4 text-slate-700">SDI (disability and paid family leave together)</td><td className="p-4 font-mono text-slate-900">1.3%</td><td className="p-4 font-mono text-slate-900">1.4%</td><td className="p-4 font-mono text-slate-900">No cap</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New York</td><td className="p-4 text-slate-700">Paid Family Leave</td><td className="p-4 font-mono text-slate-900">0.432%, max $411.91</td><td className="p-4 font-mono text-slate-900">0.452%, max $451.81</td><td className="p-4 font-mono text-slate-900">Dollar maximum</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New York</td><td className="p-4 text-slate-700">Disability benefits (DBL)</td><td className="p-4 font-mono text-slate-900">0.5%, max 60¢ a week</td><td className="p-4 font-mono text-slate-900">Not found</td><td className="p-4 font-mono text-slate-900">Dollar maximum</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New Jersey</td><td className="p-4 text-slate-700">Temporary disability (TDI)</td><td className="p-4 font-mono text-slate-900">0.19%</td><td className="p-4 font-mono text-slate-900">0.24%</td><td className="p-4 font-mono text-slate-900">$171,100 → $177,100</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New Jersey</td><td className="p-4 text-slate-700">Family leave (FLI)</td><td className="p-4 font-mono text-slate-900">0.23%</td><td className="p-4 font-mono text-slate-900">0.24%</td><td className="p-4 font-mono text-slate-900">$171,100 → $177,100</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Washington</td><td className="p-4 text-slate-700">Paid Family &amp; Medical Leave</td><td className="p-4 font-mono text-slate-900">0.807%</td><td className="p-4 font-mono text-slate-900">0.848%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Washington</td><td className="p-4 text-slate-700">WA Cares (long-term care)</td><td className="p-4 font-mono text-slate-900">0.58%</td><td className="p-4 font-mono text-slate-900">0.58%*</td><td className="p-4 font-mono text-slate-900">No cap</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Colorado</td><td className="p-4 text-slate-700">FAMLI</td><td className="p-4 font-mono text-slate-900">0.44%</td><td className="p-4 font-mono text-slate-900">0.43%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Massachusetts</td><td className="p-4 text-slate-700">PFML</td><td className="p-4 font-mono text-slate-900">Up to 0.46%</td><td className="p-4 font-mono text-slate-900">Up to 0.46%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Connecticut</td><td className="p-4 text-slate-700">CT Paid Leave</td><td className="p-4 font-mono text-slate-900">0.5%</td><td className="p-4 font-mono text-slate-900">0.5%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Oregon</td><td className="p-4 text-slate-700">Paid Leave Oregon</td><td className="p-4 font-mono text-slate-900">0.6%</td><td className="p-4 font-mono text-slate-900">0.6%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Minnesota</td><td className="p-4 text-slate-700">Minnesota Paid Leave</td><td className="p-4 font-mono text-slate-900">Up to 0.44%</td><td className="p-4 font-mono text-slate-900">Up to 0.44%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Maine</td><td className="p-4 text-slate-700">Paid Family &amp; Medical Leave</td><td className="p-4 font-mono text-slate-900">Up to 0.5%</td><td className="p-4 font-mono text-slate-900">Up to 0.5%</td><td className="p-4 font-mono text-slate-900">$184,500 → $192,300</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Delaware</td><td className="p-4 text-slate-700">Delaware Paid Leave</td><td className="p-4 font-mono text-slate-900">Up to 0.4%</td><td className="p-4 font-mono text-slate-900">Not found</td><td className="p-4 font-mono text-slate-900">Social Security base</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Rhode Island</td><td className="p-4 text-slate-700">TDI (includes caregiver leave)</td><td className="p-4 font-mono text-slate-900">1.1%</td><td className="p-4 font-mono text-slate-900">1.2%</td><td className="p-4 font-mono text-slate-900">$100,000 both years</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Hawaii</td><td className="p-4 text-slate-700">Temporary disability (TDI)</td><td className="p-4 font-mono text-slate-900">Up to 0.5%, max $7.50 a week</td><td className="p-4 font-mono text-slate-900">Not found</td><td className="p-4 font-mono text-slate-900">$1,500.21 a week (2026)</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Maryland</td><td className="p-4 text-slate-700">FAMLI, starts January 1, 2027</td><td className="p-4 font-mono text-slate-900">None</td><td className="p-4 font-mono text-slate-900">Up to 0.45%</td><td className="p-4 font-mono text-slate-900">$192,300 (2027)</td></tr>
               </tbody>
             </table>
           </div>
           <p className="text-slate-500 text-sm">
-            *Maine&apos;s employee share applies at employers with 15+ workers; smaller employers may pass through
-            the full 0.5% (no employer share required there). Maine has been withholding since January 2025 even
-            though its benefits don&apos;t start paying out until May 2026 — a real deduction on paychecks now,
-            not a future one. Rhode Island and Hawaii also run employee-funded disability programs but hadn&apos;t
-            published final 2026 rates as of this writing — check ri.gov and the Hawaii DLIR directly rather than
-            assuming last year&apos;s number still applies. This isn&apos;t a state-by-state list of every payroll
-            tax; it&apos;s specifically the disability/paid-leave category most calculators silently skip, and the
-            worked examples below focus on the six longest-running, highest-population programs rather than all ten.
+            Checked December 24, 2026. &quot;Not found&quot; means we could not find the state&apos;s 2027 figure on its own site
+            that day. *WA Cares lists 0.58% with no end date. Employers can use an approved private plan in several of these
+            states, and the deduction may then differ. New Jersey workers also pay 0.425% of the first $44,800 of 2026 wages
+            ($46,400 in 2027) for unemployment and workforce funds. The District of Columbia&apos;s paid family leave is funded
+            by employers, so nothing comes out of a DC paycheck for it.
           </p>
         </section>
 
         <section id="worked-example" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Worked example: the same salary in all six states</h2>
+          <h2 className="text-3xl font-black text-slate-900">What it costs at $80,000, $150,000 and $250,000</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Take a <strong>$80,000</strong> salary and apply each state&apos;s rate directly — every one of these
-            is below its wage cap at this income, so it&apos;s a straight multiplication:
+            Each figure is the employee rate times wages up to the cap, for a full year at one job:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">State</th>
-                  <th className="text-left p-4 font-black text-slate-900">Calculation</th>
-                  <th className="text-left p-4 font-black text-slate-900">Annual cost</th>
+                  <th className="text-right p-4 font-black text-slate-900">2026, $80,000</th>
+                  <th className="text-right p-4 font-black text-slate-900">2026, $150,000</th>
+                  <th className="text-right p-4 font-black text-slate-900">2026, $250,000</th>
+                  <th className="text-right p-4 font-black text-slate-900">2027, $80,000</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">California</td><td className="p-4 font-mono text-slate-900">1.3% × $80,000</td><td className="p-4 font-mono font-bold text-slate-900">$1,040</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Washington</td><td className="p-4 font-mono text-slate-900">(0.808% + 0.58%) × $80,000</td><td className="p-4 font-mono font-bold text-slate-900">≈ $1,110</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Massachusetts</td><td className="p-4 font-mono text-slate-900">0.46% × $80,000</td><td className="p-4 font-mono font-bold text-slate-900">$368</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Colorado</td><td className="p-4 font-mono text-slate-900">0.44% × $80,000</td><td className="p-4 font-mono font-bold text-slate-900">$352</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New Jersey</td><td className="p-4 font-mono text-slate-900">(0.19% + 0.23%) × $80,000</td><td className="p-4 font-mono font-bold text-slate-900">$336</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New York</td><td className="p-4 font-mono text-slate-900">0.432% × $80,000</td><td className="p-4 font-mono font-bold text-slate-900">$346</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Washington</td><td className="p-4 font-mono text-slate-900 text-right">$1,110</td><td className="p-4 font-mono text-slate-900 text-right">$2,081</td><td className="p-4 font-mono text-slate-900 text-right">$2,939</td><td className="p-4 font-mono text-slate-900 text-right">$1,143</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">California</td><td className="p-4 font-mono text-slate-900 text-right">$1,040</td><td className="p-4 font-mono text-slate-900 text-right">$1,950</td><td className="p-4 font-mono text-slate-900 text-right">$3,250</td><td className="p-4 font-mono text-slate-900 text-right">$1,120</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Rhode Island</td><td className="p-4 font-mono text-slate-900 text-right">$880</td><td className="p-4 font-mono text-slate-900 text-right">$1,100</td><td className="p-4 font-mono text-slate-900 text-right">$1,100</td><td className="p-4 font-mono text-slate-900 text-right">$960</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Oregon</td><td className="p-4 font-mono text-slate-900 text-right">$480</td><td className="p-4 font-mono text-slate-900 text-right">$900</td><td className="p-4 font-mono text-slate-900 text-right">$1,107</td><td className="p-4 font-mono text-slate-900 text-right">$480</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Connecticut</td><td className="p-4 font-mono text-slate-900 text-right">$400</td><td className="p-4 font-mono text-slate-900 text-right">$750</td><td className="p-4 font-mono text-slate-900 text-right">$923</td><td className="p-4 font-mono text-slate-900 text-right">$400</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Maine (employee maximum)</td><td className="p-4 font-mono text-slate-900 text-right">$400</td><td className="p-4 font-mono text-slate-900 text-right">$750</td><td className="p-4 font-mono text-slate-900 text-right">$923</td><td className="p-4 font-mono text-slate-900 text-right">$400</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Hawaii (employee maximum)</td><td className="p-4 font-mono text-slate-900 text-right">$390</td><td className="p-4 font-mono text-slate-900 text-right">$390</td><td className="p-4 font-mono text-slate-900 text-right">$390</td><td className="p-4 font-mono text-slate-900 text-right">not found</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New York (PFL plus DBL)</td><td className="p-4 font-mono text-slate-900 text-right">$377</td><td className="p-4 font-mono text-slate-900 text-right">$443</td><td className="p-4 font-mono text-slate-900 text-right">$443</td><td className="p-4 font-mono text-slate-900 text-right">$393</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Massachusetts (employee maximum)</td><td className="p-4 font-mono text-slate-900 text-right">$368</td><td className="p-4 font-mono text-slate-900 text-right">$690</td><td className="p-4 font-mono text-slate-900 text-right">$849</td><td className="p-4 font-mono text-slate-900 text-right">$368</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Colorado</td><td className="p-4 font-mono text-slate-900 text-right">$352</td><td className="p-4 font-mono text-slate-900 text-right">$660</td><td className="p-4 font-mono text-slate-900 text-right">$812</td><td className="p-4 font-mono text-slate-900 text-right">$344</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Minnesota (employee maximum)</td><td className="p-4 font-mono text-slate-900 text-right">$352</td><td className="p-4 font-mono text-slate-900 text-right">$660</td><td className="p-4 font-mono text-slate-900 text-right">$812</td><td className="p-4 font-mono text-slate-900 text-right">$352</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New Jersey (TDI plus FLI)</td><td className="p-4 font-mono text-slate-900 text-right">$336</td><td className="p-4 font-mono text-slate-900 text-right">$630</td><td className="p-4 font-mono text-slate-900 text-right">$719</td><td className="p-4 font-mono text-slate-900 text-right">$384</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Delaware (employee maximum)</td><td className="p-4 font-mono text-slate-900 text-right">$320</td><td className="p-4 font-mono text-slate-900 text-right">$600</td><td className="p-4 font-mono text-slate-900 text-right">$738</td><td className="p-4 font-mono text-slate-900 text-right">not found</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Maryland (from 2027)</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$360</td></tr>
               </tbody>
             </table>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            On this salary, that&apos;s <strong>$29–$93 a month</strong> depending on the state — real money a
-            federal-plus-state-plus-FICA calculator has no line item for, because it genuinely isn&apos;t any of
-            those three things.
+            The cap matters more than the rate once pay is high. At $250,000 a California worker pays $3,250 for 2026,
+            because SDI has had no wage limit since 2024. A New York worker on the same salary pays $443, because both New
+            York deductions stop at a dollar maximum.
           </p>
         </section>
 
-        <section id="wage-caps" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Why the gap widens at higher income — wage caps, and California's lack of one</h2>
+        <section id="maryland" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Maryland&apos;s new deduction in January 2027</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Four of the six programs stop charging once wages cross a cap — New York&apos;s caps the dollar
-            amount directly at $411.91/year, while New Jersey, Washington&apos;s PFML and Colorado and
-            Massachusetts all cap the <em>wages</em> the rate applies to at $171,100 (NJ) or $184,500 (the others,
-            matching the federal Social Security wage base). California&apos;s SDI and Washington&apos;s WA Cares
-            Fund are different: <strong>neither has a wage cap at all</strong>, so the deduction keeps scaling with
-            income indefinitely. Compare the same three salaries:
-          </p>
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-slate-50">
-                <tr>
-                  <th className="text-left p-4 font-black text-slate-900">State</th>
-                  <th className="text-left p-4 font-black text-slate-900">$80,000</th>
-                  <th className="text-left p-4 font-black text-slate-900">$150,000</th>
-                  <th className="text-left p-4 font-black text-slate-900">$250,000</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">California (no cap)</td><td className="p-4 font-mono text-slate-900">$1,040</td><td className="p-4 font-mono text-slate-900">$1,950</td><td className="p-4 font-mono font-bold text-indigo-600">$3,250</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Washington (mixed)</td><td className="p-4 font-mono text-slate-900">$1,110</td><td className="p-4 font-mono text-slate-900">$2,082</td><td className="p-4 font-mono font-bold text-indigo-600">$2,941</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New Jersey (capped)</td><td className="p-4 font-mono text-slate-900">$336</td><td className="p-4 font-mono text-slate-900">$630</td><td className="p-4 font-mono text-slate-900">$719 (capped)</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">New York (capped)</td><td className="p-4 font-mono text-slate-900">$346</td><td className="p-4 font-mono text-slate-900">$412 (capped)</td><td className="p-4 font-mono text-slate-900">$412 (capped)</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Colorado (capped)</td><td className="p-4 font-mono text-slate-900">$352</td><td className="p-4 font-mono text-slate-900">$660</td><td className="p-4 font-mono text-slate-900">$812 (capped)</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Massachusetts (capped)</td><td className="p-4 font-mono text-slate-900">$368</td><td className="p-4 font-mono text-slate-900">$690</td><td className="p-4 font-mono text-slate-900">$849 (capped)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            At $250,000, a California earner pays roughly <strong>$3,250/year</strong> into SDI with no ceiling in
-            sight, while a New York earner making the identical salary is capped at <strong>$412</strong> — an
-            eight-fold gap driven entirely by wage-cap design, not by income level. A calculator that treats
-            &quot;California&quot; and &quot;New York&quot; as interchangeable high-tax states misses this
-            entirely.
+            Maryland employers start payroll deductions for the state&apos;s Family and Medical Leave Insurance program
+            (FAMLI) on January 1, 2027. The total rate is 0.9% of wages up to the Social Security cap, and an employer may
+            take up to half, 0.45%, from your pay. On $80,000 that is $360 a year, or $13.85 on a biweekly check. An employer
+            with fewer than 15 employees doesn&apos;t owe the employer half, but can still withhold yours. An employer may
+            also pay your half for you, so ask before you assume the full amount.
           </p>
         </section>
 
         <section id="washington-two-deductions" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Washington is two separate deductions, not one</h2>
+          <h2 className="text-3xl font-black text-slate-900">Washington is two separate deductions</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Washington runs two independent programs that both withhold from the same paycheck, which is easy to
-            undercount if you only find one of them in a search: <strong>Paid Family &amp; Medical Leave (PFML)</strong>{' '}
-            charges a total premium of 1.13% of wages in 2026, split so the employee pays 71.43% of it
-            (≈0.808% of wages) and the employer pays the rest — capped at the $184,500 Social Security wage base.
-            Separately, the <strong>WA Cares Fund</strong> (long-term care) charges a flat <strong>0.58%</strong>,
-            paid entirely by the employee, with <strong>no wage cap at all</strong>. They show up as two distinct
-            line items on a Washington pay stub, not one combined rate — a calculator or guide that lists only
-            one of them is showing roughly half the real deduction.
+            Washington has two programs on one paycheck. <strong>Paid Family &amp; Medical Leave</strong> charges a total
+            premium of 1.13% of wages in 2026, and employees pay 71.43% of it, about 0.807% of wages, up to the Social Security
+            cap. For 2027 the premium is 1.2% and the employee share 70.7%, about 0.848%. The <strong>WA Cares Fund</strong>{' '}
+            charges a flat 0.58%, all from the employee, with no cap. On $80,000 in 2026 that is $646 plus $464. Workers with an
+            approved WA Cares exemption don&apos;t pay the second one, but only after they give their employer the approval letter.
           </p>
         </section>
 
-        <section id="how-to-adjust" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">How to adjust the calculator's output by hand</h2>
-          <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-6">
-            <p className="text-amber-900 font-semibold">
-              ⚠️ Same honest limitation this site's local-tax piece flags: the Salary Tax Estimator's federal
-              calculation is itself an approximation — a single bracket table applied regardless of filing status,
-              without subtracting the standard deduction first. Treat the calculator's net pay as a rough starting
-              point before layering the adjustment below on top of it.
-            </p>
-          </div>
-          <div className="space-y-4">
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-              <h3 className="font-bold text-slate-900 mb-1">1. Run your federal + state + FICA number as normal</h3>
-              <p className="text-slate-700">Use the calculator's output as a starting estimate.</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-              <h3 className="font-bold text-slate-900 mb-1">2. Check whether your wages are under or over the cap</h3>
-              <p className="text-slate-700">For New York, apply the rate until you hit $411.91 total for the year, then stop. For New Jersey, Colorado, Massachusetts and Washington's PFML, apply the rate only to wages up to the cap. California's SDI and Washington's WA Cares Fund apply to every dollar, uncapped.</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-              <h3 className="font-bold text-slate-900 mb-1">3. Subtract the result from the calculator's take-home figure</h3>
-              <p className="text-slate-700">Convert the annual amount to your pay period and subtract it from the calculator's net pay — a closer estimate, though still not exact given the federal caveat above.</p>
-            </div>
-          </div>
+        <section id="two-employers" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Two employers in one year: who can get money back</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Each employer applies the cap to its own wages only, so changing jobs can take you past a state cap the same way it
+            does for <a href="/blog/excess-social-security-tax-refund-multiple-employers/" className="text-indigo-600 font-semibold hover:underline">Social Security tax</a>.
+            The rules for getting it back differ by state:
+          </p>
+          <ul className="list-disc pl-6 space-y-3 text-lg text-slate-700">
+            <li>
+              <strong>New Jersey:</strong> claim it on Form NJ-2450 with your NJ-1040. By our calculation from the 2026 rates
+              and wage bases, the most one person should pay is $325.09 for disability, $393.53 for family leave and $190.40
+              for unemployment and workforce funds. If a single employer took more than that, the form sends you back to that
+              employer.
+            </li>
+            <li>
+              <strong>California:</strong> there is nothing to claim any more. The wage limit ended on January 1, 2024, so
+              every dollar of wages is subject to SDI, and the Franchise Tax Board removed the &quot;excess SDI&quot; line from
+              the state return. Guides that still describe that credit are out of date.
+            </li>
+            <li>
+              <strong>Other capped states:</strong> we have not confirmed a refund route for each one. Ask the program, with
+              both W-2s in hand.
+            </li>
+          </ul>
         </section>
 
         <section id="faq" className="space-y-4">
@@ -242,21 +218,45 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="space-y-4">
             <div>
               <h3 className="text-xl font-black text-slate-900">Is this the same thing as FICA?</h3>
-              <p className="text-lg text-slate-700">No. FICA (Social Security and Medicare) is a federal payroll tax that applies in every state. State disability/paid-leave withholding is a separate, state-run program that exists in at least these ten states (plus Rhode Island and Hawaii, which hadn't published final 2026 rates as of this writing), and it's withheld and reported separately from FICA on your pay stub.</p>
+              <p className="text-lg text-slate-700">No. FICA is the federal Social Security and Medicare tax and applies in every state. These contributions go to a state program, at a state rate, and show up as their own line on your pay stub.</p>
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900">Do I get this money back, like a tax?</h3>
-              <p className="text-lg text-slate-700">Usually no — it's an insurance premium, paid whether or not you ever file a claim, the same way you don't get auto insurance premiums back for a year you didn't crash. <strong>The one real exception is over-withholding across multiple employers</strong>: each employer withholds independently up to that state's cap, with no way to know what another employer already withheld you this year — the same mechanic that creates the excess-Social-Security refund covered elsewhere on this site. California's FTB lets you claim excess SDI (over 0.90% of wages from a single employer isn't eligible — that's a payroll error, not this credit) via the Excess SDI Worksheet on Form 540. New Jersey's Form NJ-2450 does the same for excess UI/WF/SWF, DI and FLI combined. A single employer simply over-withholding past the cap isn't reconciled this way — that's a payroll mistake to take up with that employer directly, not a tax-return credit.</p>
+              <h3 className="text-xl font-black text-slate-900">Do I get this money back at tax time?</h3>
+              <p className="text-lg text-slate-700">Usually not. It works like an insurance premium: you pay it whether or not you claim. The exception is over-withholding across two or more employers in a state with a cap, covered above.</p>
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900">Why doesn't quantcurb's calculator just add this in?</h3>
-              <p className="text-lg text-slate-700">Ten different states, ten different rate structures (a combined rate, two separate deductions, capped dollar amounts, capped wage bases, or no cap at all) is real scope of work to model and keep current every year as rates change — which is why this piece exists as an honest interim answer instead of the calculator silently treating "not modeled" as "zero."</p>
+              <h3 className="text-xl font-black text-slate-900">What are these called on a pay stub?</h3>
+              <p className="text-lg text-slate-700">Common labels are CASDI, NY PFL and NY DBL or SDI, NJ TDI or DI and FLI, WA PFML and WA Cares, CO FAMLI, MA PFML, CT PFL, OR PFML and RI TDI. If you work in one of these states and see no such line, your employer may be covering your share or using a private plan. Ask payroll.</p>
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900">I work in one of these states but my pay stub doesn't show a separate line for it — am I missing something?</h3>
-              <p className="text-lg text-slate-700">Check your stub's abbreviations carefully first — CASDI, NY PFL, NJ TDI/FLI, WA PFML/WA Cares and CO FAMLI are the common labels, and they're easy to mistake for a state tax line if you're not looking for them by name. If it's genuinely not there and you believe it should be, that's a payroll setup question for your employer, not something this calculator can diagnose.</p>
+              <h3 className="text-xl font-black text-slate-900">Does it depend on where I live or where I work?</h3>
+              <p className="text-lg text-slate-700">These programs follow the state your work is based in, not the state on your driver&apos;s license. Someone who lives in New Hampshire and works in Massachusetts pays the Massachusetts contribution.</p>
             </div>
           </div>
+        </section>
+        <section id="sources" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Sources</h2>
+          <ul className="space-y-2 text-slate-700">
+            <li>• California EDD, contribution rates (SDI 2026 and 2027, no wage limit): <a href="https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">edd.ca.gov</a></li>
+            <li>• California FTB, excess SDI line removed from the return: <a href="https://www.ftb.ca.gov/forms/whats-new.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ftb.ca.gov</a></li>
+            <li>• New York DFS, 2027 Paid Family Leave rate decision: <a href="https://www.dfs.ny.gov/apps-and-licensing/health-insurers/pfl-rate-decision-2027-page" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">dfs.ny.gov</a></li>
+            <li>• New Jersey Department of Labor, 2026 and 2027 worker rates and wage bases: <a href="https://www.nj.gov/labor/ea/employer-services/rate-info" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">nj.gov/labor</a></li>
+            <li>• New Jersey Division of Taxation, Form NJ-2450: <a href="https://www.nj.gov/treasury/taxation/pdf/current/2450.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">nj.gov/treasury</a></li>
+            <li>• Washington ESD, 2027 Paid Leave premium: <a href="https://esd.wa.gov/node/3525" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">esd.wa.gov</a></li>
+            <li>• WA Cares Fund, employer information: <a href="https://wacaresfund.wa.gov/employers" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">wacaresfund.wa.gov</a></li>
+            <li>• Colorado FAMLI Division, 2027 premium notice: <a href="https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">content.govdelivery.com</a></li>
+            <li>• Massachusetts DFML, 2026 and 2027 contribution rates: <a href="https://www.mass.gov/info-details/calculate-employer-paid-family-and-medical-leave-contributions" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">mass.gov</a></li>
+            <li>• CT Paid Leave Authority, contributions: <a href="https://www.ctpaidleave.org/how-ct-paid-leave-works/contributions" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ctpaidleave.org</a></li>
+            <li>• Oregon Employment Department, 2027 rates: <a href="https://www.oregon.gov/employ/NewsAndMedia/Documents/2026-11-16-Press-Release-UI-tax-rates-decreasing-in-2027.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">oregon.gov/employ</a></li>
+            <li>• Minnesota DEED, 2027 Paid Leave premium: <a href="https://content.govdelivery.com/accounts/MNDEED/bulletins/422fdf7" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">content.govdelivery.com</a></li>
+            <li>• Maine Paid Family and Medical Leave, employer FAQ: <a href="https://www.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">maine.gov/paidleave</a></li>
+            <li>• Delaware Department of Labor, Paid Leave employer guide: <a href="https://laborfiles.delaware.gov/main/pfl/Employer_and_TPAs_Guide_to_DPL.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">laborfiles.delaware.gov</a></li>
+            <li>• Rhode Island DLT, 2027 TDI rate: <a href="https://dlt.ri.gov/press-releases/2027-tax-rates-unemployment-insurance-and-temporary-disability-insurance" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">dlt.ri.gov</a></li>
+            <li>• Hawaii DLIR, 2026 maximum weekly wage base: <a href="https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">labor.hawaii.gov</a></li>
+            <li>• Maryland Department of Labor, FAMLI contributions: <a href="https://paidleave.maryland.gov/employers/make-contributions/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">paidleave.maryland.gov</a></li>
+            <li>• Social Security Administration, 2027 wage base: <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ssa.gov</a></li>
+            <li>• DC Office of Paid Family Leave, FAQ (nothing taken from workers&apos; pay): <a href="https://dcpaidfamilyleave.dc.gov/frequently-asked-questions/" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">dcpaidfamilyleave.dc.gov</a></li>
+          </ul>
         </section>
       </article>
     </div>

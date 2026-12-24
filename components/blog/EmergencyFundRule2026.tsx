@@ -17,7 +17,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 6 min read</span>
           <span>•</span>
@@ -29,8 +29,9 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          The 6-month rule is a simple way to protect yourself from layoffs and income shocks. Here&apos;s how to size the
-          cash buffer that actually keeps you safe.
+          Six times your essential monthly costs. That is the rule, and it holds up against the numbers: in November
+          2026, about 28% of unemployed people had been looking for work for more than six months. Here is how to work out
+          your figure, when to hold less, and where to keep it.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -38,7 +39,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate your 6-month survival number</h3>
               <p className="text-sm text-slate-600">
-                Know exactly how much cash you need for a true safety net.
+                Enter your essential costs and current savings to see how many months you have covered.
               </p>
             </div>
             <button
@@ -90,9 +91,42 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">Why six months?</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
             Six months is a rule of thumb, not a law of finance. It persists because it covers the most common expensive
-            emergency for working households: a stretch without a paycheck. Finding a new job can take weeks or many months
-            depending on your field, your seniority and the state of the job market, and the longest searches tend to
-            happen during recessions, exactly when savings matter most.
+            emergency for working households: a stretch without a paycheck. The Bureau of Labor Statistics
+            reports how long unemployed people have been looking. For November 2026:
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">Time spent looking so far</th>
+                  <th className="p-4 font-black text-slate-900">Share of unemployed people</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Under 5 weeks</td>
+                  <td className="p-4 text-slate-700">27.9%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">5 to 14 weeks</td>
+                  <td className="p-4 text-slate-700">27.2%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">15 to 26 weeks</td>
+                  <td className="p-4 text-slate-700">16.9%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">27 weeks or more</td>
+                  <td className="p-4 text-slate-700">28.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-slate-500">The middle (median) search so far was 12.2 weeks and the average 27.4 weeks. These people were still looking, so their final totals will be longer.</p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Three months of cash would have covered roughly half of them up to that point. Six months would have covered
+            about 72%. For comparison, a Federal Reserve survey found that 55% of adults had three months of expenses set
+            aside in 2025.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             State unemployment insurance helps, but it usually replaces only part of your previous wages, is capped at a
@@ -156,11 +190,16 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             One line that people often forget: <strong>health insurance after a job loss</strong>. If your coverage comes
-            through your employer, keeping it through COBRA usually means paying the full premium yourself, which can be far
-            more than your old paycheck deduction. Losing job-based coverage also opens a Special Enrollment Period on
-            HealthCare.gov, where you may qualify for lower-cost marketplace coverage. Budget for one of these options.
+            through your employer, keeping it through COBRA means paying up to 102% of the full premium, including the part
+            your employer used to pay. You usually have at least 60 days to decide and can keep it for up to 18 months.
+            Losing job-based coverage also lets you buy a Marketplace plan within 60 days, and a lower income may bring the
+            price down. Price both before you quit or as soon as you are laid off.
             Our <a href="/aca-health-insurance-subsidy-calculator/" className="text-indigo-600 font-semibold hover:underline">ACA subsidy calculator</a> can
-            estimate marketplace premiums based on a reduced income.
+            estimate the subsidy on a reduced income.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            One note on our calculator: its &quot;essentials&quot; switch simply takes 70% of the figure you type. If you
+            have already added up your essentials, leave the switch off or the target will come out too low.
           </p>
         </section>
 
@@ -279,7 +318,8 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             Keep the money somewhere that is <strong>safe, liquid and separate</strong> from your checking account: a
             high-yield savings account or money market deposit account at an FDIC-insured bank (or NCUA-insured credit union)
-            is the usual choice. Avoid stocks for this money; a market drop can coincide with a layoff. Interest is taxable as
+            is the usual choice. FDIC insurance covers $250,000 per depositor, per bank, for each type of account ownership.
+            A money market <em>fund</em> at a broker is a different product and is not FDIC insured. Avoid stocks for this money; a market drop can coincide with a layoff. Interest is taxable as
             ordinary income. As an illustration only, at a 4% annual yield a $25,200 fund would earn about $1,008 in a year
             before tax. Actual rates change often, so compare current offers yourself.
           </p>
@@ -287,6 +327,10 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="mistakes" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Common mistakes</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            A quick test before you spend it: is the cost unexpected, necessary and urgent? A layoff, a medical bill or a
+            broken furnace passes. Holiday gifts and car registration do not, because you know they are coming.
+          </p>
           <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
             <ul className="space-y-2 text-slate-700">
               <li>• <strong>Using gross income instead of expenses.</strong> It inflates the target and makes it feel unreachable.</li>
@@ -339,10 +383,12 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="space-y-2 text-slate-700">
-            <li>• Consumer Financial Protection Bureau, saving and emergency planning resources: <a href="https://www.consumerfinance.gov/" className="text-indigo-600 font-semibold hover:underline">consumerfinance.gov</a></li>
-            <li>• HealthCare.gov, coverage options after losing job-based insurance: <a href="https://www.healthcare.gov/" className="text-indigo-600 font-semibold hover:underline">healthcare.gov</a></li>
-            <li>• IRS Publication 17, taxability of unemployment compensation and interest income: <a href="https://www.irs.gov/publications/p17" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p17</a></li>
-            <li>• Investor.gov, saving vs. investing basics: <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">investor.gov</a></li>
+            <li>• Bureau of Labor Statistics, <a href="https://www.bls.gov/news.release/empsit.t12.htm" className="text-indigo-600 font-semibold hover:underline">unemployed people by duration, Table A-12</a> (November 2026, seasonally adjusted)</li>
+            <li>• Federal Reserve, <a href="https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm" className="text-indigo-600 font-semibold hover:underline">Economic Well-Being of U.S. Households in 2025</a> (May 2026)</li>
+            <li>• Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/" className="text-indigo-600 font-semibold hover:underline">guide to building an emergency fund</a></li>
+            <li>• Department of Labor, <a href="https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/publications/an-employees-guide-health-benefits-under-cobra-2022.pdf" className="text-indigo-600 font-semibold hover:underline">employee guide to COBRA</a>; HealthCare.gov, <a href="https://www.healthcare.gov/unemployed/cobra-coverage/" className="text-indigo-600 font-semibold hover:underline">COBRA and the Marketplace</a></li>
+            <li>• IRS, <a href="https://www.irs.gov/taxtopics/tc418" className="text-indigo-600 font-semibold hover:underline">Topic 418, unemployment compensation is taxable</a></li>
+            <li>• FDIC, <a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" className="text-indigo-600 font-semibold hover:underline">understanding deposit insurance</a></li>
           </ul>
         </section>
       </article>

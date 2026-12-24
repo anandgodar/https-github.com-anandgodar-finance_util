@@ -1,11 +1,10 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, AreaChart, Area } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useState, useMemo } from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
-import LenderComparisonTable from './LenderComparisonTable';
-import RateTable from './RateTable';
+import ToolSources from './ToolSources';
 import { ToolType } from '../types';
+import { clampNumber } from '../lib/clamp-number';
 
 import ToolTitle from './ToolTitle';
 type Mode = 'compare' | 'refinance' | 'prequal';
@@ -18,6 +17,54 @@ interface AmortizationRow {
   balance: number;
 }
 
+// #region calc
+/** Fixed-rate loan, monthly payments. Blank or zero terms count as one month. */
+const calculateFullSchedule = (rawPrincipal: number, annualRate: number, years: number) => {
+  const principal = clampNumber(rawPrincipal, 0, 1e9);
+  const r = clampNumber(annualRate, 0, 100) / 1200;
+  const n = Math.max(1, Math.round(clampNumber(years, 0, 50) * 12));
+  const emi = r > 0 ? (principal * r) / (1 - Math.pow(1 + r, -n)) : principal / n;
+
+  let balance = principal;
+  let totalInterest = 0;
+  const schedule: AmortizationRow[] = [];
+  for (let month = 1; month <= n && principal > 0; month++) {
+    const interest = balance * r;
+    const principalPaid = month === n ? balance : Math.min(balance, emi - interest);
+    balance -= principalPaid;
+    totalInterest += interest;
+    schedule.push({ month, payment: principalPaid + interest, principal: principalPaid, interest, balance });
+  }
+  return { emi, schedule, totalInterest };
+};
+
+/** Months until lower payments repay the closing costs; null if the payment does not go down. */
+const refinanceBreakEven = (oldPayment: number, newPayment: number, costs: number): number | null => {
+  const saving = oldPayment - newPayment;
+  return saving > 0.005 ? clampNumber(costs, 0, 1e9) / saving : null;
+};
+
+/** Largest loan whose principal and interest fit what the DTI limit leaves after debts and other housing costs. */
+const maxLoanFromDti = (
+  monthlyIncome: number,
+  dtiPct: number,
+  debts: number,
+  otherHousing: number,
+  annualRate: number,
+  years: number
+) => {
+  const payment = Math.max(
+    0,
+    clampNumber(monthlyIncome, 0, 1e9) * (clampNumber(dtiPct, 0, 100) / 100) -
+      clampNumber(debts, 0, 1e9) -
+      clampNumber(otherHousing, 0, 1e9)
+  );
+  const r = clampNumber(annualRate, 0, 100) / 1200;
+  const n = Math.max(1, Math.round(clampNumber(years, 0, 50) * 12));
+  return { payment, loan: r > 0 ? (payment * (1 - Math.pow(1 + r, -n))) / r : payment * n };
+};
+// #endregion calc
+
 interface LoanComparisonProps {
   onNavigate?: (tool: ToolType) => void;
 }
@@ -27,103 +74,44 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
   const [activeSchedule, setActiveSchedule] = useState<'none' | 'loan1' | 'loan2'>('none');
   
   // State for Compare & Refinance
-  const [loan1, setLoan1] = useState({ amount: 350000, rate: 7.2, tenure: 30, name: 'Current / Option A', costs: 0 }); 
-  const [loan2, setLoan2] = useState({ amount: 350000, rate: 6.1, tenure: 30, name: 'New / Option B', costs: 4500 });
+  const [loan1, setLoan1] = useState({ amount: 350000, rate: 7.9, tenure: 30, name: 'Current / Option A', costs: 0 }); 
+  const [loan2, setLoan2] = useState({ amount: 350000, rate: 7.2, tenure: 30, name: 'New / Option B', costs: 4500 });
   
   // State for Prequal
   const [monthlyIncome, setMonthlyIncome] = useState<number>(8500);
   const [existingDebt, setExistingDebt] = useState<number>(1200);
   const [targetDti, setTargetDti] = useState<number>(36);
-  const [creditScore, setCreditScore] = useState<number>(720);
+  const [otherHousing, setOtherHousing] = useState<number>(600);
+  const [prequalRate, setPrequalRate] = useState<number>(7.21);
   const [prequalTenure, setPrequalTenure] = useState<number>(30);
 
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
-  // Simplified Credit Score to Rate Impact
-  const creditRateImpact = useMemo(() => {
-    if (creditScore >= 760) return 6.4; // Excellent
-    if (creditScore >= 700) return 6.8; // Good
-    if (creditScore >= 640) return 7.5; // Fair
-    return 8.5; // Poor
-  }, [creditScore]);
-
-  const calculateFullSchedule = (principal: number, annualRate: number, years: number): { emi: number, schedule: AmortizationRow[] } => {
-    const r = annualRate / 12 / 100;
-    const n = years * 12;
-    const emi = r > 0 ? (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : principal / n;
-    
-    let currentBalance = principal;
-    const schedule: AmortizationRow[] = [];
-    
-    for (let i = 1; i <= n; i++) {
-      const interestPayment = currentBalance * r;
-      const principalPayment = Math.min(currentBalance, emi - interestPayment);
-      currentBalance = Math.max(0, currentBalance - principalPayment);
-      
-      schedule.push({
-        month: i,
-        payment: emi,
-        principal: principalPayment,
-        interest: interestPayment,
-        balance: currentBalance
-      });
-      if (currentBalance <= 0) break;
-    }
-    
-    return { emi, schedule };
-  };
-
   const results = useMemo(() => {
-    const { emi: emi1, schedule: schedule1 } = calculateFullSchedule(loan1.amount, loan1.rate, loan1.tenure);
-    const { emi: emi2, schedule: schedule2 } = calculateFullSchedule(loan2.amount, loan2.rate, loan2.tenure);
-    
-    const total1 = emi1 * loan1.tenure * 12;
-    const total2 = emi2 * loan2.tenure * 12;
-    
-    const monthlySavings = Math.max(0, emi1 - emi2);
-    const breakEvenMonths = monthlySavings > 0 ? loan2.costs / monthlySavings : Infinity;
-    
-    // Prequal Logic: PV = PMT * [(1 - (1+r)^-n) / r]
-    const maxAllowedPayment = (monthlyIncome * (targetDti / 100)) - existingDebt;
-    const r = (creditRateImpact / 12) / 100;
-    const n = prequalTenure * 12;
-    const estimatedMaxLoan = maxAllowedPayment > 0 
-      ? maxAllowedPayment * ((1 - Math.pow(1 + r, -n)) / r)
-      : 0;
-    
+    const a = calculateFullSchedule(loan1.amount, loan1.rate, loan1.tenure);
+    const b = calculateFullSchedule(loan2.amount, loan2.rate, loan2.tenure);
+    const prequal = maxLoanFromDti(monthlyIncome, targetDti, existingDebt, otherHousing, prequalRate, prequalTenure);
+
     return {
-      emi1, emi2,
-      total1, total2,
-      interest1: total1 - loan1.amount,
-      interest2: total2 - loan2.amount,
-      monthlySavings,
-      breakEvenMonths,
-      maxAllowedPayment: Math.max(0, maxAllowedPayment),
-      estimatedMaxLoan,
-      schedule1,
-      schedule2
+      emi1: a.emi,
+      emi2: b.emi,
+      interest1: a.totalInterest,
+      interest2: b.totalInterest,
+      paymentChange: a.emi - b.emi, // positive: option B is cheaper per month
+      breakEvenMonths: refinanceBreakEven(a.emi, b.emi, loan2.costs),
+      lifetimeSaving: a.totalInterest - b.totalInterest - clampNumber(loan2.costs, 0, 1e9),
+      maxAllowedPayment: prequal.payment,
+      estimatedMaxLoan: prequal.loan,
+      schedule1: a.schedule,
+      schedule2: b.schedule,
     };
-  }, [loan1, loan2, mode, monthlyIncome, existingDebt, targetDti, creditRateImpact, prequalTenure]);
+  }, [loan1, loan2, monthlyIncome, existingDebt, otherHousing, targetDti, prequalRate, prequalTenure]);
 
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const context = mode === 'prequal' ? 'Loan Prequalification & Credit Impact' : mode === 'refinance' ? 'Refinance Strategy' : 'Loan Comparison';
-    const msg = await getFinancialAdvice({ mode, results, loan1, loan2, monthlyIncome, existingDebt, creditScore }, context);
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 3000);
-    return () => clearTimeout(timer);
-  }, [mode, loan1, loan2, monthlyIncome, existingDebt, creditScore]);
+  const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
   const activeAmortization = activeSchedule === 'loan1' ? results.schedule1 : results.schedule2;
 
   const comparisonChartData = [
     {
-      metric: 'Monthly EMI ($)',
+      metric: 'Monthly Payment ($)',
       LoanA: Math.round(results.emi1),
       LoanB: Math.round(results.emi2)
     },
@@ -145,7 +133,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-[80px] -mr-32 -mt-32"></div>
         <div className="relative z-10">
           <ToolTitle className="text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tighter">Loan Comparison <span className="text-indigo-600">Calculator</span></ToolTitle>
-          <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg">Visual comparison of debt structures, refinancing ROI, and affordability limits.</p>
+          <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg">Compare two loans, check whether a refinance pays for itself, or estimate how much you could borrow at a given debt-to-income limit.</p>
         </div>
         <div className="flex bg-slate-50 p-1.5 rounded-2xl border border-slate-200 shadow-inner relative z-10">
            {(['compare', 'refinance', 'prequal'] as Mode[]).map(m => (
@@ -154,14 +142,11 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                onClick={() => { setMode(m); setActiveSchedule('none'); }} 
                className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${mode === m ? 'bg-white text-indigo-600 shadow-sm scale-105' : 'text-slate-400 hover:text-slate-600'}`}
              >
-               {m === 'prequal' ? 'Prequalify' : m}
+               {m === 'prequal' ? 'Borrowing limit' : m}
              </button>
            ))}
         </div>
       </header>
-
-      {/* Rate Table - Prominently placed after H1 for maximum visibility */}
-      <RateTable type="loan" compact={true} />
 
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4 space-y-6">
@@ -176,16 +161,16 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                 </div>
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">Loan Amount ($)</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">{mode === 'refinance' ? 'Remaining Balance ($)' : 'Loan Amount ($)'}</label>
                     <input type="number" inputMode="decimal" value={loan1.amount} onChange={e => setLoan1({...loan1, amount: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">APR (%)</label>
+                      <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">Interest Rate (%)</label>
                       <input type="number" inputMode="decimal" step="0.1" value={loan1.rate} onChange={e => setLoan1({...loan1, rate: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">Years</label>
+                      <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">{mode === 'refinance' ? 'Years Left' : 'Years'}</label>
                       <input type="number" inputMode="decimal" value={loan1.tenure} onChange={e => setLoan1({...loan1, tenure: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                     </div>
                   </div>
@@ -205,7 +190,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">APR (%)</label>
+                      <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">Interest Rate (%)</label>
                       <input type="number" inputMode="decimal" step="0.1" value={loan2.rate} onChange={e => setLoan2({...loan2, rate: Number(e.target.value)})} className="w-full p-4 bg-indigo-50/30 border-none rounded-2xl font-black text-indigo-700" />
                     </div>
                     <div className="space-y-1">
@@ -224,7 +209,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
             </>
           ) : (
             <section className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm space-y-8">
-              <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-4">Underwriting Inputs</h3>
+              <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-4">Your Figures</h3>
               <div className="space-y-6">
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Gross Monthly Income ($)</label>
@@ -233,23 +218,29 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Monthly Debt Payments ($)</label>
                   <input type="number" inputMode="decimal" value={existingDebt} onChange={e => setExistingDebt(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700" />
-                  <p className="text-[8px] text-slate-400 mt-1 uppercase font-bold">Incl. Car, Student Loans, Cards</p>
+                  <p className="text-[8px] text-slate-400 mt-1 uppercase font-bold">Car, student loans, card minimums. Leave out rent you will stop paying</p>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-black text-indigo-500 uppercase mb-2 tracking-widest">Credit Score: <span className="text-indigo-600 font-black">{creditScore}</span></label>
-                  <input type="range" min="300" max="850" value={creditScore} onChange={e => setCreditScore(Number(e.target.value))} className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600" />
-                  <div className="flex justify-between mt-2 font-black text-[8px] text-slate-400 uppercase tracking-widest">
-                    <span className={creditScore < 640 ? 'text-rose-500' : ''}>Poor</span>
-                    <span className={creditScore >= 760 ? 'text-emerald-500' : ''}>Excellent</span>
+                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Property Tax + Insurance + HOA ($/mo)</label>
+                  <input type="number" inputMode="decimal" value={otherHousing} onChange={e => setOtherHousing(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700" />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Interest Rate (%)</label>
+                    <input type="number" inputMode="decimal" step="0.01" value={prequalRate} onChange={e => setPrequalRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Years</label>
+                    <input type="number" inputMode="decimal" value={prequalTenure} onChange={e => setPrequalTenure(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700" />
                   </div>
                 </div>
                 <div className="pt-4 border-t border-slate-50">
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Target DTI Limit (%)</label>
                   <input type="range" min="20" max="50" value={targetDti} onChange={e => setTargetDti(Number(e.target.value))} className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-slate-900" />
                   <div className="flex justify-between mt-2 font-black text-[9px] text-slate-400">
-                    <span>Conservative (28%)</span>
+                    <span>20%</span>
                     <span className="text-slate-900">{targetDti}%</span>
-                    <span>Standard (36%)</span>
+                    <span>50%</span>
                   </div>
                 </div>
               </div>
@@ -262,28 +253,33 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
           <div className="grid md:grid-cols-2 gap-6">
             <div className={`p-10 rounded-[3rem] text-white shadow-xl flex flex-col justify-center text-center relative overflow-hidden group ${mode === 'prequal' ? 'bg-emerald-600' : 'bg-indigo-600'}`}>
                <p className="text-white/60 text-[10px] font-black uppercase tracking-widest mb-1">
-                 {mode === 'prequal' ? 'Est. Max Loan Amount' : mode === 'refinance' ? 'Monthly Saving' : 'EMI Delta'}
+                 {mode === 'prequal' ? 'Estimated Loan Limit' : mode === 'refinance' ? (results.paymentChange >= 0 ? 'Monthly Saving' : 'Monthly Increase') : 'Monthly Payment Difference'}
                </p>
                <h3 className="text-5xl font-black text-white tracking-tighter group-hover:scale-105 transition-transform">
-                 ${Math.round(mode === 'prequal' ? results.estimatedMaxLoan : results.monthlySavings).toLocaleString()}
+                 {usd(mode === 'prequal' ? results.estimatedMaxLoan : Math.abs(results.paymentChange))}
                </h3>
+               {mode === 'compare' && (
+                 <p className="text-white/70 text-[10px] font-bold uppercase tracking-widest mt-2">
+                   A: {usd(results.emi1)} a month, B: {usd(results.emi2)} a month
+                 </p>
+               )}
                <div className="absolute -right-10 -bottom-10 text-[140px] font-black text-white/5 pointer-events-none select-none tracking-tighter">
                  {mode === 'prequal' ? 'BUY' : '$$'}
                </div>
             </div>
             <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center relative overflow-hidden group">
                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">
-                 {mode === 'prequal' ? 'Max Monthly Payment' : mode === 'refinance' ? 'Net Break-Even' : 'Lifetime Interest Impact'}
+                 {mode === 'prequal' ? 'Room for Principal + Interest' : mode === 'refinance' ? 'Break-Even on Closing Costs' : 'Difference in Total Interest'}
                </p>
-               <h4 className={`text-4xl font-black group-hover:scale-105 transition-transform ${mode === 'prequal' ? 'text-slate-900' : 'text-slate-900'}`}>
-                 {mode === 'prequal' ? `$${Math.round(results.maxAllowedPayment).toLocaleString()}` : 
-                  mode === 'refinance' ? (results.breakEvenMonths === Infinity ? 'N/A' : `${Math.ceil(results.breakEvenMonths)} Mo.`) : 
-                  `$${Math.round(Math.abs(results.interest1 - results.interest2)).toLocaleString()}`}
+               <h4 className="text-4xl font-black group-hover:scale-105 transition-transform text-slate-900">
+                 {mode === 'prequal' ? usd(results.maxAllowedPayment) :
+                  mode === 'refinance' ? (results.breakEvenMonths === null ? 'Never' : `${Math.ceil(results.breakEvenMonths)} Mo.`) :
+                  usd(Math.abs(results.interest1 - results.interest2))}
                </h4>
                <p className="text-[9px] font-bold text-slate-400 uppercase mt-2 tracking-widest">
-                 {mode === 'prequal' ? `Assumed Rate: ${creditRateImpact}%` : 
-                  mode === 'refinance' && results.breakEvenMonths !== Infinity ? `Payback period: ${Math.floor(results.breakEvenMonths/12)}y ${Math.ceil(results.breakEvenMonths%12)}m` : 
-                  'Difference in total interest'}
+                 {mode === 'prequal' ? `At ${prequalRate}% for ${prequalTenure} years` :
+                  mode === 'refinance' ? `Over the full terms, interest plus costs ${results.lifetimeSaving >= 0 ? 'fall' : 'rise'} by ${usd(Math.abs(results.lifetimeSaving))}` :
+                  `${results.interest1 >= results.interest2 ? 'Option B' : 'Option A'} costs less interest over its full term`}
                </p>
                <div className="absolute -right-10 -bottom-10 text-[120px] font-black text-slate-50 pointer-events-none select-none tracking-tighter">ROI</div>
             </div>
@@ -295,7 +291,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                <header className="flex justify-between items-end border-b border-slate-50 pb-6">
                   <div>
                     <h3 className="text-xl font-black text-slate-900 tracking-tight">Comparison Matrix</h3>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Institutional Metrics Side-by-Side</p>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Option A and Option B</p>
                   </div>
                   <div className="flex gap-4">
                      <div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full bg-slate-300"></div><span className="text-[9px] font-black text-slate-400 uppercase">A</span></div>
@@ -317,35 +313,15 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                </div>
             </section>
           ) : (
-            <div className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-12">
-               <header className="border-b border-slate-50 pb-8 text-center space-y-2">
-                 <h3 className="text-2xl font-black text-slate-900 tracking-tighter">Your Prequalification Pulse</h3>
-                 <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Based on Institutional Underwriting Models</p>
-               </header>
-               
-               <div className="grid md:grid-cols-3 gap-10">
-                 <div className="space-y-4 text-center">
-                    <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto text-2xl">💰</div>
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Affordability</p>
-                      <p className="text-xl font-black text-slate-900">{targetDti}% Limit</p>
-                    </div>
-                 </div>
-                 <div className="space-y-4 text-center border-x border-slate-50">
-                    <div className="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mx-auto text-2xl">🛡️</div>
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Credit Health</p>
-                      <p className="text-xl font-black text-slate-900">{creditScore >= 740 ? 'Tier 1' : creditScore >= 670 ? 'Tier 2' : 'Tier 3'}</p>
-                    </div>
-                 </div>
-                 <div className="space-y-4 text-center">
-                    <div className="w-16 h-16 bg-amber-50 text-amber-600 rounded-3xl flex items-center justify-center mx-auto text-2xl">⚡</div>
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Market Velocity</p>
-                      <p className="text-xl font-black text-slate-900">{creditRateImpact}% Rate</p>
-                    </div>
-                 </div>
-               </div>
+            <div className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-6">
+               <h3 className="text-2xl font-black text-slate-900 tracking-tighter">How this limit is worked out</h3>
+               <ul className="space-y-2 text-slate-600 font-medium">
+                 <li>{targetDti}% of {usd(monthlyIncome)} gross monthly income = {usd(monthlyIncome * targetDti / 100)} for all debt</li>
+                 <li>Minus {usd(existingDebt)} of existing debt payments and {usd(otherHousing)} of property tax, insurance and HOA</li>
+                 <li>Leaves {usd(results.maxAllowedPayment)} a month for principal and interest</li>
+                 <li>At {prequalRate}% over {prequalTenure} years, that payment supports a loan of {usd(results.estimatedMaxLoan)}</li>
+               </ul>
+               <p className="text-sm text-slate-500">This is arithmetic, not a prequalification. A lender also looks at your credit, savings, job history and the property.</p>
             </div>
           )}
 
@@ -354,7 +330,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
               <div className="bg-slate-900 p-6 flex justify-between items-center text-white">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                  <h4 className="text-[10px] font-black uppercase tracking-widest">Registry: {activeSchedule === 'loan1' ? loan1.name : loan2.name}</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-widest">{activeSchedule === 'loan1' ? loan1.name : loan2.name}</h4>
                 </div>
                 <button onClick={() => setActiveSchedule('none')} className="text-[10px] font-black opacity-60 hover:opacity-100 transition-opacity">CLOSE ×</button>
               </div>
@@ -363,7 +339,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                   <thead className="bg-slate-50 sticky top-0 border-b border-slate-200 z-10">
                     <tr>
                       <th className="p-4 font-black text-slate-400 uppercase tracking-tighter">Mo.</th>
-                      <th className="p-4 font-black text-slate-400 uppercase tracking-tighter">EMI</th>
+                      <th className="p-4 font-black text-slate-400 uppercase tracking-tighter">Payment</th>
                       <th className="p-4 font-black text-emerald-600 uppercase tracking-tighter">Principal</th>
                       <th className="p-4 font-black text-indigo-600 uppercase tracking-tighter">Interest</th>
                       <th className="p-4 font-black text-slate-900 uppercase tracking-tighter">Balance</th>
@@ -385,66 +361,35 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
             </div>
           )}
 
-          <div className="bg-slate-900 p-12 rounded-[4rem] text-white flex items-start gap-10 shadow-2xl relative overflow-hidden group">
-             <div className="text-7xl relative z-10 transition-transform group-hover:scale-110">🤖</div>
-             <div className="flex-1 relative z-10 space-y-6">
-                <div className="flex items-center gap-3">
-                  <h4 className="text-indigo-400 font-black uppercase text-[10px] tracking-[0.3em]">Institutional Triage Logic</h4>
-                  <div className="h-px flex-1 bg-white/10"></div>
-                </div>
-                {loadingAdvice ? (
-                  <div className="space-y-3 animate-pulse"><div className="h-4 bg-white/10 rounded w-full"></div><div className="h-4 bg-white/10 rounded w-4/5"></div></div>
-                ) : (
-                  <p className="text-2xl text-slate-200 italic font-medium leading-relaxed">{advice}</p>
-                )}
-             </div>
-             <div className="absolute -right-10 -bottom-10 text-[260px] font-black text-white/[0.03] pointer-events-none select-none tracking-tighter uppercase">{mode === 'prequal' ? 'Qualify' : 'Intel'}</div>
-          </div>
         </div>
       </div>
 
-      <section className="mt-20 pt-16 border-t border-slate-200 space-y-24">
-        <header className="max-w-4xl">
-          <h3 className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.4em] mb-4">Underwriting Verification</h3>
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">The Quantitative <span className="text-indigo-600">Decision Matrix</span></h2>
-          <p className="text-slate-500 mt-6 text-xl font-medium leading-relaxed max-w-3xl">
-            Our Prequalification engine utilizes **Reverse Amortization** and **DTI (Debt-to-Income)** limits to estimate your maximum loan amount from principal and interest alone — a starting point, not a full underwriting decision, which also weighs property tax, insurance, PMI, and HOA costs.
-          </p>
-        </header>
-
-        <div className="grid md:grid-cols-3 gap-16">
-          <div className="space-y-6 group">
-            <div className="w-16 h-16 bg-indigo-50 rounded-[2rem] flex items-center justify-center text-3xl group-hover:rotate-6 transition-transform shadow-sm">📊</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight">Reverse Amortization <br/>Logic</h4>
-            <p className="text-slate-500 text-base leading-relaxed font-medium">
-              Standard calculators tell you your payment. We solve for the principal by calculating the present value (PV) of your maximum allowed monthly payment over the target tenure at market rates.
+      <section className="mt-20 pt-16 border-t border-slate-200 space-y-8">
+        <h2 className="text-3xl font-black text-slate-900 leading-tight tracking-tight">Reading the results</h2>
+        <div className="grid md:grid-cols-3 gap-10">
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900">Compare</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">
+              Payment and total interest for two fixed-rate loans from amount, rate and years. Fees are not included here, so if the
+              two offers have different fees, compare their APRs as well.
             </p>
           </div>
-          <div className="space-y-6 group">
-            <div className="w-16 h-16 bg-slate-900 text-white rounded-[2rem] flex items-center justify-center text-3xl group-hover:rotate-6 transition-transform shadow-xl">⚖️</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight">DTI Efficiency <br/>Modeling</h4>
-            <p className="text-slate-500 text-base leading-relaxed font-medium">
-              Lenders primarily look at your **Back-End DTI**. By subtracting existing debt obligations from your gross capacity, we define the "mortgage ceiling" that preserves your financial stability.
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900">Refinance</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">
+              Break-even = closing costs / monthly saving. Going from 25 years left back to a new 30-year loan can lower the payment
+              and still cost more in total, which is why the tool also shows interest plus costs over both full terms.
             </p>
           </div>
-          <div className="space-y-6 group">
-            <div className="w-16 h-16 bg-emerald-50 rounded-[2rem] flex items-center justify-center text-3xl group-hover:rotate-6 transition-transform shadow-sm">🛡️</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight">Credit Tier <br/>Risk Benchmarks</h4>
-            <p className="text-slate-500 text-base leading-relaxed font-medium">
-              Interest rates are tied to creditworthiness. Our engine models the spread between "Prime" and "Sub-prime" credit scores to visualize how your FICO score impacts your maximum loan principal.
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900">Borrowing limit</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">
+              Works backwards from a debt-to-income limit you choose to a loan amount. The rate starts at Freddie Mac&apos;s 30-year
+              average for the week of December 24, 2026 (7.21%); change it to a rate you have been quoted.
             </p>
           </div>
         </div>
       </section>
-
-      <footer className="text-center pt-16 border-t border-slate-100 flex flex-col items-center gap-6">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">QuantCurb Debt Intel v4.0 • Integrated Prequalification Protocol</p>
-        <div className="flex gap-4">
-           {['DTI Registry', 'Reverse Amortization', 'Credit Tier Triage', 'APR Spread Analysis'].map(tag => (
-             <span key={tag} className="text-[8px] font-black text-slate-400 bg-slate-50 px-3 py-1 rounded-full border border-slate-100 uppercase tracking-widest">{tag}</span>
-           ))}
-        </div>
-      </footer>
 
       {/* Related Resources Section */}
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
@@ -455,7 +400,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
             className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🏠 Mortgage Calculator</h3>
-            <p className="text-sm text-slate-600">Calculate monthly mortgage payments, PITI, PMI, and see how extra payments save interest.</p>
+            <p className="text-sm text-slate-600">Monthly payment with property tax, insurance, HOA and PMI.</p>
           </button>
           <button
             onClick={() => onNavigate?.(ToolType.EMI_CALC)}
@@ -488,41 +433,46 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
         faqs={[
           {
             question: "How do I compare two loan offers?",
-            answer: "Use our Compare mode! Enter both loan amounts, interest rates, terms, and closing costs. The calculator shows monthly payments, total interest paid, and total cost. Lower monthly payment doesn't always mean better - check total interest paid over the life of the loan. Our calculator makes it easy to see which loan saves you more money."
+            answer: "Enter each loan's amount, interest rate and years in Compare mode and look at both the monthly payment and the total interest. A lower payment can cost more overall if it comes from a longer term. Compare mode does not take fees, so check the APR on each Loan Estimate too, or use Refinance mode to weigh closing costs against a lower payment."
           },
           {
             question: "Should I refinance my loan?",
-            answer: "Refinancing makes sense if: 1) New rate is at least 0.5-1% lower, 2) You plan to stay in the home/keep the loan long enough to break even (closing costs ÷ monthly savings), 3) You can reduce your loan term. Use our Refinance mode to calculate break-even point and total savings. If you'll move before break-even, refinancing may not be worth it."
+            answer: "Start with the break-even: closing costs divided by the monthly saving. If you expect to keep the loan longer than that, the lower payment has paid for the costs. Then check the total: restarting a 30-year clock can raise lifetime interest even at a lower rate. Refinance mode shows both numbers from your remaining balance, years left, new rate and closing costs."
           },
           {
             question: "What is a loan break-even point?",
-            answer: "Break-even point is when your refinancing savings equal the closing costs. Formula: Closing costs ÷ Monthly savings = Months to break even. For example, if closing costs are $4,500 and you save $150/month, break-even is 30 months. If you plan to stay longer than 30 months, refinancing saves money."
+            answer: "It is the month when the money saved on payments equals what the refinance cost. For example, $4,500 of closing costs and a $150 lower payment gives $4,500 / $150 = 30 months. Sell or refinance again before then and you are out of pocket. The formula ignores the slower principal paydown if the new loan has a longer term."
           },
           {
-            question: "How much can I borrow? (Loan prequalification)",
-            answer: "Use our Prequal mode! Enter your monthly income, existing debt payments, credit score, and target debt-to-income (DTI) ratio. The calculator shows your maximum monthly payment and estimated loan amount. Lenders typically allow DTI up to 36-43%, but lower is better for approval and rates."
+            question: "How much can I borrow?",
+            answer: "Borrowing limit mode takes your gross monthly income, applies the debt-to-income limit you choose, subtracts existing debts and your property tax, insurance and HOA, and turns what is left into a loan amount at your rate and term. As a guide to limits, Fannie Mae allows a total DTI of 36% on manually underwritten loans (45% with stronger credit and reserves) and up to 50% through its automated system."
           },
           {
             question: "What is debt-to-income (DTI) ratio?",
-            answer: "DTI is your total monthly debt payments divided by gross monthly income, expressed as a percentage. For example, if you earn $8,000/month and have $2,000 in debt payments, your DTI is 25%. Lenders prefer DTI under 36% for mortgages, but may approve up to 43%. Lower DTI = better rates and easier approval."
+            answer: "DTI is your monthly debt payments divided by gross monthly income. With $8,000 of income and $2,000 of debt payments it is 25%. For a mortgage application the lender counts the new housing payment (principal, interest, tax, insurance and HOA) plus your other debts. Our debt-to-income calculator covers this in detail."
           },
           {
             question: "How does credit score affect loan rates?",
-            answer: "Credit score significantly impacts loan rates. Excellent credit (760+) gets the best rates (~6.4%), good credit (700-759) gets slightly higher rates (~6.8%), fair credit (640-699) gets higher rates (~7.5%), and poor credit (<640) gets the highest rates (~8.5%+). Our calculator shows estimated rates based on your credit score."
+            answer: "Lenders generally offer lower rates to borrowers with higher scores, but the size of the gap changes by lender, loan type and week, so this tool does not guess a rate from a score. Get quotes from several lenders, then enter the rates here to see what the difference costs. On $350,000 over 30 years, 7.2% instead of 7.7% saves about $120 a month."
           },
           {
             question: "What's the difference between interest rate and APR?",
-            answer: "Interest rate is the cost of borrowing money. APR (Annual Percentage Rate) includes interest rate plus fees and closing costs, giving you the true cost of the loan. Always compare APRs when shopping for loans, not just interest rates. A loan with a lower rate but higher fees may have a higher APR."
+            answer: "The interest rate sets your monthly payment. The APR adds certain lender fees and points and spreads them over the loan, so it is higher than the rate when there are fees. Enter the interest rate, not the APR, in this calculator to get the right payment, and use APR to compare offers with different fees."
           },
           {
             question: "Should I choose a 15-year or 30-year loan?",
-            answer: "15-year loans have higher monthly payments but much less total interest. 30-year loans have lower payments but more total interest. Use our calculator to compare: If you can afford the 15-year payment, you'll save tens of thousands in interest. If cash flow is tight, 30-year gives flexibility, and you can always pay extra to shorten the term."
+            answer: "Put the same amount in both options with 15 and 30 years. At 7.2% on $350,000, 30 years costs $2,376 a month and $505,273 of interest; 15 years costs $3,185 a month and $223,329. A 30-year loan that you prepay keeps the lower required payment, but only saves interest if you actually send the extra."
           }
         ]}
       />
 
-      {/* Lender Comparison Table */}
-      <LenderComparisonTable type="loan" />
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'Fannie Mae Selling Guide B3-6-02: Debt-to-Income Ratios', url: 'https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios' },
+          { label: 'Freddie Mac mortgage rate survey, December 24, 2026', url: 'https://www.globenewswire.com/news-release/2026/12/24/3427322/0/en/mortgage-rates-average-7-21.html' },
+        ]}
+      />
     </div>
   );
 };

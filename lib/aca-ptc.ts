@@ -72,7 +72,7 @@ const regionFor = (stateCode?: string): Region =>
 /** Poverty guideline in dollars for a household (48 states + DC unless AK/HI). */
 export function povertyLine(guidelineYear: 2025 | 2026, size: number, stateCode?: string): number {
   const g = POVERTY_GUIDELINES[guidelineYear][regionFor(stateCode)];
-  return g.base + Math.max(0, Math.round(size) - 1) * g.add;
+  return g.base + Math.max(0, Math.round(size || 1) - 1) * g.add;
 }
 
 /** The poverty line a coverage year's premium tax credit is measured against. */
@@ -119,9 +119,14 @@ export function computePremiumCredit(input: {
   benchmarkMonthly?: number | null;
 }): CreditResult {
   const line = ptcPovertyLine(input.year, input.size, input.stateCode);
-  const fplPct = line > 0 ? (Math.max(0, input.income) / line) * 100 : 0;
-  const applicablePct = fplPct < 100 ? null : applicablePercentage(fplPct, COVERAGE_RULES[input.year].bands);
-  const expectedAnnual = applicablePct === null ? 0 : (Math.max(0, input.income) * applicablePct) / 100;
+  const fplPct = line > 0 ? (Math.max(0, input.income || 0) / line) * 100 : 0;
+  // Form 8962 drops the decimals of the percentage before looking up the
+  // applicable figure (3.997 -> 399), and only income strictly above 4.0 x the
+  // poverty line counts as over 400% (2026 instructions, Worksheet 2). The
+  // figure itself is listed to four decimals (0.01%) in Table 2.
+  const looked = fplPct < 100 || fplPct > 400 ? null : applicablePercentage(Math.floor(fplPct + 1e-9), COVERAGE_RULES[input.year].bands);
+  const applicablePct = looked === null ? null : Math.round(looked * 100) / 100;
+  const expectedAnnual = applicablePct === null ? 0 : (Math.max(0, input.income || 0) * applicablePct) / 100;
   const benchmark = input.benchmarkMonthly && input.benchmarkMonthly > 0 ? input.benchmarkMonthly : null;
   const creditAnnual = benchmark === null ? null : applicablePct === null ? 0 : Math.max(0, benchmark * 12 - expectedAnnual);
   return {

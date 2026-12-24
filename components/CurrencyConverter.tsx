@@ -1,478 +1,260 @@
+import React, { useMemo, useState } from 'react';
+import CalculatorFAQ from './CalculatorFAQ';
+import ToolSources from './ToolSources';
+import { clampNumber } from '../lib/clamp-number';
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
+/**
+ * Reference rates are typed in by hand from the Federal Reserve H.10 release and
+ * are NOT live. When updating: copy the noon New York rates, change RATE_DATE,
+ * and keep AUD, EUR, GBP and NZD inverted (H.10 quotes those in dollars per unit).
+ */
+const RATE_DATE = 'December 18, 2026';
 
 const CURRENCIES = [
-  { code: 'USD', name: 'US Dollar', flag: '🇺🇸', region: 'Americas' },
-  { code: 'EUR', name: 'Euro', flag: '🇪🇺', region: 'Europe' },
-  { code: 'GBP', name: 'British Pound', flag: '🇬🇧', region: 'Europe' },
-  { code: 'JPY', name: 'Japanese Yen', flag: '🇯🇵', region: 'Asia' },
-  { code: 'INR', name: 'Indian Rupee', flag: '🇮🇳', region: 'Asia' },
-  { code: 'AUD', name: 'Australian Dollar', flag: '🇦🇺', region: 'Oceania' },
-  { code: 'CAD', name: 'Canadian Dollar', flag: '🇨🇦', region: 'Americas' },
-  { code: 'CHF', name: 'Swiss Franc', flag: '🇨🇭', region: 'Europe' },
-  { code: 'CNY', name: 'Chinese Yuan', flag: '🇨🇳', region: 'Asia' },
-  { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', region: 'Asia' },
-  { code: 'AED', name: 'UAE Dirham', flag: '🇦🇪', region: 'Middle East' },
-  { code: 'HKD', name: 'Hong Kong Dollar', flag: '🇭🇰', region: 'Asia' },
-  { code: 'NZD', name: 'NZ Dollar', flag: '🇳🇿', region: 'Oceania' },
-  { code: 'BRL', name: 'Brazilian Real', flag: '🇧🇷', region: 'Americas' },
-  { code: 'MXN', name: 'Mexican Peso', flag: '🇲🇽', region: 'Americas' },
+  { code: 'USD', name: 'US dollar', flag: '🇺🇸' },
+  { code: 'EUR', name: 'Euro', flag: '🇪🇺' },
+  { code: 'GBP', name: 'British pound', flag: '🇬🇧' },
+  { code: 'JPY', name: 'Japanese yen', flag: '🇯🇵' },
+  { code: 'INR', name: 'Indian rupee', flag: '🇮🇳' },
+  { code: 'AUD', name: 'Australian dollar', flag: '🇦🇺' },
+  { code: 'CAD', name: 'Canadian dollar', flag: '🇨🇦' },
+  { code: 'CHF', name: 'Swiss franc', flag: '🇨🇭' },
+  { code: 'CNY', name: 'Chinese yuan', flag: '🇨🇳' },
+  { code: 'SGD', name: 'Singapore dollar', flag: '🇸🇬' },
+  { code: 'AED', name: 'UAE dirham', flag: '🇦🇪' },
+  { code: 'HKD', name: 'Hong Kong dollar', flag: '🇭🇰' },
+  { code: 'NZD', name: 'New Zealand dollar', flag: '🇳🇿' },
+  { code: 'BRL', name: 'Brazilian real', flag: '🇧🇷' },
+  { code: 'MXN', name: 'Mexican peso', flag: '🇲🇽' },
 ];
 
-const CURRENCY_DATA: Record<string, { rate: number; trend: number[] }> = {
-  'USD/EUR': { rate: 0.92, trend: [0.91, 0.93, 0.92, 0.94, 0.93, 0.92, 0.91, 0.92, 0.93, 0.92, 0.925, 0.92] },
-  'EUR/USD': { rate: 1.09, trend: [1.10, 1.08, 1.09, 1.07, 1.08, 1.09, 1.10, 1.09, 1.08, 1.09, 1.085, 1.09] },
-  'USD/GBP': { rate: 0.79, trend: [0.78, 0.80, 0.79, 0.81, 0.80, 0.79, 0.78, 0.79, 0.80, 0.79, 0.795, 0.79] },
-  'USD/JPY': { rate: 150.45, trend: [148, 151, 150, 152, 151, 150, 149, 150, 151, 150, 150.5, 150.45] },
-  'USD/INR': { rate: 83.15, trend: [82.5, 83.5, 83.0, 84.0, 83.2, 83.0, 82.8, 83.1, 83.5, 83.0, 83.15, 83.15] },
-  'USD/AED': { rate: 3.67, trend: [3.67, 3.67, 3.67, 3.67, 3.67, 3.67, 3.67, 3.67, 3.67, 3.67, 3.67, 3.67] },
+// #region calc
+/** Units of each currency per one US dollar. */
+const PER_USD: Record<string, number> = {
+  USD: 1,
+  EUR: 1 / 1.0693,
+  GBP: 1 / 1.2787,
+  JPY: 161.67,
+  INR: 92.31,
+  AUD: 1 / 0.6475,
+  CAD: 1.4418,
+  CHF: 0.8683,
+  CNY: 6.703,
+  SGD: 1.302,
+  AED: 3.6725, // central bank rate, December 14, 2026; not in H.10
+  HKD: 7.8334,
+  NZD: 1 / 0.5363,
+  BRL: 5.6691,
+  MXN: 20.064,
 };
 
-const COMMON_CROSSES = [
-  { pair: 'EUR/USD', change: '+0.04%', trend: 'up' },
-  { pair: 'GBP/USD', change: '-0.12%', trend: 'down' },
-  { pair: 'USD/JPY', change: '+0.45%', trend: 'up' },
-  { pair: 'USD/INR', change: '-0.02%', trend: 'down' },
-  { pair: 'AUD/USD', change: '+0.15%', trend: 'up' },
-  { pair: 'USD/CAD', change: '-0.08%', trend: 'down' },
-];
+const referenceRate = (from: string, to: string) => PER_USD[to] / PER_USD[from];
+
+/** What arrives after a flat fee (taken in the sending currency) and a percentage markup on the rate. */
+const convert = (rawAmount: number, rate: number, rawMarkup: number, rawFee: number) => {
+  const amount = clampNumber(rawAmount, 0, 1e12);
+  const fee = Math.min(amount, clampNumber(rawFee, 0, 1e12));
+  const markup = clampNumber(rawMarkup, 0, 100) / 100;
+  const atReference = amount * rate;
+  const received = (amount - fee) * rate * (1 - markup);
+  return { atReference, received, costInTarget: atReference - received, costPct: amount > 0 ? (1 - (1 - fee / amount) * (1 - markup)) * 100 : 0 };
+};
+// #endregion calc
+
+const rateText = (rate: number) =>
+  rate.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: rate < 0.1 ? 6 : 4 });
+
+const inputCls = 'w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl font-black text-xl text-slate-900';
+const labelCls = 'block text-xs font-bold text-slate-500 mb-2';
 
 const CurrencyConverter: React.FC = () => {
   const [amount, setAmount] = useState<number>(1000);
   const [base, setBase] = useState<string>('USD');
   const [target, setTarget] = useState<string>('EUR');
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
+  const [ownRate, setOwnRate] = useState<string>('');
+  const [markup, setMarkup] = useState<number>(3);
+  const [fee, setFee] = useState<number>(0);
 
-  const pairKey = `${base}/${target}`;
-  const data = useMemo(() => {
-    if (CURRENCY_DATA[pairKey]) return CURRENCY_DATA[pairKey];
-    
-    if (base !== 'USD' && CURRENCY_DATA[`USD/${target}`] && CURRENCY_DATA[`USD/${base}`]) {
-      const rateToBase = CURRENCY_DATA[`USD/${base}`].rate;
-      const rateToTarget = CURRENCY_DATA[`USD/${target}`].rate;
-      const crossRate = rateToTarget / rateToBase;
-      return { 
-        rate: crossRate, 
-        trend: CURRENCY_DATA[`USD/${target}`].trend.map((val, i) => val / CURRENCY_DATA[`USD/${base}`].trend[i]) 
-      };
-    }
+  const reference = referenceRate(base, target);
+  const typedRate = Number(ownRate);
+  const usingOwnRate = ownRate !== '' && Number.isFinite(typedRate) && typedRate > 0;
+  const rate = usingOwnRate ? typedRate : reference;
+  const result = useMemo(() => convert(amount, rate, markup, fee), [amount, rate, markup, fee]);
 
-    const invertedKey = `${target}/${base}`;
-    if (CURRENCY_DATA[invertedKey]) {
-      const inv = CURRENCY_DATA[invertedKey];
-      return { rate: 1 / inv.rate, trend: inv.trend.map(v => 1 / v) };
-    }
-
-    return { rate: 1, trend: Array(12).fill(1) };
-  }, [base, target, pairKey]);
-  
-  const convertedAmount = amount * data.rate;
-
-  const chartPoints = useMemo(() => {
-    return data.trend.map((val, i) => ({
-      month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i],
-      rate: val
-    }));
-  }, [data.trend]);
-
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    try {
-      const msg = await getFinancialAdvice({ base, target, rate: data.rate, amount }, 'Forex Market Sentiment, Volatility & Hedging');
-      setAdvice(msg || '');
-    } catch (error) {
-      console.error('Failed to fetch forex advice:', error);
-      setAdvice('Unable to load market intelligence at this time. Please try again later.');
-    } finally {
-      setLoadingAdvice(false);
-    }
+  const money = (n: number, code: string) =>
+    `${n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })} ${code}`;
+  const pick = (from: string, to: string) => {
+    setBase(from);
+    setTarget(to);
+    setOwnRate('');
   };
 
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2500);
-    return () => clearTimeout(timer);
-  }, [base, target]);
-
   return (
-    <article className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-500 pb-24">
-      {/* Dynamic SEO Header */}
-      <header className="bg-white p-10 md:p-16 rounded-[4rem] border border-slate-100 shadow-sm relative overflow-hidden group">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-500/5 rounded-full blur-[100px] -mr-32 -mt-32"></div>
-        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
-          <div className="space-y-4 max-w-2xl">
-            <div className="flex items-center gap-3">
-               <span className="px-4 py-1.5 bg-sky-600 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg shadow-sky-100">Market Intelligence Hub</span>
-               <span className="text-slate-400 font-bold text-[10px] uppercase tracking-widest">Protocol v6.8 Active</span>
-            </div>
-            <h1 className="text-4xl md:text-7xl font-black text-slate-900 tracking-tighter leading-tight">
-              Universal <span className="text-sky-600">Forex</span> Converter
-            </h1>
-            <p className="text-slate-500 text-lg md:text-xl font-medium leading-relaxed">
-              Estimate a {base} to {target} conversion using reference mid-market rates. Rates are periodically updated reference values, not live quotes; always compare against the rate your bank or transfer provider quotes.
-            </p>
-          </div>
-          <div className="bg-slate-900 px-10 py-10 rounded-[3.5rem] text-white shadow-2xl relative z-10 border border-slate-800 flex flex-col justify-center min-w-[340px]">
-             <div className="flex justify-between items-center mb-4 border-b border-white/10 pb-4">
-               <p className="text-[10px] font-black uppercase tracking-[0.3em] text-sky-400">Reference Rate</p>
-               <div className="flex items-center gap-1.5">
-                  <span className="text-[9px] font-black text-slate-400 uppercase">Not a live quote</span>
-               </div>
-             </div>
-             <div className="space-y-1">
-                <p className="text-4xl font-black tracking-tighter">1 {base} =</p>
-                <p className="text-6xl font-black tracking-tighter text-sky-500">{data.rate.toFixed(4)} <span className="text-2xl text-slate-500">{target}</span></p>
-             </div>
-          </div>
+    <article className="max-w-6xl mx-auto space-y-10 pb-24">
+      <header className="bg-white p-8 md:p-12 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+        <div className="space-y-4 max-w-2xl">
+          <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter leading-tight">
+            Currency <span className="text-sky-600">Converter</span>
+          </h1>
+          <p className="text-slate-500 text-lg font-medium leading-relaxed">
+            Convert an amount and see what a rate markup and a transfer fee take out of it. The built-in rates are fixed reference
+            rates from {RATE_DATE}. They do not update, so for a real transfer type in today&apos;s rate.
+          </p>
+        </div>
+        <div className="bg-slate-900 px-8 py-8 rounded-[2.5rem] text-white min-w-[280px]">
+          <p className="text-[10px] font-black uppercase tracking-widest text-sky-400 mb-2">
+            {usingOwnRate ? 'Rate you entered' : `Reference rate, ${RATE_DATE}`}
+          </p>
+          <p className="text-3xl font-black tracking-tighter">1 {base} =</p>
+          <p className="text-4xl font-black tracking-tighter text-sky-400">
+            {rateText(rate)} <span className="text-xl text-slate-300">{target}</span>
+          </p>
         </div>
       </header>
 
-      <div className="grid lg:grid-cols-12 gap-10">
-        {/* ENHANCED CONVERSION BOX SECTION */}
-        <div className="lg:col-span-5 space-y-8">
-          <section className="bg-white rounded-[4rem] border border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden relative">
-             {/* Upper Block: YOU SEND */}
-             <div className="p-10 pb-12 bg-slate-50/50 border-b border-slate-100">
-                <div className="flex justify-between items-center mb-6">
-                   <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-sky-500"></div>
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">You Send</span>
-                   </div>
-                   <span className="text-[9px] font-black text-sky-600 bg-sky-50 px-3 py-1 rounded-full uppercase">Source Balance</span>
-                </div>
-                <div className="flex items-center gap-6">
-                   <div className="flex-1 relative group">
-                      <input 
-                        type="number" inputMode="decimal" 
-                        value={amount} 
-                        onChange={e => setAmount(Number(e.target.value))} 
-                        className="w-full p-0 bg-transparent border-none font-black text-6xl text-slate-900 focus:ring-0 placeholder-slate-200 transition-all"
-                        placeholder="0.00"
-                      />
-                   </div>
-                   <div className="relative group">
-                      <select 
-                        value={base} 
-                        onChange={e => setBase(e.target.value)} 
-                        className="appearance-none bg-white px-6 py-4 pr-12 rounded-3xl font-black text-xl text-slate-900 border border-slate-200 shadow-sm group-hover:border-sky-500 group-hover:shadow-lg transition-all cursor-pointer"
-                      >
-                        {CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.flag} {c.code}</option>)}
-                      </select>
-                      <div className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">▼</div>
-                   </div>
-                </div>
-                <div className="mt-4 flex justify-between">
-                   <p className="text-[10px] font-bold text-slate-400 uppercase">Available Liquidity: Tier 1</p>
-                   <button onClick={() => setAmount(1000)} className="text-[10px] font-black text-sky-600 hover:text-sky-700 uppercase tracking-tighter transition-colors">SET BASE $1K</button>
-                </div>
-             </div>
-
-             {/* Floating Rate Bridge & Swap */}
-             <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
-                <button 
-                  onClick={() => { const b = base; setBase(target); setTarget(b); }}
-                  className="w-16 h-16 rounded-[2rem] bg-slate-900 text-white flex items-center justify-center text-2xl font-black shadow-2xl hover:scale-110 hover:rotate-180 active:scale-95 transition-all duration-500 border-8 border-white group"
-                  title="Swap Currencies"
-                >
-                  <span className="group-hover:scale-125 transition-transform">⇄</span>
-                </button>
-             </div>
-
-             {/* Lower Block: YOU RECEIVE */}
-             <div className="p-10 pt-12">
-                <div className="flex justify-between items-center mb-6">
-                   <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">You Receive</span>
-                   </div>
-                   <span className="text-[9px] font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase">Guaranteed Rate</span>
-                </div>
-                <div className="flex items-center gap-6">
-                   <div className="flex-1 overflow-hidden">
-                      <p className="font-black text-6xl text-sky-600 tracking-tighter truncate">
-                        {convertedAmount.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-                      </p>
-                   </div>
-                   <div className="relative group">
-                      <select 
-                        value={target} 
-                        onChange={e => setTarget(e.target.value)} 
-                        className="appearance-none bg-sky-600 px-6 py-4 pr-12 rounded-3xl font-black text-xl text-white border-none shadow-xl shadow-sky-200 group-hover:bg-sky-700 transition-all cursor-pointer"
-                      >
-                        {CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.flag} {c.code}</option>)}
-                      </select>
-                      <div className="absolute right-5 top-1/2 -translate-y-1/2 text-sky-200 pointer-events-none text-xs">▼</div>
-                   </div>
-                </div>
-                <div className="mt-4 pt-6 border-t border-slate-50 flex justify-between items-center">
-                   <p className="text-[11px] font-bold text-slate-400">1 {base} = {data.rate.toFixed(4)} {target}</p>
-                   <div className="flex items-center gap-2">
-                      <span className="text-[9px] font-black text-slate-400 uppercase">Conversion Fee</span>
-                      <span className="text-[9px] font-black text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-lg">$0.00 (Pure Market)</span>
-                   </div>
-                </div>
-             </div>
-          </section>
-
-          {/* Quick Stats Ticker */}
-          <div className="grid grid-cols-2 gap-4">
-             <div className="bg-white p-6 rounded-[2.5rem] border border-slate-100 flex flex-col items-center justify-center text-center group hover:border-sky-200 transition-all shadow-sm">
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Spread vs Bank</p>
-                <p className="text-2xl font-black text-emerald-500">+3.5%</p>
-                <p className="text-[8px] font-bold text-slate-300 uppercase">Savings Advantage</p>
-             </div>
-             <div className="bg-white p-6 rounded-[2.5rem] border border-slate-100 flex flex-col items-center justify-center text-center group hover:border-sky-200 transition-all shadow-sm">
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Execution Speed</p>
-                <p className="text-2xl font-black text-slate-800">T+0</p>
-                <p className="text-[8px] font-bold text-slate-300 uppercase">Instant Settlement</p>
-             </div>
+      <div className="grid lg:grid-cols-2 gap-8">
+        <section className="bg-white rounded-[3rem] border border-slate-200 p-8 space-y-6">
+          <h2 className="text-xl font-black text-slate-900">Your transfer</h2>
+          <label className="block">
+            <span className={labelCls}>Amount you send ({base})</span>
+            <input type="number" inputMode="decimal" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className={inputCls} />
+          </label>
+          <div className="grid grid-cols-[1fr_auto_1fr] gap-3 items-end">
+            <label className="block">
+              <span className={labelCls}>From</span>
+              <select value={base} onChange={(e) => pick(e.target.value, target)} className={inputCls}>
+                {CURRENCIES.map((c) => <option key={c.code} value={c.code}>{c.flag} {c.code}</option>)}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={() => pick(target, base)}
+              className="p-4 rounded-2xl bg-slate-900 text-white font-black text-xl"
+              aria-label="Swap currencies"
+            >
+              ⇄
+            </button>
+            <label className="block">
+              <span className={labelCls}>To</span>
+              <select value={target} onChange={(e) => pick(base, e.target.value)} className={inputCls}>
+                {CURRENCIES.map((c) => <option key={c.code} value={c.code}>{c.flag} {c.code}</option>)}
+              </select>
+            </label>
           </div>
+          <label className="block">
+            <span className={labelCls}>Today&apos;s mid-market rate, {target} per {base} (optional)</span>
+            <input
+              type="number" inputMode="decimal" step="any"
+              value={ownRate}
+              onChange={(e) => setOwnRate(e.target.value)}
+              placeholder={rateText(reference)}
+              className={inputCls}
+            />
+          </label>
+          <div className="grid grid-cols-2 gap-4">
+            <label className="block">
+              <span className={labelCls}>Provider&apos;s rate markup (%)</span>
+              <input type="number" inputMode="decimal" step="0.1" value={markup} onChange={(e) => setMarkup(Number(e.target.value))} className={inputCls} />
+            </label>
+            <label className="block">
+              <span className={labelCls}>Flat fee ({base})</span>
+              <input type="number" inputMode="decimal" value={fee} onChange={(e) => setFee(Number(e.target.value))} className={inputCls} />
+            </label>
+          </div>
+          <p className="text-xs text-slate-500">The 3% markup is only an example. Use the steps below to work out your provider&apos;s real one.</p>
+        </section>
 
-          <section className="bg-slate-900 p-10 rounded-[3.5rem] text-white border border-slate-800 shadow-2xl space-y-8 overflow-hidden relative group">
-             <div className="absolute -right-6 -top-6 text-8xl opacity-[0.03] rotate-12 group-hover:scale-110 transition-transform">🏦</div>
-             <header className="flex justify-between items-center border-b border-white/5 pb-4 relative z-10">
-                <h4 className="text-[10px] font-black text-sky-400 uppercase tracking-widest">Institutional Cost Audit</h4>
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-tighter">Spread Leakage</span>
-             </header>
-             <div className="space-y-6 relative z-10">
-                <div className="flex justify-between items-end">
-                   <div>
-                      <p className="text-xs font-bold text-slate-400">Typical Bank Yield (3%)</p>
-                      <p className="text-2xl font-black text-rose-400 tracking-tight">${(convertedAmount * 0.97).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                   </div>
-                   <div className="text-right">
-                      <p className="text-[10px] font-black text-rose-500 uppercase">Markup Fee</p>
-                      <p className="text-sm font-black">-${(convertedAmount * 0.03).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                   </div>
-                </div>
-                <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden flex shadow-inner">
-                   <div className="h-full bg-sky-500 w-[99.8%] shadow-[0_0_15px_rgba(14,165,233,0.6)]"></div>
-                </div>
-                <p className="text-[10px] text-slate-400 italic text-center font-medium leading-relaxed opacity-80">
-                  Most banks hide a 1% to 5% commission in the rate. QuantCurb audits the **interbank spread** to ensure zero hidden premiums.
-                </p>
-             </div>
-          </section>
-        </div>
-
-        {/* Intelligence & Analytics Sidebar */}
-        <div className="lg:col-span-7 space-y-8">
-           <div className="bg-slate-900 p-12 rounded-[4.5rem] text-white shadow-2xl relative overflow-hidden group min-h-[450px] flex flex-col justify-center border border-slate-800">
-              <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-sky-600/5 to-transparent pointer-events-none"></div>
-              <div className="relative z-10 space-y-10 text-left">
-                <div className="flex items-center gap-6">
-                  <div className="w-20 h-20 bg-sky-600/20 text-sky-400 border border-sky-600/30 rounded-[2.5rem] flex items-center justify-center text-5xl shadow-2xl shadow-sky-500/10 transition-transform group-hover:scale-110">🤖</div>
-                  <div>
-                    <h4 className="text-sky-400 font-black uppercase text-[11px] tracking-[0.5em] mb-1">Forex Oracle Logic</h4>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Deep Triage Context: {pairKey}</p>
-                  </div>
-                </div>
-                {loadingAdvice ? (
-                  <div className="space-y-5 animate-pulse">
-                    <div className="h-5 bg-white/10 rounded w-full"></div>
-                    <div className="h-5 bg-white/10 rounded w-5/6"></div>
-                    <div className="h-5 bg-white/10 rounded w-4/6"></div>
-                    <div className="h-5 bg-white/10 rounded w-full"></div>
-                  </div>
-                ) : (
-                  <p className="text-3xl md:text-4xl text-slate-200 italic font-medium leading-tight tracking-tight max-w-2xl">
-                    {advice || 'Synthesizing global liquidity flows and interest rate differentials for ' + pairKey + '...'}
-                  </p>
-                )}
-              </div>
-              <div className="absolute -right-10 -bottom-10 text-[320px] font-black text-white/[0.015] pointer-events-none select-none tracking-tighter uppercase">Market</div>
-           </div>
-
-           <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-12">
-              <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-slate-50 pb-10">
-                <div className="space-y-2 text-left">
-                  <h3 className="text-3xl font-black text-slate-900 tracking-tighter">Illustrative 12-Month Trend</h3>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Sample data for illustration, not historical rates</p>
-                </div>
-                <div className="flex bg-slate-50 px-4 py-2 rounded-2xl gap-3">
-                   <div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full bg-sky-500"></div><span className="text-[9px] font-black text-slate-500 uppercase">Rate Trend</span></div>
-                   <div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full bg-slate-200"></div><span className="text-[9px] font-black text-slate-500 uppercase">Baseline</span></div>
-                </div>
-              </header>
-              <div className="h-80 w-full">
-                 <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={chartPoints}>
-                      <defs>
-                        <linearGradient id="colorRate" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.15}/>
-                          <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0}/>
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                      <XAxis dataKey="month" stroke="#94a3b8" fontSize={11} fontWeight={900} axisLine={false} tickLine={false} />
-                      <YAxis domain={['auto', 'auto']} stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} hide />
-                      <Tooltip 
-                        contentStyle={{ borderRadius: '24px', border: 'none', boxShadow: '0 25px 50px -12px rgb(0 0 0 / 0.15)' }} 
-                        labelStyle={{fontWeight: 900, textTransform: 'uppercase', fontSize: '11px', color: '#64748b', marginBottom: '8px'}}
-                        itemStyle={{fontWeight: 800, fontSize: '16px', color: '#0284c7'}}
-                      />
-                      <Area type="monotone" dataKey="rate" stroke="#0ea5e9" strokeWidth={6} fillOpacity={1} fill="url(#colorRate)" />
-                    </AreaChart>
-                 </ResponsiveContainer>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-slate-50">
-                 <div className="space-y-2">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Year High</p>
-                    <p className="text-2xl font-black text-slate-900">{(data.rate * 1.054).toFixed(4)}</p>
-                    <div className="h-1 w-full bg-slate-100 rounded-full"><div className="h-full bg-emerald-500 w-[85%]"></div></div>
-                 </div>
-                 <div className="space-y-2">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Year Low</p>
-                    <p className="text-2xl font-black text-slate-900">{(data.rate * 0.942).toFixed(4)}</p>
-                    <div className="h-1 w-full bg-slate-100 rounded-full"><div className="h-full bg-rose-500 w-[20%]"></div></div>
-                 </div>
-                 <div className="space-y-2">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Market Volatility</p>
-                    <p className="text-2xl font-black text-sky-600">±0.42%</p>
-                    <p className="text-[9px] font-bold text-slate-300 uppercase">Standard Deviation</p>
-                 </div>
-                 <div className="space-y-2">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Daily Turn</p>
-                    <p className="text-2xl font-black text-slate-900">$6.6T</p>
-                    <p className="text-[9px] font-bold text-slate-300 uppercase">Total Liquidity Pool</p>
-                 </div>
-              </div>
-           </section>
-        </div>
+        <section className="bg-slate-900 rounded-[3rem] text-white p-8 space-y-6">
+          <h2 className="text-xl font-black">Result</h2>
+          <div>
+            <p className="text-sm font-bold text-slate-400">With no markup and no fee</p>
+            <p className="text-4xl font-black tracking-tight break-words">{money(result.atReference, target)}</p>
+          </div>
+          <div>
+            <p className="text-sm font-bold text-slate-400">After your provider&apos;s markup and fee</p>
+            <p className="text-4xl font-black tracking-tight text-sky-400 break-words">{money(result.received, target)}</p>
+          </div>
+          <div className="pt-6 border-t border-white/10">
+            <p className="text-sm font-bold text-slate-400">Cost of converting</p>
+            <p className="text-2xl font-black text-rose-400 break-words">
+              {money(result.costInTarget, target)} <span className="text-base text-slate-300">({result.costPct.toFixed(2)}% of what you send)</span>
+            </p>
+          </div>
+        </section>
       </div>
 
-      {/* SEO Popular Conversion Hub - REFACTORED CARDS */}
-      <section className="bg-white p-12 md:p-24 rounded-[5rem] border border-slate-100 shadow-sm space-y-16">
-        <header className="max-w-4xl text-left space-y-8">
-          <div className="inline-flex items-center gap-3 px-5 py-2 bg-slate-900 text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.4em] shadow-xl">
-            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
-            High-Velocity Pairs
-          </div>
-          <h2 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter leading-tight">Professional <br/>Exchange <span className="text-sky-600">Directory</span></h2>
-          <p className="text-slate-500 text-2xl font-medium leading-relaxed max-w-4xl italic border-l-4 border-sky-100 pl-8">
-            Access institutional liquidity benchmarks for the world's primary currency crosses. Updated every 60 seconds via interbank data feeds.
-          </p>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-           {[
-             { from: 'USD', to: 'INR', desc: 'US Dollar to Rupee', vol: 'Medium' },
-             { from: 'GBP', to: 'EUR', desc: 'Pound to Euro', vol: 'Low' },
-             { from: 'AUD', to: 'USD', desc: 'Aussie to Dollar', vol: 'High' },
-             { from: 'CAD', to: 'INR', desc: 'Loonie to Rupee', vol: 'Medium' },
-             { from: 'EUR', to: 'GBP', desc: 'Euro to Pound', vol: 'Low' },
-             { from: 'USD', to: 'AED', desc: 'Dollar to Dirham', vol: 'None' },
-             { from: 'SGD', to: 'INR', desc: 'Sing Dollar to Rupee', vol: 'Medium' },
-             { from: 'CHF', to: 'USD', desc: 'Swiss Franc to Dollar', vol: 'Medium' },
-             { from: 'JPY', to: 'USD', desc: 'Yen to Dollar', vol: 'High' },
-             { from: 'HKD', to: 'USD', desc: 'HK Dollar to Dollar', vol: 'Low' },
-             { from: 'BRL', to: 'USD', desc: 'Real to Dollar', vol: 'Extreme' },
-             { from: 'MXN', to: 'USD', desc: 'Peso to Dollar', vol: 'High' },
-           ].map((hub, i) => (
-             <button 
-               key={i} 
-               onClick={() => { setBase(hub.from); setTarget(hub.to); window.scrollTo({top:0, behavior:'smooth'}); }}
-               className="p-10 bg-slate-50 rounded-[3.5rem] text-left hover:bg-white border border-transparent hover:border-sky-200 transition-all group shadow-sm hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden"
-             >
-                <div className="absolute top-0 right-0 p-8 text-4xl opacity-[0.05] group-hover:opacity-10 transition-opacity">
-                   {CURRENCIES.find(c => c.code === hub.from)?.flag}
-                </div>
-                <div className="flex justify-between items-center mb-6">
-                   <span className="text-2xl font-black text-slate-900 group-hover:text-sky-600 transition-colors uppercase tracking-tighter">{hub.from} <span className="text-slate-300 font-light">/</span> {hub.to}</span>
-                </div>
-                <div className="space-y-4">
-                   <div className="flex justify-between items-center">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{hub.desc}</p>
-                      <span className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest ${
-                        hub.vol === 'High' || hub.vol === 'Extreme' ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'
-                      }`}>{hub.vol} Vol</span>
-                   </div>
-                   <div className="flex items-center text-[10px] font-black text-sky-600 uppercase tracking-[0.2em] pt-4 border-t border-slate-100">
-                     Explore Intel <span className="ml-4 group-hover:translate-x-3 transition-transform">→</span>
-                   </div>
-                </div>
-             </button>
-           ))}
+      <section className="bg-white p-8 md:p-10 rounded-[3rem] border border-slate-100 shadow-sm space-y-6">
+        <h2 className="text-2xl font-black text-slate-900">Reference rates for one US dollar, {RATE_DATE}</h2>
+        <p className="text-slate-600 font-medium leading-relaxed max-w-3xl">
+          Noon buying rates in New York from the Federal Reserve&apos;s H.10 release. The UAE dirham is not in that release; its
+          3.6725 is the UAE central bank&apos;s published rate for December 14, 2026. Rates between two other currencies are worked out through the dollar.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="border-b border-slate-300 text-slate-900">
+                <th className="py-2 pr-4">Currency</th><th className="py-2 pr-4">1 USD buys</th><th className="py-2 pr-4">1 unit in USD</th><th className="py-2"></th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700">
+              {CURRENCIES.filter((c) => c.code !== 'USD').map((c) => (
+                <tr key={c.code} className="border-b border-slate-100">
+                  <td className="py-2 pr-4">{c.flag} {c.name} ({c.code})</td>
+                  <td className="py-2 pr-4">{rateText(referenceRate('USD', c.code))}</td>
+                  <td className="py-2 pr-4">{rateText(referenceRate(c.code, 'USD'))}</td>
+                  <td className="py-2">
+                    <button type="button" onClick={() => pick('USD', c.code)} className="text-sky-700 font-bold hover:underline">Convert</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      {/* Institutional Knowledge Base */}
-      <section className="mt-20 pt-24 border-t border-slate-200 space-y-24">
-        <header className="max-w-4xl text-left">
-          <h3 className="text-[11px] font-black text-sky-600 uppercase tracking-[0.5em] mb-4">Forex Mechanics Protocol</h3>
-          <h2 className="text-5xl md:text-7xl font-black text-slate-900 leading-tight tracking-tighter">Navigating <span className="text-sky-600">Global Flows</span></h2>
-          <p className="text-slate-500 mt-10 text-2xl font-medium leading-relaxed max-w-5xl opacity-90">
-            Institutional traders don't look for "cheap rates"—they look for **Execution Parity** and **Liquidity Depth**. QuantCurb bridges the gap for retail users.
-          </p>
-        </header>
-
-        <div className="grid md:grid-cols-3 gap-20">
-          <section className="space-y-8 group text-left">
-            <div className="w-24 h-24 bg-sky-50 rounded-[3rem] flex items-center justify-center text-5xl group-hover:rotate-12 transition-transform shadow-xl shadow-sky-100/50 group-hover:scale-110">🌍</div>
-            <h4 className="text-3xl font-black text-slate-900 leading-tight tracking-tight uppercase">Mid-Market <br/>Equilibrium</h4>
-            <p className="text-slate-500 text-xl leading-relaxed font-medium">
-              The "Interbank Rate" represents the price at which global banks trade currencies with each other. Comparing your quote with the mid-market rate shows how much markup your provider is adding.
-            </p>
-          </section>
-          <section className="space-y-8 group text-left">
-            <div className="w-24 h-24 bg-indigo-50 rounded-[3rem] flex items-center justify-center text-5xl group-hover:rotate-12 transition-transform shadow-xl shadow-indigo-100/50 group-hover:scale-110">🏛️</div>
-            <h4 className="text-3xl font-black text-slate-900 leading-tight tracking-tight uppercase">Interest Rate <br/>Arbitrage</h4>
-            <p className="text-slate-500 text-xl leading-relaxed font-medium">
-              Forex trends are fundamentally driven by central bank policies. When the Fed raises rates relative to the ECB, capital flows into the USD, driving demand and price. 
-            </p>
-          </section>
-          <section className="space-y-8 group text-left">
-            <div className="w-24 h-24 bg-emerald-50 rounded-[3rem] flex items-center justify-center text-5xl group-hover:rotate-12 transition-transform shadow-xl shadow-emerald-100/50 group-hover:scale-110">📈</div>
-            <h4 className="text-3xl font-black text-slate-900 leading-tight tracking-tight uppercase">Volatility & <br/>Mean Reversion</h4>
-            <p className="text-slate-500 text-xl leading-relaxed font-medium">
-              Currency pairs rarely move in straight lines. They oscillate around historical mean values. For large conversions, check a provider's historical chart and consider splitting the transfer rather than trying to time the market.
-            </p>
-          </section>
-        </div>
-
-        <div className="bg-slate-900 p-12 md:p-24 rounded-[5rem] text-white shadow-2xl flex flex-col md:flex-row items-center gap-20 relative overflow-hidden border border-slate-800">
-           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[140px] -mr-48 -mt-48"></div>
-           <div className="flex-1 space-y-10 relative z-10 text-left">
-              <span className="inline-block px-6 py-2 bg-sky-600 text-white rounded-2xl text-[11px] font-black uppercase tracking-widest shadow-2xl">Financial Sovereignty</span>
-              <h4 className="text-5xl md:text-7xl font-black tracking-tighter leading-tight">Master the <span className="text-sky-400">Spread</span></h4>
-              <p className="text-slate-400 text-2xl font-medium leading-relaxed max-w-3xl">
-                Average consumer banks levy a 300 to 500 basis point (3-5%) markup on simple conversions. For a $50k transfer, that's $2,500 lost to the markup. Compare every quote against the mid-market rate before you convert.
-              </p>
-              <div className="flex flex-wrap gap-5 pt-6">
-                 {['Mid-Market Reference', 'Markup Check', 'Fee Comparison', 'Transfer Planning'].map(tag => (
-                   <span key={tag} className="text-[11px] font-black text-sky-400 bg-white/5 px-8 py-3 rounded-3xl border border-white/10 uppercase tracking-[0.2em] hover:bg-white/10 transition-colors cursor-default">{tag}</span>
-                 ))}
-              </div>
-           </div>
-           <div className="bg-white/5 p-16 rounded-[4.5rem] border border-white/10 backdrop-blur-3xl shrink-0 text-center space-y-10 shadow-2xl relative group">
-              <div className="absolute -top-6 -left-6 w-16 h-16 bg-sky-600 rounded-3xl flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">✓</div>
-              <div>
-                <p className="text-[12px] font-black uppercase text-sky-300 tracking-[0.5em] mb-4">Rule of Thumb</p>
-                <p className="text-8xl font-black tracking-tighter text-white">1%</p>
-                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-[0.3em] mt-2">Markup = $10 per $1,000</p>
-              </div>
-           </div>
-        </div>
+      <section className="bg-white p-8 md:p-10 rounded-[3rem] border border-slate-100 shadow-sm space-y-4">
+        <h2 className="text-2xl font-black text-slate-900">How to find your provider&apos;s real markup</h2>
+        <ol className="list-decimal pl-6 space-y-2 text-slate-700 font-medium leading-relaxed">
+          <li>Look up the mid-market rate for the pair at the moment you get the quote. That is the midpoint between the buying and selling prices banks quote each other.</li>
+          <li>Ask the provider how much will arrive, not just the rate, and divide it by the amount left after any flat fee. That is the rate you are really getting.</li>
+          <li>Markup = 1 minus (your rate / mid-market rate).</li>
+        </ol>
+        <p className="text-slate-700 font-medium leading-relaxed">
+          <strong>Example:</strong> you send $1,000, the provider charges a $5 fee and 900 euros arrive. Your rate is 900 / 995 = 0.9045. At a
+          mid-market rate of 0.9352 the markup is 1 - 0.9045 / 0.9352 = 3.3%. The full amount at the mid-market rate would be 935.19 euros, so the transfer costs 35.19 euros in all, even
+          though the visible fee was $5.
+        </p>
+        <p className="text-slate-700 font-medium leading-relaxed">
+          On a larger transfer the markup matters more than the fee: 3% of $50,000 is $1,500, while 0.5% is $250.
+        </p>
       </section>
 
-      <footer className="text-center pt-24 border-t border-slate-100 flex flex-col items-center gap-12">
-        <div className="space-y-4">
-           <p className="text-[14px] font-black text-slate-400 uppercase tracking-[0.6em]">QuantCurb Global Exchange v6.8</p>
-           <p className="text-xs font-bold text-slate-300 uppercase tracking-widest">Bridging Institutional Logic for Daily Wealth</p>
-        </div>
-        <div className="flex flex-wrap justify-center gap-4 max-w-6xl">
-           {[
-             'Forex Volatility', 'Mid-Market Rates', 'Currency Sentiment Analysis',
-             'Institutional Liquidity', 'Spread Triage', 'Global Payment Modeling', 'FX Risk Mitigation',
-             'USD/INR Benchmark', 'EUR/USD Exchange Rate', 'GBP/USD Forecasting', 'AUD/USD Market Pulse',
-             'CAD/INR Liquidity', 'SGD/USD Arbitrage', 'AED/USD Stability', 'CHF/EUR Safe Haven'
-           ].map(tag => (
-             <span key={tag} className="text-[10px] font-black text-slate-400 bg-slate-50 px-6 py-3 rounded-3xl border border-slate-100 uppercase tracking-widest hover:text-sky-600 hover:border-sky-200 hover:bg-white hover:shadow-lg transition-all cursor-default">{tag}</span>
-           ))}
-        </div>
-      </footer>
+      <CalculatorFAQ
+        calculatorName="Currency Converter"
+        calculatorUrl="https://quantcurb.com/currency-exchange-intel"
+        faqs={[
+          {
+            question: 'Are these exchange rates live?',
+            answer: `No. They are reference rates for ${RATE_DATE}, typed in from the Federal Reserve's H.10 release, and they stay the same until we edit the page. Type a current rate into the optional field for anything that involves real money.`,
+          },
+          {
+            question: 'Why is the rate my bank gives me worse than this one?',
+            answer: 'Banks, card issuers and transfer services usually sell you currency at a rate below the mid-market rate and keep the difference, sometimes with a separate fee as well. A service that advertises no fee can still charge through the rate, so compare the amount that arrives.',
+          },
+          {
+            question: 'How do I convert between two currencies that are not the dollar?',
+            answer: 'Divide one dollar rate by the other. With 92.31 rupees and 1.4418 Canadian dollars per US dollar, one Canadian dollar is 92.31 / 1.4418 = 64.02 rupees. The calculator does this for every pair in the list.',
+          },
+        ]}
+      />
+
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'Federal Reserve H.10 Foreign Exchange Rates, December 21, 2026 release', url: 'https://www.federalreserve.gov/releases/h10/current/' },
+          { label: 'Central Bank of the UAE: exchange rates against the dirham, December 14, 2026', url: 'https://centralbank.ae/umbraco/Surface/Exchange/GetExchangeRateAllCurrencyDate?dateTime=2026-12-14' },
+        ]}
+      />
     </article>
   );
 };

@@ -174,7 +174,7 @@ export const CONNECTICUT: StateTaxSpec = {
     },
   ],
   neighbors: [
-    { slug: 'new-york', name: 'New York', why: 'borders Connecticut; 4%–10.9%' },
+    { slug: 'new-york', name: 'New York', why: 'borders Connecticut; 3.9%–10.9%' },
     { slug: 'massachusetts', name: 'Massachusetts', why: 'borders Connecticut; 5% plus surtax' },
     { slug: 'rhode-island', name: 'Rhode Island', why: 'borders Connecticut; 3.75%–5.99% plus TDI' },
     { slug: 'new-jersey', name: 'New Jersey', why: 'tri-state commuter comparison' },

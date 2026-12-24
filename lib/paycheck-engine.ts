@@ -91,16 +91,16 @@ export interface FicaResult {
 }
 
 /**
- * Employee FICA on gross wages. Pre-tax 401(k) deferrals do NOT reduce FICA
- * wages; Section 125 health premiums do, but the calculator treats the health
- * input as a generic pre-tax deduction and leaves FICA on full gross, which
- * is the conservative choice.
+ * Employee FICA on FICA wages. Pre-tax 401(k) deferrals do NOT reduce FICA
+ * wages; Section 125 (cafeteria plan) health premiums do, so callers pass
+ * gross wages minus those premiums (IRS cafeteria plan FAQs: salary reduction
+ * contributions "generally are not subject to FICA").
  */
-export function computeFica(grossWages: number, filingStatus: FilingStatus): FicaResult {
-  const ss = Math.min(grossWages, FICA_2026.socialSecurity.wageBase) * FICA_2026.socialSecurity.rate;
-  const medicare = grossWages * FICA_2026.medicare.rate;
+export function computeFica(ficaWages: number, filingStatus: FilingStatus): FicaResult {
+  const ss = Math.min(ficaWages, FICA_2026.socialSecurity.wageBase) * FICA_2026.socialSecurity.rate;
+  const medicare = ficaWages * FICA_2026.medicare.rate;
   const threshold = FICA_2026.medicare.additionalThreshold[filingStatus];
-  const additional = Math.max(0, grossWages - threshold) * FICA_2026.medicare.additionalRate;
+  const additional = Math.max(0, ficaWages - threshold) * FICA_2026.medicare.additionalRate;
   return { socialSecurity: ss, medicare, additionalMedicare: additional, total: ss + medicare + additional };
 }
 
@@ -179,6 +179,12 @@ export interface PaycheckInput {
   grossWages: number;
   /** Pre-tax deductions (401(k), health premiums) that reduce income-taxable wages. */
   preTaxDeductions?: number;
+  /**
+   * The part of `preTaxDeductions` paid through a Section 125 cafeteria plan
+   * (employer health premiums). It also escapes FICA; the rest is treated as
+   * 401(k) deferrals, which do not.
+   */
+  cafeteriaDeductions?: number;
   filingStatus?: FilingStatus;
   /** Sourced spec, or legacy spec, or null for a no-tax state. */
   state: StateTaxSpec | LegacyStateSpec | null;
@@ -197,21 +203,46 @@ export interface PaycheckResult {
   effectiveRate: number;
 }
 
+/**
+ * States whose wage base differs from the federal one for pre-tax deductions:
+ *  - Pennsylvania taxes 401(k) deferrals when they are made (PA Dept. of
+ *    Revenue REV-415: salary-reduction contributions "are taxable to employees
+ *    and should be included in Pennsylvania gross wages").
+ *  - New Jersey excludes 401(k) deferrals but taxes Section 125 premiums (NJ
+ *    Division of Taxation, Technical Bulletin TB-39(R)).
+ */
+export function stateTaxableWages(stateCode: string | undefined, grossWages: number, deferrals: number, cafeteria: number): number {
+  if (stateCode === 'PA') return Math.max(0, grossWages - cafeteria);
+  if (stateCode === 'NJ') return Math.max(0, grossWages - deferrals);
+  return Math.max(0, grossWages - deferrals - cafeteria);
+}
+
+/** Non-negative finite number: blank, negative or NaN inputs count as 0. */
+const clean = (n: number | undefined): number => (Number.isFinite(n) ? Math.max(0, n as number) : 0);
+
 function isSourcedSpec(s: StateTaxSpec | LegacyStateSpec): s is StateTaxSpec {
   return (s as StateTaxSpec).wageTax !== undefined;
 }
 
 export function computePaycheck(input: PaycheckInput): PaycheckResult {
   const filingStatus = input.filingStatus ?? 'single';
-  const grossWages = Math.max(0, input.grossWages);
-  const preTaxDeductions = Math.max(0, input.preTaxDeductions ?? 0);
+  const grossWages = clean(input.grossWages);
+  // You cannot defer more than you are paid.
+  const preTaxDeductions = Math.min(grossWages, clean(input.preTaxDeductions));
+  const cafeteria = Math.min(preTaxDeductions, clean(input.cafeteriaDeductions));
   const adjustedWages = Math.max(0, grossWages - preTaxDeductions);
 
   const federal = computeFederalTax(adjustedWages, filingStatus);
-  const fica = computeFica(grossWages, filingStatus);
+  const fica = computeFica(grossWages - cafeteria, filingStatus);
   const state: StateResult = input.state
     ? isSourcedSpec(input.state)
-      ? computeSourcedStateTax(input.state, adjustedWages, grossWages, filingStatus, federal.tax)
+      ? computeSourcedStateTax(
+          input.state,
+          stateTaxableWages(input.state.code, grossWages, preTaxDeductions - cafeteria, cafeteria),
+          grossWages,
+          filingStatus,
+          federal.tax
+        )
       : computeLegacyStateTax(input.state, adjustedWages)
     : { deduction: 0, taxable: 0, tax: 0, payroll: [], payrollTotal: 0, sourced: true };
 
