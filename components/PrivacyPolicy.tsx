@@ -22,7 +22,7 @@ const PrivacyPolicy: React.FC = () => {
       <header className="mb-16 space-y-4">
         <span className="px-4 py-1.5 bg-indigo-50 text-indigo-600 rounded-xl text-[10px] font-black uppercase tracking-widest">Your Data</span>
         <h1 className="text-5xl font-black text-slate-900 tracking-tighter">Privacy <span className="text-indigo-600">Policy</span></h1>
-        <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Last updated: October 24, 2026</p>
+        <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Last updated: December 24, 2026</p>
       </header>
 
       <div className="font-medium text-slate-600 space-y-12 leading-relaxed">
@@ -97,37 +97,21 @@ const PrivacyPolicy: React.FC = () => {
           </p>
         </Section>
 
-        <Section title="6. AI-powered features">
-          <p>
-            Some optional features (such as market insights) send the text of your request to Google&apos;s Gemini API
-            to generate a response. Do not include personal or sensitive information in these requests. Responses are
-            generated automatically, may be inaccurate, and are not financial advice.
-          </p>
-        </Section>
-
-        <Section title="7. Affiliate links">
-          <p>
-            Some pages contain links to third-party products or services. If you click one and sign up or make a
-            purchase, we may earn a commission at no extra cost to you. We record anonymous click counts to measure
-            which links are useful. Affiliate relationships do not change the results of our calculators.
-          </p>
-        </Section>
-
-        <Section title="8. Third-party websites">
+        <Section title="6. Third-party websites">
           <p>
             Our pages link to other websites (for example the IRS or state tax agencies). We are not responsible for the
             privacy practices of those sites; please read their policies.
           </p>
         </Section>
 
-        <Section title="9. Children">
+        <Section title="7. Children">
           <p>
             This site is not directed to children under 13 (or under 16 in the EEA/UK), and we do not knowingly collect
             personal information from them.
           </p>
         </Section>
 
-        <Section title="10. Your rights (GDPR and CCPA/CPRA)">
+        <Section title="8. Your rights (GDPR and CCPA/CPRA)">
           <p>
             Depending on where you live, you may have the right to access, correct or delete personal information about
             you, to object to or restrict certain processing, to withdraw consent, and to opt out of the &quot;sale&quot;
@@ -137,7 +121,7 @@ const PrivacyPolicy: React.FC = () => {
           </p>
         </Section>
 
-        <Section title="11. Changes to this policy">
+        <Section title="9. Changes to this policy">
           <p>
             We may update this policy from time to time. The &quot;Last updated&quot; date at the top shows when it was
             last changed.

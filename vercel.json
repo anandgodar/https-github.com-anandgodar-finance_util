@@ -3,16 +3,6 @@
   "outputDirectory": "out",
   "redirects": [
     {
-      "source": "/blog/best-mortgage-calculator-2025",
-      "destination": "/best-mortgage-calculator-2025/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/best-mortgage-calculator-2025/",
-      "destination": "/best-mortgage-calculator-2025/",
-      "permanent": true
-    },
-    {
       "source": "/salary-tax-estimator-dc",
       "destination": "/salary-tax-estimator/district-of-columbia/",
       "permanent": true
@@ -374,22 +364,302 @@
     },
     {
       "source": "/gst-tax-calculator",
-      "destination": "/blog/gst-tax-calculator-guide-2025/",
+      "destination": "/tax-calculators/",
       "permanent": true
     },
     {
       "source": "/gst-tax-calculator/",
-      "destination": "/blog/gst-tax-calculator-guide-2025/",
+      "destination": "/tax-calculators/",
       "permanent": true
     },
     {
       "source": "/cost-of-living-calculator",
-      "destination": "/blog/cost-of-living-calculator-guide-2025/",
+      "destination": "/blog/raise-vs-relocation-cost-of-living/",
       "permanent": true
     },
     {
       "source": "/cost-of-living-calculator/",
-      "destination": "/blog/cost-of-living-calculator-guide-2025/",
+      "destination": "/blog/raise-vs-relocation-cost-of-living/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gst-tax-calculator-guide-2025",
+      "destination": "/tax-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gst-tax-calculator-guide-2025/",
+      "destination": "/tax-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-market-insights-guide-2025",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-market-insights-guide-2025/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cost-of-living-calculator-guide-2025",
+      "destination": "/blog/raise-vs-relocation-cost-of-living/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cost-of-living-calculator-guide-2025/",
+      "destination": "/blog/raise-vs-relocation-cost-of-living/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/currency-converter-guide-2025",
+      "destination": "/currency-exchange-intel/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/currency-converter-guide-2025/",
+      "destination": "/currency-exchange-intel/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dcf-valuation-modeling-guide-2025",
+      "destination": "/academy/dcf-valuation-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dcf-valuation-modeling-guide-2025/",
+      "destination": "/academy/dcf-valuation-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dcf-modeling-retail-investors",
+      "destination": "/academy/dcf-valuation-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dcf-modeling-retail-investors/",
+      "destination": "/academy/dcf-valuation-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index-funds-etf-guide-2025",
+      "destination": "/investment-funds-academy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index-funds-etf-guide-2025/",
+      "destination": "/investment-funds-academy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/investment-calculator-guide-2025",
+      "destination": "/wealth-investment-projector/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/investment-calculator-guide-2025/",
+      "destination": "/wealth-investment-projector/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/loan-emi-calculator-guide-2025",
+      "destination": "/loan-emi-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/loan-emi-calculator-guide-2025/",
+      "destination": "/loan-emi-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/loan-comparison-refinance-guide-2025",
+      "destination": "/loan-comparison-tool/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/loan-comparison-refinance-guide-2025/",
+      "destination": "/loan-comparison-tool/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/net-worth-tracker-guide-2025",
+      "destination": "/net-worth-command-center/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/net-worth-tracker-guide-2025/",
+      "destination": "/net-worth-command-center/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/credit-card-payoff-strategy-guide-2025",
+      "destination": "/blog/snowball-vs-avalanche-debt-payoff/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/credit-card-payoff-strategy-guide-2025/",
+      "destination": "/blog/snowball-vs-avalanche-debt-payoff/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-retirement-calculator-2025",
+      "destination": "/retirement-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-retirement-calculator-2025/",
+      "destination": "/retirement-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-much-emergency-fund-do-i-need-2025",
+      "destination": "/blog/6-month-emergency-fund-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-much-emergency-fund-do-i-need-2025/",
+      "destination": "/blog/6-month-emergency-fund-rule/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/freelancer-estimated-taxes-guide-2025",
+      "destination": "/blog/quarterly-estimated-taxes-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/freelancer-estimated-taxes-guide-2025/",
+      "destination": "/blog/quarterly-estimated-taxes-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gross-vs-net-pay-paycheck-breakdown",
+      "destination": "/blog/how-to-calculate-take-home-pay-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gross-vs-net-pay-paycheck-breakdown/",
+      "destination": "/blog/how-to-calculate-take-home-pay-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mortgage-calculator-guide-2025",
+      "destination": "/mortgage-payment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mortgage-calculator-guide-2025/",
+      "destination": "/mortgage-payment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dividend-reinvestment-calculator-guide-2025",
+      "destination": "/dividend-reinvestment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dividend-reinvestment-calculator-guide-2025/",
+      "destination": "/dividend-reinvestment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fi-number-math-financial-independence",
+      "destination": "/blog/fire-calculator-guide-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fi-number-math-financial-independence/",
+      "destination": "/blog/fire-calculator-guide-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leanfire-vs-fatfire-lifestyle-budget",
+      "destination": "/blog/fire-calculator-guide-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leanfire-vs-fatfire-lifestyle-budget/",
+      "destination": "/blog/fire-calculator-guide-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/assets-vs-liabilities-true-net-worth",
+      "destination": "/blog/net-worth-percentile-by-age-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/assets-vs-liabilities-true-net-worth/",
+      "destination": "/blog/net-worth-percentile-by-age-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/latte-factor-vs-big-wins-wealth",
+      "destination": "/blog/budgeting-guide-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/latte-factor-vs-big-wins-wealth/",
+      "destination": "/blog/budgeting-guide-2025/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-mortgage-calculator-2025",
+      "destination": "/mortgage-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-mortgage-calculator-2025/",
+      "destination": "/mortgage-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/best-mortgage-calculator-2025",
+      "destination": "/mortgage-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/best-mortgage-calculator-2025/",
+      "destination": "/mortgage-calculators/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/safe-harbor-estimated-taxes",
+      "destination": "/blog/quarterly-estimated-taxes-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/safe-harbor-estimated-taxes/",
+      "destination": "/blog/quarterly-estimated-taxes-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/california-texas-take-home-comparison",
+      "destination": "/blog/100k-california-vs-texas-take-home-pay/",
+      "permanent": true
+    },
+    {
+      "source": "/academy/california-texas-take-home-comparison/",
+      "destination": "/blog/100k-california-vs-texas-take-home-pay/",
+      "permanent": true
+    },
+    {
+      "source": "/dividend-calculator",
+      "destination": "/dividend-reinvestment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/dividend-calculator/",
+      "destination": "/dividend-reinvestment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/dividend-calculator/:ticker",
+      "destination": "/dividend-reinvestment-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/dividend-calculator/:ticker/",
+      "destination": "/dividend-reinvestment-calculator/",
       "permanent": true
     }
   ],

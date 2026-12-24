@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { ToolType } from '../../types';
-import AdPlacement from '../AdPlacement';
 
 interface BlogProps {
   onNavigate?: (tool: ToolType) => void;
@@ -506,7 +505,6 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         {/* Ad Placement */}
         <div className="my-12">
-          <AdPlacement size="responsive" position="middle" lazy={true} />
         </div>
 
       </article>

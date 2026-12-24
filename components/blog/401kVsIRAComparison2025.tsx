@@ -3,7 +3,6 @@
 
 import React from 'react';
 import { ToolType } from '../../types';
-import AdPlacement from '../AdPlacement';
 
 interface BlogProps {
   onNavigate?: (tool: ToolType) => void;
@@ -497,9 +496,6 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
           </p>
         </section>
       </article>
-
-
-      <AdPlacement size="responsive" position="bottom" />
 
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators & Guides</h3>

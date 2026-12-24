@@ -18,7 +18,7 @@ const TermsOfUse: React.FC = () => {
       <header className="mb-16 space-y-4">
         <span className="px-4 py-1.5 bg-indigo-50 text-indigo-600 rounded-xl text-[10px] font-black uppercase tracking-widest">Site Rules</span>
         <h1 className="text-5xl font-black text-slate-900 tracking-tighter">Terms <span className="text-indigo-600">of Use</span></h1>
-        <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Last updated: October 24, 2026</p>
+        <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Last updated: December 24, 2026</p>
       </header>
 
       <div className="font-medium text-slate-600 space-y-12 leading-relaxed">
@@ -82,9 +82,9 @@ const TermsOfUse: React.FC = () => {
 
         <Section title="7. Links, ads and third-party content">
           <p>
-            The site links to other websites, including government agencies, and shows advertising (including Google
-            AdSense) and, on some pages, affiliate links. We do not control third-party sites, products or ads and are
-            not responsible for their content, accuracy or practices. Advertisers and affiliate partners have no
+            The site links to other websites, including government agencies, and may show advertising (including Google
+            AdSense). We do not control third-party sites, products or ads and are
+            not responsible for their content, accuracy or practices. Advertisers have no
             influence over our calculators or results. See our{' '}
             <a href="/privacy-policy/" className="text-indigo-600 font-bold underline">Privacy Policy</a> for how
             advertising cookies are used.

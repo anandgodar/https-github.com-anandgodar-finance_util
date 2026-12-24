@@ -3,7 +3,6 @@
 
 import React from 'react';
 import { ToolType } from '../../types';
-import AdPlacement from '../AdPlacement';
 
 interface BlogProps {
   onNavigate?: (tool: ToolType) => void;
@@ -455,9 +454,6 @@ const StudentLoanRepaymentStrategies2025: React.FC<BlogProps> = ({ onNavigate })
           <p className="text-sm text-slate-500">Loan payment examples use standard monthly amortization. Confirm your own options in your studentaid.gov account before you switch plans.</p>
         </section>
       </article>
-
-
-      <AdPlacement size="responsive" position="bottom" />
 
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators</h3>

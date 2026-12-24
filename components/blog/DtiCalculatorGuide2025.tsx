@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { ToolType } from '../../types';
-import AdPlacement from '../AdPlacement';
 
 interface BlogProps {
   onNavigate?: (tool: ToolType) => void;
@@ -370,9 +369,6 @@ const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-sm text-slate-500">The Freddie Mac figures come from section 5401.2 of its Seller/Servicer Guide. Program rules change; your lender applies the version in force on your application date.</p>
         </section>
       </article>
-
-
-      <AdPlacement size="responsive" position="bottom" />
 
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators & Guides</h3>

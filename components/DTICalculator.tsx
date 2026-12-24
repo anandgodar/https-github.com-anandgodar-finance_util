@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
-import AdPlacement from './AdPlacement';
 import ToolSources from './ToolSources';
 import { ToolType } from '../types';
 import { clampNumber } from '../lib/clamp-number';
@@ -361,7 +360,6 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
       </div>
 
       {/* AdPlacement */}
-      <AdPlacement size="responsive" position="middle" />
 
       {/* FAQ Section */}
       <CalculatorFAQ

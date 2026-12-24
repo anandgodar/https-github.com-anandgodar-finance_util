@@ -46,29 +46,12 @@ export const metadata: Metadata = {
     default: 'QuantCurb - Free Financial Calculators for Pay, Mortgage & Tax',
     template: '%s | QuantCurb'
   },
-  description: 'QuantCurb: Free financial calculators, mortgage audits, investment projectors, and AI-driven market sentiment. Free calculators for salary, mortgage, FIRE, retirement, and tax planning.',
-  keywords: [
-    'financial intelligence',
-    'mortgage calculator',
-    'emi calculator',
-    'salary calculator',
-    'investment calculator',
-    'retirement planning',
-    'fire calculator',
-    'net worth tracker',
-    'tax calculator',
-    'financial planning tools',
-    'quantitative finance',
-    'wealth management',
-    'take home pay calculator',
-    'compound interest calculator',
-    'debt payoff calculator'
-  ],
+  description: 'Free US calculators for take-home pay, taxes, mortgages, debt and retirement, with the formula and the source shown.',
   manifest: '/manifest.json',
   openGraph: {
     type: 'website',
     url: 'https://quantcurb.com/',
-    title: 'QuantCurb - High-Fidelity Financial Intelligence',
+    title: 'QuantCurb - Free Financial Calculators',
     description: 'Free calculators for take-home pay, mortgages, taxes, and investments.',
     siteName: 'QuantCurb',
     locale: 'en_US',
@@ -77,14 +60,12 @@ export const metadata: Metadata = {
         url: 'https://quantcurb.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'QuantCurb Financial Intelligence Platform'
+        alt: 'QuantCurb: free US financial calculators'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@quantcurb',
-    creator: '@quantcurb',
     title: 'QuantCurb - Free Financial Calculators',
     description: 'Free calculators for take-home pay, mortgages, taxes, and investments.',
     images: ['https://quantcurb.com/og-image.png']
@@ -120,11 +101,6 @@ const organizationSchema = {
   url: 'https://quantcurb.com',
   logo: 'https://quantcurb.com/logo.png',
   description: 'Free financial calculators for take-home pay, mortgages, taxes, and investments.',
-  sameAs: [
-    'https://twitter.com/quantcurb',
-    'https://linkedin.com/company/quantcurb',
-    'https://github.com/quantcurb'
-  ],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
@@ -138,7 +114,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'QuantCurb',
   url: 'https://quantcurb.com',
-  description: 'Free financial calculators, mortgage audits, investment projectors, and AI-driven market sentiment.'
+  description: 'Free US calculators for take-home pay, taxes, mortgages, debt and retirement.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -9,7 +9,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import AdPlacement from './AdPlacement';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
 import { ToolType } from '../types';
@@ -419,7 +418,6 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({ onNavigate }) =
 
       {/* Ad Placement */}
       <div className="mt-8">
-        <AdPlacement size="responsive" position="bottom" lazy={true} />
       </div>
 
       {/* Related Resources Section */}

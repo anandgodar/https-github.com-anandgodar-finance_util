@@ -4,9 +4,11 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 
 import { blogContent } from '../../../lib/blog-content';
+import { getCalculatorForBlog } from '../../../lib/blog-calculator-map';
+import { toolPath } from '../../../lib/paths';
 import SiteShell from '../../../components/SiteShell';
-import BlogStickyFooter from '../../../components/BlogStickyFooter';
 import AuthorBio from '../../../components/AuthorBio';
+import BlogRelated from '../../../components/BlogRelated';
 import { ToolType } from '../../../types';
 
 type BlogPostClientProps = {
@@ -15,35 +17,21 @@ type BlogPostClientProps = {
 
 export default function BlogPostClient({ slug }: BlogPostClientProps) {
   const router = useRouter();
-  const entry = blogContent[slug];
+  const Guide = blogContent[slug];
 
-  if (!entry) {
-    return null;
+  if (!Guide) {
+    throw new Error(`lib/blog-content.tsx has no component for "${slug}"`);
   }
-
-  const ArticleComponent = entry.component as React.ComponentType<{ onNavigate?: (tool: ToolType) => void }>;
-
-  const handleNavigate = (tool: ToolType) => {
-    // Handle blog posts - extract slug from ToolType value
-    if (tool.toString().startsWith('blog/')) {
-      const blogSlug = tool.toString().replace('blog/', '');
-      router.push(`/blog/${blogSlug}`);
-      return;
-    }
-    
-    // Handle regular tools
-    const path = tool === ToolType.DASHBOARD ? '/' : `/${tool}`;
-    router.push(path);
-  };
 
   return (
     <SiteShell activeTool={ToolType.BLOG_INDEX}>
-      <article className="w-full max-w-4xl pb-20 md:pb-0">
-        <ArticleComponent onNavigate={handleNavigate} />
-        {/* Author Bio - appears on all blog posts */}
-        <AuthorBio variant="compact" />
-      </article>
-      <BlogStickyFooter blogSlug={slug} />
+      <main className="w-full max-w-4xl">
+        <article>
+          <Guide onNavigate={(tool) => router.push(toolPath(tool))} />
+        </article>
+        <BlogRelated id={`blog/${slug}` as ToolType} calculator={getCalculatorForBlog(slug)} />
+        <AuthorBio />
+      </main>
     </SiteShell>
   );
 }
