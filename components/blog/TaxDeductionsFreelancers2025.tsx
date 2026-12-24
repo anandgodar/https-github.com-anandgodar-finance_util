@@ -281,7 +281,7 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li>✅ Driving to client meetings or job sites</li>
                 <li>✅ Travel between multiple work locations</li>
                 <li>✅ Running business errands (post office, bank, supplies)</li>
-                <li>✅ Driving to co-working spaces or temporary work locations</li>
+                <li>✅ Driving to temporary work locations, or to any work site, a co-working space included, if your home office is your principal place of business</li>
                 <li>✅ Attending networking events or conferences</li>
               </ul>
             </div>
@@ -367,7 +367,7 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div id="deduction-calculator" className="bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-lg p-8 shadow-xl text-center">
         <h3 className="text-2xl font-bold mb-3">See What Expenses Do to Your Profit</h3>
         <p className="text-lg mb-6 text-green-50">
-          Enter monthly income and expenses for a rough take-home estimate. It uses flat tax rates, so treat the result as a guide.
+          Enter monthly income and expenses for a take-home estimate. It uses the 2026 federal brackets, self-employment tax and your state&apos;s rates. Credits, itemized deductions and local taxes are left out.
         </p>
         <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
          
@@ -586,7 +586,7 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="bg-red-50 border-2 border-red-300 p-6 rounded-lg mb-6">
             <h3 className="text-xl font-bold text-red-900 mb-3">Important Limitations:</h3>
             <ul className="text-gray-700 space-y-2">
-              <li>• <strong>Cannot exceed net self-employment income:</strong> If your business profit is $20,000, you can deduct up to $20,000 in premiums (not more)</li>
+              <li>• <strong>Capped by your business profit:</strong> The limit is net profit minus half of your self-employment tax and any SEP or solo 401(k) contribution. On $20,000 of profit with no retirement contribution, that is about $18,587</li>
               <li>• <strong>Cannot double-dip:</strong> You can't deduct premiums for any month you could have joined a subsidized plan through your own or your spouse's job</li>
               <li>• <strong>Deduct on Form 1040 Schedule 1</strong> (not Schedule C), and only for premiums you actually paid after any premium tax credit</li>
             </ul>

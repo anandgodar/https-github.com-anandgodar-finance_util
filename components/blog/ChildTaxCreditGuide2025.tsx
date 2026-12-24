@@ -208,6 +208,22 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Beautiful Bill Act also requires <strong>at least one parent</strong> claiming the credit to have an SSN; on a joint return, one spouse's SSN is enough as long as the other spouse has an SSN or an ITIN issued by the due date.</p>
               </div>
             </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">7</div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-lg">Citizenship or Residency</h3>
+                <p className="text-slate-700">The child must be a <strong>U.S. citizen, U.S. national or U.S. resident alien</strong>.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">8</div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-lg">Joint Return Test</h3>
+                <p className="text-slate-700">The child must not file a <strong>joint return</strong> for the year, unless it is filed only to claim a refund of tax withheld or estimated tax paid.</p>
+              </div>
+            </div>
           </div>
         </section>
 

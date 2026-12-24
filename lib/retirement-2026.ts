@@ -7,6 +7,9 @@
  *  - Contribution limits, catch-ups, Roth and traditional IRA phase-outs, the
  *    $72,000 annual additions limit and $360,000 compensation cap: IRS Notice
  *    2025-67. The 2027 figures: IRS Notice 2026-66 and IR-2026-136.
+ *  - Roth catch-up rule: from 2026, catch-ups must be Roth if prior-year FICA
+ *    wages from the employer were over $150,000 (same notice). The income
+ *    entered here stands in for those wages.
  *  - Social Security formula: 90% / 32% / 15% of average indexed monthly
  *    earnings with the 2026 bend points $1,286 and $7,749 (SSA, Office of the
  *    Chief Actuary, bend points table).
@@ -23,6 +26,8 @@ export const RETIREMENT_LIMITS_2026 = {
   k401CatchUp60to63: 11250,
   ira: 7500,
   iraCatchUp: 1100,
+  /** Above this much of last year's FICA wages from the employer, catch-ups must be Roth. */
+  rothCatchUpWages: 150000,
   annualAdditions: 72000,
   compensationCap: 360000,
   rothPhaseOut: { single: [153000, 168000], married: [242000, 252000] } as Record<RetirementFiling, [number, number]>,
@@ -135,13 +140,15 @@ export function computeRetirement(input: RetirementInput): RetirementResult {
   const own401k = Math.min(desired, k401Limit);
   const matchable = (Math.min(income, L.compensationCap) * clean(input.matchPct)) / 100;
   const match = Math.min(own401k, matchable, Math.max(0, L.annualAdditions - Math.min(own401k, L.k401)));
+  // Higher earners' catch-up goes in as Roth: no deduction now, no tax later.
+  const k401PreTax = age >= 50 && income > L.rothCatchUpWages ? Math.min(own401k, L.k401) : own401k;
   const k401: AccountResult = {
     contribution: own401k,
     match,
-    deductible: own401k,
-    taxSavings: own401k * t,
-    netCost: own401k * (1 - t),
-    afterTaxValue: existingAfterTax + grow(own401k + match) * (1 - t),
+    deductible: k401PreTax,
+    taxSavings: k401PreTax * t,
+    netCost: own401k - k401PreTax * t,
+    afterTaxValue: existingAfterTax + grow(k401PreTax + match) * (1 - t) + grow(own401k - k401PreTax),
   };
 
   // Traditional IRA: a match means a workplace plan covers you, so the

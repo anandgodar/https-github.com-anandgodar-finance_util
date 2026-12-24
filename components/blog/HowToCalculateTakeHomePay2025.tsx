@@ -28,7 +28,7 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Take-home pay (net pay) is gross pay minus pre-tax deductions, Social Security and Medicare, federal income tax, and any state and local tax. A single worker earning $100,000 in 2026 keeps about <strong>$79,180</strong> in Texas and <strong>$72,811</strong> in California before any 401(k). This guide shows how to get to numbers like that for your own pay, line by line.
+          Take-home pay (net pay) is gross pay minus pre-tax deductions, Social Security and Medicare, federal income tax, and any state and local tax. A single worker earning $100,000 in 2026 keeps about <strong>$79,180</strong> in Texas and <strong>$72,969</strong> in California before any 401(k). This guide shows how to get to numbers like that for your own pay, line by line.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -288,7 +288,7 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </table>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The 401(k) money is still theirs, so taxes took $17,552.60, or 17.6% of pay. In California the same worker would also owe about $3,804 of state income tax and roughly $1,300 of SDI.
+            The 401(k) money is still theirs, so taxes took $17,552.60, or 17.6% of pay. In California the same worker would also owe about $3,646 of state income tax and $1,253 of SDI.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             The <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary tax estimator</a> treats the premium box the same way, as a Section 125 deduction. If your employer does not run premiums through such a plan, add 7.65% of them ($275.40 here) to your FICA.
@@ -373,29 +373,29 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$60,000</td>
                   <td className="p-4 text-slate-700">$50,390</td>
-                  <td className="p-4 text-slate-700">$47,879</td>
+                  <td className="p-4 text-slate-700">$48,037</td>
                   <td className="p-4 text-slate-700">$47,457</td>
                   <td className="p-4 text-slate-700">$48,180</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$75,000</td>
                   <td className="p-4 text-slate-700">$61,593</td>
-                  <td className="p-4 text-slate-700">$57,794</td>
+                  <td className="p-4 text-slate-700">$57,952</td>
                   <td className="p-4 text-slate-700">$57,784</td>
                   <td className="p-4 text-slate-700">$58,491</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$100,000</td>
                   <td className="p-4 text-slate-700">$79,180</td>
-                  <td className="p-4 text-slate-700">$72,811</td>
+                  <td className="p-4 text-slate-700">$72,969</td>
                   <td className="p-4 text-slate-700">$73,877</td>
                   <td className="p-4 text-slate-700">$74,390</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$150,000</td>
                   <td className="p-4 text-slate-700">$113,791</td>
-                  <td className="p-4 text-slate-700">$102,122</td>
-                  <td className="p-4 text-slate-700">$105,538</td>
+                  <td className="p-4 text-slate-700">$102,280</td>
+                  <td className="p-4 text-slate-700">$105,057</td>
                   <td className="p-4 text-slate-700">$105,606</td>
                 </tr>
               </tbody>
@@ -434,7 +434,7 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="space-y-4">
             <div>
               <h3 className="text-xl font-black text-slate-900">How much will I take home from a $100,000 salary?</h3>
-              <p className="text-lg text-slate-700">For a single filer in 2026 with no pre-tax deductions: about $79,180 in a state with no income tax, $74,390 in New Jersey, $73,877 in New York outside New York City, and $72,811 in California.</p>
+              <p className="text-lg text-slate-700">For a single filer in 2026 with no pre-tax deductions: about $79,180 in a state with no income tax, $74,390 in New Jersey, $73,877 in New York outside New York City, and $72,969 in California.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Is salary gross or net?</h3>

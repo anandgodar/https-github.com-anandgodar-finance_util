@@ -247,7 +247,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
           {age >= 50 && (
             <div className="bg-emerald-50 p-6 rounded-3xl border border-emerald-100">
-              <p className="text-emerald-800 font-bold text-sm">At {age} your 2026 limits are {usd(calculations.k401Limit)} in a 401(k) and {usd(calculations.iraLimit)} in an IRA, catch-up included. If your prior-year FICA wages with the employer were over $150,000, 401(k) catch-up contributions must be Roth.</p>
+              <p className="text-emerald-800 font-bold text-sm">At {age} your 2026 limits are {usd(calculations.k401Limit)} in a 401(k) and {usd(calculations.iraLimit)} in an IRA, catch-up included. If your 2025 FICA wages from the employer were over $150,000, your 2026 catch-up must be Roth. The calculator applies that rule when the income you enter is over $150,000.</p>
             </div>
           )}
         </section>
@@ -328,6 +328,9 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
                   <span className="text-slate-500 font-bold text-sm uppercase tracking-wider">After-tax value at {retirementAge}</span>
                   <span className={`${color} font-black text-2xl`}>{usdK(a.afterTaxValue)}</span>
                 </div>
+                {title === 'Traditional 401(k)' && a.deductible < a.contribution && (
+                  <p className="text-xs text-slate-500">{usd(a.contribution - a.deductible)} of this is catch-up money that must go in as Roth at this income. It saves no tax now and is not taxed when you withdraw it.</p>
+                )}
                 {title === 'Traditional IRA' && a.deductible < a.contribution && (
                   <p className="text-xs text-slate-500">{a.deductible > 0 ? `Only ${usd(a.deductible)}` : 'None of it'} is deductible at this income because a match means a workplace plan covers you. Money you could not deduct is not taxed again; only its growth is taxed later.</p>
                 )}

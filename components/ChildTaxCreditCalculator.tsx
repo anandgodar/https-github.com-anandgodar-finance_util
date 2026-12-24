@@ -295,6 +295,8 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               <p><strong>Relationship:</strong> Your child, stepchild, foster child, sibling, or descendant.</p>
               <p><strong>Support:</strong> Did not provide more than half of their own support.</p>
               <p><strong>Residency:</strong> Lived with you for more than half the year.</p>
+              <p><strong>Citizenship:</strong> A U.S. citizen, U.S. national or U.S. resident alien.</p>
+              <p><strong>Joint return:</strong> Does not file one, except only to claim a refund.</p>
             </div>
           </div>
         </div>

@@ -242,7 +242,9 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             flat <strong>$5.75 per month</strong> withheld from any employee earning at least $500 in a calendar month
             for work performed in the city, plus a separate $4/month paid by the employer (not deducted from your
             pay). At $69/year, it barely moves the needle on take-home pay, but it's still an omission if a
-            calculator claims to show your exact Denver paycheck. <strong>Aurora, Colorado ended its own version on
+            calculator claims to show your exact Denver paycheck. Two smaller cities
+            nearby have their own: <strong>Glendale</strong> takes $5 a month from anyone earning more than $750 there in the
+            month, and <strong>Greenwood Village</strong> takes $2 from $250. <strong>Aurora ended its version on
             January 1, 2025</strong>, so ignore guides that still list it.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -328,6 +330,8 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <li>• Kentucky Association of Counties, 2026 occupational tax brief: <a href="https://kaco.org/media/7051/2026-databrief-occupationaltaxes.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">kaco.org</a></li>
             <li>• Louisville Metro Revenue Commission, resident and nonresident rates: <a href="https://louisvilleky.gov/sites/default/files/2024-12/ol-3d_instructions_2025.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">louisvilleky.gov</a></li>
             <li>• City of Denver, Business Tax FAQ (Occupational Privilege Tax): <a href="https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Our-Divisions/Treasury/Business-Tax-Information/Business-Tax-FAQ" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">denvergov.org</a></li>
+            <li>• City of Glendale, Occupational Privilege Tax: <a href="https://glendale.co.us/355/Occupational-Privilege-Tax" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">glendale.co.us</a></li>
+            <li>• City of Greenwood Village, Occupational Privilege Tax: <a href="https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">greenwoodvillage.com</a></li>
             <li>• Michigan Treasury, 2026 City of Detroit withholding guide: <a href="https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/City-Withholding/TY2026/5469_ty2026.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">michigan.gov</a></li>
             <li>• City of Kansas City, earnings tax: <a href="https://www.kcmo.gov/city-hall/departments/finance/earnings-tax" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">kcmo.gov</a></li>
           </ul>

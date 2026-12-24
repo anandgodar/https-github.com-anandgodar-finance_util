@@ -267,7 +267,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div id="calculator-section" className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8 shadow-xl text-center">
         <h3 className="text-2xl font-bold mb-3">Try Your Own Rate</h3>
         <p className="text-lg mb-6 text-purple-50">
-          The Freelance Profit Hub turns monthly income, hours and expenses into a rough net figure and a salary equivalent. It uses flat tax rates, so treat the result as a guide.
+          The Freelance Profit Hub turns monthly income, hours and expenses into a net figure and a salary equivalent. It uses the 2026 federal brackets, self-employment tax and your state&apos;s rates. Credits, itemized deductions and local taxes are left out.
         </p>
         <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
          

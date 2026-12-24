@@ -30,47 +30,37 @@ const NY_IT2105 = {
 /**
  * Supplemental tax (Tax Law § 601(d)): above $107,650 of New York AGI the
  * benefit of the lower brackets is taken back, each layer phased in over the
- * next $50,000 of income. A layer that belongs to a higher bracket applies only
- * once TAXABLE income passes that bracket's floor, which for a wage earner is
- * the floor plus the standard deduction. `base` = tax benefit already recaptured,
- * `add` = benefit phased in from `start`. Built as $250 income steps, each priced
- * at its midpoint, so the result is within about $10 of the worksheet for
- * incomes under $400,000. The 10.9% flat worksheet above $25 million is not modelled.
+ * next $50,000 of income. The first worksheet for each status compares a flat
+ * `rate` on all taxable income with the rate schedule and has no minimum
+ * taxable income, so head of household starts at $107,650 of AGI too. Each
+ * later worksheet applies once TAXABLE income passes `over`. The engine works
+ * the worksheet itself; the worksheets print amounts rounded to the dollar, so
+ * results can differ from the form by about $1. The 10.9% flat worksheet for
+ * AGI above $25 million is not modelled.
  */
-type NyLayer = { start: number; from: number; base: number; add: number };
-const nyRecapture = (layers: NyLayer[]) => {
-  const out: Array<{ upTo: number | null; value: number }> = [{ upTo: layers[0].from, value: 0 }];
-  layers.forEach((l, i) => {
-    const end = layers[i + 1]?.from ?? Infinity;
-    const full = Math.min(l.start + 50000, end);
-    for (let lo = l.from; lo < full; lo += 250) {
-      const hi = Math.min(lo + 250, full);
-      out.push({ upTo: hi, value: l.base + l.add * Math.min(1, ((lo + hi) / 2 - l.start) / 50000) });
-    }
-    if (full < end) out.push({ upTo: end === Infinity ? null : end, value: l.base + l.add });
-  });
-  return out;
-};
 const NY_RECAPTURE = {
-  single: nyRecapture([
-    { start: 107650, from: 107650, base: 0, add: 568 },
-    { start: 215400, from: 223400, base: 568, add: 2047 },
-    { start: 1077550, from: 1085550, base: 2615, add: 30172 },
-    { start: 5000000, from: 5008000, base: 32787, add: 32500 },
-  ]),
-  married: nyRecapture([
-    { start: 107650, from: 107650, base: 0, add: 333 },
-    { start: 161550, from: 177600, base: 333, add: 807 },
-    { start: 323200, from: 339250, base: 1140, add: 3071 },
-    { start: 2155350, from: 2171400, base: 4211, add: 60350 },
-    { start: 5000000, from: 5016050, base: 64561, add: 32500 },
-  ]),
-  hoh: nyRecapture([
-    { start: 107650, from: 118850, base: 0, add: 787 },
-    { start: 269300, from: 280500, base: 787, add: 2559 },
-    { start: 1616450, from: 1627650, base: 3346, add: 45260 },
-    { start: 5000000, from: 5011200, base: 48606, add: 32500 },
-  ]),
+  phaseIn: 50000,
+  layers: {
+    single: [
+      { over: 0, incomeOver: 107650, rate: 0.059 },
+      { over: 215400, incomeOver: 215400, rate: 0.0685 },
+      { over: 1077550, incomeOver: 1077550, rate: 0.0965 },
+      { over: 5000000, incomeOver: 5000000, rate: 0.103 },
+    ],
+    married: [
+      { over: 0, incomeOver: 107650, rate: 0.054 },
+      { over: 161550, incomeOver: 161550, rate: 0.059 },
+      { over: 323200, incomeOver: 323200, rate: 0.0685 },
+      { over: 2155350, incomeOver: 2155350, rate: 0.0965 },
+      { over: 5000000, incomeOver: 5000000, rate: 0.103 },
+    ],
+    hoh: [
+      { over: 0, incomeOver: 107650, rate: 0.059 },
+      { over: 269300, incomeOver: 269300, rate: 0.0685 },
+      { over: 1616450, incomeOver: 1616450, rate: 0.0965 },
+      { over: 5000000, incomeOver: 5000000, rate: 0.103 },
+    ],
+  },
 };
 
 const NY_PFL = {
@@ -144,7 +134,7 @@ export const NEW_YORK: StateTaxSpec = {
     ...NY_STD_DEDUCTION,
   },
   adjustments: {
-    addOns: [{ id: 'ny-supplemental-tax', basis: 'income', tiers: NY_RECAPTURE, ...NY_IT2105 }],
+    benefitRecapture: { ...NY_RECAPTURE, ...NY_IT2105 },
   },
   payrollDeductions: [
     {
@@ -248,6 +238,6 @@ export const NEW_YORK: StateTaxSpec = {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
     description:
-      '2026 brackets read from Tax Law § 601 clause (vii) (taxable years beginning in 2026) for joint, head of household and single filers. Standard deduction from the Department\'s standard deductions page. PFL 0.432% / $411.91 cap from paidfamilyleave.ny.gov; DBL 0.5% to 60 cents a week from the Workers\' Compensation Board. Supplemental tax above $107,650 from the 2026 IT-2105 worksheets, in $250 steps. NYC and Yonkers taxes are not computed.',
+      '2026 brackets read from Tax Law § 601 clause (vii) (taxable years beginning in 2026) for joint, head of household and single filers. Standard deduction from the Department\'s standard deductions page. PFL 0.432% / $411.91 cap from paidfamilyleave.ny.gov; DBL 0.5% to 60 cents a week from the Workers\' Compensation Board. Supplemental tax above $107,650 from the 2026 IT-2105 worksheets. NYC and Yonkers taxes are not computed.',
   },
 };

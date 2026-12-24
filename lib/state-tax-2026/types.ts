@@ -138,6 +138,16 @@ export interface StateAdjustments {
    * adjustment (keyed to taxable income).
    */
   addOns?: Array<{ id: string; basis: 'income' | 'taxable'; tiers: StatusTiers } & Provenance>;
+  /**
+   * New York's supplemental tax: once income passes `incomeOver`, the gap
+   * between a flat `rate` on taxable income and the tax so far is added, phased
+   * in over `phaseIn` dollars of income. The last layer whose `over` is below
+   * taxable income applies; the layers under it are already fully taken back.
+   */
+  benefitRecapture?: {
+    phaseIn: number;
+    layers: Record<FilingStatus, Array<{ over: number; incomeOver: number; rate: number }>>;
+  } & Provenance;
   /** Tax multiplied by (1 − rate), e.g. Connecticut's personal tax credit decimal (Table E), keyed to income. */
   taxReductionRate?: { tiers: StatusTiers } & Provenance;
   /** Tax is the greater of the schedule and `rate` × income once income exceeds `incomeOver` (Vermont). */

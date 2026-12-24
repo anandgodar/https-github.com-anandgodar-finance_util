@@ -97,14 +97,14 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-indigo-600">$100,000</td>
                   <td className="p-4 text-slate-700">$7,035</td>
                   <td className="p-4 text-slate-700">$5,975</td>
-                  <td className="p-4 text-slate-700">$6,445</td>
+                  <td className="p-4 text-slate-700">$6,418</td>
                   <td className="p-4 text-slate-700">$6,356</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$150,000</td>
                   <td className="p-4 text-slate-700">$6,835</td>
                   <td className="p-4 text-slate-700">$5,775</td>
-                  <td className="p-4 text-slate-700">$6,245</td>
+                  <td className="p-4 text-slate-700">$6,158</td>
                   <td className="p-4 text-slate-700">$6,156</td>
                 </tr>
               </tbody>
@@ -151,7 +151,7 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">State income tax</td>
                   <td className="p-4 text-slate-700">$0</td>
-                  <td className="p-4 text-slate-700">$3,674</td>
+                  <td className="p-4 text-slate-700">$3,516</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">State Disability Insurance (1.3%)</td>
@@ -161,16 +161,16 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100 bg-emerald-50">
                   <td className="p-4 font-bold text-indigo-600">Take-home pay</td>
                   <td className="p-4 font-bold text-slate-900">$61,593</td>
-                  <td className="p-4 font-bold text-slate-900">$63,849</td>
+                  <td className="p-4 font-bold text-slate-900">$64,007</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• The $10,000 raise adds <strong>$2,256</strong> a year to take-home pay, or $188 a month.</li>
+            <li>• The $10,000 raise adds <strong>$2,414</strong> a year to take-home pay, or $201 a month.</li>
             <li>• The same raise without leaving Texas would add <strong>$7,035</strong>.</li>
-            <li>• If rent goes up by $400 a month ($4,800 a year), the move leaves this worker <strong>$2,544 a year worse off</strong>.</li>
-            <li>• Just to match the Texas take-home, the California salary has to be about <strong>$81,200</strong>, before any difference in prices.</li>
+            <li>• If rent goes up by $400 a month ($4,800 a year), the move leaves this worker <strong>$2,386 a year worse off</strong>.</li>
+            <li>• Just to match the Texas take-home, the California salary has to be about <strong>$80,960</strong>, before any difference in prices.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
             To match $75,000 in Texas on taxes alone, a single filer needs about $80,900 in New York State (more in New York City) and $79,900 in New Jersey. Run your own pair of states through the <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary tax estimator</a>, one state at a time.
@@ -221,7 +221,7 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </table>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            To compare two places, divide one number by the other. Dallas to Los Angeles is 111.4 ÷ 102.7 = 1.085, so an average basket costs about 8.5% more. The worker above, moving from Dallas to Los Angeles, would need about 8.5% more <em>take-home</em> pay to stand still: $61,593 × 1.085 = about $66,800. The $85,000 offer brings $63,849.
+            To compare two places, divide one number by the other. Dallas to Los Angeles is 111.4 ÷ 102.7 = 1.085, so an average basket costs about 8.5% more. The worker above, moving from Dallas to Los Angeles, would need about 8.5% more <em>take-home</em> pay to stand still: $61,593 × 1.085 = about $66,800. The $85,000 offer brings $64,007.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             The Consumer Price Index is a different tool. It tracks how prices change over time in one place. It does not tell you whether one city is cheaper than another.
@@ -308,7 +308,7 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <p className="text-slate-800 font-mono">Payback (years) = one-time moving costs ÷ yearly gain after tax and higher living costs</p>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            In the Texas-to-California example, if rent stayed the same and the move cost $6,000, payback takes $6,000 ÷ $2,256 = <strong>2.7 years</strong>. With rent $400 a month higher there is no payback: the yearly gain is negative, and the case has to rest on career growth or quality of life.
+            In the Texas-to-California example, if rent stayed the same and the move cost $6,000, payback takes $6,000 ÷ $2,414 = <strong>2.5 years</strong>. With rent $400 a month higher there is no payback: the yearly gain is negative, and the case has to rest on career growth or quality of life.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             Add to the yearly gain anything else the offer changes: a bigger 401(k) match, cheaper health insurance, stock. For a couple, run the household, including whether a partner&apos;s job moves too.
@@ -334,7 +334,7 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="space-y-4">
             <div>
               <h3 className="text-xl font-black text-slate-900">How much of a raise do I need to justify moving?</h3>
-              <p className="text-lg text-slate-700">Enough that take-home pay minus the new city&apos;s higher costs leaves you ahead each year, and pays back the move before you expect to leave. For a single filer going from $75,000 in Texas to California, about $6,200 of extra salary covers the state tax alone.</p>
+              <p className="text-lg text-slate-700">Enough that take-home pay minus the new city&apos;s higher costs leaves you ahead each year, and pays back the move before you expect to leave. For a single filer going from $75,000 in Texas to California, about $5,960 of extra salary covers the state tax alone.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Will a raise push all my income into a higher bracket?</h3>

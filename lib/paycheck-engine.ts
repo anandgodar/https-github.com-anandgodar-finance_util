@@ -11,7 +11,7 @@
  */
 
 import { FEDERAL_2026, FICA_2026 } from './state-tax-2026/federal';
-import type { Bracket, DeductionPhase, FilingStatus, StateTaxSpec, StatusTiers } from './state-tax-2026/types';
+import type { Bracket, DeductionPhase, FilingStatus, StateAdjustments, StateTaxSpec, StatusTiers } from './state-tax-2026/types';
 
 export type { FilingStatus };
 
@@ -64,6 +64,24 @@ export function stateDeductionFor(spec: StateTaxSpec, adjustedWages: number, fil
     return tier[filingStatus];
   }
   return d[filingStatus];
+}
+
+/** New York supplemental tax for one filer (see benefitRecapture in types.ts). `schedule` is the rate-schedule tax. */
+export function recapturedBenefit(
+  r: NonNullable<StateAdjustments['benefitRecapture']>,
+  brackets: Bracket[],
+  taxable: number,
+  income: number,
+  schedule: number,
+  filingStatus: FilingStatus
+): number {
+  const layers = r.layers[filingStatus];
+  const i = layers.reduce((last, l, k) => (taxable > l.over ? k : last), 0);
+  const { over, incomeOver, rate } = layers[i];
+  const phased = Math.min(1, Math.max(0, income - incomeOver) / r.phaseIn);
+  if (i === 0) return Math.max(0, rate * taxable - schedule) * phased;
+  const already = layers[i - 1].rate * over - taxFromBrackets(over, brackets);
+  return already + (rate - layers[i - 1].rate) * over * phased;
 }
 
 export interface FederalResult {
@@ -121,6 +139,33 @@ export interface StateResult {
   sourced: boolean;
 }
 
+/**
+ * Employee payroll contributions whose wage base leaves out health premiums
+ * paid through a Section 125 plan (each rule read 2026-12-24):
+ *  - California SDI: EDD Information Sheet DE 231EB, salary reductions for
+ *    health cover in a qualified cafeteria plan are "Not Subject".
+ *  - Rhode Island TDI: Department of Labor and Training employer tax FAQ,
+ *    "Section 125 cafeteria plans are excluded from the definition of wages".
+ *  - Alaska UI: Unemployment Insurance Tax Handbook, accident or health
+ *    insurance chosen in a cafeteria plan is not reportable.
+ *  - Paid Leave Oregon: OAR 471-070-0455 with ORS 657.115.
+ *  - Connecticut Paid Leave: ctpaidleave.org, benefits excluded for FICA are
+ *    excluded here too. Delaware Paid Leave: Employer and TPA Guide, FICA wages.
+ *  - Vermont Child Care Contribution: Department of Taxes, "Box 1 wages".
+ * Massachusetts, Minnesota, New Jersey and Colorado count these premiums as
+ * wages. No rule was found for New York, Pennsylvania, Washington, Hawaii,
+ * Maine or Oregon's transit tax, so those stay on gross pay.
+ */
+const PAYROLL_EXCLUDES_SECTION_125 = new Set([
+  'ca-sdi',
+  'ri-tdi',
+  'ak-ui',
+  'or-paid-leave',
+  'ct-paid-leave',
+  'de-paid-leave',
+  'vt-ccc',
+]);
+
 /** State wage tax from a sourced spec (brackets by filing status, deductions, payroll lines). */
 export function computeSourcedStateTax(
   spec: StateTaxSpec,
@@ -128,7 +173,9 @@ export function computeSourcedStateTax(
   grossWages: number,
   filingStatus: FilingStatus,
   /** Federal income tax for the year; used only by states that let it be deducted (Alabama, Oregon). */
-  federalTax = 0
+  federalTax = 0,
+  /** Health premiums paid through a Section 125 plan; some payroll contributions leave them out. */
+  cafeteria = 0
 ): StateResult {
   const adj = spec.adjustments;
   let deduction = stateDeductionFor(spec, adjustedWages, filingStatus);
@@ -143,6 +190,9 @@ export function computeSourcedStateTax(
 
   if (adj && spec.wageTax.kind !== 'none') {
     for (const a of adj.addOns ?? []) tax += tierValue(a.tiers, a.basis === 'taxable' ? taxable : adjustedWages, filingStatus);
+    if (adj.benefitRecapture && spec.wageTax.kind === 'brackets') {
+      tax += recapturedBenefit(adj.benefitRecapture, spec.wageTax[filingStatus], taxable, adjustedWages, tax, filingStatus);
+    }
     if (adj.taxReductionRate) tax *= 1 - tierValue(adj.taxReductionRate.tiers, adjustedWages, filingStatus);
     if (adj.minimumTax && adjustedWages > adj.minimumTax.incomeOver) tax = Math.max(tax, adj.minimumTax.rate * adjustedWages);
     if (adj.credit) {
@@ -156,7 +206,7 @@ export function computeSourcedStateTax(
   const payroll = spec.payrollDeductions.map((p) => ({
     id: p.id,
     label: p.label,
-    amount: Math.min(grossWages, p.wageBase ?? Infinity) * p.rate,
+    amount: Math.min(PAYROLL_EXCLUDES_SECTION_125.has(p.id) ? Math.max(0, grossWages - cafeteria) : grossWages, p.wageBase ?? Infinity) * p.rate,
   }));
   const payrollTotal = payroll.reduce((s, p) => s + p.amount, 0);
   return { deduction, taxable, tax, payroll, payrollTotal, sourced: true };
@@ -241,7 +291,8 @@ export function computePaycheck(input: PaycheckInput): PaycheckResult {
           stateTaxableWages(input.state.code, grossWages, preTaxDeductions - cafeteria, cafeteria),
           grossWages,
           filingStatus,
-          federal.tax
+          federal.tax,
+          cafeteria
         )
       : computeLegacyStateTax(input.state, adjustedWages)
     : { deduction: 0, taxable: 0, tax: 0, payroll: [], payrollTotal: 0, sourced: true };

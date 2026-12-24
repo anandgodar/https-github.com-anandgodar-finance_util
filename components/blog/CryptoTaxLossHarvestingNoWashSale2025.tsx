@@ -34,7 +34,7 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Add up your unrealized losses</h3>
-              <p className="text-sm text-slate-600">Enter each coin, what you paid and today&apos;s price to see the total loss and the most it could save.</p>
+              <p className="text-sm text-slate-600">Enter each coin, what you paid and today&apos;s price to see the total loss and the tax saved this year.</p>
             </div>
             <Link href={toolPath(ToolType.CRYPTO_TAX_LOSS)}
              
@@ -236,7 +236,7 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">What does the QuantCurb calculator assume?</h3>
-              <p className="text-slate-700">It multiplies your whole loss by the rate you choose. That is the saving if you have enough gains to use all of it this year. If you do not, only $3,000 counts against other income in 2026.</p>
+              <p className="text-slate-700">It nets short-term and long-term results the way Schedule D does, using the gains you enter for this year. Up to $3,000 of any loss left over counts against other income, and it shows the rest as a carryforward to later years.</p>
             </div>
           </div>
           <p className="text-sm text-slate-500">Educational only, not tax advice. The status of H.R. 10357 was checked on December 24, 2026; check it again before you file.</p>
@@ -262,7 +262,7 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
             className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🧮 Crypto Tax Loss Harvester</h4>
-            <p className="text-sm text-slate-600">Add up unrealized losses and see the most they could save.</p>
+            <p className="text-sm text-slate-600">Add up unrealized losses and see the tax saved this year.</p>
           </Link>
           <Link href={toolPath(ToolType.BLOG_TAX_BRACKETS)}
            

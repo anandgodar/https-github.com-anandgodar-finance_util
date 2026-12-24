@@ -6,7 +6,7 @@ import { ESTIMATED_TAX_2026, computeEstimatedTax } from '../lib/estimated-tax-20
 import { computeFederalTax, computePaycheck } from '../lib/paycheck-engine';
 import { getSourcedStateTax } from '../lib/state-tax-2026';
 import { computeFreelance } from '../lib/freelance-2026';
-import { computeRetirement, k401LimitForAge } from '../lib/retirement-2026';
+import { RETIREMENT_LIMITS_2026, computeRetirement, k401LimitForAge } from '../lib/retirement-2026';
 import { computeHarvest } from '../lib/crypto-loss';
 
 /**
@@ -322,6 +322,8 @@ const quarterlyProse = (() => {
         <p>
           The penalty is interest, not a flat fine: Form 2210 charges the IRS underpayment rate on each installment&apos;s shortfall for the days it
           stays unpaid. The rate is {R.underpaymentRatesText}.
+          Enter what you have already paid for 2026 and the calculator shows what is still needed by {R.dueDates[3].due} to reach
+          the smaller safe harbor. For the freelancer above with nothing paid yet, that is the full {usd(ex.estimatedPaymentsNeeded)}, not {usd(ex.quarterly)}.
           Paying a missed amount now stops the clock on it; it does not erase the days already late. If your income arrived unevenly (a big
           fourth quarter), the annualized income method on Form 2210 Schedule AI can lower or remove the penalty for the early quarters.
         </p>
@@ -408,7 +410,8 @@ const ctcProse = (() => {
       <Section title="Who qualifies, and what the calculator assumes">
         <p>
           A qualifying child is under 17 at the end of the year, is your child, stepchild, foster child, sibling or a descendant of one, lived
-          with you more than half the year, did not provide over half of their own support, and is claimed as your dependent. From tax year 2025
+          with you more than half the year, did not provide over half of their own support, and is claimed as your dependent. The child must also be a U.S.
+          citizen, national or resident alien, and must not file a joint return except only to claim a refund. From tax year 2025
           the child needs a Social Security number valid for work, and so does at least one parent on the return (the other may have an ITIN);
           a child without one can still count for the {usd(C.otherDependent)} credit for other dependents (2025 Schedule 8812 instructions).
         </p>
@@ -425,6 +428,7 @@ const ctcProse = (() => {
       </Section>
       <Sources items={C.sources.concat([
         { label: 'IRS Rev. Proc. 2026-35 (2027 credit amounts)', url: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf' },
+        { label: 'IRS: Child Tax Credit (who qualifies)', url: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit' },
         { label: 'IRS 2026 Form 1040-ES (2026 standard deduction)', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' },
       ])} />
     </>
@@ -483,7 +487,8 @@ const salaryProse = (() => {
         <p>
           The result is the tax you owe for the year spread evenly over your paychecks. Your employer withholds from each paycheck using your Form W-4,
           so a bonus month, a second job or a mid-year raise can look different and is settled on your return. Two states treat deductions differently, and
-          the calculator follows them: Pennsylvania taxes 401(k) contributions when you make them, and New Jersey taxes Section 125 premiums. High earners
+          the calculator follows them: Pennsylvania taxes 401(k) contributions when you make them, and New Jersey taxes Section 125 premiums. State payroll
+          contributions leave out Section 125 premiums only where we found a state rule that says so, California SDI among them. High earners
           stop paying Social Security tax once they pass the wage base, so late-year checks are larger than the average shown here.
         </p>
         <p>
@@ -624,7 +629,7 @@ const retirementProse = (() => {
         <p>
           Your monthly amount is cut to the 2026 limit for your age: {usd(k401LimitForAge(35))} in a 401(k), {usd(k401LimitForAge(50))} from 50 and {usd(k401LimitForAge(60))} at ages 60 to 63. The match is added on
           top, within the {usd(72000)} cap on employee and employer money together. Contributions stay level in real terms and grow monthly at the yearly return you enter. Pre-tax balances are taxed at
-          your bracket on the way out. Existing savings are treated as pre-tax money in all three columns, so they do not tilt the comparison.
+          your bracket on the way out. From age 50 with income over {usd(RETIREMENT_LIMITS_2026.rothCatchUpWages)}, the 401(k) catch-up is counted as Roth: no tax saved now, none on withdrawal. Existing savings are treated as pre-tax money in all three columns, so they do not tilt the comparison.
         </p>
         <p>
           Not included: state tax, plan fees, the higher limits you reach later, a different tax rate in retirement, and Social Security in the savings target. The 25-times-expenses target comes from

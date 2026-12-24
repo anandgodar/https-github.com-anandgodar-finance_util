@@ -29,6 +29,7 @@ const QuarterlyTaxCalculator: React.FC<QuarterlyTaxCalculatorProps> = ({ onNavig
   const [selfEmploymentIncome, setSelfEmploymentIncome] = useState<number>(120000);
   const [w2Income, setW2Income] = useState<number>(0);
   const [withholding, setWithholding] = useState<number>(0);
+  const [paymentsMade, setPaymentsMade] = useState<number>(0);
   const [priorYearTax, setPriorYearTax] = useState<number>(22000);
   const [priorYearAGI, setPriorYearAGI] = useState<number>(100000);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
@@ -56,8 +57,12 @@ const QuarterlyTaxCalculator: React.FC<QuarterlyTaxCalculatorProps> = ({ onNavig
     const chosenTarget = safeHarborMethod === 'prior_year' ? r.priorYearTarget : r.currentYearTarget;
     const quarterlyPayment = r.belowMinimum ? 0 : Math.max(0, chosenTarget - Math.max(0, withholding || 0)) / 4;
 
+    // Still owed for the year: required annual payment less withholding (r.estimatedPaymentsNeeded) less payments made.
+    const stillOwed = r.belowMinimum ? 0 : Math.max(0, r.estimatedPaymentsNeeded - Math.max(0, paymentsMade || 0));
+
     return {
       ...r,
+      stillOwed,
       netSEIncome: r.netProfit,
       federalTax: r.incomeTax,
       stateTax,
@@ -69,7 +74,7 @@ const QuarterlyTaxCalculator: React.FC<QuarterlyTaxCalculatorProps> = ({ onNavig
       effectiveTaxRate: r.agi > 0 ? (r.totalTax / r.agi) * 100 : 0,
       isHighEarner: r.priorYearPct > 1,
     };
-  }, [selfEmploymentIncome, w2Income, withholding, priorYearTax, priorYearAGI, filingStatus, stateCode, businessExpenses, safeHarborMethod]);
+  }, [selfEmploymentIncome, w2Income, withholding, paymentsMade, priorYearTax, priorYearAGI, filingStatus, stateCode, businessExpenses, safeHarborMethod]);
 
   const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
@@ -93,7 +98,7 @@ UID:quarterly-tax-${q.quarter}-${Date.now()}@quantcurb.com
 DTSTAMP:${dateStr}T120000Z
 DTSTART;VALUE=DATE:${dateStr}
 SUMMARY:Quarterly Tax Payment ${q.quarter} - $${amount.toFixed(2)}
-DESCRIPTION:Pay ${q.quarter} estimated tax for ${q.period}. Amount: $${amount.toFixed(2)}\\n\\nPay online at: https://www.irs.gov/payments\\n\\nCalculated using ${safeHarborMethod === 'prior_year' ? 'Prior Year Safe Harbor' : 'Current Year Safe Harbor'} method.
+DESCRIPTION:Pay ${q.quarter} estimated tax for ${q.period}. Amount: $${amount.toFixed(2)}${q.quarter === 'Q4' ? `. If you missed earlier payments, the total still to pay for 2026 is $${calculations.stillOwed.toFixed(2)}` : ''}\\n\\nPay online at: https://www.irs.gov/payments\\n\\nCalculated using ${safeHarborMethod === 'prior_year' ? 'Prior Year Safe Harbor' : 'Current Year Safe Harbor'} method.
 LOCATION:IRS Direct Pay (www.irs.gov/payments)
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -134,7 +139,7 @@ END:VCALENDAR
         </ToolTitle>
         <p className="text-slate-500 mt-2 max-w-3xl font-medium">
           Federal estimated tax payments (IRS Form 1040-ES) for tax year 2026, using the 2026 brackets and standard deduction, self-employment tax and the safe harbor rules.
-          With these inputs: <strong>{usd(calculations.quarterlyPayment)}</strong> per quarter. The last 2026 payment is due January 15, 2027.
+          With these inputs: <strong>{usd(calculations.quarterlyPayment)}</strong> per quarter if paid in four equal parts, and <strong>{usd(calculations.stillOwed)}</strong> still to pay for 2026 by January 15, 2027.
         </p>
       </header>
 
@@ -198,6 +203,24 @@ END:VCALENDAR
                 />
               </div>
               <p className="text-xs text-slate-400 mt-2">Federal income tax withheld from W-2 pay for 2026; it counts toward the safe harbor</p>
+            </div>
+
+            <div>
+              <label htmlFor="payments-made" className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+                Estimated payments already made for 2026 ($)
+              </label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
+                <input id="payments-made"
+                  type="number" inputMode="decimal"
+                  min="0"
+                  step="500"
+                  value={paymentsMade}
+                  onChange={(e) => setPaymentsMade(Number(e.target.value))}
+                  className="w-full pl-10 p-4 bg-slate-50 border-none rounded-2xl font-black text-xl text-slate-700 focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <p className="text-xs text-slate-400 mt-2">The total of your 2026 federal payments so far; leave 0 if you have paid none</p>
             </div>
 
             <div>
@@ -353,11 +376,29 @@ END:VCALENDAR
             <div className="absolute -right-10 -bottom-10 text-[180px] text-white/5 font-black">1040-ES</div>
           </div>
 
+          {/* Still owed by the last due date */}
+          <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+            <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-2">
+              Still to Pay by January 15, 2027
+            </h4>
+            <p className="text-4xl font-black text-slate-900">{usd(calculations.stillOwed)}</p>
+            <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+              {calculations.belowMinimum
+                ? 'You expect to owe under $1,000 after withholding, so no estimated payments are required.'
+                : `Required annual payment ${usd(calculations.recommendedSafeHarbor)} (the smaller safe harbor), minus ${usd(Math.max(0, withholding || 0))} withheld and ${usd(Math.max(0, paymentsMade || 0))} already paid.`}
+            </p>
+            {!calculations.belowMinimum && (
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                If you missed or underpaid the April, June or September installment, you may still owe an underpayment charge for the days it was late, even if you pay this amount in January.
+              </p>
+            )}
+          </div>
+
           {/* Payment Schedule */}
           <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
             <div className="flex justify-between items-center mb-6">
               <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">
-                2026 Payment Schedule
+                2026 Schedule, Four Equal Payments
               </h4>
               <button
                 onClick={downloadCalendar}
@@ -615,7 +656,7 @@ END:VCALENDAR
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How it works</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
             We estimate your 2026 federal tax (income tax after the standard deduction and, below the 2026 threshold, the 20% QBI deduction, plus self-employment tax), then apply the safe harbors:
-            <strong>100%/110% of 2025 tax</strong> vs <strong>90% of 2026 tax</strong>, less withholding, split into four payments. Credits (such as the Child Tax Credit) are not modeled; subtract them yourself.
+            <strong>100%/110% of 2025 tax</strong> vs <strong>90% of 2026 tax</strong>, less withholding, split into four payments. The January figure uses the smaller of the two and also subtracts what you have already paid. Credits (such as the Child Tax Credit) are not modeled; subtract them yourself.
           </p>
         </div>
         <div className="space-y-4">

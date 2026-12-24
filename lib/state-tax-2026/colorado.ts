@@ -36,6 +36,12 @@ const CO_A87 = {
   retrievedAt: '2026-12-24',
 };
 
+const CO_A87_SUIT = {
+  source: 'KUNC (November 20, 2026), Advance Colorado files lawsuit to block Amendment 87',
+  sourceUrl: 'https://www.kunc.org/politics/2026-11-20/advance-colorado-files-lawsuit-to-block-amendment-87',
+  retrievedAt: '2026-12-24',
+};
+
 const CO_FAMLI = {
   source: 'Colorado FAMLI Division, Premium and Benefits Calculator (2026 premium 0.88% of wages, 0.44% paid by the employee, up to the $184,500 Social Security wage cap)',
   sourceUrl: 'https://famli.colorado.gov/individuals-and-families/how-famli-works/premium-and-benefits-calculator',
@@ -43,10 +49,10 @@ const CO_FAMLI = {
 };
 
 const CO_OPT = {
-  source: 'Patriot Software, A Breakdown of the Colorado Occupational Privilege Taxes (Denver, Aurora, Glendale, Greenwood Village, Sheridan)',
-  sourceUrl: 'https://www.patriotsoftware.com/blog/payroll/occupational-privilege-tax-opt-colorado/',
-  retrievedAt: RETRIEVED,
-  note: 'Secondary source; the Denver page could not be read at retrieval. Amounts are not reproduced here — check the city\'s own schedule.',
+  source: 'City and County of Denver, Business Tax FAQ: employee occupational privilege tax of $5.75 a month from $500 of monthly pay',
+  sourceUrl: 'https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Our-Divisions/Treasury/Business-Tax-Information/Business-Tax-FAQ',
+  retrievedAt: '2026-12-24',
+  note: 'Glendale: glendale.co.us/355/Occupational-Privilege-Tax. Greenwood Village: greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT. Aurora repealed its tax on January 1, 2025 (auroragov.org).',
 };
 
 export const COLORADO: StateTaxSpec = {
@@ -56,7 +62,7 @@ export const COLORADO: StateTaxSpec = {
   taxYear: 2026,
   rateLead: 'flat 4.4% tax + 0.44% FAMLI',
   summary:
-    'Colorado taxes wages at a flat 4.4% of federal taxable income for 2026 — so the federal standard deduction ($16,100 single, $32,200 joint) comes off first — and a Colorado paycheck also carries the 0.44% employee share of the FAMLI paid-leave premium on wages up to $184,500; five Denver-area cities add a small flat monthly occupational privilege tax that is not included.',
+    'Colorado taxes wages at a flat 4.4% of federal taxable income for 2026 — so the federal standard deduction ($16,100 single, $32,200 joint) comes off first — and a Colorado paycheck also carries the 0.44% employee share of the FAMLI paid-leave premium on wages up to $184,500; Denver, Glendale and Greenwood Village add a small flat monthly occupational privilege tax that is not included.',
   wageTax: {
     kind: 'flat',
     rate: 0.044,
@@ -103,11 +109,11 @@ export const COLORADO: StateTaxSpec = {
       ...CO_FAMLI,
     },
     {
-      label: 'Occupational privilege tax (Denver, Aurora, Glendale, Greenwood Village, Sheridan)',
+      label: 'Occupational privilege tax (Denver, Glendale, Greenwood Village)',
       rateText: 'Flat monthly amount — not included',
       computed: false,
       detail:
-        'Five Denver-metro cities charge employees who earn above a monthly threshold a flat dollar amount per month (a "head tax"), withheld by the employer. It is not a percentage of wages and is not computed here; the amounts are small relative to income tax.',
+        'A flat amount withheld each month from people who work in the city: $5.75 in Denver if you earn at least $500 there in the month, $5 in Glendale above $750, and $2 in Greenwood Village from $250. It is not a percentage of wages and is not computed here. Aurora ended its version on January 1, 2025.',
       ...CO_OPT,
     },
   ],
@@ -121,8 +127,14 @@ export const COLORADO: StateTaxSpec = {
     {
       title: 'The flat tax ends with 2026',
       body:
-        'Voters approved Amendment 87 on November 3, 2026. For tax years starting in 2027 it replaces the flat 4.4% with 3.7% on the first $25,000 of taxable income, 4.2% to $100,000, 4.4% to $500,000, and 7.4% to 8.4% above that. A lawsuit is challenging the measure. The figures on this page are for 2026, when 4.4% still applies.',
+        'Voters approved Amendment 87 on November 3, 2026. For tax years starting in 2027 it replaces the flat 4.4% with 3.7% on the first $25,000 of taxable income, 4.2% to $100,000, 4.4% to $500,000, and 7.4% to 8.4% above that. The figures on this page are for 2026, when 4.4% still applies.',
       ...CO_A87,
+    },
+    {
+      title: 'A lawsuit is challenging Amendment 87',
+      body:
+        'Advance Colorado sued in state court in Denver on November 19, 2026, asking a judge to block tax collection under Amendment 87. The suit says the measure broke the state constitution by combining two changes. Tax for 2026 is not affected.',
+      ...CO_A87_SUIT,
     },
     {
       title: 'No TABOR cut for tax year 2026',

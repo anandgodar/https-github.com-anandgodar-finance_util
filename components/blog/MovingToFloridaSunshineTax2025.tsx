@@ -25,7 +25,7 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          A single worker earning $150,000 saves about <strong>$13,630</strong> a year in state and city tax by moving from New York City to Florida, about $8,250 from elsewhere in New York State, and about $8,190 from New Jersey. Here is how that breaks down by salary, what eats into it, and what makes the move count for tax purposes.
+          A single worker earning $150,000 saves about <strong>$14,110</strong> a year in state and city tax by moving from New York City to Florida, about $8,730 from elsewhere in New York State, and about $8,190 from New Jersey. Here is how that breaks down by salary, what eats into it, and what makes the move count for tax purposes.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -91,30 +91,30 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$150,000</td>
-                  <td className="p-4 text-slate-700">$13,632</td>
-                  <td className="p-4 text-slate-700">$8,253</td>
+                  <td className="p-4 text-slate-700">$14,113</td>
+                  <td className="p-4 text-slate-700">$8,734</td>
                   <td className="p-4 text-slate-700">$8,185</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$200,000</td>
-                  <td className="p-4 text-slate-700">$18,520</td>
-                  <td className="p-4 text-slate-700">$11,203</td>
+                  <td className="p-4 text-slate-700">$19,088</td>
+                  <td className="p-4 text-slate-700">$11,771</td>
                   <td className="p-4 text-slate-700">$11,459</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$300,000</td>
-                  <td className="p-4 text-slate-700">$29,024</td>
-                  <td className="p-4 text-slate-700">$17,831</td>
+                  <td className="p-4 text-slate-700">$31,638</td>
+                  <td className="p-4 text-slate-700">$20,445</td>
                   <td className="p-4 text-slate-700">$17,829</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="text-sm text-slate-600">
-            Includes state income tax and employee payroll deductions (New York paid family leave and disability; New Jersey unemployment, disability and family leave). The New York City column adds the city resident tax of 3.078% to 3.876%. It leaves out credits and New York&apos;s recapture of lower-bracket benefits at higher incomes.
+            Includes state income tax and employee payroll deductions (New York paid family leave and disability; New Jersey unemployment, disability and family leave). The New York City column adds the city resident tax of 3.078% to 3.876%. The New York figures include the supplemental tax that phases in above $107,650 of income. Credits are left out.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The top rates you may have heard, 10.9% in New York and 10.75% in New Jersey, apply only to very high incomes. At $150,000 the state part alone works out to about 5% of pay in either state. Check your own salary with the <a href="/salary-tax-estimator/new-york/" className="text-indigo-600 font-semibold hover:underline">New York salary calculator</a> (it does not include city tax), the <a href="/salary-tax-estimator/new-jersey/" className="text-indigo-600 font-semibold hover:underline">New Jersey salary calculator</a> and the <a href="/salary-tax-estimator/florida/" className="text-indigo-600 font-semibold hover:underline">Florida salary calculator</a>.
+            The top rates you may have heard, 10.9% in New York and 10.75% in New Jersey, apply only to very high incomes. At $150,000 state income tax alone works out to about 5.5% of pay in New York and 4.9% in New Jersey. Check your own salary with the <a href="/salary-tax-estimator/new-york/" className="text-indigo-600 font-semibold hover:underline">New York salary calculator</a> (it does not include city tax), the <a href="/salary-tax-estimator/new-jersey/" className="text-indigo-600 font-semibold hover:underline">New Jersey salary calculator</a> and the <a href="/salary-tax-estimator/florida/" className="text-indigo-600 font-semibold hover:underline">Florida salary calculator</a>.
           </p>
         </section>
 
@@ -124,8 +124,8 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
             If you itemize, state and local taxes lower your federal taxable income, up to a cap of $40,400 for 2026. The cap shrinks for income above $505,000 but not below $10,000. Leave a high-tax state and you lose that deduction, so part of the saving goes back to the IRS.
           </p>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• <strong>Single renter, $150,000, New York City:</strong> state and city income tax is about $13,190. That is less than the $16,100 standard deduction, so with no other large deductions there is nothing to lose. The full saving stands.</li>
-            <li>• <strong>Single renter, $300,000, New York City:</strong> state and city income tax is about $28,580, or $12,481 more than the standard deduction. In the 35% bracket that extra deduction was worth about $4,370. The net saving is about <strong>$24,660</strong>, not $29,024.</li>
+            <li>• <strong>Single renter, $150,000, New York City:</strong> state and city income tax is about $13,670. That is less than the $16,100 standard deduction, so with no other large deductions there is nothing to lose. The full saving stands.</li>
+            <li>• <strong>Single renter, $300,000, New York City:</strong> state and city income tax is about $31,200, or $15,095 more than the standard deduction. In the 35% bracket that extra deduction was worth about $5,280. The net saving is about <strong>$26,350</strong>, not $31,638.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
             Homeowners with property tax and mortgage interest itemize more often, so check your last return before you count the whole figure.
@@ -182,7 +182,7 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
             <li>• Sales tax: Florida charges 6%, and many counties add a surtax</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            A quick test: divide the saving by 12. At $150,000 from New York City it is about $1,136 a month. If rent, insurance and a car add more than that, the move costs money.
+            A quick test: divide the saving by 12. At $150,000 from New York City it is about $1,176 a month. If rent, insurance and a car add more than that, the move costs money.
           </p>
         </section>
 

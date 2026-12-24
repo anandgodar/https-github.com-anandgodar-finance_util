@@ -171,6 +171,19 @@ check(Math.abs(ny150.state.tax - 8290.85) < 1, `NY tax on $150k single should be
 // Full first layer: at $200k single the tax is a flat 5.9% of taxable income (192,000 → 11,328)
 check(Math.abs(engine.computePaycheck({ grossWages: 200000, state: states.getSourcedStateTax('NY') }).state.tax - 11328) < 1, 'NY tax on $200k single should be 5.9% of all taxable income');
 
+// Head of household: the first worksheet has no minimum taxable income, so the add-on starts at $107,650 of AGI.
+// $110,000 → taxable 98,800; schedule 879.975 + 5.4% × 77,900 = 5,086.575; (5.9% × 98,800 − 5,086.575) × 2,350/50,000 = 34.90 → 5,121.48
+const nyHoh = (g) => engine.computePaycheck({ grossWages: g, filingStatus: 'hoh', state: states.getSourcedStateTax('NY') }).state.tax;
+check(Math.abs(nyHoh(110000) - 5121.48) < 0.01, `NY head of household tax on $110k should be $5,121.48, got ${nyHoh(110000)}`);
+check(Math.abs(nyHoh(107650) - (879.975 + 0.054 * (96450 - 20900))) < 0.01, 'NY head of household at $107,650 must have no add-on');
+// Second worksheet, $300k: taxable 288,800 → schedule 15,101.825 + 6.85% × 19,500 + 786.875 + 0.95% × 269,300 × 30,700/50,000
+check(Math.abs(nyHoh(300000) - (5564.475 + 0.059 * 161650 + 0.0685 * 19500 + 786.875 + 0.0095 * 269300 * (30700 / 50000))) < 0.01, `NY head of household tax on $300k mis-computed: ${nyHoh(300000)}`);
+
+// Section 125 premiums: outside the California SDI base (EDD DE 231EB), inside the Massachusetts PFML base.
+const withPremiums = (code) => engine.computePaycheck({ grossWages: 100000, preTaxDeductions: 10000, cafeteriaDeductions: 4000, state: states.getSourcedStateTax(code) }).state.payrollTotal;
+check(Math.abs(withPremiums('CA') - 0.013 * 96000) < 0.01, `CA SDI should leave out Section 125 premiums, got ${withPremiums('CA')}`);
+check(Math.abs(withPremiums('MA') - 0.0046 * 100000) < 0.01, `MA PFML should count Section 125 premiums, got ${withPremiums('MA')}`);
+
 // Maryland single $60k: 3,350 + 3,200 deducted, taxable 53,450 → 20 + 30 + 40 + 4.75% × 50,450 = 2,486.38
 const md60 = engine.computePaycheck({ grossWages: 60000, state: states.getSourcedStateTax('MD') });
 check(Math.abs(md60.state.tax - 2486.375) < 0.01, `MD tax on $60k should be $2,486.38, got ${md60.state.tax}`);
@@ -314,7 +327,7 @@ check(near(pay('ND', 80000).state.tax, 0.0195 * (80000 - 16100 - 49575)), 'ND ta
 // Every sourced spec must carry provenance on every figure-bearing object.
 for (const spec of states.SOURCED_STATES) {
   const adj = spec.adjustments ?? {};
-  const adjObjs = [adj.federalTaxDeduction, adj.credit, ...(adj.addOns ?? []), adj.taxReductionRate, adj.minimumTax].filter(Boolean);
+  const adjObjs = [adj.federalTaxDeduction, adj.credit, ...(adj.addOns ?? []), adj.benefitRecapture, adj.taxReductionRate, adj.minimumTax].filter(Boolean);
   const objs = [spec.wageTax, spec.deduction, ...spec.payrollDeductions, ...spec.lines, ...spec.notes, ...adjObjs];
   if (spec.deduction.phaseout) {
     for (const fs of ['single', 'married', 'hoh']) {

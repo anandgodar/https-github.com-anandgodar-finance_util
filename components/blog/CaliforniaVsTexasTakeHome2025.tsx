@@ -25,7 +25,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          On a <strong>$100,000 salary in 2026</strong>, a single worker takes home about $79,180 in Texas and $72,811 in California. That is $6,369 a year, or $531 a month. Below is every line of that math, the same comparison at six salaries, and how far prices widen the gap.
+          On a <strong>$100,000 salary in 2026</strong>, a single worker takes home about $79,180 in Texas and $72,969 in California. That is $6,211 a year, or $518 a month. Below is every line of that math, the same comparison at six salaries, and how far prices widen the gap.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -101,7 +101,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">State income tax</td>
                   <td className="p-4 text-slate-700">$0</td>
-                  <td className="p-4 text-slate-700">$5,069</td>
+                  <td className="p-4 text-slate-700">$4,911</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">State Disability Insurance (1.3%)</td>
@@ -111,7 +111,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100 bg-emerald-50">
                   <td className="p-4 font-bold text-indigo-600">Take-home pay</td>
                   <td className="p-4 font-bold text-slate-900">$79,180</td>
-                  <td className="p-4 font-bold text-slate-900">$72,811</td>
+                  <td className="p-4 font-bold text-slate-900">$72,969</td>
                 </tr>
               </tbody>
             </table>
@@ -120,7 +120,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <strong>Federal:</strong> 10% on the first $12,400 ($1,240), 12% up to $50,400 ($4,560) and 22% on the remaining $33,500 ($7,370). It is the same in every state.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>California:</strong> $100,000 less the state&apos;s $5,900 standard deduction is $94,100. On the 2026 schedule that is $3,310.88 plus 9.3% of the amount over $75,197, or $5,068.86. The $158 personal exemption credit, not included above, trims it to about $4,911. The top rate at this salary is 9.3%, but the average is about 5% of pay.
+            <strong>California:</strong> $100,000 less the state&apos;s $5,900 standard deduction is $94,100. On the 2026 schedule that is $3,310.88 plus 9.3% of the amount over $75,197, or $5,068.86. The $158 personal exemption credit brings it down to about $4,911. The top rate at this salary is 9.3%, but the average is about 5% of pay.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             <strong>SDI:</strong> California takes 1.3% of all wages in 2026 with no cap. The rate rises to <strong>1.4% in 2027</strong>, another $100 a year at this salary. Texas has no equivalent employee deduction.
@@ -130,7 +130,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="salaries" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">The gap at other salaries</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Same assumptions: single filer, 2026, no pre-tax deductions, California exemption credit not included.
+            Same assumptions: single filer, 2026, no pre-tax deductions. The California exemption credit is included; it has phased out by $300,000.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
             <table className="w-full">
@@ -147,37 +147,37 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$60,000</td>
                   <td className="p-4 text-slate-700">$50,390</td>
-                  <td className="p-4 text-slate-700">$47,879</td>
-                  <td className="p-4 text-slate-700">$2,511</td>
-                  <td className="p-4 text-slate-700">$209</td>
+                  <td className="p-4 text-slate-700">$48,037</td>
+                  <td className="p-4 text-slate-700">$2,353</td>
+                  <td className="p-4 text-slate-700">$196</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$75,000</td>
                   <td className="p-4 text-slate-700">$61,593</td>
-                  <td className="p-4 text-slate-700">$57,794</td>
-                  <td className="p-4 text-slate-700">$3,798</td>
-                  <td className="p-4 text-slate-700">$317</td>
+                  <td className="p-4 text-slate-700">$57,952</td>
+                  <td className="p-4 text-slate-700">$3,640</td>
+                  <td className="p-4 text-slate-700">$303</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$100,000</td>
                   <td className="p-4 text-slate-700">$79,180</td>
-                  <td className="p-4 text-slate-700">$72,811</td>
-                  <td className="p-4 text-slate-700">$6,369</td>
-                  <td className="p-4 text-slate-700">$531</td>
+                  <td className="p-4 text-slate-700">$72,969</td>
+                  <td className="p-4 text-slate-700">$6,211</td>
+                  <td className="p-4 text-slate-700">$518</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$150,000</td>
                   <td className="p-4 text-slate-700">$113,791</td>
-                  <td className="p-4 text-slate-700">$102,122</td>
-                  <td className="p-4 text-slate-700">$11,669</td>
-                  <td className="p-4 text-slate-700">$972</td>
+                  <td className="p-4 text-slate-700">$102,280</td>
+                  <td className="p-4 text-slate-700">$11,511</td>
+                  <td className="p-4 text-slate-700">$959</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$200,000</td>
                   <td className="p-4 text-slate-700">$148,927</td>
-                  <td className="p-4 text-slate-700">$131,958</td>
-                  <td className="p-4 text-slate-700">$16,969</td>
-                  <td className="p-4 text-slate-700">$1,414</td>
+                  <td className="p-4 text-slate-700">$132,116</td>
+                  <td className="p-4 text-slate-700">$16,811</td>
+                  <td className="p-4 text-slate-700">$1,401</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$300,000</td>
@@ -193,7 +193,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
             The gap grows faster than pay. From about $81,000 of salary up, every extra $1,000 of wages costs a single Californian at least $106 more than a Texan (9.3% tax plus 1.3% SDI).
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            A married couple with $200,000 on a joint return has a smaller gap than a single person earning $200,000: about $159,321 in Texas and $146,583 in California, or $12,738 a year.
+            A married couple with one earner making $200,000, filing jointly, has a smaller gap than a single person on the same pay: about $159,321 in Texas and $146,899 in California, or $12,422 a year.
           </p>
         </section>
 
@@ -203,7 +203,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
             California&apos;s payroll tables withhold more than most people owe. The state&apos;s 2026 Method B schedule uses the income tax brackets with every rate multiplied by 1.1: 1.1% instead of 1%, 10.23% instead of 9.3%. The brackets in those tables are also last year&apos;s.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            At $100,000 with one withholding allowance, that works out to about $5,560 withheld against roughly $4,911 owed. Expect monthly deposits near <strong>$6,027</strong> rather than $6,068, and a state refund of around $650 if nothing else is on the return. You can adjust it on California&apos;s Form DE 4.
+            At $100,000 with one withholding allowance, that works out to about $5,560 withheld against roughly $4,911 owed. Expect monthly deposits near <strong>$6,027</strong> rather than $6,081, and a state refund of around $650 if nothing else is on the return. You can adjust it on California&apos;s Form DE 4.
           </p>
         </section>
 
@@ -215,10 +215,10 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <ul className="space-y-2 text-lg text-slate-700">
             <li>• Federal tax falls to $10,970, a <strong>$2,200</strong> saving in both states.</li>
             <li>• Texas take-home becomes <strong>$71,380</strong>: $7,800 less cash for $10,000 saved.</li>
-            <li>• California take-home becomes <strong>$65,941</strong>: $6,870 less cash, because state tax also drops by $930.</li>
+            <li>• California take-home becomes <strong>$66,099</strong>: $6,870 less cash, because state tax also drops by $930.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            So the contribution costs a Californian less, and the gap narrows to $5,439. The employee limit is $24,500 for 2026 and $25,500 for 2027. See <a href="/blog/max-out-401k-take-home-pay/" className="text-indigo-600 font-semibold hover:underline">how maxing out a 401(k) affects take-home pay</a>.
+            So the contribution costs a Californian less, and the gap narrows to $5,281. The employee limit is $24,500 for 2026 and $25,500 for 2027. See <a href="/blog/max-out-401k-take-home-pay/" className="text-indigo-600 font-semibold hover:underline">how maxing out a 401(k) affects take-home pay</a>.
           </p>
         </section>
 
@@ -240,22 +240,22 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">San Francisco-Oakland</td>
                   <td className="p-4 text-slate-700">116.5</td>
-                  <td className="p-4 text-slate-700">$62,493</td>
+                  <td className="p-4 text-slate-700">$62,629</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">San Diego</td>
                   <td className="p-4 text-slate-700">113.3</td>
-                  <td className="p-4 text-slate-700">$64,271</td>
+                  <td className="p-4 text-slate-700">$64,410</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Los Angeles</td>
                   <td className="p-4 text-slate-700">111.4</td>
-                  <td className="p-4 text-slate-700">$65,342</td>
+                  <td className="p-4 text-slate-700">$65,484</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Sacramento</td>
                   <td className="p-4 text-slate-700">109.4</td>
-                  <td className="p-4 text-slate-700">$66,553</td>
+                  <td className="p-4 text-slate-700">$66,697</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">Dallas-Fort Worth</td>
@@ -281,7 +281,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </table>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The last column divides the take-home pay above by the metro&apos;s price level. On that measure the $6,369 tax gap becomes roughly $10,500 to $22,000 of buying power, depending on the pair of cities. It is an average basket: someone who owns a California home with a low fixed mortgage, or who would need a second car in Texas, will see less.
+            The last column divides the take-home pay above by the metro&apos;s price level. On that measure the $6,211 tax gap becomes roughly $10,400 to $21,600 of buying power, depending on the pair of cities. It is an average basket: someone who owns a California home with a low fixed mortgage, or who would need a second car in Texas, will see less.
           </p>
         </section>
 
@@ -301,25 +301,25 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <tbody>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$75,000</td>
-                  <td className="p-4 text-slate-700">about $69,600</td>
+                  <td className="p-4 text-slate-700">about $69,830</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$100,000</td>
-                  <td className="p-4 text-slate-700">about $90,950</td>
+                  <td className="p-4 text-slate-700">about $91,170</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$150,000</td>
-                  <td className="p-4 text-slate-700">about $132,930</td>
+                  <td className="p-4 text-slate-700">about $133,160</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">$200,000</td>
-                  <td className="p-4 text-slate-700">about $176,580</td>
+                  <td className="p-4 text-slate-700">about $176,810</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            A Texas offer below the right-hand figure is a pay cut in cash, before you count cheaper rent. In the other direction, matching a $100,000 Texas take-home in California needs about $110,660.
+            A Texas offer below the right-hand figure is a pay cut in cash, before you count cheaper rent. In the other direction, matching a $100,000 Texas take-home in California needs about $110,390.
           </p>
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl">
             <p className="text-emerald-900 font-semibold">
@@ -333,7 +333,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <ul className="space-y-2 text-lg text-slate-700">
             <li>• <strong>Property tax.</strong> Texas has no state income tax and leans on local property tax. California&apos;s Proposition 13 limits how fast a home&apos;s assessed value can rise while you own it. Look up the actual bill for the home you would buy.</li>
             <li>• <strong>Sales tax.</strong> The Texas state rate is 6.25% and local add-ons can bring it to 8.25%. California&apos;s statewide rate is 7.25%, with district taxes on top.</li>
-            <li>• <strong>The SALT deduction.</strong> If you itemize, state and local taxes are deductible on your federal return up to $40,400 for 2026 (less above $505,000 of income). A single renter paying $5,069 of California tax will not beat the $16,100 standard deduction with that alone, so the usual offset at $100,000 is zero.</li>
+            <li>• <strong>The SALT deduction.</strong> If you itemize, state and local taxes are deductible on your federal return up to $40,400 for 2026 (less above $505,000 of income). A single renter paying $4,911 of California tax will not beat the $16,100 standard deduction with that alone, so the usual offset at $100,000 is zero.</li>
             <li>• <strong>Investment income.</strong> California taxes capital gains at the same rates as wages. Texas does not tax them.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -356,7 +356,7 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="space-y-4">
             <div>
               <h3 className="text-xl font-black text-slate-900">Does Texas always beat California for take-home pay?</h3>
-              <p className="text-lg text-slate-700">At the same salary, yes. Texas has no state income tax and no disability insurance deduction, and federal tax is the same. A higher California offer can reverse it: at $100,000 in Texas, the break-even in California is about $110,660.</p>
+              <p className="text-lg text-slate-700">At the same salary, yes. Texas has no state income tax and no disability insurance deduction, and federal tax is the same. A higher California offer can reverse it: at $100,000 in Texas, the break-even in California is about $110,390.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Is the federal tax different in Texas?</h3>
