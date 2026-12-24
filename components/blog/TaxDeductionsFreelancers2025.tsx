@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
@@ -32,18 +27,18 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
           Mileage, home office, equipment, health insurance and retirement deductions for the 2026 return, what each one really saves, and the 2026 law changes that affect freelancers.
         </p>
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors shadow-lg"
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="inline-block bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors shadow-lg text-center"
           >
             Estimate My Profit
-          </button>
-          <button
-            onClick={() => scrollToSection('deduction-calculator')}
-            className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-400 transition-colors"
+          </Link>
+          <a href="#deduction-calculator"
+           
+            className="inline-block bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-400 transition-colors text-center"
           >
             View Savings Examples
-          </button>
+          </a>
         </div>
         <p className="mt-6 text-sm text-green-100">Updated December 2026 · By QuantCurb</p>
       </div>
@@ -68,42 +63,42 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-white border-2 border-gray-200 rounded-lg p-6">
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Table of Contents</h2>
         <div className="grid md:grid-cols-2 gap-3">
-          <button onClick={() => scrollToSection('whats-new')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          <a href="#whats-new" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             What Changed for 2026 and 2027
-          </button>
-          <button onClick={() => scrollToSection('home-office')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#home-office" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             1. Home Office Deduction ($5/sq ft)
-          </button>
-          <button onClick={() => scrollToSection('mileage')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#mileage" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             2. Mileage & Vehicle Expenses (72.5¢ and 76¢)
-          </button>
-          <button onClick={() => scrollToSection('section-179')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#section-179" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             3. Equipment: Section 179 & Bonus Depreciation
-          </button>
-          <button onClick={() => scrollToSection('software-subscriptions')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#software-subscriptions" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             4. Software & Subscription Deductions
-          </button>
-          <button onClick={() => scrollToSection('health-insurance')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#health-insurance" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             5. Health Insurance Deduction
-          </button>
-          <button onClick={() => scrollToSection('retirement')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#retirement" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             6. Retirement Contribution Deductions
-          </button>
-          <button onClick={() => scrollToSection('business-expenses')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#business-expenses" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             7. Common Business Expense Deductions
-          </button>
-          <button onClick={() => scrollToSection('strategies')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#strategies" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             8. Tax-Saving Strategies
-          </button>
-          <button onClick={() => scrollToSection('scenarios')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#scenarios" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             9. Hypothetical Freelancer Scenarios
-          </button>
-          <button onClick={() => scrollToSection('faq')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#faq" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             10. Frequently Asked Questions
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-green-600 hover:text-green-800 hover:underline font-medium">
+          </a>
+          <a href="#sources" className="block text-left text-left text-green-600 hover:text-green-800 hover:underline font-medium">
             11. Sources
-          </button>
+          </a>
         </div>
       </nav>
 
@@ -374,12 +369,12 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-lg mb-6 text-green-50">
           Enter monthly income and expenses for a rough take-home estimate. It uses flat tax rates, so treat the result as a guide.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-          className="bg-white text-green-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+         
+          className="inline-block bg-white text-green-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition-colors shadow-lg text-center"
         >
           Estimate My Profit
-        </button>
+        </Link>
       </div>
 
       {/* Section 3: Section 179 Equipment Deduction */}
@@ -644,12 +639,12 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <p className="text-gray-700 mb-3">
               If you buy health insurance through the ACA Marketplace, you may qualify for <strong>Premium Tax Credits</strong> that reduce your monthly premiums. These subsidies are based on your modified adjusted gross income (MAGI). For 2026 coverage, the enhanced subsidies of 2021–2025 have expired, so household income above 400% of the poverty line ($62,600 for a single person) generally means no credit at all unless Congress changes the law. Check HealthCare.gov and read our <a href="/blog/aca-health-insurance-freelancers-2025/" className="text-indigo-600 font-semibold hover:underline">ACA guide for freelancers</a>.
             </p>
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-center"
             >
               Calculate ACA Subsidies
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -1101,32 +1096,32 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="bg-white rounded-lg shadow-md p-8">
         <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Freelancer Tools</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-green-50 hover:bg-green-100 border-2 border-green-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="block bg-green-50 hover:bg-green-100 border-2 border-green-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">💰</div>
             <h3 className="font-bold text-green-900 mb-2 group-hover:text-green-700">Freelance Profit Calculator</h3>
             <p className="text-sm text-gray-600">Track income, expenses, and calculate net profit</p>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">📅</div>
             <h3 className="font-bold text-teal-900 mb-2 group-hover:text-teal-700">Quarterly Tax Calculator</h3>
             <p className="text-sm text-gray-600">Calculate estimated tax payments with SE tax</p>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+           
+            className="block bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">🏥</div>
             <h3 className="font-bold text-emerald-900 mb-2 group-hover:text-emerald-700">ACA Health Subsidy Calculator</h3>
             <p className="text-sm text-gray-600">Estimate Premium Tax Credits for health insurance</p>
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -1266,9 +1261,9 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-gray-600 mb-6">Next steps once you know your profit:</p>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-            className="text-left bg-white hover:bg-green-50 border-2 border-green-200 hover:border-green-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+           
+            className="block text-left bg-white hover:bg-green-50 border-2 border-green-200 hover:border-green-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <div className="flex items-start gap-4">
               <div className="text-4xl">💼</div>
@@ -1284,11 +1279,11 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </div>
               </div>
             </div>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-            className="text-left bg-white hover:bg-teal-50 border-2 border-teal-200 hover:border-teal-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+           
+            className="block text-left bg-white hover:bg-teal-50 border-2 border-teal-200 hover:border-teal-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <div className="flex items-start gap-4">
               <div className="text-4xl">📅</div>
@@ -1304,7 +1299,7 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </div>
               </div>
             </div>
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -1314,12 +1309,12 @@ const TaxDeductionsFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-xl mb-6 text-green-50">
           A rough monthly profit estimate from your income, expenses and tax rates.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-          className="bg-white text-green-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+         
+          className="inline-block bg-white text-green-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition-colors shadow-lg text-center"
         >
           Open the Freelance Profit Hub
-        </button>
+        </Link>
         <p className="mt-6 text-sm text-green-100">
           Free · No signup required
         </p>

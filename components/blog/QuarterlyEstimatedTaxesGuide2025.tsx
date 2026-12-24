@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -59,12 +61,6 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
 ];
 
 const QuarterlyEstimatedTaxesGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
@@ -78,18 +74,18 @@ const QuarterlyEstimatedTaxesGuide2025: React.FC<BlogProps> = ({ onNavigate }) =
           smallest amount that avoids a penalty, how much to set aside, and what a late payment really costs.
         </p>
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg"
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg text-center"
           >
             Estimate my quarterly payments →
-          </button>
-          <button
-            onClick={() => scrollToSection('deadlines')}
-            className="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-400 transition-colors"
+          </Link>
+          <a href="#deadlines"
+           
+            className="inline-block bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-400 transition-colors text-center"
           >
             View due dates
-          </button>
+          </a>
         </div>
         <p className="mt-6 text-sm text-blue-100">Updated December 2026 · By QuantCurb</p>
       </div>
@@ -115,9 +111,9 @@ const QuarterlyEstimatedTaxesGuide2025: React.FC<BlogProps> = ({ onNavigate }) =
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Table of Contents</h2>
         <div className="grid md:grid-cols-2 gap-3">
           {TOC.map(([id, label], i) => (
-            <button key={id} onClick={() => scrollToSection(id)} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
+            <a href={`#${id}`} key={id} className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
               {i + 1}. {label}
-            </button>
+            </a>
           ))}
         </div>
       </nav>
@@ -298,12 +294,12 @@ const QuarterlyEstimatedTaxesGuide2025: React.FC<BlogProps> = ({ onNavigate }) =
         <p className="text-lg mb-6 text-purple-50">
           The calculator estimates your 2026 federal tax, compares both safe harbors and lets you download the due dates as a calendar file.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-          className="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+         
+          className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg text-center"
         >
           Open the quarterly tax calculator →
-        </button>
+        </Link>
       </div>
 
       {/* Worked example */}
@@ -469,20 +465,20 @@ const QuarterlyEstimatedTaxesGuide2025: React.FC<BlogProps> = ({ onNavigate }) =
       <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-8">
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Related guides</h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-            className="text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+           
+            className="block text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <h3 className="font-bold text-lg text-gray-900 group-hover:text-blue-700 mb-2">Self-Employment Tax 2026</h3>
             <p className="text-sm text-gray-600">Schedule SE line by line, and how wages from a job change the result.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_ACA_FREELANCERS)}
-            className="text-left bg-white hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-400 rounded-xl p-6 transition-all group shadow-sm"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_ACA_FREELANCERS)}
+           
+            className="block text-left bg-white hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <h3 className="font-bold text-lg text-gray-900 group-hover:text-indigo-700 mb-2">ACA Health Insurance for Freelancers</h3>
             <p className="text-sm text-gray-600">How a premium tax credit you have to repay ends up on the same April bill.</p>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
@@ -341,41 +343,41 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_DEBT_OR_INVEST)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_DEBT_OR_INVEST)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 Should I Pay Off Debt or Invest?</h3>
             <p className="text-sm text-slate-600">Learn when to prioritize debt payoff vs investing based on interest rates and returns.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.EMI_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.EMI_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💳 Loan EMI Calculator</h3>
             <p className="text-sm text-slate-600">Calculate loan payments and see how extra payments save interest.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.LOAN_COMPARE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">⚖️ Loan Comparison Tool</h3>
             <p className="text-sm text-slate-600">Compare two loans, or check a refinance break-even.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
             <p className="text-sm text-slate-600">See what the same monthly amount could grow to once the cards are clear.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Credit Card Payoff Calculator"
-        calculatorUrl="https://quantcurb.com/credit-card-debt-strategist"
+        calculatorUrl="https://quantcurb.com/credit-card-debt-strategist/"
         faqs={[
           {
             question: "What's the difference between Avalanche and Snowball debt payoff methods?",

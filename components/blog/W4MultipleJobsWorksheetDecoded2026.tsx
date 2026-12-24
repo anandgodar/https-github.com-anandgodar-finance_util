@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -42,12 +38,12 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
                 Run each spouse&apos;s salary through the calculator before touching a W-4 — you need real numbers to use the decision tree below.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -55,12 +51,12 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('three-options')} className="text-indigo-600 hover:underline">1. The three IRS-sanctioned options</button></li>
-          <li><button onClick={() => scrollToSection('decision-tree')} className="text-indigo-600 hover:underline">2. The decision tree: which one fits your household</button></li>
-          <li><button onClick={() => scrollToSection('example-similar')} className="text-indigo-600 hover:underline">3. Worked example: similar pay, checkbox works</button></li>
-          <li><button onClick={() => scrollToSection('example-gap')} className="text-indigo-600 hover:underline">4. Worked example: big pay gap, worksheet wins</button></li>
-          <li><button onClick={() => scrollToSection('three-jobs')} className="text-indigo-600 hover:underline">5. What changes with three jobs</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#three-options" className="block text-left text-indigo-600 hover:underline">1. The three IRS-sanctioned options</a></li>
+          <li><a href="#decision-tree" className="block text-left text-indigo-600 hover:underline">2. The decision tree: which one fits your household</a></li>
+          <li><a href="#example-similar" className="block text-left text-indigo-600 hover:underline">3. Worked example: similar pay, checkbox works</a></li>
+          <li><a href="#example-gap" className="block text-left text-indigo-600 hover:underline">4. Worked example: big pay gap, worksheet wins</a></li>
+          <li><a href="#three-jobs" className="block text-left text-indigo-600 hover:underline">5. What changes with three jobs</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 
@@ -131,7 +127,7 @@ const W4MultipleJobsWorksheetDecoded2026: React.FC<BlogProps> = ({ onNavigate })
               <span className="text-2xl font-black text-indigo-400 flex-none">1</span>
               <p className="text-slate-200">
                 <strong className="text-white">How many jobs total, across both spouses?</strong> Three or more →
-                skip to the <button onClick={() => scrollToSection('three-jobs')} className="text-indigo-400 hover:underline">three-jobs section</button> below.
+                skip to the <a href="#three-jobs" className="block text-left text-indigo-400 hover:underline">three-jobs section</a> below.
                 Exactly two → continue.
               </p>
             </div>

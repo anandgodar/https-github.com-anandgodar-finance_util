@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -52,12 +48,12 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 layer on the local piece if you&apos;re in one of these cities or counties.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use the Salary Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -65,13 +61,13 @@ const LocalIncomeTaxByCity2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('who-charges-it')} className="text-indigo-600 hover:underline">1. Who actually charges a local income tax</button></li>
-          <li><button onClick={() => scrollToSection('nyc-yonkers')} className="text-indigo-600 hover:underline">2. New York: NYC and Yonkers, worked example</button></li>
-          <li><button onClick={() => scrollToSection('philadelphia')} className="text-indigo-600 hover:underline">3. Philadelphia's Wage Tax, including days worked from home</button></li>
-          <li><button onClick={() => scrollToSection('ohio')} className="text-indigo-600 hover:underline">4. Ohio's three-system mess: RITA, CCA, and self-administered cities</button></li>
-          <li><button onClick={() => scrollToSection('denver-kentucky')} className="text-indigo-600 hover:underline">5. Denver's flat fee and Kentucky's occupational tax</button></li>
-          <li><button onClick={() => scrollToSection('how-to-adjust')} className="text-indigo-600 hover:underline">6. How to adjust the calculator's output by hand</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
+          <li><a href="#who-charges-it" className="block text-left text-indigo-600 hover:underline">1. Who actually charges a local income tax</a></li>
+          <li><a href="#nyc-yonkers" className="block text-left text-indigo-600 hover:underline">2. New York: NYC and Yonkers, worked example</a></li>
+          <li><a href="#philadelphia" className="block text-left text-indigo-600 hover:underline">3. Philadelphia's Wage Tax, including days worked from home</a></li>
+          <li><a href="#ohio" className="block text-left text-indigo-600 hover:underline">4. Ohio's three-system mess: RITA, CCA, and self-administered cities</a></li>
+          <li><a href="#denver-kentucky" className="block text-left text-indigo-600 hover:underline">5. Denver's flat fee and Kentucky's occupational tax</a></li>
+          <li><a href="#how-to-adjust" className="block text-left text-indigo-600 hover:underline">6. How to adjust the calculator's output by hand</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
         </ol>
       </nav>
 

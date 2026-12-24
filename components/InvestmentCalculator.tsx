@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ComposedChart, Line } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
@@ -246,41 +248,41 @@ const InvestmentCalculator: React.FC<InvestmentCalculatorProps> = ({ onNavigate 
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_COST_WAITING)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_COST_WAITING)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 The Cost of Waiting to Invest</h3>
             <p className="text-sm text-slate-600">What a delayed start does to the final balance, with worked numbers.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.FIRE_PLANNER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🔥 FIRE Planner</h3>
             <p className="text-sm text-slate-600">Calculate your early retirement number and plan your path to financial independence.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🎯 Retirement Account Optimizer</h3>
             <p className="text-sm text-slate-600">Plan 401(k) and IRA contributions.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.DRIP_CALCULATOR)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.DRIP_CALCULATOR)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💹 Dividend Reinvestment Calculator</h3>
             <p className="text-sm text-slate-600">Compare reinvesting dividends with taking them in cash.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Investment Calculator"
-        calculatorUrl="https://quantcurb.com/wealth-investment-projector"
+        calculatorUrl="https://quantcurb.com/wealth-investment-projector/"
         faqs={[
           {
             question: "How do I calculate investment growth with compound interest?",

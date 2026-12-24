@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const faqs = [
     {
@@ -47,12 +42,12 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Back Navigation */}
-      <button
-        onClick={() => onNavigate?.(ToolType.DASHBOARD)}
+      <Link href={toolPath(ToolType.DASHBOARD)}
+       
         className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800 mb-6 transition-colors"
       >
         ← Back to Dashboard
-      </button>
+      </Link>
 
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl p-8 mb-8">
@@ -83,33 +78,33 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
           Table of Contents
         </h2>
         <div className="grid md:grid-cols-2 gap-2">
-          <button onClick={() => scrollToSection('overview')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          <a href="#overview" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Quick Comparison Overview
-          </button>
-          <button onClick={() => scrollToSection('contribution-limits')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#contribution-limits" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → 2026 Contribution Limits
-          </button>
-          <button onClick={() => scrollToSection('sep-ira')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#sep-ira" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → SEP-IRA Deep Dive
-          </button>
-          <button onClick={() => scrollToSection('solo-401k')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#solo-401k" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Solo 401(k) Deep Dive
-          </button>
-          <button onClick={() => scrollToSection('scenarios')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#scenarios" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Hypothetical Contribution Scenarios
-          </button>
-          <button onClick={() => scrollToSection('decision')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#decision" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Which Plan to Choose
-          </button>
-          <button onClick={() => scrollToSection('setup')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#setup" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Setup Process & Costs
-          </button>
-          <button onClick={() => scrollToSection('faqs')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#faqs" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Frequently Asked Questions
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#sources" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Sources
-          </button>
+          </a>
         </div>
       </div>
 
@@ -754,35 +749,35 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Financial Tools</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-              className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+             
+              className="block bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">🐷</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Retirement Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Calculate how much you need to save and project your retirement nest egg</p>
               <span className="text-indigo-600 text-sm font-medium group-hover:underline">Plan Retirement →</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Freelance Profit Hub</h3>
               <p className="text-sm text-gray-600 mb-3">Rough monthly net after expenses, taxes and retirement saving</p>
               <span className="text-purple-600 text-sm font-medium group-hover:underline">Open the hub →</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Quarterly Tax Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Estimate quarterly payments after retirement contributions</p>
               <span className="text-orange-600 text-sm font-medium group-hover:underline">Estimate Payments →</span>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -790,9 +785,9 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Tax & Retirement Guides</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -805,11 +800,11 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Why SEP-IRA and Solo 401(k) contributions do not lower the 15.3%</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -822,7 +817,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Every write-off lowers profit, which also lowers the most you can contribute</p>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -870,18 +865,18 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
             Project what your contributions could grow to
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-              className="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition-colors"
+            <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+             
+              className="inline-block bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition-colors text-center"
             >
               Calculate Retirement Savings
-            </button>
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800 transition-colors"
+            </Link>
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="inline-block bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800 transition-colors text-center"
             >
               Open the Freelance Profit Hub
-            </button>
+            </Link>
           </div>
         </div>
 

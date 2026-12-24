@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -53,12 +49,12 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 contributions listed below.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use the Salary Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -66,12 +62,12 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-six-states')} className="text-indigo-600 hover:underline">1. Employee rates and wage caps, 2026 and 2027</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. What it costs at $80,000, $150,000 and $250,000</button></li>
-          <li><button onClick={() => scrollToSection('maryland')} className="text-indigo-600 hover:underline">3. Maryland&apos;s new deduction in January 2027</button></li>
-          <li><button onClick={() => scrollToSection('washington-two-deductions')} className="text-indigo-600 hover:underline">4. Washington is two separate deductions</button></li>
-          <li><button onClick={() => scrollToSection('two-employers')} className="text-indigo-600 hover:underline">5. Two employers in one year: who can get money back</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-six-states" className="block text-left text-indigo-600 hover:underline">1. Employee rates and wage caps, 2026 and 2027</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">2. What it costs at $80,000, $150,000 and $250,000</a></li>
+          <li><a href="#maryland" className="block text-left text-indigo-600 hover:underline">3. Maryland&apos;s new deduction in January 2027</a></li>
+          <li><a href="#washington-two-deductions" className="block text-left text-indigo-600 hover:underline">4. Washington is two separate deductions</a></li>
+          <li><a href="#two-employers" className="block text-left text-indigo-600 hover:underline">5. Two employers in one year: who can get money back</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 

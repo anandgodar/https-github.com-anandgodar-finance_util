@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const PitiExplained2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const PitiExplained2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Account for taxes and insurance so your mortgage estimate matches reality.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Mortgage Pro →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,16 +50,16 @@ const PitiExplained2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('piti')} className="text-indigo-600 hover:underline">1. What PITI means</button></li>
-          <li><button onClick={() => scrollToSection('principal')} className="text-indigo-600 hover:underline">2. Principal and interest</button></li>
-          <li><button onClick={() => scrollToSection('taxes')} className="text-indigo-600 hover:underline">3. Property taxes</button></li>
-          <li><button onClick={() => scrollToSection('insurance')} className="text-indigo-600 hover:underline">4. Homeowners insurance</button></li>
-          <li><button onClick={() => scrollToSection('escrow')} className="text-indigo-600 hover:underline">5. How escrow collects taxes and insurance</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">6. A real payment example</button></li>
-          <li><button onClick={() => scrollToSection('beyond')} className="text-indigo-600 hover:underline">7. Costs that sit on top of PITI</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">8. Common PITI mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#piti" className="block text-left text-indigo-600 hover:underline">1. What PITI means</a></li>
+          <li><a href="#principal" className="block text-left text-indigo-600 hover:underline">2. Principal and interest</a></li>
+          <li><a href="#taxes" className="block text-left text-indigo-600 hover:underline">3. Property taxes</a></li>
+          <li><a href="#insurance" className="block text-left text-indigo-600 hover:underline">4. Homeowners insurance</a></li>
+          <li><a href="#escrow" className="block text-left text-indigo-600 hover:underline">5. How escrow collects taxes and insurance</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">6. A real payment example</a></li>
+          <li><a href="#beyond" className="block text-left text-indigo-600 hover:underline">7. Costs that sit on top of PITI</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">8. Common PITI mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 

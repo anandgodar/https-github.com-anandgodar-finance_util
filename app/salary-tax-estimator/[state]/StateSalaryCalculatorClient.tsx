@@ -99,7 +99,7 @@ export default function StateSalaryCalculatorClient({
         </div>
 
         {/* E-E-A-T: Author Credentials for Trust Signals */}
-        <AuthorCredentials variant="full" />
+        <AuthorCredentials />
       </div>
     </SiteShell>
   );

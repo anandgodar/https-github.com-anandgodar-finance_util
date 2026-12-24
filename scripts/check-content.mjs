@@ -12,6 +12,10 @@
  * 4. Every vercel.json redirect destination (static ones) resolves to a built
  *    page or an external URL, and no redirect source shadows a built page.
  * 5. Sitemap files only list built, indexable pages.
+ * 6. No two built pages share a <title>, and every indexable page is linked by
+ *    at least one other page (Dec 2026: four hub pages rendered the homepage
+ *    and the guide index had no real links, and nothing failed).
+ * 7. No banned text: invented lender rates, affiliate payouts, fake live data.
  *
  * AdSense reviews the LIVE site: noindex exempts nothing (lesson learned on
  * travelnursecalc and summitseeker). The thin-page rule therefore applies to
@@ -33,8 +37,9 @@ const RETIRED_PREFIXES = [
   '/early-retirement-fire-planner/',
   '/mortgage-calculator/',
   '/quarterly-tax-calculator/',
+  '/dividend-calculator/',
 ];
-const RETIRED_EXACT = new Set(['/market-intelligence-pulse']);
+const RETIRED_EXACT = new Set(['/market-intelligence-pulse', '/dividend-calculator']);
 
 const failures = [];
 
@@ -132,6 +137,34 @@ for (const f of readdirSync(join(ROOT, 'public'))) {
     else if (p.noindex) failures.push(`sitemap: ${f} lists ${path} but it is noindex`);
   }
 }
+
+// Rule 6: unique titles and <h1>s, and no orphans
+const linked = new Set();
+for (const p of pages) {
+  for (const m of p.html.matchAll(HREF_RE)) {
+    const path = (m[1].replace(/^https?:\/\/[^/]+/i, '') || '/').replace(/\/$/, '') || '/';
+    if (path !== p.url) linked.add(path);
+  }
+}
+const text = (h) => (h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const seenTitle = new Map();
+const seenH1 = new Map();
+for (const p of pages) {
+  if (p.url.startsWith('/_not-found') || p.url === '/404') continue;
+  const title = text(/<title>([\s\S]*?)<\/title>/.exec(p.html)?.[1]);
+  const h1s = [...p.html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => text(m[1]));
+  if (h1s.length !== 1) failures.push(`h1: ${p.url} has ${h1s.length} <h1> elements, expected 1`);
+  for (const [kind, map, v] of [['title', seenTitle, title], ['h1', seenH1, h1s[0]]]) {
+    if (!v) continue;
+    if (map.has(v)) failures.push(`${kind}: ${p.url} repeats the ${kind} of ${map.get(v)} ("${v.slice(0, 60)}")`);
+    else map.set(v, p.url);
+  }
+  if (!p.noindex && p.url !== '/index' && !linked.has(p.url)) failures.push(`orphan: no built page links ${p.url}`);
+}
+
+// Rule 7: text that must never come back
+const BANNED = [/per lead/i, /Updated Daily/i, /Sentiment Engine/i, /updated every 60 seconds/i, /LightStream|LendingTree|Better\.com/i, /CFA[- ]reviewed/i];
+for (const p of pages) for (const re of BANNED) if (re.test(p.html)) failures.push(`banned: ${p.url} contains ${re}`);
 
 if (failures.length) {
   const shown = failures.slice(0, 40);

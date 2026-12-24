@@ -80,7 +80,7 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.ACA_SUBSIDY]: {
     title: "Obamacare Subsidy Calculator 2027 (ACA Premium Tax Credit)",
-    desc: "Free 2027 ACA subsidy calculator using the IRS Rev. Proc. 2026-26 percentages: estimate your premium tax credit, the 400% FPL cliff and Medicaid eligibility."
+    desc: "Estimate your 2027 ACA premium tax credit with current IRS percentages, and see how close you are to the 400% poverty line cutoff or Medicaid."
   },
   [ToolType.DTI_CALCULATOR]: {
     title: "DTI Calculator 2026 - Will You Qualify for a Mortgage?",
@@ -288,15 +288,15 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.BLOG_W4_MULTIPLE_JOBS]: {
     title: "W-4 Multiple Jobs Worksheet Explained (2026)",
-    desc: "Three IRS-sanctioned ways to fill out a W-4 for two incomes: checkbox, worksheet, or estimator. A decision tree with worked examples from the 2026 IRS tables."
+    desc: "Three ways to fill in a W-4 with two incomes: the checkbox, the worksheet or the IRS estimator, with worked examples from the 2026 IRS tables."
   },
   [ToolType.BLOG_REMOTE_WORK_TAXES]: {
     title: "Remote Work Taxes: Reciprocity & Convenience Rule",
-    desc: "Working remotely for an out-of-state employer without moving can mean two states taxing the same paycheck. Reciprocity, the convenience-of-the-employer rule, and worked examples of each."
+    desc: "Working from home for an out-of-state employer can mean two state returns. How reciprocity and the convenience rule work, with an example of each."
   },
   [ToolType.BLOG_SECOND_JOB_BRACKET]: {
     title: "Second Job Taxes: Marginal vs Effective Rate",
-    desc: "Taking a second job can push your combined income into a higher tax bracket, but that doesn't mean your first job's pay gets retaxed at the new rate. A worked example and a decision framework."
+    desc: "A second job can reach a higher bracket, but your first job's pay is not taxed again. A worked 2026 example shows what you keep from the extra pay."
   },
   [ToolType.BLOG_LOCAL_TAX_GAP]: {
     title: "Local Income Tax by City 2026: Rates and Who Pays",
@@ -308,7 +308,7 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.BLOG_SS_REFUND]: {
     title: "Excess Social Security Refund When You Have Two Employers",
-    desc: "Two employers can each withhold Social Security tax up to the same cap. Switch jobs mid-year and the combined excess is a real, missable refund on Schedule 3."
+    desc: "If two employers together withheld Social Security tax on more than the yearly wage cap, you claim the excess on Schedule 3. How to work out the amount."
   },
   [ToolType.BLOG_PAYROLL_GAP]: {
     title: "State Disability and Paid Leave Deductions 2026-2027",
@@ -324,7 +324,7 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.BLOG_HSA_VS_401K]: {
     title: "HSA vs 401(k): Why the HSA Saves More Tax (FICA)",
-    desc: "401(k) contributions only reduce your income-tax wages. HSA contributions made through payroll also reduce your FICA wages, because they run through a Section 125 cafeteria plan. Worked examples at two income levels show the exact gap."
+    desc: "Payroll HSA contributions skip Social Security and Medicare tax as well as income tax. 401(k) contributions do not. Two worked examples show the difference."
   },
   [ToolType.BLOG_MIDYEAR_MOVE]: {
     title: "Moved Mid-Year? Part-Year Resident Tax Guide 2026",

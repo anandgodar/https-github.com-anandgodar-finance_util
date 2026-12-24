@@ -15,7 +15,6 @@ const PRIORITY_URLS = [
   // Main pages
   'https://quantcurb.com/',
   'https://quantcurb.com/blog/',
-  'https://quantcurb.com/dashboard/',
 
   // Hub pages (high value for SEO)
   'https://quantcurb.com/tax-calculators/',

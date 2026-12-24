@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const StudentLoanRepaymentStrategies2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -47,12 +43,12 @@ const StudentLoanRepaymentStrategies2025: React.FC<BlogProps> = ({ onNavigate })
                 Enter a balance, rate and term, then add an extra monthly payment to see the interest saved
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.EMI_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.EMI_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Loan Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -60,14 +56,14 @@ const StudentLoanRepaymentStrategies2025: React.FC<BlogProps> = ({ onNavigate })
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('repayment-plans')} className="text-indigo-600 hover:underline">1. Which plans you can use</button></li>
-          <li><button onClick={() => scrollToSection('income-driven')} className="text-indigo-600 hover:underline">2. Income-driven plans: RAP, IBR and the end of SAVE</button></li>
-          <li><button onClick={() => scrollToSection('loan-forgiveness')} className="text-indigo-600 hover:underline">3. Loan forgiveness and taxes</button></li>
-          <li><button onClick={() => scrollToSection('refinancing')} className="text-indigo-600 hover:underline">4. Refinancing with a private lender</button></li>
-          <li><button onClick={() => scrollToSection('pay-off-faster')} className="text-indigo-600 hover:underline">5. How to pay student loans off faster</button></li>
-          <li><button onClick={() => scrollToSection('tax-benefits')} className="text-indigo-600 hover:underline">6. Student loan interest deduction</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#repayment-plans" className="block text-left text-indigo-600 hover:underline">1. Which plans you can use</a></li>
+          <li><a href="#income-driven" className="block text-left text-indigo-600 hover:underline">2. Income-driven plans: RAP, IBR and the end of SAVE</a></li>
+          <li><a href="#loan-forgiveness" className="block text-left text-indigo-600 hover:underline">3. Loan forgiveness and taxes</a></li>
+          <li><a href="#refinancing" className="block text-left text-indigo-600 hover:underline">4. Refinancing with a private lender</a></li>
+          <li><a href="#pay-off-faster" className="block text-left text-indigo-600 hover:underline">5. How to pay student loans off faster</a></li>
+          <li><a href="#tax-benefits" className="block text-left text-indigo-600 hover:underline">6. Student loan interest deduction</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
@@ -458,34 +454,34 @@ const StudentLoanRepaymentStrategies2025: React.FC<BlogProps> = ({ onNavigate })
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.EMI_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.EMI_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">💳 Loan EMI Calculator</h4>
             <p className="text-sm text-slate-600">Calculate your student loan payment and see how extra payments save interest</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.CREDIT_CARD_PAYOFF)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">💳 Credit Card Payoff Calculator</h4>
             <p className="text-sm text-slate-600">If you also have credit card debt, use this to prioritize which debt to pay first</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.LOAN_COMPARE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">⚖️ Loan Comparison Tool</h4>
             <p className="text-sm text-slate-600">Compare refinancing offers to see if refinancing makes sense</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_DEBT_OR_INVEST)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_DEBT_OR_INVEST)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">📊 Should I Pay Off Debt or Invest?</h4>
             <p className="text-sm text-slate-600">Decide whether to pay off student loans or invest your extra money</p>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

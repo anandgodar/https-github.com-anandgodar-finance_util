@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
 import { ToolType } from '../types';
@@ -277,41 +279,41 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_EMERGENCY_RULE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_EMERGENCY_RULE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 The 6-Month Emergency Fund Rule</h3>
             <p className="text-sm text-slate-600">When six months is right, when it is not, and where to keep the money.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.NET_WORTH)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.NET_WORTH)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📊 Net Worth Tracker</h3>
             <p className="text-sm text-slate-600">Track your total net worth including emergency fund, investments, and assets.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
             <p className="text-sm text-slate-600">Project long-term savings once the emergency fund is full.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h3>
             <p className="text-sm text-slate-600">Calculate your take-home pay to determine how much you can save for your emergency fund each month.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Emergency Fund Calculator"
-        calculatorUrl="https://quantcurb.com/emergency-fund-guard"
+        calculatorUrl="https://quantcurb.com/emergency-fund-guard/"
         faqs={[
           {
             question: "How much should I have in my emergency fund?",

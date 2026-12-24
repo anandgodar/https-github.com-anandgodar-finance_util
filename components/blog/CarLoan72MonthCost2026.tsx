@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const CarLoan72MonthCost2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const CarLoan72MonthCost2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter the same loan twice, with 5 years and 6 years, to compare payment and total interest.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.LOAN_COMPARE)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open Loan Comparison →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,14 +50,14 @@ const CarLoan72MonthCost2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('why')} className="text-indigo-600 hover:underline">1. Why 72-month loans cost more</button></li>
-          <li><button onClick={() => scrollToSection('interest')} className="text-indigo-600 hover:underline">2. Interest math example</button></li>
-          <li><button onClick={() => scrollToSection('underwater')} className="text-indigo-600 hover:underline">3. The negative equity problem</button></li>
-          <li><button onClick={() => scrollToSection('tax')} className="text-indigo-600 hover:underline">4. The new car loan interest deduction</button></li>
-          <li><button onClick={() => scrollToSection('afford')} className="text-indigo-600 hover:underline">5. How much car can you afford?</button></li>
-          <li><button onClick={() => scrollToSection('alternatives')} className="text-indigo-600 hover:underline">6. Smarter alternatives</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#why" className="block text-left text-indigo-600 hover:underline">1. Why 72-month loans cost more</a></li>
+          <li><a href="#interest" className="block text-left text-indigo-600 hover:underline">2. Interest math example</a></li>
+          <li><a href="#underwater" className="block text-left text-indigo-600 hover:underline">3. The negative equity problem</a></li>
+          <li><a href="#tax" className="block text-left text-indigo-600 hover:underline">4. The new car loan interest deduction</a></li>
+          <li><a href="#afford" className="block text-left text-indigo-600 hover:underline">5. How much car can you afford?</a></li>
+          <li><a href="#alternatives" className="block text-left text-indigo-600 hover:underline">6. Smarter alternatives</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -45,12 +41,12 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 below. For that, add up Box 4 across your actual W-2s as this article walks through.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,12 +54,12 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-mechanism')} className="text-indigo-600 hover:underline">1. Why this happens: employers can&apos;t see each other</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. Worked example: two $130,000 half-year stints</button></li>
-          <li><button onClick={() => scrollToSection('how-to-check')} className="text-indigo-600 hover:underline">3. How to check if this happened to you</button></li>
-          <li><button onClick={() => scrollToSection('how-to-claim')} className="text-indigo-600 hover:underline">4. How to claim it: Schedule 3, Line 11</button></li>
-          <li><button onClick={() => scrollToSection('employer-error')} className="text-indigo-600 hover:underline">5. The one case this doesn&apos;t cover: a single employer&apos;s mistake</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-mechanism" className="block text-left text-indigo-600 hover:underline">1. Why this happens: employers can&apos;t see each other</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">2. Worked example: two $130,000 half-year stints</a></li>
+          <li><a href="#how-to-check" className="block text-left text-indigo-600 hover:underline">3. How to check if this happened to you</a></li>
+          <li><a href="#how-to-claim" className="block text-left text-indigo-600 hover:underline">4. How to claim it: Schedule 3, Line 11</a></li>
+          <li><a href="#employer-error" className="block text-left text-indigo-600 hover:underline">5. The one case this doesn&apos;t cover: a single employer&apos;s mistake</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 

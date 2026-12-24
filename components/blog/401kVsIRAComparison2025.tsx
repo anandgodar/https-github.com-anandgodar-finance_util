@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -45,12 +41,12 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
                 The optimizer projects a 401(k) with a match, a traditional IRA and a Roth IRA from the same contribution
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Retirement Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,15 +54,15 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('overview')} className="text-indigo-600 hover:underline">1. 401(k) vs IRA: Quick Comparison Overview</button></li>
-          <li><button onClick={() => scrollToSection('contribution-limits')} className="text-indigo-600 hover:underline">2. Contribution limits for 2026 and 2027</button></li>
-          <li><button onClick={() => scrollToSection('employer-match')} className="text-indigo-600 hover:underline">3. Employer Match: The 401(k) Advantage</button></li>
-          <li><button onClick={() => scrollToSection('tax-benefits')} className="text-indigo-600 hover:underline">4. Tax Benefits: Traditional vs Roth</button></li>
-          <li><button onClick={() => scrollToSection('withdrawal-rules')} className="text-indigo-600 hover:underline">5. Withdrawal Rules: 401(k) vs IRA</button></li>
-          <li><button onClick={() => scrollToSection('which-better')} className="text-indigo-600 hover:underline">6. Which is Better? 401(k) vs IRA Decision Guide</button></li>
-          <li><button onClick={() => scrollToSection('can-have-both')} className="text-indigo-600 hover:underline">7. Can You Have Both? Using 401(k) and IRA Together</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#overview" className="block text-left text-indigo-600 hover:underline">1. 401(k) vs IRA: Quick Comparison Overview</a></li>
+          <li><a href="#contribution-limits" className="block text-left text-indigo-600 hover:underline">2. Contribution limits for 2026 and 2027</a></li>
+          <li><a href="#employer-match" className="block text-left text-indigo-600 hover:underline">3. Employer Match: The 401(k) Advantage</a></li>
+          <li><a href="#tax-benefits" className="block text-left text-indigo-600 hover:underline">4. Tax Benefits: Traditional vs Roth</a></li>
+          <li><a href="#withdrawal-rules" className="block text-left text-indigo-600 hover:underline">5. Withdrawal Rules: 401(k) vs IRA</a></li>
+          <li><a href="#which-better" className="block text-left text-indigo-600 hover:underline">6. Which is Better? 401(k) vs IRA Decision Guide</a></li>
+          <li><a href="#can-have-both" className="block text-left text-indigo-600 hover:underline">7. Can You Have Both? Using 401(k) and IRA Together</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -267,13 +263,13 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
             <p className="text-indigo-900 font-semibold text-lg mb-2">💡 Learn More</p>
             <p className="text-indigo-800">
               For a detailed comparison of Roth vs Traditional, see our
-              <button onClick={() => onNavigate?.(ToolType.BLOG_ROTH_TRADITIONAL)} className="text-indigo-600 hover:underline font-semibold mx-1">
+              <Link href={toolPath(ToolType.BLOG_ROTH_TRADITIONAL)} className="text-indigo-600 hover:underline font-semibold mx-1">
                 Roth IRA vs Traditional IRA guide
-              </button>
+              </Link>
               or use our
-              <button onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)} className="text-indigo-600 hover:underline font-semibold mx-1">
+              <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)} className="text-indigo-600 hover:underline font-semibold mx-1">
                 Retirement Account Optimizer
-              </button>
+              </Link>
               to project the balances.
             </p>
           </div>
@@ -500,34 +496,34 @@ const FourZeroOneKVsIRAComparison2025: React.FC<BlogProps> = ({ onNavigate }) =>
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators & Guides</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🎯 Retirement Account Optimizer</h4>
             <p className="text-sm text-slate-600">Project a 401(k), traditional IRA and Roth IRA from the same contribution</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_ROTH_TRADITIONAL)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_ROTH_TRADITIONAL)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">📖 Roth IRA vs Traditional IRA</h4>
             <p className="text-sm text-slate-600">Deduction and Roth income limits for 2026 and 2027, with examples</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h4>
             <p className="text-sm text-slate-600">See how your 401(k) and IRA contributions grow over time</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.FIRE_PLANNER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🔥 FIRE Planner</h4>
             <p className="text-sm text-slate-600">Plan for early retirement using 401(k) and IRA accounts</p>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

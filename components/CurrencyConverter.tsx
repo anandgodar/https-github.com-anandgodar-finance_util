@@ -231,7 +231,7 @@ const CurrencyConverter: React.FC = () => {
 
       <CalculatorFAQ
         calculatorName="Currency Converter"
-        calculatorUrl="https://quantcurb.com/currency-exchange-intel"
+        calculatorUrl="https://quantcurb.com/currency-exchange-intel/"
         faqs={[
           {
             question: 'Are these exchange rates live?',

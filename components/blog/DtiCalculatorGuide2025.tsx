@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -8,12 +10,6 @@ interface BlogProps {
 }
 
 const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -42,12 +38,12 @@ const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate Your DTI</h3>
               <p className="text-sm text-slate-600">Use our DTI calculator to see your front-end and back-end ratios.</p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.DTI_CALCULATOR)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.DTI_CALCULATOR)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open DTI Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -55,15 +51,15 @@ const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what-is-dti')} className="text-indigo-600 hover:underline">1. What is DTI?</button></li>
-          <li><button onClick={() => scrollToSection('what-counts')} className="text-indigo-600 hover:underline">2. What counts (and what doesn&apos;t)</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">3. Step-by-step example</button></li>
-          <li><button onClick={() => scrollToSection('28-36-rule')} className="text-indigo-600 hover:underline">4. DTI limits by loan type</button></li>
-          <li><button onClick={() => scrollToSection('student-loans')} className="text-indigo-600 hover:underline">5. Student loans and DTI</button></li>
-          <li><button onClick={() => scrollToSection('improve')} className="text-indigo-600 hover:underline">6. How to improve DTI</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">7. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. DTI FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#what-is-dti" className="block text-left text-indigo-600 hover:underline">1. What is DTI?</a></li>
+          <li><a href="#what-counts" className="block text-left text-indigo-600 hover:underline">2. What counts (and what doesn&apos;t)</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">3. Step-by-step example</a></li>
+          <li><a href="#28-36-rule" className="block text-left text-indigo-600 hover:underline">4. DTI limits by loan type</a></li>
+          <li><a href="#student-loans" className="block text-left text-indigo-600 hover:underline">5. Student loans and DTI</a></li>
+          <li><a href="#improve" className="block text-left text-indigo-600 hover:underline">6. How to improve DTI</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">7. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. DTI FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -373,20 +369,20 @@ const DtiCalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators & Guides</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.DTI_CALCULATOR)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.DTI_CALCULATOR)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🏦 DTI Calculator</h4>
             <p className="text-sm text-slate-600">Check mortgage qualification ratios.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🏡 Mortgage Calculator</h4>
             <p className="text-sm text-slate-600">Estimate total monthly housing costs.</p>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

@@ -87,7 +87,7 @@ const AppShell: React.FC<AppShellProps> = ({ initialTool, intro, prose }) => {
       case ToolType.ACA_SUBSIDY: return <ACASubsidyCalculator onNavigate={navigate} />;
       case ToolType.DTI_CALCULATOR: return <DTICalculator onNavigate={navigate} />;
       case ToolType.OPTIONS_STRATEGY_VISUALIZER: return <OptionsStrategyVisualizer />;
-      case ToolType.VALUATION_ACADEMY: return <ValuationAcademy setActiveTool={navigate} />;
+      case ToolType.VALUATION_ACADEMY: return <ValuationAcademy />;
       case ToolType.ACADEMY_DCF_GUIDE: return <DCFGuide setActiveTool={navigate} />;
       case ToolType.ACADEMY_WACC_GUIDE: return <WACCGuide setActiveTool={navigate} />;
       case ToolType.ACADEMY_GREEKS_GUIDE: return <GreeksGuide setActiveTool={navigate} />;

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const MaxOut401kTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const MaxOut401kTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Set your salary and state, then move the 401(k) slider (0% to 30%) to see net pay change.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Estimator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,16 +49,16 @@ const MaxOut401kTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('tax-shield')} className="text-indigo-600 hover:underline">1. The tax shield effect</button></li>
-          <li><button onClick={() => scrollToSection('limits')} className="text-indigo-600 hover:underline">2. Contribution limits for 2026 and 2027</button></li>
-          <li><button onClick={() => scrollToSection('marginal')} className="text-indigo-600 hover:underline">3. Why marginal brackets matter</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">4. Worked example: $100k salary</button></li>
-          <li><button onClick={() => scrollToSection('comparison')} className="text-indigo-600 hover:underline">5. Comparison at different salaries</button></li>
-          <li><button onClick={() => scrollToSection('roth')} className="text-indigo-600 hover:underline">6. Traditional vs Roth: the take-home trade-off</button></li>
-          <li><button onClick={() => scrollToSection('when-not')} className="text-indigo-600 hover:underline">7. When maxing out may not be the right move</button></li>
-          <li><button onClick={() => scrollToSection('tips')} className="text-indigo-600 hover:underline">8. Tips to maximize impact</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#tax-shield" className="block text-left text-indigo-600 hover:underline">1. The tax shield effect</a></li>
+          <li><a href="#limits" className="block text-left text-indigo-600 hover:underline">2. Contribution limits for 2026 and 2027</a></li>
+          <li><a href="#marginal" className="block text-left text-indigo-600 hover:underline">3. Why marginal brackets matter</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">4. Worked example: $100k salary</a></li>
+          <li><a href="#comparison" className="block text-left text-indigo-600 hover:underline">5. Comparison at different salaries</a></li>
+          <li><a href="#roth" className="block text-left text-indigo-600 hover:underline">6. Traditional vs Roth: the take-home trade-off</a></li>
+          <li><a href="#when-not" className="block text-left text-indigo-600 hover:underline">7. When maxing out may not be the right move</a></li>
+          <li><a href="#tips" className="block text-left text-indigo-600 hover:underline">8. Tips to maximize impact</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 

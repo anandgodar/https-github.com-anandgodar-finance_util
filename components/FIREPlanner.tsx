@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
@@ -515,41 +517,41 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_FIRE_GUIDE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_FIRE_GUIDE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 FIRE Calculator Guide</h3>
             <p className="text-sm text-slate-600">Complete guide to FIRE, the 4% rule, Lean FIRE vs Fat FIRE, and early retirement strategies.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🎯 Retirement Account Optimizer</h3>
             <p className="text-sm text-slate-600">Maximize your 401(k) and IRA contributions to reach FIRE faster.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
             <p className="text-sm text-slate-600">Project your investment growth with compound interest to reach your FIRE number.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h3>
             <p className="text-sm text-slate-600">Calculate your take-home pay to optimize your savings rate for FIRE.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="FIRE Planner"
-        calculatorUrl="https://quantcurb.com/early-retirement-fire-planner"
+        calculatorUrl="https://quantcurb.com/early-retirement-fire-planner/"
         faqs={[
           {
             question: "What is FIRE and how do I calculate my FIRE number?",

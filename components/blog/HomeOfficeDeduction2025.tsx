@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const faqs = [
     {
@@ -47,12 +42,12 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Back Navigation */}
-      <button
-        onClick={() => onNavigate?.(ToolType.DASHBOARD)}
+      <Link href={toolPath(ToolType.DASHBOARD)}
+       
         className="flex items-center gap-2 text-yellow-600 hover:text-yellow-800 mb-6 transition-colors"
       >
         ← Back to Dashboard
-      </button>
+      </Link>
 
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-2xl p-8 mb-8">
@@ -83,36 +78,36 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           Table of Contents
         </h2>
         <div className="grid md:grid-cols-2 gap-2">
-          <button onClick={() => scrollToSection('overview')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          <a href="#overview" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Quick Overview & Requirements
-          </button>
-          <button onClick={() => scrollToSection('qualification')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#qualification" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Do You Qualify?
-          </button>
-          <button onClick={() => scrollToSection('simplified')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#simplified" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Simplified Method ($5/sq ft)
-          </button>
-          <button onClick={() => scrollToSection('regular')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#regular" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Regular Method (Actual Expenses)
-          </button>
-          <button onClick={() => scrollToSection('comparison')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#comparison" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Simplified vs Regular Comparison
-          </button>
-          <button onClick={() => scrollToSection('calculation')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#calculation" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Example Calculations
-          </button>
-          <button onClick={() => scrollToSection('documentation')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#documentation" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Records to Keep
-          </button>
-          <button onClick={() => scrollToSection('income-limit')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#income-limit" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Income Limit, Carryovers & Itemizing
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#sources" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Sources
-          </button>
-          <button onClick={() => scrollToSection('faqs')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#faqs" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Frequently Asked Questions
-          </button>
+          </a>
         </div>
       </div>
 
@@ -713,25 +708,25 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Financial Tools</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Freelance Profit Hub</h3>
               <p className="text-sm text-gray-600 mb-3">Rough monthly net from income, expenses and tax rates</p>
               <span className="text-purple-600 text-sm font-medium group-hover:underline">Open the hub →</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">💰</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Quarterly Tax Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Estimate quarterly payments after home office deduction</p>
               <span className="text-orange-600 text-sm font-medium group-hover:underline">Estimate Payments →</span>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -739,9 +734,9 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Tax Guides</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -754,11 +749,11 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Mileage, equipment, health insurance and retirement, with worked numbers</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -771,7 +766,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Schedule SE line by line, and what lowers the 15.3%</p>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -818,18 +813,18 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
             Put your lower profit into the calculators
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-white text-yellow-600 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-50 transition-colors"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="inline-block bg-white text-yellow-600 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-50 transition-colors text-center"
             >
               Open the Freelance Profit Hub
-            </button>
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
+            </Link>
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="inline-block bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors text-center"
             >
               Estimate Quarterly Payments
-            </button>
+            </Link>
           </div>
         </div>
 

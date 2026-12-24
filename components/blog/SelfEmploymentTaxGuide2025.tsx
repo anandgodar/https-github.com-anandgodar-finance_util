@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -43,12 +45,6 @@ const FAQS: { q: string; a: string }[] = [
 ];
 
 const SelfEmploymentTaxGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
@@ -62,18 +58,18 @@ const SelfEmploymentTaxGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           have a job, and which deductions lower the bill.
         </p>
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg"
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="inline-block bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg text-center"
           >
             Estimate my tax →
-          </button>
-          <button
-            onClick={() => scrollToSection('schedule-se')}
-            className="bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-400 transition-colors"
+          </Link>
+          <a href="#schedule-se"
+           
+            className="inline-block bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-400 transition-colors text-center"
           >
             See the form lines
-          </button>
+          </a>
         </div>
         <p className="mt-6 text-sm text-orange-100">Updated December 2026 · By QuantCurb</p>
       </div>
@@ -99,9 +95,9 @@ const SelfEmploymentTaxGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Table of Contents</h2>
         <div className="grid md:grid-cols-2 gap-3">
           {TOC.map(([id, label], i) => (
-            <button key={id} onClick={() => scrollToSection(id)} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
+            <a href={`#${id}`} key={id} className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
               {i + 1}. {label}
-            </button>
+            </a>
           ))}
         </div>
       </nav>
@@ -380,12 +376,12 @@ const SelfEmploymentTaxGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-xl mb-6 text-orange-50">
           The quarterly tax calculator adds self-employment tax and income tax for 2026 and splits the target into payments.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-          className="bg-white text-red-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+         
+          className="inline-block bg-white text-red-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg text-center"
         >
           Open the calculator →
-        </button>
+        </Link>
       </div>
     </div>
   );

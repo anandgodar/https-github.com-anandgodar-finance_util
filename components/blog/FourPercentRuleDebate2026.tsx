@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter one withdrawal rate at a time (3%, 3.5%, 4%) and see the portfolio target and the age you reach it.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.FIRE_PLANNER)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use FIRE Planner →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,13 +49,13 @@ const FourPercentRuleDebate2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('origin')} className="text-indigo-600 hover:underline">1. What the 4% rule actually says</button></li>
-          <li><button onClick={() => scrollToSection('what-changed')} className="text-indigo-600 hover:underline">2. What newer estimates say</button></li>
-          <li><button onClick={() => scrollToSection('inflation')} className="text-indigo-600 hover:underline">3. Inflation and sequence risk</button></li>
-          <li><button onClick={() => scrollToSection('alternatives')} className="text-indigo-600 hover:underline">4. What each rate means in dollars</button></li>
-          <li><button onClick={() => scrollToSection('flexible')} className="text-indigo-600 hover:underline">5. Making any rate safer</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">7. Sources</button></li>
+          <li><a href="#origin" className="block text-left text-indigo-600 hover:underline">1. What the 4% rule actually says</a></li>
+          <li><a href="#what-changed" className="block text-left text-indigo-600 hover:underline">2. What newer estimates say</a></li>
+          <li><a href="#inflation" className="block text-left text-indigo-600 hover:underline">3. Inflation and sequence risk</a></li>
+          <li><a href="#alternatives" className="block text-left text-indigo-600 hover:underline">4. What each rate means in dollars</a></li>
+          <li><a href="#flexible" className="block text-left text-indigo-600 hover:underline">5. Making any rate safer</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">7. Sources</a></li>
         </ol>
       </nav>
 

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Change the rate, price, down payment, property tax and insurance to see your monthly payment.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Mortgage Pro →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('assumptions')} className="text-indigo-600 hover:underline">1. The assumptions</button></li>
-          <li><button onClick={() => scrollToSection('numbers')} className="text-indigo-600 hover:underline">2. Monthly cost comparison</button></li>
-          <li><button onClick={() => scrollToSection('lifetime')} className="text-indigo-600 hover:underline">3. Lifetime interest at each rate</button></li>
-          <li><button onClick={() => scrollToSection('piti')} className="text-indigo-600 hover:underline">4. Why PITI still matters</button></li>
-          <li><button onClick={() => scrollToSection('buying-power')} className="text-indigo-600 hover:underline">5. Rate impact on buying power</button></li>
-          <li><button onClick={() => scrollToSection('stress-test')} className="text-indigo-600 hover:underline">6. Run your own rate stress test</button></li>
-          <li><button onClick={() => scrollToSection('levers')} className="text-indigo-600 hover:underline">7. Levers you control</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#assumptions" className="block text-left text-indigo-600 hover:underline">1. The assumptions</a></li>
+          <li><a href="#numbers" className="block text-left text-indigo-600 hover:underline">2. Monthly cost comparison</a></li>
+          <li><a href="#lifetime" className="block text-left text-indigo-600 hover:underline">3. Lifetime interest at each rate</a></li>
+          <li><a href="#piti" className="block text-left text-indigo-600 hover:underline">4. Why PITI still matters</a></li>
+          <li><a href="#buying-power" className="block text-left text-indigo-600 hover:underline">5. Rate impact on buying power</a></li>
+          <li><a href="#stress-test" className="block text-left text-indigo-600 hover:underline">6. Run your own rate stress test</a></li>
+          <li><a href="#levers" className="block text-left text-indigo-600 hover:underline">7. Levers you control</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 

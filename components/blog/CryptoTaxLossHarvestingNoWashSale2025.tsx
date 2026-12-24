@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -8,12 +10,6 @@ interface BlogProps {
 }
 
 const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
               <h3 className="font-bold text-slate-900 text-lg mb-2">Add up your unrealized losses</h3>
               <p className="text-sm text-slate-600">Enter each coin, what you paid and today&apos;s price to see the total loss and the most it could save.</p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.CRYPTO_TAX_LOSS)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.CRYPTO_TAX_LOSS)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use the Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,14 +49,14 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('today')} className="text-indigo-600 hover:underline">1. Where the law stands in December 2026</button></li>
-          <li><button onClick={() => scrollToSection('compare')} className="text-indigo-600 hover:underline">2. Stocks, coins and crypto funds side by side</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">3. What a $50,000 loss is worth</button></li>
-          <li><button onClick={() => scrollToSection('choices')} className="text-indigo-600 hover:underline">4. Three ways to handle the pending bill</button></li>
-          <li><button onClick={() => scrollToSection('basis')} className="text-indigo-600 hover:underline">5. Form 1099-DA and your cost basis</button></li>
-          <li><button onClick={() => scrollToSection('report')} className="text-indigo-600 hover:underline">6. How to report the loss</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#today" className="block text-left text-indigo-600 hover:underline">1. Where the law stands in December 2026</a></li>
+          <li><a href="#compare" className="block text-left text-indigo-600 hover:underline">2. Stocks, coins and crypto funds side by side</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">3. What a $50,000 loss is worth</a></li>
+          <li><a href="#choices" className="block text-left text-indigo-600 hover:underline">4. Three ways to handle the pending bill</a></li>
+          <li><a href="#basis" className="block text-left text-indigo-600 hover:underline">5. Form 1099-DA and your cost basis</a></li>
+          <li><a href="#report" className="block text-left text-indigo-600 hover:underline">6. How to report the loss</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
@@ -261,20 +257,20 @@ const CryptoTaxLossHarvestingNoWashSale2025: React.FC<BlogProps> = ({ onNavigate
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related calculators and guides</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.CRYPTO_TAX_LOSS)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.CRYPTO_TAX_LOSS)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🧮 Crypto Tax Loss Harvester</h4>
             <p className="text-sm text-slate-600">Add up unrealized losses and see the most they could save.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_CAPITAL_GAINS)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_TAX_BRACKETS)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h4 className="font-bold text-slate-900 mb-2">📖 Capital Gains Tax Guide</h4>
-            <p className="text-sm text-slate-600">The 0%, 15% and 20% rates your losses are measured against.</p>
-          </button>
+            <h4 className="font-bold text-slate-900 mb-2">📖 Tax Brackets Explained</h4>
+            <p className="text-sm text-slate-600">How 2026 federal brackets work, and which rate applies to your next dollar.</p>
+          </Link>
         </div>
       </div>
     </div>

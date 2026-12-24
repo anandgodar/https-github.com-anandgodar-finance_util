@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const faqs = [
     {
@@ -47,12 +42,12 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Back Navigation */}
-      <button
-        onClick={() => onNavigate?.(ToolType.DASHBOARD)}
+      <Link href={toolPath(ToolType.DASHBOARD)}
+       
         className="flex items-center gap-2 text-blue-600 hover:text-blue-800 mb-6 transition-colors"
       >
         ← Back to Dashboard
-      </button>
+      </Link>
 
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-2xl p-8 mb-8">
@@ -86,33 +81,33 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
           Table of Contents
         </h2>
         <div className="grid md:grid-cols-2 gap-2">
-          <button onClick={() => scrollToSection('overview')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          <a href="#overview" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Quick Comparison Overview
-          </button>
-          <button onClick={() => scrollToSection('tax-treatment')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#tax-treatment" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Tax Treatment Differences
-          </button>
-          <button onClick={() => scrollToSection('liability')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#liability" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Liability Protection Explained
-          </button>
-          <button onClick={() => scrollToSection('formation-costs')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#formation-costs" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Formation Costs
-          </button>
-          <button onClick={() => scrollToSection('scorp')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#scorp" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → S-Corp Election Benefits
-          </button>
-          <button onClick={() => scrollToSection('decision')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#decision" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Which Structure to Choose
-          </button>
-          <button onClick={() => scrollToSection('conversion')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#conversion" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Converting from Sole Prop to LLC
-          </button>
-          <button onClick={() => scrollToSection('faqs')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#faqs" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Frequently Asked Questions
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-blue-600 hover:text-blue-800 hover:underline">
+          </a>
+          <a href="#sources" className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline">
             → Sources
-          </button>
+          </a>
         </div>
       </div>
 
@@ -760,25 +755,25 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Financial Tools</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Freelance Profit Hub</h3>
               <p className="text-sm text-gray-600 mb-3">Rough monthly net from income, expenses and tax rates (it does not model an S-Corp)</p>
               <span className="text-purple-600 text-sm font-medium group-hover:underline">Open the hub →</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Quarterly Tax Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Estimate quarterly tax payments for sole prop or LLC (includes SE tax)</p>
               <span className="text-orange-600 text-sm font-medium group-hover:underline">Estimate Payments →</span>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -786,9 +781,9 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Tax Guides</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -801,11 +796,11 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Complete guide to write-offs available for both sole props and LLCs (home office, mileage, equipment, health insurance)</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -818,11 +813,11 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Schedule SE line by line, and what lowers the 15.3%</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_1099_W2)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_1099_W2)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -835,11 +830,11 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">Compare independent contractor (1099) vs employee (W-2) tax treatment—critical for choosing your business structure</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -852,7 +847,7 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <p className="text-sm text-gray-600">How to calculate and pay quarterly taxes as a sole prop or LLC (avoid underpayment penalties)</p>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -900,18 +895,18 @@ const LLCvsSoleProp2025: React.FC<BlogProps> = ({ onNavigate }) => {
             Estimate your 2026 tax as a sole proprietor or default LLC
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-center"
             >
               Open the Freelance Profit Hub
-            </button>
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+            </Link>
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors text-center"
             >
               Estimate Quarterly Payments
-            </button>
+            </Link>
           </div>
         </div>
 

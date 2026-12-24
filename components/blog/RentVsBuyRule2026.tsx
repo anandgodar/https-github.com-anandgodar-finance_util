@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const RentVsBuyRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const RentVsBuyRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter a price, down payment and rate to see the monthly payment and how much of it is interest.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open Mortgage Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const RentVsBuyRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('rule')} className="text-indigo-600 hover:underline">1. The 5% rule</button></li>
-          <li><button onClick={() => scrollToSection('math')} className="text-indigo-600 hover:underline">2. How the math works</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">3. Quick examples</button></li>
-          <li><button onClick={() => scrollToSection('custom')} className="text-indigo-600 hover:underline">4. Build your own version</button></li>
-          <li><button onClick={() => scrollToSection('missing')} className="text-indigo-600 hover:underline">5. What the rule leaves out</button></li>
-          <li><button onClick={() => scrollToSection('when-rent')} className="text-indigo-600 hover:underline">6. When renting wins</button></li>
-          <li><button onClick={() => scrollToSection('when-buy')} className="text-indigo-600 hover:underline">7. When buying wins</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#rule" className="block text-left text-indigo-600 hover:underline">1. The 5% rule</a></li>
+          <li><a href="#math" className="block text-left text-indigo-600 hover:underline">2. How the math works</a></li>
+          <li><a href="#examples" className="block text-left text-indigo-600 hover:underline">3. Quick examples</a></li>
+          <li><a href="#custom" className="block text-left text-indigo-600 hover:underline">4. Build your own version</a></li>
+          <li><a href="#missing" className="block text-left text-indigo-600 hover:underline">5. What the rule leaves out</a></li>
+          <li><a href="#when-rent" className="block text-left text-indigo-600 hover:underline">6. When renting wins</a></li>
+          <li><a href="#when-buy" className="block text-left text-indigo-600 hover:underline">7. When buying wins</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 

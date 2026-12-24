@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
@@ -281,41 +283,41 @@ const FreelanceHub: React.FC<FreelanceHubProps> = ({ onNavigate, initialState })
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 Tax Deductions for Freelancers 2026</h3>
             <p className="text-sm text-slate-600">Home office, mileage, equipment, health insurance and other Schedule C write-offs, with examples.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📊 Quarterly Tax Calculator</h3>
             <p className="text-sm text-slate-600">Work out the 1040-ES payment that meets the safe harbor.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 Self-Employment Tax Guide 2026</h3>
             <p className="text-sm text-slate-600">How the 15.3% rate, the wage base and the half deduction work.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_1099_W2)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_1099_W2)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 1099 vs W-2 in 2026</h3>
             <p className="text-sm text-slate-600">Taxes, benefits and the rate you need to break even.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Freelance Hub"
-        calculatorUrl="https://quantcurb.com/freelance-profit-hub"
+        calculatorUrl="https://quantcurb.com/freelance-profit-hub/"
         faqs={[
           {
             question: "How do I calculate my freelance take-home pay?",

@@ -430,7 +430,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Crypto Tax Loss Harvester"
-        calculatorUrl="https://quantcurb.com/crypto-tax-loss-harvester"
+        calculatorUrl="https://quantcurb.com/crypto-tax-loss-harvester/"
         faqs={[
           {
             question: "Does the wash sale rule apply to cryptocurrency?",

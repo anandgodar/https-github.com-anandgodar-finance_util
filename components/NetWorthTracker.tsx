@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
@@ -297,41 +299,41 @@ const NetWorthTracker: React.FC<NetWorthTrackerProps> = ({ onNavigate }) => {
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.EMERGENCY_FUND)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.EMERGENCY_FUND)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🛡️ Emergency Fund Calculator</h3>
             <p className="text-sm text-slate-600">Work out how many months your cash would last.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
             <p className="text-sm text-slate-600">See how your investments can grow and increase your net worth over time.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🎯 Retirement Account Optimizer</h3>
             <p className="text-sm text-slate-600">Plan 401(k) and IRA contributions.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.CREDIT_CARD_PAYOFF)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💳 Credit Card Payoff Calculator</h3>
             <p className="text-sm text-slate-600">See how long card balances take to clear and what they cost.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Net Worth Tracker"
-        calculatorUrl="https://quantcurb.com/net-worth-command-center"
+        calculatorUrl="https://quantcurb.com/net-worth-command-center/"
         faqs={[
           {
             question: "How do I calculate my net worth?",

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface DCFGuideProps {
@@ -12,12 +14,12 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
       <div className="bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-center gap-3 mb-4">
-            <button
-              onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
+            <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+             
               className="text-indigo-300 hover:text-white font-semibold text-sm"
             >
               ← Back to Academy
-            </button>
+            </Link>
           </div>
           <h1 className="text-5xl font-black mb-6 leading-tight">
             DCF Valuation: A Worked Example You Can Check by Hand
@@ -39,12 +41,12 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
               <p className="font-black text-xl mb-2">Follow along in the modeler</p>
               <p className="text-indigo-200">Set growth, margin and WACC and see the enterprise value and sensitivity grid.</p>
             </div>
-            <button
-              onClick={() => setActiveTool(ToolType.EXCEL_MODELER)}
-              className="bg-white text-indigo-900 px-6 py-3 rounded-xl font-black hover:bg-indigo-50 transition-all whitespace-nowrap"
+            <Link href={toolPath(ToolType.EXCEL_MODELER)}
+             
+              className="inline-block bg-white text-indigo-900 px-6 py-3 rounded-xl font-black hover:bg-indigo-50 transition-all whitespace-nowrap text-center"
             >
               Open DCF Modeler →
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -203,12 +205,12 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
               The modeler runs in your browser, with a WACC wizard and a five-by-five sensitivity grid. No spreadsheet
               needed.
             </p>
-            <button
-              onClick={() => setActiveTool(ToolType.EXCEL_MODELER)}
-              className="bg-white text-indigo-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-indigo-50 transition-all shadow-2xl"
+            <Link href={toolPath(ToolType.EXCEL_MODELER)}
+             
+              className="inline-block bg-white text-indigo-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-indigo-50 transition-all shadow-2xl text-center"
             >
               Launch DCF Modeler →
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -260,30 +262,30 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
         <section>
           <h2 className="text-3xl font-black text-slate-900 mb-6">Continue Your Learning</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_WACC_GUIDE)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
+            <Link href={toolPath(ToolType.ACADEMY_WACC_GUIDE)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-black text-slate-900 mb-2">WACC Deep Dive</h3>
               <p className="text-slate-600 text-sm">Where the discount rate comes from</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_GREEKS_GUIDE)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
+            </Link>
+            <Link href={toolPath(ToolType.ACADEMY_GREEKS_GUIDE)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-black text-slate-900 mb-2">Options Greeks</h3>
               <p className="text-slate-600 text-sm">Delta, theta, vega and gamma</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
+            </Link>
+            <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
             >
               <div className="text-3xl mb-3">🎓</div>
               <h3 className="font-black text-slate-900 mb-2">All Guides</h3>
               <p className="text-slate-600 text-sm">Back to Valuation Academy</p>
-            </button>
+            </Link>
           </div>
         </section>
       </article>

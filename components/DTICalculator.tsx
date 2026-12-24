@@ -364,7 +364,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Debt-to-Income Ratio Calculator"
-        calculatorUrl="https://quantcurb.com/debt-to-income-ratio-calculator"
+        calculatorUrl="https://quantcurb.com/debt-to-income-ratio-calculator/"
         faqs={[
           {
             question: "What is debt-to-income ratio and how do I calculate it?",

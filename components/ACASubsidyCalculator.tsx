@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
@@ -560,41 +562,41 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_ACA_FREELANCERS)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_ACA_FREELANCERS)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 ACA Health Insurance for Freelancers 2026</h3>
             <p className="text-sm text-slate-600">MAGI planning, the 400% cliff and the self-employed health insurance deduction.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💼 Freelance Hub</h3>
             <p className="text-sm text-slate-600">Estimate net profit, self-employment tax and take-home pay from 1099 income.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📊 Quarterly Tax Calculator</h3>
             <p className="text-sm text-slate-600">Estimate federal tax and the 1040-ES payments on self-employment income.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.FIRE_PLANNER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🔥 FIRE Planner</h3>
             <p className="text-sm text-slate-600">Set the income you would draw in early retirement, which also sets your credit.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="ACA Subsidy Calculator"
-        calculatorUrl="https://quantcurb.com/aca-health-insurance-subsidy-calculator"
+        calculatorUrl="https://quantcurb.com/aca-health-insurance-subsidy-calculator/"
         faqs={[
           {
             question: "How do I calculate my ACA subsidy?",

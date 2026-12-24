@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter your balances, rates and minimums and switch between avalanche and snowball.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.CREDIT_CARD_PAYOFF)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open Payoff Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,16 +50,16 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('basics')} className="text-indigo-600 hover:underline">1. How both methods start</button></li>
-          <li><button onClick={() => scrollToSection('avalanche')} className="text-indigo-600 hover:underline">2. Avalanche method</button></li>
-          <li><button onClick={() => scrollToSection('snowball')} className="text-indigo-600 hover:underline">3. Snowball method</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">4. Worked example: same debts, both methods</button></li>
-          <li><button onClick={() => scrollToSection('which')} className="text-indigo-600 hover:underline">5. Which one should you choose?</button></li>
-          <li><button onClick={() => scrollToSection('lower-rate')} className="text-indigo-600 hover:underline">6. Cutting the rate can beat both</button></li>
-          <li><button onClick={() => scrollToSection('exceptions')} className="text-indigo-600 hover:underline">7. When neither rule applies</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">8. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#basics" className="block text-left text-indigo-600 hover:underline">1. How both methods start</a></li>
+          <li><a href="#avalanche" className="block text-left text-indigo-600 hover:underline">2. Avalanche method</a></li>
+          <li><a href="#snowball" className="block text-left text-indigo-600 hover:underline">3. Snowball method</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">4. Worked example: same debts, both methods</a></li>
+          <li><a href="#which" className="block text-left text-indigo-600 hover:underline">5. Which one should you choose?</a></li>
+          <li><a href="#lower-rate" className="block text-left text-indigo-600 hover:underline">6. Cutting the rate can beat both</a></li>
+          <li><a href="#exceptions" className="block text-left text-indigo-600 hover:underline">7. When neither rule applies</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">8. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 

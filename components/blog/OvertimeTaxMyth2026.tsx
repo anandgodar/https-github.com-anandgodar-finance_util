@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const OvertimeTaxMyth2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const OvertimeTaxMyth2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Add your overtime earnings to your annual gross and see your true effective tax rate, separate from what any one paycheck withholds.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,15 +49,15 @@ const OvertimeTaxMyth2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-myth')} className="text-indigo-600 hover:underline">1. The myth: overtime has its own tax rate</button></li>
-          <li><button onClick={() => scrollToSection('annualizing')} className="text-indigo-600 hover:underline">2. How payroll withholds on overtime</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">3. Worked example: 12 vs. 30 hours of overtime at $26/hr</button></li>
-          <li><button onClick={() => scrollToSection('qualified-deduction')} className="text-indigo-600 hover:underline">4. The 2025-2028 &quot;no tax on overtime&quot; deduction</button></li>
-          <li><button onClick={() => scrollToSection('w2-reporting')} className="text-indigo-600 hover:underline">5. What to look for on your 2026 W-2</button></li>
-          <li><button onClick={() => scrollToSection('bonus-vs-overtime')} className="text-indigo-600 hover:underline">6. How this differs from bonus withholding</button></li>
-          <li><button onClick={() => scrollToSection('reconciliation')} className="text-indigo-600 hover:underline">7. How it reconciles at tax time</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#the-myth" className="block text-left text-indigo-600 hover:underline">1. The myth: overtime has its own tax rate</a></li>
+          <li><a href="#annualizing" className="block text-left text-indigo-600 hover:underline">2. How payroll withholds on overtime</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">3. Worked example: 12 vs. 30 hours of overtime at $26/hr</a></li>
+          <li><a href="#qualified-deduction" className="block text-left text-indigo-600 hover:underline">4. The 2025-2028 &quot;no tax on overtime&quot; deduction</a></li>
+          <li><a href="#w2-reporting" className="block text-left text-indigo-600 hover:underline">5. What to look for on your 2026 W-2</a></li>
+          <li><a href="#bonus-vs-overtime" className="block text-left text-indigo-600 hover:underline">6. How this differs from bonus withholding</a></li>
+          <li><a href="#reconciliation" className="block text-left text-indigo-600 hover:underline">7. How it reconciles at tax time</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -211,7 +207,7 @@ const OvertimeTaxMyth2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="bonus-vs-overtime" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">How this differs from bonus withholding</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            A bonus is usually a separate, one-off payment, so many employers withhold a flat 22% on it whatever your bracket. Overtime normally rides on your regular check and is withheld through the tables. If your employer does pay overtime separately, the flat 22% can apply to it too, and someone in the 12% bracket gets the difference back at filing. See <button onClick={() => onNavigate?.(ToolType.BLOG_BONUS_TAX)} className="text-indigo-600 hover:underline font-semibold">the bonus tax myth</button> for that math.
+            A bonus is usually a separate, one-off payment, so many employers withhold a flat 22% on it whatever your bracket. Overtime normally rides on your regular check and is withheld through the tables. If your employer does pay overtime separately, the flat 22% can apply to it too, and someone in the 12% bracket gets the difference back at filing. See <Link href={toolPath(ToolType.BLOG_BONUS_TAX)} className="text-indigo-600 hover:underline font-semibold">the bonus tax myth</Link> for that math.
           </p>
         </section>
 

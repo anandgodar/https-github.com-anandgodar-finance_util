@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import {
   Area,
   CartesianGrid,
@@ -424,41 +426,41 @@ const MortgageCalculator: React.FC<MortgageCalculatorProps> = ({ onNavigate }) =
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_PITI_EXPLAINED)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_PITI_EXPLAINED)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 PITI Explained</h3>
             <p className="text-sm text-slate-600">What each part of the monthly payment covers, with a worked example.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_HOW_MUCH_HOUSE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_HOW_MUCH_HOUSE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💰 How Much House Can I Afford?</h3>
             <p className="text-sm text-slate-600">Use the 28/36 rule to determine your maximum home price.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_PMI_MATH)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_PMI_MATH)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🧾 How to Remove PMI Faster</h3>
             <p className="text-sm text-slate-600">The 80% and 78% rules and what extra payments do to the date.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.LOAN_COMPARE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">⚖️ Loan Comparison Tool</h3>
             <p className="text-sm text-slate-600">Compare two loan offers, or check a refinance break-even.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Mortgage Calculator"
-        calculatorUrl="https://quantcurb.com/mortgage-payment-calculator"
+        calculatorUrl="https://quantcurb.com/mortgage-payment-calculator/"
         faqs={[
           {
             question: "What is PITI in a mortgage payment?",

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -42,12 +38,12 @@ const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 The FIRE Planner shows the amount you need today to coast to 65. It uses an after-inflation return, set to 5% unless you change it.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.FIRE_PLANNER)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use FIRE Planner →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -55,13 +51,13 @@ const CoastFireGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('definition')} className="text-indigo-600 hover:underline">1. What Coast FIRE means</button></li>
-          <li><button onClick={() => scrollToSection('math')} className="text-indigo-600 hover:underline">2. The math behind coasting</button></li>
-          <li><button onClick={() => scrollToSection('table')} className="text-indigo-600 hover:underline">3. Coast targets by age</button></li>
-          <li><button onClick={() => scrollToSection('timeline')} className="text-indigo-600 hover:underline">4. Example timeline</button></li>
-          <li><button onClick={() => scrollToSection('risks')} className="text-indigo-600 hover:underline">5. Risks and when it doesn&apos;t fit</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">7. Sources</button></li>
+          <li><a href="#definition" className="block text-left text-indigo-600 hover:underline">1. What Coast FIRE means</a></li>
+          <li><a href="#math" className="block text-left text-indigo-600 hover:underline">2. The math behind coasting</a></li>
+          <li><a href="#table" className="block text-left text-indigo-600 hover:underline">3. Coast targets by age</a></li>
+          <li><a href="#timeline" className="block text-left text-indigo-600 hover:underline">4. Example timeline</a></li>
+          <li><a href="#risks" className="block text-left text-indigo-600 hover:underline">5. Risks and when it doesn&apos;t fit</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">7. Sources</a></li>
         </ol>
       </nav>
 

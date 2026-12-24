@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import ToolSources from './ToolSources';
@@ -395,41 +397,41 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🏠 Mortgage Calculator</h3>
             <p className="text-sm text-slate-600">Monthly payment with property tax, insurance, HOA and PMI.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.EMI_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.EMI_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💳 Loan EMI Calculator</h3>
             <p className="text-sm text-slate-600">Calculate loan payments and see how extra payments save interest and reduce loan term.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.CREDIT_CARD_PAYOFF)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💳 Credit Card Payoff Calculator</h3>
             <p className="text-sm text-slate-600">Compare Avalanche vs Snowball methods to pay off credit card debt faster.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_HOW_MUCH_HOUSE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_HOW_MUCH_HOUSE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 How Much House Can I Afford?</h3>
             <p className="text-sm text-slate-600">Learn about the 28/36 rule, debt-to-income ratios, and how to determine housing affordability.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Loan Comparison Tool"
-        calculatorUrl="https://quantcurb.com/loan-comparison-tool"
+        calculatorUrl="https://quantcurb.com/loan-comparison-tool/"
         faqs={[
           {
             question: "How do I compare two loan offers?",

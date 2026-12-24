@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter your loan and add one-twelfth of your payment as the extra monthly amount.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.EMI_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.EMI_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open Loan Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const BiWeeklyMortgagePayments2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('biweekly')} className="text-indigo-600 hover:underline">1. Why bi-weekly works</button></li>
-          <li><button onClick={() => scrollToSection('savings')} className="text-indigo-600 hover:underline">2. Interest savings example</button></li>
-          <li><button onClick={() => scrollToSection('table')} className="text-indigo-600 hover:underline">3. Savings by loan size and rate</button></li>
-          <li><button onClick={() => scrollToSection('diy-math')} className="text-indigo-600 hover:underline">4. How to estimate your own savings</button></li>
-          <li><button onClick={() => scrollToSection('catch')} className="text-indigo-600 hover:underline">5. The catch: how your servicer applies payments</button></li>
-          <li><button onClick={() => scrollToSection('tips')} className="text-indigo-600 hover:underline">6. Tips to set it up</button></li>
-          <li><button onClick={() => scrollToSection('worth-it')} className="text-indigo-600 hover:underline">7. When it isn&apos;t the best use of cash</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#biweekly" className="block text-left text-indigo-600 hover:underline">1. Why bi-weekly works</a></li>
+          <li><a href="#savings" className="block text-left text-indigo-600 hover:underline">2. Interest savings example</a></li>
+          <li><a href="#table" className="block text-left text-indigo-600 hover:underline">3. Savings by loan size and rate</a></li>
+          <li><a href="#diy-math" className="block text-left text-indigo-600 hover:underline">4. How to estimate your own savings</a></li>
+          <li><a href="#catch" className="block text-left text-indigo-600 hover:underline">5. The catch: how your servicer applies payments</a></li>
+          <li><a href="#tips" className="block text-left text-indigo-600 hover:underline">6. Tips to set it up</a></li>
+          <li><a href="#worth-it" className="block text-left text-indigo-600 hover:underline">7. When it isn&apos;t the best use of cash</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 

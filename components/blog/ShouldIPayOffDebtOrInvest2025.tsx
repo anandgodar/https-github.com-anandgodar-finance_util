@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -8,12 +10,6 @@ interface BlogProps {
 }
 
 const ShouldIPayOffDebtOrInvest2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const ShouldIPayOffDebtOrInvest2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-slate-900 text-lg mb-2">See how fast a card balance clears</h3>
               <p className="text-sm text-slate-600">Enter your cards, rates and extra payment to get a payoff date and the interest saved.</p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.CREDIT_CARD_PAYOFF)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use the Debt Strategist →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,14 +49,14 @@ const ShouldIPayOffDebtOrInvest2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('answer')} className="text-indigo-600 hover:underline">1. The short answer</button></li>
-          <li><button onClick={() => scrollToSection('rates')} className="text-indigo-600 hover:underline">2. What borrowing costs now</button></li>
-          <li><button onClick={() => scrollToSection('returns')} className="text-indigo-600 hover:underline">3. What investing has paid</button></li>
-          <li><button onClick={() => scrollToSection('order')} className="text-indigo-600 hover:underline">4. An order that works for most people</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">5. Worked example: three ways to use $1,000 a month</button></li>
-          <li><button onClick={() => scrollToSection('caution')} className="text-indigo-600 hover:underline">6. When the rate is not the deciding factor</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#answer" className="block text-left text-indigo-600 hover:underline">1. The short answer</a></li>
+          <li><a href="#rates" className="block text-left text-indigo-600 hover:underline">2. What borrowing costs now</a></li>
+          <li><a href="#returns" className="block text-left text-indigo-600 hover:underline">3. What investing has paid</a></li>
+          <li><a href="#order" className="block text-left text-indigo-600 hover:underline">4. An order that works for most people</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">5. Worked example: three ways to use $1,000 a month</a></li>
+          <li><a href="#caution" className="block text-left text-indigo-600 hover:underline">6. When the rate is not the deciding factor</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 

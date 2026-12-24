@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 In Refinance mode, enter the no-points loan first, then the lower rate with the cost of the points as closing costs.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.LOAN_COMPARE)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open Loan Comparison →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const MortgagePointsBreakEven2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('points')} className="text-indigo-600 hover:underline">1. What mortgage points are</button></li>
-          <li><button onClick={() => scrollToSection('break-even')} className="text-indigo-600 hover:underline">2. Break-even math</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">3. Worked example: $400,000 loan</button></li>
-          <li><button onClick={() => scrollToSection('when-worth')} className="text-indigo-600 hover:underline">4. When points make sense</button></li>
-          <li><button onClick={() => scrollToSection('when-skip')} className="text-indigo-600 hover:underline">5. When to skip points</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">6. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('taxes')} className="text-indigo-600 hover:underline">7. Points and your taxes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#points" className="block text-left text-indigo-600 hover:underline">1. What mortgage points are</a></li>
+          <li><a href="#break-even" className="block text-left text-indigo-600 hover:underline">2. Break-even math</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">3. Worked example: $400,000 loan</a></li>
+          <li><a href="#when-worth" className="block text-left text-indigo-600 hover:underline">4. When points make sense</a></li>
+          <li><a href="#when-skip" className="block text-left text-indigo-600 hover:underline">5. When to skip points</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">6. Common mistakes</a></li>
+          <li><a href="#taxes" className="block text-left text-indigo-600 hover:underline">7. Points and your taxes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 

@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
@@ -550,34 +552,34 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_TAKE_HOME_PAY)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_TAKE_HOME_PAY)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 How to Calculate Take-Home Pay 2026</h3>
             <p className="text-sm text-slate-600">The same calculation by hand: federal tax, state tax, FICA and 401(k) deductions.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🎯 401(k) and IRA Calculator</h3>
             <p className="text-sm text-slate-600">Compare a 401(k) with match, a traditional IRA and a Roth IRA after tax.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💼 Freelance Profit Hub</h3>
             <p className="text-sm text-slate-600">Calculate your 1099 income and self-employment taxes.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📅 Quarterly Tax Calculator</h3>
             <p className="text-sm text-slate-600">Plan your estimated tax payments for freelancers and contractors.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -585,7 +587,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
       {isMainPage && (
       <CalculatorFAQ
         calculatorName="Salary Calculator"
-        calculatorUrl="https://quantcurb.com/salary-tax-estimator"
+        calculatorUrl="https://quantcurb.com/salary-tax-estimator/"
         faqs={[
           {
             question: "How do I calculate my take-home pay?",

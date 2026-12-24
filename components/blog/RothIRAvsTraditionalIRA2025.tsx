@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -45,12 +41,12 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 The optimizer projects a 401(k), a traditional IRA and a Roth IRA side by side. It uses one tax rate for now and later, so it cannot show what a rate change does.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,15 +54,15 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('key-differences')} className="text-indigo-600 hover:underline">1. Key Differences at a Glance</button></li>
-          <li><button onClick={() => scrollToSection('traditional-ira')} className="text-indigo-600 hover:underline">2. Traditional IRA: Tax Deduction Now</button></li>
-          <li><button onClick={() => scrollToSection('roth-ira')} className="text-indigo-600 hover:underline">3. Roth IRA: Tax-Free Withdrawals</button></li>
-          <li><button onClick={() => scrollToSection('contribution-limits')} className="text-indigo-600 hover:underline">4. Contribution limits, 2026 and 2027</button></li>
-          <li><button onClick={() => scrollToSection('which-is-better')} className="text-indigo-600 hover:underline">5. Which is Better for You?</button></li>
-          <li><button onClick={() => scrollToSection('withdrawal-rules')} className="text-indigo-600 hover:underline">6. Withdrawal Rules & Penalties</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Worked examples</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#key-differences" className="block text-left text-indigo-600 hover:underline">1. Key Differences at a Glance</a></li>
+          <li><a href="#traditional-ira" className="block text-left text-indigo-600 hover:underline">2. Traditional IRA: Tax Deduction Now</a></li>
+          <li><a href="#roth-ira" className="block text-left text-indigo-600 hover:underline">3. Roth IRA: Tax-Free Withdrawals</a></li>
+          <li><a href="#contribution-limits" className="block text-left text-indigo-600 hover:underline">4. Contribution limits, 2026 and 2027</a></li>
+          <li><a href="#which-is-better" className="block text-left text-indigo-600 hover:underline">5. Which is Better for You?</a></li>
+          <li><a href="#withdrawal-rules" className="block text-left text-indigo-600 hover:underline">6. Withdrawal Rules & Penalties</a></li>
+          <li><a href="#examples" className="block text-left text-indigo-600 hover:underline">7. Worked examples</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -539,12 +535,12 @@ const RothIRAvsTraditionalIRA2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-xl mb-6 text-indigo-100">
             The retirement account optimizer projects a 401(k), a traditional IRA and a Roth IRA from the same monthly contribution.
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg"
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="inline-block bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg text-center"
           >
             Use Retirement Optimizer →
-          </button>
+          </Link>
         </section>
       </article>
     </div>

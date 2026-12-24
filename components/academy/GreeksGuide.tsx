@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface GreeksGuideProps {
@@ -10,12 +12,12 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-6">
-          <button
-            onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
+          <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+           
             className="text-emerald-300 hover:text-white font-semibold text-sm mb-4"
           >
             ← Back to Academy
-          </button>
+          </Link>
           <h1 className="text-5xl font-black mb-6">
             Options Greeks: Delta, Theta, Vega, Gamma for Beginners
           </h1>
@@ -35,12 +37,12 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
               Build the strategies from this guide and see P/L, breakevens and max loss at expiration
             </p>
           </div>
-          <button
-            onClick={() => setActiveTool(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
-            className="bg-white text-emerald-900 px-6 py-3 rounded-xl font-black hover:bg-emerald-50 transition-all whitespace-nowrap"
+          <Link href={toolPath(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
+           
+            className="inline-block bg-white text-emerald-900 px-6 py-3 rounded-xl font-black hover:bg-emerald-50 transition-all whitespace-nowrap text-center"
           >
             Open Visualizer →
-          </button>
+          </Link>
         </div>
 
         <section className="mb-12">
@@ -242,42 +244,42 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             <p className="text-xl text-emerald-100 mb-8">
               Build any multi-leg strategy and see its P/L, breakevens and max loss at expiration
             </p>
-            <button
-              onClick={() => setActiveTool(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
-              className="bg-white text-emerald-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-emerald-50 transition-all shadow-2xl"
+            <Link href={toolPath(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
+             
+              className="inline-block bg-white text-emerald-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-emerald-50 transition-all shadow-2xl text-center"
             >
               Launch Visualizer →
-            </button>
+            </Link>
           </div>
         </section>
 
         <section>
           <h2 className="text-3xl font-black text-slate-900 mb-6">Continue Learning</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_IRON_CONDOR)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
+            <Link href={toolPath(ToolType.ACADEMY_IRON_CONDOR)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-black text-slate-900 mb-2">Iron Condor Guide</h3>
               <p className="text-slate-600 text-sm">Max loss and breakevens, worked through</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_DCF_GUIDE)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
+            </Link>
+            <Link href={toolPath(ToolType.ACADEMY_DCF_GUIDE)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-black text-slate-900 mb-2">DCF Valuation</h3>
               <p className="text-slate-600 text-sm">Value a company step by step</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
+            </Link>
+            <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
             >
               <div className="text-3xl mb-3">🎓</div>
               <h3 className="font-black text-slate-900 mb-2">All Guides</h3>
               <p className="text-slate-600 text-sm">Back to Academy</p>
-            </button>
+            </Link>
           </div>
         </section>
       </article>

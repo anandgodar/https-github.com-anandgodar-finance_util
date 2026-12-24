@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const TaxBracketsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -45,12 +41,12 @@ const TaxBracketsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter a salary, state and filing status to see estimated 2026 tax and your effective rate
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,14 +54,14 @@ const TaxBracketsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what-are-tax-brackets')} className="text-indigo-600 hover:underline">1. What Are Tax Brackets? Understanding Progressive Taxation</button></li>
-          <li><button onClick={() => scrollToSection('2026-brackets')} className="text-indigo-600 hover:underline">2. 2026 and 2027 Federal Tax Brackets by Filing Status</button></li>
-          <li><button onClick={() => scrollToSection('marginal-effective')} className="text-indigo-600 hover:underline">3. Marginal Tax Rate vs Effective Tax Rate: Key Differences</button></li>
-          <li><button onClick={() => scrollToSection('how-calculated')} className="text-indigo-600 hover:underline">4. How Tax Brackets Are Calculated: Step-by-Step Examples</button></li>
-          <li><button onClick={() => scrollToSection('reduce-taxes')} className="text-indigo-600 hover:underline">5. How to Lower Your Taxable Income: Legal Strategies</button></li>
-          <li><button onClick={() => scrollToSection('state-taxes')} className="text-indigo-600 hover:underline">6. State Income Taxes: How They Stack on Top</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#what-are-tax-brackets" className="block text-left text-indigo-600 hover:underline">1. What Are Tax Brackets? Understanding Progressive Taxation</a></li>
+          <li><a href="#2026-brackets" className="block text-left text-indigo-600 hover:underline">2. 2026 and 2027 Federal Tax Brackets by Filing Status</a></li>
+          <li><a href="#marginal-effective" className="block text-left text-indigo-600 hover:underline">3. Marginal Tax Rate vs Effective Tax Rate: Key Differences</a></li>
+          <li><a href="#how-calculated" className="block text-left text-indigo-600 hover:underline">4. How Tax Brackets Are Calculated: Step-by-Step Examples</a></li>
+          <li><a href="#reduce-taxes" className="block text-left text-indigo-600 hover:underline">5. How to Lower Your Taxable Income: Legal Strategies</a></li>
+          <li><a href="#state-taxes" className="block text-left text-indigo-600 hover:underline">6. State Income Taxes: How They Stack on Top</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
@@ -419,9 +415,9 @@ const TaxBracketsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <p className="text-indigo-900 font-semibold text-lg mb-2">💡 Pro Tip: Tax Planning</p>
             <p className="text-indigo-800">
               Use our
-              <button onClick={() => onNavigate?.(ToolType.SALARY_CALC)} className="text-indigo-600 hover:underline font-semibold mx-1">
+              <Link href={toolPath(ToolType.SALARY_CALC)} className="text-indigo-600 hover:underline font-semibold mx-1">
                 Salary Calculator
-              </button>{' '}
+              </Link>{' '}
               to see what a different 401(k) percentage does to your tax. For account-by-account comparisons, try the{' '}
               <a href="/retirement-account-optimizer/" className="text-indigo-600 font-semibold hover:underline">retirement account optimizer</a>.
             </p>
@@ -472,9 +468,9 @@ const TaxBracketsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 If you're single, earn a $100,000 salary and take the standard deduction, your taxable income is $83,900,
                 so your <strong>marginal tax rate</strong> is 22%. Federal income tax works out to $13,170, an
                 <strong> effective rate</strong> of about 13.2% of salary. Pre-tax contributions would lower both. Use our
-                <button onClick={() => onNavigate?.(ToolType.SALARY_CALC)} className="text-indigo-600 hover:underline font-semibold mx-1">
+                <Link href={toolPath(ToolType.SALARY_CALC)} className="text-indigo-600 hover:underline font-semibold mx-1">
                   Salary Calculator
-                </button>{' '}
+                </Link>{' '}
                 to see the breakdown for your own salary.
               </p>
             </div>
@@ -541,34 +537,34 @@ const TaxBracketsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related Calculators & Guides</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h4>
             <p className="text-sm text-slate-600">Estimate your 2026 take-home pay and effective tax rate</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_TAKE_HOME_PAY)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_TAKE_HOME_PAY)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">📖 How to Calculate Take-Home Pay</h4>
             <p className="text-sm text-slate-600">Complete guide to understanding your paycheck and tax deductions</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">📊 Tax Deductions for Freelancers</h4>
             <p className="text-sm text-slate-600">Learn about tax deductions that can reduce your taxable income</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">📅 Quarterly Tax Calculator</h4>
             <p className="text-sm text-slate-600">Estimate your quarterly tax payments if you're self-employed</p>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

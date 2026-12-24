@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 import ToolSources from '../ToolSources';
 
@@ -130,10 +132,10 @@ const RetirementCalculatorsHub: React.FC<RetirementCalculatorsHubProps> = ({ onN
         <h2 className="text-3xl font-black text-slate-900 mb-8">Retirement Calculators</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
           {retirementCalculators.map((calc) => (
-            <button
+            <Link href={toolPath(calc.id)}
               key={calc.id}
-              onClick={() => onNavigate?.(calc.id)}
-              className="text-left bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
+             
+              className="block text-left bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
             >
               <div className="text-4xl mb-4">{calc.icon}</div>
               <h3 className="text-xl font-black text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
@@ -152,7 +154,7 @@ const RetirementCalculatorsHub: React.FC<RetirementCalculatorsHubProps> = ({ onN
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </section>
@@ -161,14 +163,14 @@ const RetirementCalculatorsHub: React.FC<RetirementCalculatorsHubProps> = ({ onN
         <h2 className="text-3xl font-black text-slate-900 mb-8">Retirement Guides</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {retirementBlogPosts.map((post) => (
-            <button
+            <Link href={toolPath(post.id)}
               key={post.id}
-              onClick={() => onNavigate?.(post.id)}
-              className="text-left bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-200 hover:shadow-lg transition-all"
+             
+              className="block text-left bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-200 hover:shadow-lg transition-all"
             >
               <h3 className="font-bold text-slate-900 mb-2">{post.title}</h3>
               <p className="text-sm text-slate-600">{post.description}</p>
-            </button>
+            </Link>
           ))}
         </div>
       </section>

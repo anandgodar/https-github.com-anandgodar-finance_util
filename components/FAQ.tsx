@@ -1,13 +1,13 @@
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { ToolType } from '../types';
 import ToolSources from './ToolSources';
 
-interface FAQProps {
-  onSelectTool?: (tool: ToolType) => void;
-}
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
 
-const FAQ: React.FC<FAQProps> = ({ onSelectTool }) => {
+const FAQ: React.FC = () => {
   const sections = [
     {
       title: "Paychecks and Taxes",
@@ -150,22 +150,19 @@ const FAQ: React.FC<FAQProps> = ({ onSelectTool }) => {
       {/* Category Quick Links */}
       <nav className="flex flex-wrap justify-center gap-3">
         {sections.map(s => (
-          <button 
+          <a
             key={s.title}
-            onClick={() => {
-              const el = document.getElementById(s.title);
-              el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }}
+            href={`#${slug(s.title)}`}
             className="px-6 py-2 bg-white border border-slate-100 rounded-2xl text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-indigo-600 hover:border-indigo-200 transition-all shadow-sm"
           >
             {s.icon} {s.title}
-          </button>
+          </a>
         ))}
       </nav>
 
       <div className="space-y-24">
         {sections.map((section, idx) => (
-          <section key={idx} id={section.title} className="scroll-mt-32 space-y-8">
+          <section key={idx} id={slug(section.title)} className="scroll-mt-32 space-y-8">
             <div className="flex items-center gap-6">
               <div className="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-indigo-100">{section.icon}</div>
               <h2 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -185,14 +182,12 @@ const FAQ: React.FC<FAQProps> = ({ onSelectTool }) => {
                       {faq.a}
                     </p>
                   </div>
-                  {onSelectTool && (
-                    <button 
-                      onClick={() => onSelectTool(faq.link)}
+                  <Link href={toolPath(faq.link)} 
+                     
                       className="inline-flex items-center gap-3 text-[10px] font-black text-white bg-slate-900 px-6 py-3.5 rounded-2xl hover:bg-indigo-600 transition-all shadow-xl shadow-slate-200 uppercase tracking-widest"
                     >
                       {faq.linkText} <span>→</span>
-                    </button>
-                  )}
+                    </Link>
                 </article>
               ))}
             </div>

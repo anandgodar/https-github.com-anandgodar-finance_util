@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -8,12 +10,6 @@ interface BlogProps {
 }
 
 const BudgetingGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const BudgetingGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-slate-900 text-lg mb-2">Find your take-home pay</h3>
               <p className="text-sm text-slate-600">A budget starts with what reaches your bank account after tax.</p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,14 +49,14 @@ const BudgetingGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('take-home')} className="text-indigo-600 hover:underline">1. Start from the paycheck, not the salary</button></li>
-          <li><button onClick={() => scrollToSection('draft')} className="text-indigo-600 hover:underline">2. Write down what already happens</button></li>
-          <li><button onClick={() => scrollToSection('fix')} className="text-indigo-600 hover:underline">3. Change the biggest line you can</button></li>
-          <li><button onClick={() => scrollToSection('compare')} className="text-indigo-600 hover:underline">4. How your spending compares: 2025 averages</button></li>
-          <li><button onClick={() => scrollToSection('rule')} className="text-indigo-600 hover:underline">5. Does the 50/30/20 rule work?</button></li>
-          <li><button onClick={() => scrollToSection('keep')} className="text-indigo-600 hover:underline">6. Keeping it going</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#take-home" className="block text-left text-indigo-600 hover:underline">1. Start from the paycheck, not the salary</a></li>
+          <li><a href="#draft" className="block text-left text-indigo-600 hover:underline">2. Write down what already happens</a></li>
+          <li><a href="#fix" className="block text-left text-indigo-600 hover:underline">3. Change the biggest line you can</a></li>
+          <li><a href="#compare" className="block text-left text-indigo-600 hover:underline">4. How your spending compares: 2025 averages</a></li>
+          <li><a href="#rule" className="block text-left text-indigo-600 hover:underline">5. Does the 50/30/20 rule work?</a></li>
+          <li><a href="#keep" className="block text-left text-indigo-600 hover:underline">6. Keeping it going</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
@@ -370,20 +366,20 @@ const BudgetingGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="mt-12 space-y-6">
         <h3 className="text-2xl font-black text-slate-900">Related calculators and guides</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h4>
             <p className="text-sm text-slate-600">Estimate take-home pay for your state.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.EMERGENCY_FUND)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.EMERGENCY_FUND)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h4 className="font-bold text-slate-900 mb-2">🛡️ Emergency Fund Calculator</h4>
             <p className="text-sm text-slate-600">Turn monthly costs into a savings target.</p>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

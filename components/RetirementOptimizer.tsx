@@ -1,5 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
@@ -382,41 +384,41 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_ROTH_TRADITIONAL)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_ROTH_TRADITIONAL)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 Roth IRA vs Traditional IRA 2026</h3>
             <p className="text-sm text-slate-600">Income limits, deduction rules, withdrawals and worked examples by tax bracket.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_401K_VS_IRA)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_401K_VS_IRA)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 401(k) vs IRA 2026</h3>
             <p className="text-sm text-slate-600">Limits, match, withdrawals and which to fund first.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.FIRE_PLANNER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🔥 FIRE Planner</h3>
             <p className="text-sm text-slate-600">Work out your FIRE number from expenses and a withdrawal rate.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
             <p className="text-sm text-slate-600">Project a balance from a starting amount and regular contributions.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Retirement Optimizer"
-        calculatorUrl="https://quantcurb.com/retirement-account-optimizer"
+        calculatorUrl="https://quantcurb.com/retirement-account-optimizer/"
         faqs={[
           {
             question: "What are the 2026 and 2027 contribution limits?",

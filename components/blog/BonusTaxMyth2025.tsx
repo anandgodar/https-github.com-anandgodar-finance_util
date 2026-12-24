@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Estimate your bonus tax liability based on your total income and filing status.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('withholding')} className="text-indigo-600 hover:underline">1. Bonus withholding vs. bonus tax</button></li>
-          <li><button onClick={() => scrollToSection('flat-rate')} className="text-indigo-600 hover:underline">2. The 22% flat rate explained</button></li>
-          <li><button onClick={() => scrollToSection('aggregate')} className="text-indigo-600 hover:underline">3. Aggregate method & paycheck impact</button></li>
-          <li><button onClick={() => scrollToSection('true-liability')} className="text-indigo-600 hover:underline">4. How to estimate true liability (worked examples)</button></li>
-          <li><button onClick={() => scrollToSection('payroll-taxes')} className="text-indigo-600 hover:underline">5. FICA, state tax and the Social Security cap</button></li>
-          <li><button onClick={() => scrollToSection('keep-more')} className="text-indigo-600 hover:underline">6. Legal ways to keep more of a bonus</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">7. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#withholding" className="block text-left text-indigo-600 hover:underline">1. Bonus withholding vs. bonus tax</a></li>
+          <li><a href="#flat-rate" className="block text-left text-indigo-600 hover:underline">2. The 22% flat rate explained</a></li>
+          <li><a href="#aggregate" className="block text-left text-indigo-600 hover:underline">3. Aggregate method & paycheck impact</a></li>
+          <li><a href="#true-liability" className="block text-left text-indigo-600 hover:underline">4. How to estimate true liability (worked examples)</a></li>
+          <li><a href="#payroll-taxes" className="block text-left text-indigo-600 hover:underline">5. FICA, state tax and the Social Security cap</a></li>
+          <li><a href="#keep-more" className="block text-left text-indigo-600 hover:underline">6. Legal ways to keep more of a bonus</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">7. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -306,12 +302,12 @@ const BonusTaxMyth2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
             The same withholding-versus-liability logic applies to overtime pay; see{' '}
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_OVERTIME_TAX)}
+            <Link href={toolPath(ToolType.BLOG_OVERTIME_TAX)}
+             
               className="text-indigo-600 hover:underline font-semibold"
             >
               the overtime tax myth
-            </button>.
+            </Link>.
           </p>
         </section>
 

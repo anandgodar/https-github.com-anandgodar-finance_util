@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -52,12 +48,12 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 The difference in take-home pay is the FICA saving explained here.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use the Salary Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -65,12 +61,12 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-mechanism')} className="text-indigo-600 hover:underline">1. Why HSA and 401(k) aren&apos;t treated the same way</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. Worked example: the same $500, two accounts</button></li>
-          <li><button onClick={() => scrollToSection('above-the-cap')} className="text-indigo-600 hover:underline">3. What changes once you're above the Social Security wage base</button></li>
-          <li><button onClick={() => scrollToSection('the-catch')} className="text-indigo-600 hover:underline">4. The catch: this only works through payroll</button></li>
-          <li><button onClick={() => scrollToSection('how-to-adjust')} className="text-indigo-600 hover:underline">5. How to check it in our calculator, and the state catch</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-mechanism" className="block text-left text-indigo-600 hover:underline">1. Why HSA and 401(k) aren&apos;t treated the same way</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">2. Worked example: the same $500, two accounts</a></li>
+          <li><a href="#above-the-cap" className="block text-left text-indigo-600 hover:underline">3. What changes once you're above the Social Security wage base</a></li>
+          <li><a href="#the-catch" className="block text-left text-indigo-600 hover:underline">4. The catch: this only works through payroll</a></li>
+          <li><a href="#how-to-adjust" className="block text-left text-indigo-600 hover:underline">5. How to check it in our calculator, and the state catch</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 

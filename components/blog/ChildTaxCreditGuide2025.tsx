@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -49,12 +45,12 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Get an instant estimate with income phase-outs and ACTC calculations
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.CHILD_TAX_CREDIT)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition"
+            <Link href={toolPath(ToolType.CHILD_TAX_CREDIT)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition text-center"
             >
               Use Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -63,16 +59,16 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what-is-ctc')} className="text-indigo-600 hover:underline">1. What is the Child Tax Credit?</button></li>
-          <li><button onClick={() => scrollToSection('2026-amounts')} className="text-indigo-600 hover:underline">2. 2026 Credit Amounts</button></li>
-          <li><button onClick={() => scrollToSection('eligibility')} className="text-indigo-600 hover:underline">3. Eligibility Requirements</button></li>
-          <li><button onClick={() => scrollToSection('income-limits')} className="text-indigo-600 hover:underline">4. Income Phase-Out Limits</button></li>
-          <li><button onClick={() => scrollToSection('actc')} className="text-indigo-600 hover:underline">5. Additional Child Tax Credit (ACTC)</button></li>
-          <li><button onClick={() => scrollToSection('how-to-claim')} className="text-indigo-600 hover:underline">6. How to Claim the CTC</button></li>
-          <li><button onClick={() => scrollToSection('scenarios')} className="text-indigo-600 hover:underline">7. Common Scenarios & Examples</button></li>
-          <li><button onClick={() => scrollToSection('maximize')} className="text-indigo-600 hover:underline">8. Strategies to Maximize Your Credit</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#what-is-ctc" className="block text-left text-indigo-600 hover:underline">1. What is the Child Tax Credit?</a></li>
+          <li><a href="#2026-amounts" className="block text-left text-indigo-600 hover:underline">2. 2026 Credit Amounts</a></li>
+          <li><a href="#eligibility" className="block text-left text-indigo-600 hover:underline">3. Eligibility Requirements</a></li>
+          <li><a href="#income-limits" className="block text-left text-indigo-600 hover:underline">4. Income Phase-Out Limits</a></li>
+          <li><a href="#actc" className="block text-left text-indigo-600 hover:underline">5. Additional Child Tax Credit (ACTC)</a></li>
+          <li><a href="#how-to-claim" className="block text-left text-indigo-600 hover:underline">6. How to Claim the CTC</a></li>
+          <li><a href="#scenarios" className="block text-left text-indigo-600 hover:underline">7. Common Scenarios & Examples</a></li>
+          <li><a href="#maximize" className="block text-left text-indigo-600 hover:underline">8. Strategies to Maximize Your Credit</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 
@@ -582,12 +578,12 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-xl text-indigo-100">
             Estimate your credit, phase-out and refundable amount
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.CHILD_TAX_CREDIT)}
-            className="bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-indigo-50 transition"
+          <Link href={toolPath(ToolType.CHILD_TAX_CREDIT)}
+           
+            className="inline-block bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-indigo-50 transition text-center"
           >
             Use Child Tax Credit Calculator →
-          </button>
+          </Link>
           <p className="text-sm text-indigo-200">
             Free • No signup required
           </p>
@@ -597,9 +593,9 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <div className="border-t border-slate-200 pt-8">
           <h3 className="text-2xl font-black text-slate-900 mb-6">Related Tax Planning Guides</h3>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">📅</div>
               <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 mb-2">
@@ -608,11 +604,11 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <p className="text-sm text-slate-600">
                 Plan your 1040-ES estimated tax payments for 2026
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="block text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">🏥</div>
               <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 mb-2">
@@ -621,11 +617,11 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <p className="text-sm text-slate-600">
                 Estimate the premium tax credit for your household
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">💼</div>
               <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 mb-2">
@@ -634,7 +630,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <p className="text-sm text-slate-600">
                 Calculate true net income for MAGI and tax planning
               </p>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -644,9 +640,9 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-gray-600 mb-6">For parents who work for themselves:</p>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-              className="text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+             
+              className="block text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">📅</div>
@@ -662,11 +658,11 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_ACA_FREELANCERS)}
-              className="text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_ACA_FREELANCERS)}
+             
+              className="block text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">🏥</div>
@@ -682,7 +678,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </div>
 

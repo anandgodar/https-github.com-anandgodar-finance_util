@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter your salary, 401(k) rate and filing status, pick one state, then switch to the other.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Estimator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,16 +49,16 @@ const CaliforniaVsTexasTakeHome2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('take-home')} className="text-indigo-600 hover:underline">1. Take-home pay at $100k, line by line</button></li>
-          <li><button onClick={() => scrollToSection('salaries')} className="text-indigo-600 hover:underline">2. The gap at other salaries</button></li>
-          <li><button onClick={() => scrollToSection('withholding')} className="text-indigo-600 hover:underline">3. Why a California paycheck is even smaller</button></li>
-          <li><button onClick={() => scrollToSection('401k')} className="text-indigo-600 hover:underline">4. What a 401(k) contribution changes</button></li>
-          <li><button onClick={() => scrollToSection('costs')} className="text-indigo-600 hover:underline">5. Price levels: metro by metro</button></li>
-          <li><button onClick={() => scrollToSection('winner')} className="text-indigo-600 hover:underline">6. What a Texas offer has to pay</button></li>
-          <li><button onClick={() => scrollToSection('beyond')} className="text-indigo-600 hover:underline">7. Taxes this comparison leaves out</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">8. Common comparison mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#take-home" className="block text-left text-indigo-600 hover:underline">1. Take-home pay at $100k, line by line</a></li>
+          <li><a href="#salaries" className="block text-left text-indigo-600 hover:underline">2. The gap at other salaries</a></li>
+          <li><a href="#withholding" className="block text-left text-indigo-600 hover:underline">3. Why a California paycheck is even smaller</a></li>
+          <li><a href="#401k" className="block text-left text-indigo-600 hover:underline">4. What a 401(k) contribution changes</a></li>
+          <li><a href="#costs" className="block text-left text-indigo-600 hover:underline">5. Price levels: metro by metro</a></li>
+          <li><a href="#winner" className="block text-left text-indigo-600 hover:underline">6. What a Texas offer has to pay</a></li>
+          <li><a href="#beyond" className="block text-left text-indigo-600 hover:underline">7. Taxes this comparison leaves out</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">8. Common comparison mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 

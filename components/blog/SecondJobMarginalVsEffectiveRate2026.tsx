@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -44,12 +40,12 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
                 compare the two take-home figures: the difference is what the second job leaves you.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -57,12 +53,12 @@ const SecondJobMarginalVsEffectiveRate2026: React.FC<BlogProps> = ({ onNavigate 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-fear')} className="text-indigo-600 hover:underline">1. The fear, stated plainly</button></li>
-          <li><button onClick={() => scrollToSection('how-brackets-work')} className="text-indigo-600 hover:underline">2. Brackets tax slices of income, not all of it</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">3. Worked example: myth vs. reality on a real second job</button></li>
-          <li><button onClick={() => scrollToSection('what-you-keep')} className="text-indigo-600 hover:underline">4. What you actually keep from the new paycheck</button></li>
-          <li><button onClick={() => scrollToSection('decision-framework')} className="text-indigo-600 hover:underline">5. Is it worth it? A framework, not a vibe</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-fear" className="block text-left text-indigo-600 hover:underline">1. The fear, stated plainly</a></li>
+          <li><a href="#how-brackets-work" className="block text-left text-indigo-600 hover:underline">2. Brackets tax slices of income, not all of it</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">3. Worked example: myth vs. reality on a real second job</a></li>
+          <li><a href="#what-you-keep" className="block text-left text-indigo-600 hover:underline">4. What you actually keep from the new paycheck</a></li>
+          <li><a href="#decision-framework" className="block text-left text-indigo-600 hover:underline">5. Is it worth it? A framework, not a vibe</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 

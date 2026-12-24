@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -60,12 +56,12 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 Get a quick estimate, then confirm it with the official HealthCare.gov application
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition text-center"
             >
               Check Eligibility →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -74,18 +70,18 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('freelancer-crisis')} className="text-emerald-600 hover:underline">1. The Freelancer Healthcare Challenge</button></li>
-          <li><button onClick={() => scrollToSection('aca-marketplace')} className="text-emerald-600 hover:underline">2. What is the ACA Marketplace?</button></li>
-          <li><button onClick={() => scrollToSection('premium-tax-credit')} className="text-emerald-600 hover:underline">3. Premium Tax Credits for 2026</button></li>
-          <li><button onClick={() => scrollToSection('subsidy-cliff')} className="text-emerald-600 hover:underline">4. The 400% FPL Subsidy Cliff Is Back</button></li>
-          <li><button onClick={() => scrollToSection('subsidy-calculator')} className="text-emerald-600 hover:underline">5. How to Calculate Your Subsidy</button></li>
-          <li><button onClick={() => scrollToSection('medicaid')} className="text-emerald-600 hover:underline">6. Medicaid Expansion by State</button></li>
-          <li><button onClick={() => scrollToSection('coverage-gap')} className="text-emerald-600 hover:underline">7. The Coverage Gap (Non-Expanded States)</button></li>
-          <li><button onClick={() => scrollToSection('enrollment')} className="text-emerald-600 hover:underline">8. How to Enroll & Deadlines</button></li>
-          <li><button onClick={() => scrollToSection('cost-strategies')} className="text-emerald-600 hover:underline">9. Strategies to Lower Costs</button></li>
-          <li><button onClick={() => scrollToSection('real-scenarios')} className="text-emerald-600 hover:underline">10. Hypothetical Freelancer Scenarios</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-emerald-600 hover:underline">11. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-emerald-600 hover:underline">12. Sources</button></li>
+          <li><a href="#freelancer-crisis" className="block text-left text-emerald-600 hover:underline">1. The Freelancer Healthcare Challenge</a></li>
+          <li><a href="#aca-marketplace" className="block text-left text-emerald-600 hover:underline">2. What is the ACA Marketplace?</a></li>
+          <li><a href="#premium-tax-credit" className="block text-left text-emerald-600 hover:underline">3. Premium Tax Credits for 2026</a></li>
+          <li><a href="#subsidy-cliff" className="block text-left text-emerald-600 hover:underline">4. The 400% FPL Subsidy Cliff Is Back</a></li>
+          <li><a href="#subsidy-calculator" className="block text-left text-emerald-600 hover:underline">5. How to Calculate Your Subsidy</a></li>
+          <li><a href="#medicaid" className="block text-left text-emerald-600 hover:underline">6. Medicaid Expansion by State</a></li>
+          <li><a href="#coverage-gap" className="block text-left text-emerald-600 hover:underline">7. The Coverage Gap (Non-Expanded States)</a></li>
+          <li><a href="#enrollment" className="block text-left text-emerald-600 hover:underline">8. How to Enroll & Deadlines</a></li>
+          <li><a href="#cost-strategies" className="block text-left text-emerald-600 hover:underline">9. Strategies to Lower Costs</a></li>
+          <li><a href="#real-scenarios" className="block text-left text-emerald-600 hover:underline">10. Hypothetical Freelancer Scenarios</a></li>
+          <li><a href="#faq" className="block text-left text-emerald-600 hover:underline">11. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-emerald-600 hover:underline">12. Sources</a></li>
         </ol>
       </nav>
 
@@ -332,12 +328,12 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
             <p className="text-slate-700 mb-6">
               Enter your household size and expected income for a quick estimate, then confirm the official figure on HealthCare.gov
             </p>
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition text-center"
             >
               Use ACA Subsidy Calculator →
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -732,12 +728,12 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
           <p className="text-xl text-emerald-100">
             Estimate your credit and what you would pay for the benchmark plan
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-white text-emerald-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-emerald-50 transition"
+          <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+           
+            className="inline-block bg-white text-emerald-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-emerald-50 transition text-center"
           >
             Calculate My ACA Subsidy →
-          </button>
+          </Link>
           <p className="text-sm text-emerald-200">
             Free • An estimate only • Confirm on HealthCare.gov
           </p>
@@ -747,9 +743,9 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
         <div className="border-t border-slate-200 pt-8">
           <h3 className="text-2xl font-black text-slate-900 mb-6">Related Freelancer Tools</h3>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">💼</div>
               <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 mb-2">
@@ -758,11 +754,11 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
               <p className="text-sm text-slate-600">
                 Calculate net income (MAGI) for subsidy estimation
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">📅</div>
               <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 mb-2">
@@ -771,11 +767,11 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
               <p className="text-sm text-slate-600">
                 Plan estimated tax payments for the year
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-              className="text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.FIRE_PLANNER)}
+             
+              className="block text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">🔥</div>
               <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 mb-2">
@@ -784,7 +780,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
               <p className="text-sm text-slate-600">
                 Early retirement healthcare bridge (pre-Medicare)
               </p>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -794,9 +790,9 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
           <p className="text-gray-600 mb-6">More on the taxes that decide your MAGI:</p>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-              className="text-left bg-white hover:bg-emerald-50 border-2 border-emerald-200 hover:border-emerald-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+             
+              className="block text-left bg-white hover:bg-emerald-50 border-2 border-emerald-200 hover:border-emerald-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">📅</div>
@@ -812,11 +808,11 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_CTC_2025)}
-              className="text-left bg-white hover:bg-teal-50 border-2 border-teal-200 hover:border-teal-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_CTC_2025)}
+             
+              className="block text-left bg-white hover:bg-teal-50 border-2 border-teal-200 hover:border-teal-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">👶</div>
@@ -832,7 +828,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </div>
 

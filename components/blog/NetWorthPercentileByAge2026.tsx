@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -8,12 +10,6 @@ interface BlogProps {
 }
 
 const NetWorthPercentileByAge2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const NetWorthPercentileByAge2026: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-slate-900 text-lg mb-2">Get your own number first</h3>
               <p className="text-sm text-slate-600">Enter what you own and what you owe, then come back and find your row in the table.</p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.NET_WORTH)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.NET_WORTH)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Net Worth Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,13 +49,13 @@ const NetWorthPercentileByAge2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-table')} className="text-indigo-600 hover:underline">1. Net worth by age: 2025 Federal Reserve data</button></li>
-          <li><button onClick={() => scrollToSection('changes')} className="text-indigo-600 hover:underline">2. What changed since the 2022 survey</button></li>
-          <li><button onClick={() => scrollToSection('the-real-split')} className="text-indigo-600 hover:underline">3. The bigger gap: homeowners and renters</button></li>
-          <li><button onClick={() => scrollToSection('your-number')} className="text-indigo-600 hover:underline">4. Work out your own number</button></li>
-          <li><button onClick={() => scrollToSection('adjusted')} className="text-indigo-600 hover:underline">5. What the headline number hides</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">7. Sources</button></li>
+          <li><a href="#the-table" className="block text-left text-indigo-600 hover:underline">1. Net worth by age: 2025 Federal Reserve data</a></li>
+          <li><a href="#changes" className="block text-left text-indigo-600 hover:underline">2. What changed since the 2022 survey</a></li>
+          <li><a href="#the-real-split" className="block text-left text-indigo-600 hover:underline">3. The bigger gap: homeowners and renters</a></li>
+          <li><a href="#your-number" className="block text-left text-indigo-600 hover:underline">4. Work out your own number</a></li>
+          <li><a href="#adjusted" className="block text-left text-indigo-600 hover:underline">5. What the headline number hides</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">7. Sources</a></li>
         </ol>
       </nav>
 

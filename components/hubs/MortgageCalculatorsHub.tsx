@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface MortgageCalculatorsHubProps {
@@ -12,7 +14,7 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
       "@type": "CollectionPage",
       "name": "Mortgage Calculators Hub - Free Mortgage Tools 2026",
       "description": "Free mortgage and loan calculators: monthly payment with tax, insurance and PMI, side-by-side loan comparison, refinance break-even, debt-to-income ratio and extra payments.",
-      "url": "https://quantcurb.com/mortgage-calculators",
+      "url": "https://quantcurb.com/mortgage-calculators/",
       "mainEntity": {
         "@type": "ItemList",
         "numberOfItems": 4,
@@ -21,25 +23,25 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
             "@type": "ListItem",
             "position": 1,
             "name": "Mortgage Payment Calculator",
-            "url": "https://quantcurb.com/mortgage-payment-calculator"
+            "url": "https://quantcurb.com/mortgage-payment-calculator/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Loan Comparison Tool",
-            "url": "https://quantcurb.com/loan-comparison-tool"
+            "url": "https://quantcurb.com/loan-comparison-tool/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Loan EMI Calculator",
-            "url": "https://quantcurb.com/loan-emi-calculator"
+            "url": "https://quantcurb.com/loan-emi-calculator/"
           },
           {
             "@type": "ListItem",
             "position": 4,
             "name": "Debt-to-Income Ratio Calculator",
-            "url": "https://quantcurb.com/debt-to-income-ratio-calculator"
+            "url": "https://quantcurb.com/debt-to-income-ratio-calculator/"
           }
         ]
       }
@@ -129,10 +131,10 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
         <h2 className="text-3xl font-black text-slate-900 mb-8">Mortgage Calculators</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {mortgageCalculators.map((calc) => (
-            <button
+            <Link href={toolPath(calc.id)}
               key={calc.id}
-              onClick={() => onNavigate?.(calc.id)}
-              className="text-left bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
+             
+              className="block text-left bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
             >
               <div className="text-4xl mb-4">{calc.icon}</div>
               <h3 className="text-xl font-black text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
@@ -151,7 +153,7 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </section>
@@ -160,14 +162,14 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
         <h2 className="text-3xl font-black text-slate-900 mb-8">Mortgage Guides & Resources</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {mortgageBlogPosts.map((post) => (
-            <button
+            <Link href={toolPath(post.id)}
               key={post.id}
-              onClick={() => onNavigate?.(post.id)}
-              className="text-left bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-200 hover:shadow-lg transition-all"
+             
+              className="block text-left bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-200 hover:shadow-lg transition-all"
             >
               <h3 className="font-bold text-slate-900 mb-2">{post.title}</h3>
               <p className="text-sm text-slate-600">{post.description}</p>
-            </button>
+            </Link>
           ))}
         </div>
       </section>

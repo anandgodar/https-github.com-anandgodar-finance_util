@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
                 Run your current state, then Florida, and compare the two take-home figures.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Estimator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,14 +49,14 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('tax-gap')} className="text-indigo-600 hover:underline">1. What the move saves, by salary</button></li>
-          <li><button onClick={() => scrollToSection('salt')} className="text-indigo-600 hover:underline">2. The federal SALT deduction offset</button></li>
-          <li><button onClick={() => scrollToSection('costs')} className="text-indigo-600 hover:underline">3. Prices: Miami is not a discount on New York</button></li>
-          <li><button onClick={() => scrollToSection('homestead')} className="text-indigo-600 hover:underline">4. Property tax: the 2027 homestead change</button></li>
-          <li><button onClick={() => scrollToSection('residency')} className="text-indigo-600 hover:underline">5. Residency and domicile: making the move stick</button></li>
-          <li><button onClick={() => scrollToSection('remote')} className="text-indigo-600 hover:underline">6. Remote workers and retirees</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#tax-gap" className="block text-left text-indigo-600 hover:underline">1. What the move saves, by salary</a></li>
+          <li><a href="#salt" className="block text-left text-indigo-600 hover:underline">2. The federal SALT deduction offset</a></li>
+          <li><a href="#costs" className="block text-left text-indigo-600 hover:underline">3. Prices: Miami is not a discount on New York</a></li>
+          <li><a href="#homestead" className="block text-left text-indigo-600 hover:underline">4. Property tax: the 2027 homestead change</a></li>
+          <li><a href="#residency" className="block text-left text-indigo-600 hover:underline">5. Residency and domicile: making the move stick</a></li>
+          <li><a href="#remote" className="block text-left text-indigo-600 hover:underline">6. Remote workers and retirees</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 

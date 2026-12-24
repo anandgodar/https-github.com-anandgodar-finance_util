@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 The Wealth Projector takes a starting amount and a monthly amount at a steady return. It does not model phasing a lump sum in; use the examples below for that.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Wealth Projector →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,14 +49,14 @@ const LumpSumVsDca2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('definitions')} className="text-indigo-600 hover:underline">1. Two ways to invest a windfall</button></li>
-          <li><button onClick={() => scrollToSection('data')} className="text-indigo-600 hover:underline">2. What the data shows</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">3. A worked example: rising vs. falling market</button></li>
-          <li><button onClick={() => scrollToSection('when')} className="text-indigo-600 hover:underline">4. When to use DCA</button></li>
-          <li><button onClick={() => scrollToSection('hybrid')} className="text-indigo-600 hover:underline">5. The hybrid approach</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">6. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#definitions" className="block text-left text-indigo-600 hover:underline">1. Two ways to invest a windfall</a></li>
+          <li><a href="#data" className="block text-left text-indigo-600 hover:underline">2. What the data shows</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">3. A worked example: rising vs. falling market</a></li>
+          <li><a href="#when" className="block text-left text-indigo-600 hover:underline">4. When to use DCA</a></li>
+          <li><a href="#hybrid" className="block text-left text-indigo-600 hover:underline">5. The hybrid approach</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">6. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 

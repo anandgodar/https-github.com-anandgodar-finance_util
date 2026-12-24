@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -45,12 +41,12 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 withheld on your pay stubs so far.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use the Salary Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,12 +54,12 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-mechanism')} className="text-indigo-600 hover:underline">1. Why 22% — the flat rate that isn't personalized to you</button></li>
-          <li><button onClick={() => scrollToSection('example-modest')} className="text-indigo-600 hover:underline">2. Worked example: a modest, easy-to-miss gap</button></li>
-          <li><button onClick={() => scrollToSection('example-large')} className="text-indigo-600 hover:underline">3. Worked example: a $15,000+ shortfall</button></li>
-          <li><button onClick={() => scrollToSection('million-dollar')} className="text-indigo-600 hover:underline">4. What changes above $1 million in supplemental wages</button></li>
-          <li><button onClick={() => scrollToSection('closing-the-gap')} className="text-indigo-600 hover:underline">5. Closing the gap before it becomes a penalty</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-mechanism" className="block text-left text-indigo-600 hover:underline">1. Why 22% — the flat rate that isn't personalized to you</a></li>
+          <li><a href="#example-modest" className="block text-left text-indigo-600 hover:underline">2. Worked example: a modest, easy-to-miss gap</a></li>
+          <li><a href="#example-large" className="block text-left text-indigo-600 hover:underline">3. Worked example: a $15,000+ shortfall</a></li>
+          <li><a href="#million-dollar" className="block text-left text-indigo-600 hover:underline">4. What changes above $1 million in supplemental wages</a></li>
+          <li><a href="#closing-the-gap" className="block text-left text-indigo-600 hover:underline">5. Closing the gap before it becomes a penalty</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 
@@ -249,12 +245,12 @@ const RSUWithholdingTrap2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   number, to find what's actually left to pay.
                 </p>
               </div>
-              <button
-                onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+              <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+               
+                className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
               >
                 Use Quarterly Tax Calculator →
-              </button>
+              </Link>
             </div>
           </div>
         </section>

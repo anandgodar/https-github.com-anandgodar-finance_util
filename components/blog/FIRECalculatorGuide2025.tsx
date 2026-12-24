@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -8,12 +10,6 @@ interface BlogProps {
 }
 
 const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -46,12 +42,12 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter savings, monthly contributions, yearly spending and a withdrawal rate. Use an after-inflation return (such as 5%), because the target stays in today&apos;s dollars.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.FIRE_PLANNER)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use FIRE Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -59,17 +55,17 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what-is-fire')} className="text-indigo-600 hover:underline">1. FIRE in one formula</button></li>
-          <li><button onClick={() => scrollToSection('4-percent-rule')} className="text-indigo-600 hover:underline">2. Where 25x comes from</button></li>
-          <li><button onClick={() => scrollToSection('fire-number')} className="text-indigo-600 hover:underline">3. Adjust for income, tax and inflation</button></li>
-          <li><button onClick={() => scrollToSection('fire-types')} className="text-indigo-600 hover:underline">4. LeanFIRE vs. FatFIRE</button></li>
-          <li><button onClick={() => scrollToSection('savings-rate')} className="text-indigo-600 hover:underline">5. Savings rate and years to FIRE</button></li>
-          <li><button onClick={() => scrollToSection('strategies')} className="text-indigo-600 hover:underline">6. Which accounts to use (2026 and 2027 limits)</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Hypothetical examples</button></li>
-          <li><button onClick={() => scrollToSection('health-insurance')} className="text-indigo-600 hover:underline">8. Health insurance before Medicare</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">9. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">10. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">11. Sources</button></li>
+          <li><a href="#what-is-fire" className="block text-left text-indigo-600 hover:underline">1. FIRE in one formula</a></li>
+          <li><a href="#4-percent-rule" className="block text-left text-indigo-600 hover:underline">2. Where 25x comes from</a></li>
+          <li><a href="#fire-number" className="block text-left text-indigo-600 hover:underline">3. Adjust for income, tax and inflation</a></li>
+          <li><a href="#fire-types" className="block text-left text-indigo-600 hover:underline">4. LeanFIRE vs. FatFIRE</a></li>
+          <li><a href="#savings-rate" className="block text-left text-indigo-600 hover:underline">5. Savings rate and years to FIRE</a></li>
+          <li><a href="#strategies" className="block text-left text-indigo-600 hover:underline">6. Which accounts to use (2026 and 2027 limits)</a></li>
+          <li><a href="#examples" className="block text-left text-indigo-600 hover:underline">7. Hypothetical examples</a></li>
+          <li><a href="#health-insurance" className="block text-left text-indigo-600 hover:underline">8. Health insurance before Medicare</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">9. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">10. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">11. Sources</a></li>
         </ol>
       </nav>
 
@@ -495,12 +491,12 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-xl mb-6 text-indigo-100">
             Try a 3.5% and a 4% withdrawal rate, and see how the target and the age change.
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-            className="bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg"
+          <Link href={toolPath(ToolType.FIRE_PLANNER)}
+           
+            className="inline-block bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg text-center"
           >
             Use FIRE Calculator →
-          </button>
+          </Link>
         </section>
 
         {/* Ad Placement */}

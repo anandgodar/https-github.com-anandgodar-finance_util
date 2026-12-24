@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
@@ -32,18 +27,18 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           What changes when you are paid on a 1099 instead of a W-2: the extra tax, the benefits you replace yourself, and how to work out the contract rate that matches a salary. Updated December 2026.
         </p>
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors shadow-lg"
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors shadow-lg text-center"
           >
             Calculate Take-Home Pay
-          </button>
-          <button
-            onClick={() => scrollToSection('take-home-pay')}
-            className="bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-400 transition-colors"
+          </Link>
+          <a href="#take-home-pay"
+           
+            className="inline-block bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-400 transition-colors text-center"
           >
             See the Break-Even Math
-          </button>
+          </a>
         </div>
       </div>
 
@@ -67,36 +62,36 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-white border-2 border-gray-200 rounded-lg p-6">
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Table of Contents</h2>
         <div className="grid md:grid-cols-2 gap-3">
-          <button onClick={() => scrollToSection('key-differences')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          <a href="#key-differences" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             1. Key Differences Overview
-          </button>
-          <button onClick={() => scrollToSection('tax-comparison')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#tax-comparison" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             2. Tax Differences (SE Tax vs Payroll Tax)
-          </button>
-          <button onClick={() => scrollToSection('benefits')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#benefits" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             3. Benefits Comparison
-          </button>
-          <button onClick={() => scrollToSection('take-home-pay')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#take-home-pay" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             4. The Break-Even Rate
-          </button>
-          <button onClick={() => scrollToSection('legal-classification')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#legal-classification" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             5. Legal Classification Rules
-          </button>
-          <button onClick={() => scrollToSection('when-to-choose')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#when-to-choose" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             6. When Each One Fits
-          </button>
-          <button onClick={() => scrollToSection('conversion')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#conversion" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             7. W-2 to 1099 Conversion
-          </button>
-          <button onClick={() => scrollToSection('scenarios')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#scenarios" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             8. Worked Scenarios
-          </button>
-          <button onClick={() => scrollToSection('faq')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#faq" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             9. Frequently Asked Questions
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#sources" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             10. Sources
-          </button>
+          </a>
         </div>
       </nav>
 
@@ -274,12 +269,12 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-lg mb-6 text-purple-50">
           The Freelance Profit Hub turns monthly income, hours and expenses into a rough net figure and a salary equivalent. It uses flat tax rates, so treat the result as a guide.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-          className="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+         
+          className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg text-center"
         >
           Open the Freelance Profit Hub →
-        </button>
+        </Link>
       </div>
 
       {/* Section 3: Benefits Comparison */}
@@ -761,32 +756,32 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="bg-white rounded-lg shadow-md p-8">
         <h2 className="text-2xl font-bold mb-6 text-gray-900">Calculate Your 1099 vs W-2 Comparison</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="block bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">💰</div>
             <h3 className="font-bold text-purple-900 mb-2 group-hover:text-purple-700">Freelance Profit Calculator</h3>
             <p className="text-sm text-gray-600">Rough monthly net from income, hours and expenses</p>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">📅</div>
             <h3 className="font-bold text-pink-900 mb-2 group-hover:text-pink-700">Quarterly Tax Calculator</h3>
             <p className="text-sm text-gray-600">Plan estimated tax payments for 1099 income</p>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-fuchsia-50 hover:bg-fuchsia-100 border-2 border-fuchsia-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+           
+            className="block bg-fuchsia-50 hover:bg-fuchsia-100 border-2 border-fuchsia-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">🏥</div>
             <h3 className="font-bold text-fuchsia-900 mb-2 group-hover:text-fuchsia-700">ACA Health Subsidy Calculator</h3>
             <p className="text-sm text-gray-600">Estimate a premium tax credit</p>
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -983,9 +978,9 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-gray-600 mb-6">If you go the 1099 route:</p>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-            className="text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+           
+            className="block text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <div className="flex items-start gap-4">
               <div className="text-4xl">💼</div>
@@ -1001,11 +996,11 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </div>
               </div>
             </div>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-            className="text-left bg-white hover:bg-pink-50 border-2 border-pink-200 hover:border-pink-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+           
+            className="block text-left bg-white hover:bg-pink-50 border-2 border-pink-200 hover:border-pink-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <div className="flex items-start gap-4">
               <div className="text-4xl">📅</div>
@@ -1021,7 +1016,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </div>
               </div>
             </div>
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -1031,12 +1026,12 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <p className="text-xl mb-6 text-purple-50">
           Fill in your own rate, hours and expenses.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-          className="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+         
+          className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg text-center"
         >
           Calculate Take-Home Pay Now →
-        </button>
+        </Link>
         <p className="mt-6 text-sm text-purple-100">
           Free · No signup required
         </p>

@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const HowMuchHouseCanIAfford2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -47,12 +43,12 @@ const HowMuchHouseCanIAfford2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter a price, down payment, rate, tax and insurance to see the full monthly payment
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Open Mortgage Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -60,14 +56,14 @@ const HowMuchHouseCanIAfford2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('28-36-rule')} className="text-indigo-600 hover:underline">1. The 28/36 rule</button></li>
-          <li><button onClick={() => scrollToSection('calculate-affordability')} className="text-indigo-600 hover:underline">2. Turn the budget into a price</button></li>
-          <li><button onClick={() => scrollToSection('by-income')} className="text-indigo-600 hover:underline">3. Home price by income</button></li>
-          <li><button onClick={() => scrollToSection('down-payment')} className="text-indigo-600 hover:underline">4. What the down payment changes</button></li>
-          <li><button onClick={() => scrollToSection('credit-score')} className="text-indigo-600 hover:underline">5. What the interest rate changes</button></li>
-          <li><button onClick={() => scrollToSection('other-costs')} className="text-indigo-600 hover:underline">6. Costs the guideline leaves out</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#28-36-rule" className="block text-left text-indigo-600 hover:underline">1. The 28/36 rule</a></li>
+          <li><a href="#calculate-affordability" className="block text-left text-indigo-600 hover:underline">2. Turn the budget into a price</a></li>
+          <li><a href="#by-income" className="block text-left text-indigo-600 hover:underline">3. Home price by income</a></li>
+          <li><a href="#down-payment" className="block text-left text-indigo-600 hover:underline">4. What the down payment changes</a></li>
+          <li><a href="#credit-score" className="block text-left text-indigo-600 hover:underline">5. What the interest rate changes</a></li>
+          <li><a href="#other-costs" className="block text-left text-indigo-600 hover:underline">6. Costs the guideline leaves out</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 

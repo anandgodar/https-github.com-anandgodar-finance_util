@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,12 +11,6 @@ interface BlogProps {
 }
 
 const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -45,12 +41,12 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Estimate 2026 federal, state and FICA tax for any state from your salary, 401(k) rate and premiums
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,17 +54,17 @@ const HowToCalculateTakeHomePay2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('gross-vs-net')} className="text-indigo-600 hover:underline">1. Gross pay, net pay and the order of deductions</button></li>
-          <li><button onClick={() => scrollToSection('fica')} className="text-indigo-600 hover:underline">2. Social Security and Medicare</button></li>
-          <li><button onClick={() => scrollToSection('federal-tax')} className="text-indigo-600 hover:underline">3. Federal income tax</button></li>
-          <li><button onClick={() => scrollToSection('state-tax')} className="text-indigo-600 hover:underline">4. State and local tax</button></li>
-          <li><button onClick={() => scrollToSection('calculation')} className="text-indigo-600 hover:underline">5. Worked example: $100,000, step by step</button></li>
-          <li><button onClick={() => scrollToSection('paycheck')} className="text-indigo-600 hover:underline">6. Worked example: one biweekly paycheck on $60,000</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Take-home pay at four salaries in four states</button></li>
-          <li><button onClick={() => scrollToSection('changes-2027')} className="text-indigo-600 hover:underline">8. What changes in January 2027</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">9. Common paycheck mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">10. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">11. Sources</button></li>
+          <li><a href="#gross-vs-net" className="block text-left text-indigo-600 hover:underline">1. Gross pay, net pay and the order of deductions</a></li>
+          <li><a href="#fica" className="block text-left text-indigo-600 hover:underline">2. Social Security and Medicare</a></li>
+          <li><a href="#federal-tax" className="block text-left text-indigo-600 hover:underline">3. Federal income tax</a></li>
+          <li><a href="#state-tax" className="block text-left text-indigo-600 hover:underline">4. State and local tax</a></li>
+          <li><a href="#calculation" className="block text-left text-indigo-600 hover:underline">5. Worked example: $100,000, step by step</a></li>
+          <li><a href="#paycheck" className="block text-left text-indigo-600 hover:underline">6. Worked example: one biweekly paycheck on $60,000</a></li>
+          <li><a href="#examples" className="block text-left text-indigo-600 hover:underline">7. Take-home pay at four salaries in four states</a></li>
+          <li><a href="#changes-2027" className="block text-left text-indigo-600 hover:underline">8. What changes in January 2027</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">9. Common paycheck mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">10. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">11. Sources</a></li>
         </ol>
       </nav>
 

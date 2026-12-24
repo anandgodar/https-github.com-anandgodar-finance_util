@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const PmiMathGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -41,12 +37,12 @@ const PmiMathGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 Enter your price, down payment and rate to see the month your scheduled balance reaches the PMI cutoff.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Mortgage Pro →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const PmiMathGuide2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('pmi')} className="text-indigo-600 hover:underline">1. What PMI costs</button></li>
-          <li><button onClick={() => scrollToSection('ltv')} className="text-indigo-600 hover:underline">2. The three ways PMI ends by law</button></li>
-          <li><button onClick={() => scrollToSection('strategies')} className="text-indigo-600 hover:underline">3. Four ways to reach the line sooner</button></li>
-          <li><button onClick={() => scrollToSection('timeline')} className="text-indigo-600 hover:underline">4. Example timeline</button></li>
-          <li><button onClick={() => scrollToSection('tax-deduction')} className="text-indigo-600 hover:underline">5. PMI is deductible again for 2026</button></li>
-          <li><button onClick={() => scrollToSection('fha')} className="text-indigo-600 hover:underline">6. FHA loans work differently</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">7. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#pmi" className="block text-left text-indigo-600 hover:underline">1. What PMI costs</a></li>
+          <li><a href="#ltv" className="block text-left text-indigo-600 hover:underline">2. The three ways PMI ends by law</a></li>
+          <li><a href="#strategies" className="block text-left text-indigo-600 hover:underline">3. Four ways to reach the line sooner</a></li>
+          <li><a href="#timeline" className="block text-left text-indigo-600 hover:underline">4. Example timeline</a></li>
+          <li><a href="#tax-deduction" className="block text-left text-indigo-600 hover:underline">5. PMI is deductible again for 2026</a></li>
+          <li><a href="#fha" className="block text-left text-indigo-600 hover:underline">6. FHA loans work differently</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">7. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 

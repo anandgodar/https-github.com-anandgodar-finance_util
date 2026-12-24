@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const FinancialOrderOfOperations2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -40,12 +36,12 @@ const FinancialOrderOfOperations2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 Emergency Guard shows how many months your cash covers at your spending level.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.EMERGENCY_FUND)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.EMERGENCY_FUND)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Emergency Guard →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -53,14 +49,14 @@ const FinancialOrderOfOperations2026: React.FC<BlogProps> = ({ onNavigate }) => 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('flow')} className="text-indigo-600 hover:underline">1. The flowchart in words</button></li>
-          <li><button onClick={() => scrollToSection('emergency')} className="text-indigo-600 hover:underline">2. Emergency fund first</button></li>
-          <li><button onClick={() => scrollToSection('match')} className="text-indigo-600 hover:underline">3. Employer match and high-interest debt</button></li>
-          <li><button onClick={() => scrollToSection('accounts')} className="text-indigo-600 hover:underline">4. Tax-advantaged accounts (2026 and 2027 limits)</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">5. Worked example</button></li>
-          <li><button onClick={() => scrollToSection('exceptions')} className="text-indigo-600 hover:underline">6. When to change the order</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#flow" className="block text-left text-indigo-600 hover:underline">1. The flowchart in words</a></li>
+          <li><a href="#emergency" className="block text-left text-indigo-600 hover:underline">2. Emergency fund first</a></li>
+          <li><a href="#match" className="block text-left text-indigo-600 hover:underline">3. Employer match and high-interest debt</a></li>
+          <li><a href="#accounts" className="block text-left text-indigo-600 hover:underline">4. Tax-advantaged accounts (2026 and 2027 limits)</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">5. Worked example</a></li>
+          <li><a href="#exceptions" className="block text-left text-indigo-600 hover:underline">6. When to change the order</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 

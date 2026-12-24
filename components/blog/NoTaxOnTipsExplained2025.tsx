@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -39,12 +35,12 @@ const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
             QuantCurb&apos;s Salary Tax Estimator doesn&apos;t currently have a
             dedicated tips input field, so this article walks the math by hand rather than linking to a
             live calculator result. Use the{' '}
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
               className="underline font-bold hover:text-amber-950"
             >
               Salary Tax Estimator
-            </button>{' '}
+            </Link>{' '}
             for the base-wage side of your paycheck, and the worked example below for the tips side.
           </p>
         </div>
@@ -53,14 +49,14 @@ const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-law')} className="text-indigo-600 hover:underline">1. What the 2025-2028 deduction actually is</button></li>
-          <li><button onClick={() => scrollToSection('qualifying')} className="text-indigo-600 hover:underline">2. Which tips qualify, and which don&apos;t</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">3. Worked example: $35k base + $20k in reported tips</button></li>
-          <li><button onClick={() => scrollToSection('w2-reporting')} className="text-indigo-600 hover:underline">4. What to look for on your 2026 W-2</button></li>
-          <li><button onClick={() => scrollToSection('fica')} className="text-indigo-600 hover:underline">5. What it doesn&apos;t touch: FICA and state tax</button></li>
-          <li><button onClick={() => scrollToSection('overtime-sibling')} className="text-indigo-600 hover:underline">6. The sibling deduction: no tax on overtime</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#the-law" className="block text-left text-indigo-600 hover:underline">1. What the 2025-2028 deduction actually is</a></li>
+          <li><a href="#qualifying" className="block text-left text-indigo-600 hover:underline">2. Which tips qualify, and which don&apos;t</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">3. Worked example: $35k base + $20k in reported tips</a></li>
+          <li><a href="#w2-reporting" className="block text-left text-indigo-600 hover:underline">4. What to look for on your 2026 W-2</a></li>
+          <li><a href="#fica" className="block text-left text-indigo-600 hover:underline">5. What it doesn&apos;t touch: FICA and state tax</a></li>
+          <li><a href="#overtime-sibling" className="block text-left text-indigo-600 hover:underline">6. The sibling deduction: no tax on overtime</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
@@ -252,7 +248,7 @@ const NoTaxOnTipsExplained2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="overtime-sibling" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">The sibling deduction: no tax on overtime</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The same law created a deduction for overtime, capped at $12,500 per return ($25,000 joint). It covers only the extra &quot;half&quot; of time-and-a-half that federal law requires, and uses the same $150,000 / $300,000 phase-out and the same 2025-2028 window. A worker with both tips and overtime can claim both. See <button onClick={() => onNavigate?.(ToolType.BLOG_OVERTIME_TAX)} className="text-indigo-600 hover:underline font-semibold">why your overtime paycheck got hit so hard</button> for the withholding side.
+            The same law created a deduction for overtime, capped at $12,500 per return ($25,000 joint). It covers only the extra &quot;half&quot; of time-and-a-half that federal law requires, and uses the same $150,000 / $300,000 phase-out and the same 2025-2028 window. A worker with both tips and overtime can claim both. See <Link href={toolPath(ToolType.BLOG_OVERTIME_TAX)} className="text-indigo-600 hover:underline font-semibold">why your overtime paycheck got hit so hard</Link> for the withholding side.
           </p>
         </section>
 

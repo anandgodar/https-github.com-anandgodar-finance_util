@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface InvestmentCalculatorsHubProps {
@@ -12,7 +14,7 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
       "@type": "CollectionPage",
       "name": "Investment Calculators Hub - Free Investment Tools 2026",
       "description": "Free investment calculators: compound growth with monthly contributions, dividend reinvestment, FIRE planning, discounted cash flow valuation and options payoffs.",
-      "url": "https://quantcurb.com/investment-calculators",
+      "url": "https://quantcurb.com/investment-calculators/",
       "mainEntity": {
         "@type": "ItemList",
         "numberOfItems": 5,
@@ -21,31 +23,31 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
             "@type": "ListItem",
             "position": 1,
             "name": "Investment Growth Calculator",
-            "url": "https://quantcurb.com/wealth-investment-projector"
+            "url": "https://quantcurb.com/wealth-investment-projector/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Dividend Reinvestment Calculator",
-            "url": "https://quantcurb.com/dividend-reinvestment-calculator"
+            "url": "https://quantcurb.com/dividend-reinvestment-calculator/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "FIRE Calculator",
-            "url": "https://quantcurb.com/early-retirement-fire-planner"
+            "url": "https://quantcurb.com/early-retirement-fire-planner/"
           },
           {
             "@type": "ListItem",
             "position": 4,
             "name": "DCF Calculator",
-            "url": "https://quantcurb.com/excel-power-modeler"
+            "url": "https://quantcurb.com/excel-power-modeler/"
           },
           {
             "@type": "ListItem",
             "position": 5,
             "name": "Options Strategy Visualizer",
-            "url": "https://quantcurb.com/options-strategy-visualizer"
+            "url": "https://quantcurb.com/options-strategy-visualizer/"
           }
         ]
       }
@@ -137,10 +139,10 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
         <h2 className="text-3xl font-black text-slate-900 mb-8">Investment Calculators</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {investmentCalculators.map((calc) => (
-            <button
+            <Link href={toolPath(calc.id)}
               key={calc.id}
-              onClick={() => onNavigate?.(calc.id)}
-              className="text-left bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
+             
+              className="block text-left bg-white p-8 rounded-3xl border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
             >
               <div className="text-4xl mb-4">{calc.icon}</div>
               <h3 className="text-xl font-black text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
@@ -159,7 +161,7 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </section>
@@ -168,14 +170,14 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
         <h2 className="text-3xl font-black text-slate-900 mb-8">Investment Guides & Resources</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {investmentBlogPosts.map((post) => (
-            <button
+            <Link href={toolPath(post.id)}
               key={post.id}
-              onClick={() => onNavigate?.(post.id)}
-              className="text-left bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-200 hover:shadow-lg transition-all"
+             
+              className="block text-left bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-200 hover:shadow-lg transition-all"
             >
               <h3 className="font-bold text-slate-900 mb-2">{post.title}</h3>
               <p className="text-sm text-slate-600">{post.description}</p>
-            </button>
+            </Link>
           ))}
         </div>
       </section>

@@ -1,9 +1,7 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { ToolType } from '../types';
-
-interface ValuationAcademyProps {
-  setActiveTool: (tool: ToolType) => void;
-}
 
 interface AcademyGuide {
   id: ToolType;
@@ -15,7 +13,7 @@ interface AcademyGuide {
   relatedTool?: ToolType;
 }
 
-const ValuationAcademy: React.FC<ValuationAcademyProps> = ({ setActiveTool }) => {
+const ValuationAcademy: React.FC = () => {
   const guides: AcademyGuide[] = [
     {
       id: ToolType.ACADEMY_DCF_GUIDE,
@@ -124,8 +122,7 @@ const ValuationAcademy: React.FC<ValuationAcademyProps> = ({ setActiveTool }) =>
               {categoryGuides.map((guide) => (
                 <div
                   key={guide.id}
-                  className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all cursor-pointer border-2 border-transparent hover:border-indigo-500"
-                  onClick={() => setActiveTool(guide.id)}
+                  className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all border-2 border-transparent hover:border-indigo-500"
                 >
                   {/* Gradient Header */}
                   <div className={`bg-gradient-to-br ${categoryColors[guide.category]} p-6 rounded-t-2xl`}>
@@ -136,7 +133,7 @@ const ValuationAcademy: React.FC<ValuationAcademyProps> = ({ setActiveTool }) =>
                       <span className="text-white/80 text-sm font-semibold">{guide.readTime}</span>
                     </div>
                     <h3 className="text-xl font-black text-white leading-tight group-hover:text-indigo-200 transition-colors">
-                      {guide.title}
+                      <Link href={toolPath(guide.id)}>{guide.title}</Link>
                     </h3>
                   </div>
 
@@ -149,15 +146,9 @@ const ValuationAcademy: React.FC<ValuationAcademyProps> = ({ setActiveTool }) =>
                     {guide.relatedTool && (
                       <div className="flex items-center gap-2 text-sm">
                         <span className="text-indigo-600 font-bold">🔧 Try the tool:</span>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveTool(guide.relatedTool!);
-                          }}
-                          className="text-indigo-600 hover:text-indigo-800 font-semibold hover:underline"
-                        >
-                          Open Calculator →
-                        </button>
+                        <Link href={toolPath(guide.relatedTool)} className="text-indigo-600 hover:text-indigo-800 font-semibold hover:underline">
+                          {guide.category === 'Valuation' ? 'DCF modeler' : 'Options strategy visualizer'}
+                        </Link>
                       </div>
                     )}
 
@@ -165,9 +156,9 @@ const ValuationAcademy: React.FC<ValuationAcademyProps> = ({ setActiveTool }) =>
                       <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                         {category}
                       </span>
-                      <button className="text-indigo-600 font-black text-sm group-hover:translate-x-1 transition-transform">
-                        Read Guide →
-                      </button>
+                      <Link href={toolPath(guide.id)} className="text-indigo-600 font-black text-sm group-hover:translate-x-1 transition-transform">
+                        Read the guide →
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -235,12 +226,12 @@ const ValuationAcademy: React.FC<ValuationAcademyProps> = ({ setActiveTool }) =>
           <p className="text-xl text-indigo-200 mb-8">
             Paycheck, mortgage, debt and retirement calculators are on the dashboard.
           </p>
-          <button
-            onClick={() => setActiveTool(ToolType.DASHBOARD)}
-            className="bg-white text-indigo-900 px-8 py-4 rounded-xl font-black text-lg hover:bg-indigo-50 transition-all shadow-xl"
+          <Link href={toolPath(ToolType.DASHBOARD)}
+           
+            className="inline-block bg-white text-indigo-900 px-8 py-4 rounded-xl font-black text-lg hover:bg-indigo-50 transition-all shadow-xl text-center"
           >
             Back to Dashboard
-          </button>
+          </Link>
         </div>
       </div>
     </div>

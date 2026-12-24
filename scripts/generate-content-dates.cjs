@@ -40,12 +40,7 @@ if (git('rev-parse --is-shallow-repository') === 'true') {
 // slug -> component file, parsed from lib/blog-content.tsx (same approach as
 // scripts/generate-sitemap.cjs).
 const src = fs.readFileSync(path.join(REPO_ROOT, 'lib/blog-content.tsx'), 'utf8');
-const compToFile = {};
-const importRe = /import (\w+) from '\.\.\/components\/blog\/([^']+)';/g;
 let m;
-while ((m = importRe.exec(src))) {
-  compToFile[m[1]] = 'components/blog/' + m[2] + '.tsx';
-}
 const args = process.argv.slice(2);
 const recomputeAll = args.includes('--all');
 const only = new Set(args.filter((a) => a !== '--all'));
@@ -56,10 +51,9 @@ try {
   existing = {};
 }
 const dates = {};
-const entryRe = /'([\w-]+)':\s*\{[^}]*?component:\s*(\w+)/gs;
+const entryRe = /'([\w-]+)': dynamic\(\(\) => import\('\.\.\/components\/blog\/([^']+)'\)\)/g;
 while ((m = entryRe.exec(src))) {
-  const file = compToFile[m[2]];
-  if (!file) continue;
+  const file = 'components/blog/' + m[2] + '.tsx';
   const history = git('log --follow --format=%cs -- ' + JSON.stringify(file)).split('\n').filter(Boolean);
   if (!history.length) continue;
   dates[m[1]] = { published: history[history.length - 1], modified: history[0] };
@@ -67,11 +61,9 @@ while ((m = entryRe.exec(src))) {
 
 // Academy guides live at /academy/<slug>/ (one component file each).
 const ACADEMY_FILE_MAP = {
-  'california-texas-take-home-comparison': 'components/academy/StateTaxComparison.tsx',
   'dcf-valuation-complete-guide': 'components/academy/DCFGuide.tsx',
   'iron-condor-strategy-guide': 'components/academy/IronCondorGuide.tsx',
   'options-greeks-delta-theta-vega-gamma': 'components/academy/GreeksGuide.tsx',
-  'safe-harbor-estimated-taxes': 'components/academy/SafeHarborGuide.tsx',
   'wacc-cost-of-capital-explained': 'components/academy/WACCGuide.tsx',
 };
 Object.keys(ACADEMY_FILE_MAP).forEach((slug) => {

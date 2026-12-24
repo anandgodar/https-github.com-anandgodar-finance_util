@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,12 +8,6 @@ interface BlogProps {
 }
 
 const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
@@ -46,12 +42,12 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 or convenience-rule question actually has the bigger number before you file anything.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -59,12 +55,12 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('two-scenarios')} className="text-indigo-600 hover:underline">1. Two different problems that both get called &quot;remote work taxes&quot;</button></li>
-          <li><button onClick={() => scrollToSection('reciprocity')} className="text-indigo-600 hover:underline">2. Reciprocity agreements: the easy case</button></li>
-          <li><button onClick={() => scrollToSection('convenience-rule')} className="text-indigo-600 hover:underline">3. The convenience-of-the-employer rule: the hard case</button></li>
-          <li><button onClick={() => scrollToSection('example-reciprocity')} className="text-indigo-600 hover:underline">4. Worked example: reciprocity fixes it with one form</button></li>
-          <li><button onClick={() => scrollToSection('example-convenience')} className="text-indigo-600 hover:underline">5. Worked example: one New York job, four home states</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#two-scenarios" className="block text-left text-indigo-600 hover:underline">1. Two different problems that both get called &quot;remote work taxes&quot;</a></li>
+          <li><a href="#reciprocity" className="block text-left text-indigo-600 hover:underline">2. Reciprocity agreements: the easy case</a></li>
+          <li><a href="#convenience-rule" className="block text-left text-indigo-600 hover:underline">3. The convenience-of-the-employer rule: the hard case</a></li>
+          <li><a href="#example-reciprocity" className="block text-left text-indigo-600 hover:underline">4. Worked example: reciprocity fixes it with one form</a></li>
+          <li><a href="#example-convenience" className="block text-left text-indigo-600 hover:underline">5. Worked example: one New York job, four home states</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 
