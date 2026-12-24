@@ -15,6 +15,7 @@
  * 6. No two built pages share a <title>, and every indexable page is linked by
  *    at least one other page (Dec 2026: four hub pages rendered the homepage
  *    and the guide index had no real links, and nothing failed).
+ * 5b/5c. Every indexable page is in a sitemap, and every table can scroll on a phone.
  * 7. No banned text: invented lender rates, affiliate payouts, fake live data.
  *
  * AdSense reviews the LIVE site: noindex exempts nothing (lesson learned on
@@ -92,7 +93,7 @@ for (const r of vercel.redirects || []) {
 }
 
 // Rule 3: no built page links a redirected URL
-const HREF_RE = /href=["']((?:https?:\/\/(?:www\.)?quantcurb\.com)?\/[a-z0-9/_-]+?)\/?["']/gi;
+const HREF_RE = /href=["']((?:https?:\/\/(?:www\.)?quantcurb\.com)?\/(?!_next)[a-z0-9/_-]*?)\/?(?:[?#][^"']*)?["']/gi;
 for (const p of pages) {
   const seen = new Set();
   for (const m of p.html.matchAll(HREF_RE)) {
@@ -102,6 +103,8 @@ for (const p of pages) {
     const retired = RETIRED_PREFIXES.some((x) => path.startsWith(x)) || RETIRED_EXACT.has(path);
     if (retired || redirectedExact.has(path))
       failures.push(`link: ${p.url} links redirected URL ${path}`);
+    else if (path !== '/' && !byUrl.has(path))
+      failures.push(`link: ${p.url} links ${path}, which is not built`);
   }
 }
 
@@ -136,6 +139,26 @@ for (const f of readdirSync(join(ROOT, 'public'))) {
     if (!p) failures.push(`sitemap: ${f} lists ${path} but it is not built`);
     else if (p.noindex) failures.push(`sitemap: ${f} lists ${path} but it is noindex`);
   }
+}
+
+// Rule 5b: every built, indexable page is in a sitemap
+const inSitemap = new Set();
+for (const f of readdirSync(join(ROOT, 'public'))) {
+  if (!/^sitemap-(?!index).*\.xml$/.test(f)) continue;
+  for (const m of readFileSync(join(ROOT, 'public', f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = new URL(m[1]).pathname.replace(/\/$/, '');
+    inSitemap.add(path || '/index');
+  }
+}
+for (const p of pages)
+  if (!p.noindex && !p.url.startsWith('/_not-found') && p.url !== '/404' && !inSitemap.has(p.url))
+    failures.push(`sitemap: ${p.url} is built but in no sitemap`);
+
+// Rule 5c: wide tables must be able to scroll on a phone
+for (const p of pages) {
+  const all = (p.html.match(/<table/g) || []).length;
+  const ok = (p.html.match(/<div class="[^"]*overflow-(?:x-)?auto[^"]*">(?:<!--.*?-->)?<table/g) || []).length;
+  if (all !== ok) failures.push(`table: ${p.url} has ${all - ok} table(s) outside an overflow-x-auto wrapper`);
 }
 
 // Rule 6: unique titles and <h1>s, and no orphans

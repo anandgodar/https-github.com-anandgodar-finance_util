@@ -14,7 +14,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
         <div className="max-w-4xl mx-auto px-6">
           <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
            
-            className="text-purple-300 hover:text-white font-semibold text-sm mb-4"
+            className="inline-block text-purple-300 hover:text-white font-semibold text-sm mb-4"
           >
             ← Back to Academy
           </Link>
@@ -30,7 +30,7 @@ const WACCGuide: React.FC<WACCGuideProps> = ({ setActiveTool }) => {
       </div>
 
       <article className="max-w-4xl mx-auto px-6 py-16">
-        <div className="bg-purple-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex items-center justify-between">
+        <div className="bg-purple-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
           <div>
             <p className="font-black text-xl mb-2">Run the numbers for a company</p>
             <p className="text-purple-200">The WACC wizard in our DCF modeler takes beta, rates and debt-to-equity. Type over its default rates with today&apos;s.</p>

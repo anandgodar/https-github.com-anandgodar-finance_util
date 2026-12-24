@@ -199,7 +199,7 @@ const StatePayrollTaxGap2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </li>
             <li>
               <strong>California:</strong> there is nothing to claim any more. The wage limit ended on January 1, 2024, so
-              every dollar of wages is subject to SDI, and the Franchise Tax Board removed the &quot;excess SDI&quot; line from
+              there is no yearly cap on SDI wages, and the Franchise Tax Board removed the &quot;excess SDI&quot; line from
               the state return. Guides that still describe that credit are out of date.
             </li>
             <li>

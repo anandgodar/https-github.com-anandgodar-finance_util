@@ -180,11 +180,11 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
             </div>
             
             <div className="pt-6 border-t border-slate-50 space-y-4">
-              <input placeholder="Card Name" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.name} onChange={e => setNewCard({...newCard, name: e.target.value})} />
+              <input aria-label="Card name" placeholder="Card Name" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.name} onChange={e => setNewCard({...newCard, name: e.target.value})} />
               <div className="grid grid-cols-3 gap-3">
-                <input placeholder="Balance" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.balance} onChange={e => setNewCard({...newCard, balance: e.target.value})} />
-                <input placeholder="APR %" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.rate} onChange={e => setNewCard({...newCard, rate: e.target.value})} />
-                <input placeholder="Min $" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.min} onChange={e => setNewCard({...newCard, min: e.target.value})} />
+                <input aria-label="Balance ($)" placeholder="Balance" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.balance} onChange={e => setNewCard({...newCard, balance: e.target.value})} />
+                <input aria-label="APR (%)" placeholder="APR %" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.rate} onChange={e => setNewCard({...newCard, rate: e.target.value})} />
+                <input aria-label="Minimum payment ($)" placeholder="Min $" type="number" inputMode="decimal" className="w-full p-3 bg-slate-50 rounded-xl text-sm font-bold border-none" value={newCard.min} onChange={e => setNewCard({...newCard, min: e.target.value})} />
               </div>
               <button onClick={addCard} className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-rose-600 transition-colors">Add Card</button>
             </div>

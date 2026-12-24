@@ -27,7 +27,7 @@ export const calculatorGroups: NavGroup[] = [
     items: [
       { id: ToolType.MORTGAGE_CALC, label: 'Mortgage payment', desc: 'Principal, interest, property tax, insurance and PMI, and the month PMI can come off.' },
       { id: ToolType.DTI_CALCULATOR, label: 'Debt-to-income ratio', desc: 'Your front-end and back-end ratio next to the limits lenders publish.' },
-      { id: ToolType.LOAN_COMPARE, label: 'Loan comparison', desc: 'Two offers side by side, with fees and the month one becomes cheaper.' },
+      { id: ToolType.LOAN_COMPARE, label: 'Loan comparison', desc: 'Two loans side by side, or a refinance with the month it pays for itself.' },
       { id: ToolType.EMI_CALC, label: 'Loan payment (EMI)', desc: 'The monthly payment on any fixed-rate loan and what extra payments save.' },
       { id: ToolType.CREDIT_CARD_PAYOFF, label: 'Credit card payoff', desc: 'Payoff date and interest, highest rate first or smallest balance first.' }
     ]

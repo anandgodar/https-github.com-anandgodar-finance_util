@@ -10,9 +10,8 @@ What was wrong, and what stands now:
 - **One source of truth**: titles and descriptions live in `lib/tool-metadata.ts`; navigation, the home page, `/blog/`, `/sitemap/` and the related links all read `lib/site-map.ts`. A new page must be added there. `lib/blog-content.tsx` maps slug to a dynamically imported guide (one chunk each).
 - 23 thin or overlapping guides, two academy pages and the ticker pages were folded into better pages with 301s in `vercel.json`. 55 guides, 20 calculators, 4 academy guides, 51 state pages remain (146 URLs).
 - Tax engines: `lib/paycheck-engine`, `lib/freelance-2026`, `lib/estimated-tax-2026`, `lib/ctc-2026`, `lib/aca-ptc`, `lib/retirement-2026`, `lib/crypto-loss`. Page text computes its examples from them. **When the tax year changes, update these files first, then grep the guides for the old figures.**
-- `check-content.mjs` now also fails on duplicate titles or h1s, pages without exactly one h1, orphan pages and banned text.
+- `check-content.mjs` now also fails on duplicate titles or h1s, pages without exactly one h1, orphan pages, links to pages that are not built, pages missing from the sitemaps, tables that cannot scroll on a phone, and banned text.
 - Things that go stale: ACA open enrollment (31 Jan 2027), H.R. 10357 (crypto wash sale, committee stage in Sept 2026), the Fed exchange rates in the currency converter, student loan deadlines, IRS forms that were drafts in December 2026, 2027 retirement limits.
-- `@google/genai` is no longer imported; drop it from package.json with the next install.
 
 ## AdSense fix (Nov 2026 — "Low value content", rejected 4 Nov)
 Root cause: 204 state pages across four tiers (`/freelance-profit-hub/`, `/early-retirement-fire-planner/`, `/mortgage-calculator/`, `/quarterly-tax-calculator/` × 51) were **98% identical boilerplate** with the state name and a few unsourced figures swapped — GSC 28d to 16 Nov: ~250 impressions, 0 clicks across all 204 (site total: 2 clicks / 17,229 impressions). Plus five tool pages at 111–246 body words with ads serving (the tools are lazy client components, so their text never reached the static HTML).

@@ -48,7 +48,7 @@ const TermsOfUse: React.FC = () => {
           <p>
             Tax brackets, rates, limits and deductions are taken from published government sources, such as IRS revenue
             procedures and notices, the Social Security Administration and state revenue departments or statutes. Each
-            calculator or state page names its sources and shows the date they were checked. Rules change, sometimes
+            tax calculator and state page names its sources and shows the date they were checked. Rules change, sometimes
             during the year, and a figure may be out of date between our reviews. Our{' '}
             <a href="/methodology-assumptions/" className="text-indigo-600 font-bold underline">Methodology &amp; Assumptions</a>{' '}
             page explains how the calculations work.

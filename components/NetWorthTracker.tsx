@@ -115,7 +115,7 @@ const NetWorthTracker: React.FC<NetWorthTrackerProps> = ({ onNavigate }) => {
                     </div>
                     <div className="relative">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 font-bold">$</span>
-                      <input 
+                      <input aria-label={item.label} 
                         type="number" inputMode="decimal" 
                         value={item.val} 
                         onChange={e => item.set(Number(e.target.value))} 
@@ -150,7 +150,7 @@ const NetWorthTracker: React.FC<NetWorthTrackerProps> = ({ onNavigate }) => {
                     </div>
                     <div className="relative">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 font-bold">$</span>
-                      <input 
+                      <input aria-label={item.label} 
                         type="number" inputMode="decimal" 
                         value={item.val} 
                         onChange={e => item.set(Number(e.target.value))} 

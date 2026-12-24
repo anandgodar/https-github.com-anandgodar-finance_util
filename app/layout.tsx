@@ -125,6 +125,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="//www.googletagmanager.com" />
         <link rel="dns-prefetch" href="//www.google-analytics.com" />
 
+        {/* Consent default: a plain inline script ahead of every Google tag, so it always runs first */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              region: ${JSON.stringify(CONSENT_REGIONS)},
+              wait_for_update: 500
+            });
+          `
+          }}
+        />
+
         {/* Google AdSense - plain <script> in <head> so it is present in the static HTML for site verification */}
         <script
           async
@@ -145,20 +163,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <Script id="consent-default" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-              ad_storage: 'denied',
-              ad_user_data: 'denied',
-              ad_personalization: 'denied',
-              analytics_storage: 'denied',
-              region: ${JSON.stringify(CONSENT_REGIONS)},
-              wait_for_update: 500
-            });
-          `}
-        </Script>
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-WSKZ5JNETS" strategy="afterInteractive" />
         <Script id="gtag-init" strategy="afterInteractive">
           {`

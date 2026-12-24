@@ -4,7 +4,7 @@ import { ToolType } from '../types';
 export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = {
   [ToolType.DASHBOARD]: {
     title: "Free US Paycheck, Tax, Mortgage and Retirement Calculators",
-    desc: "20 free US money calculators for paychecks, taxes, mortgages, debt and retirement. Each one names its formula, its sources and what it leaves out."
+    desc: "20 free US calculators for paychecks, taxes, mortgages, debt and retirement, with the formulas explained and the tax sources named."
   },
   [ToolType.NET_WORTH]: {
     title: "Net Worth Calculator 2026 - Assets, Liabilities & Wealth",
@@ -20,7 +20,7 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.MORTGAGE_CALC]: {
     title: "Mortgage Payment Calculator 2026 - PITI & PMI",
-    desc: "Monthly mortgage payment with principal, interest, property tax, insurance, HOA and PMI, plus the month PMI can come off and what extra payments save."
+    desc: "Monthly mortgage payment with principal, interest, property tax, insurance, HOA and PMI, plus the month PMI can come off and a full payment schedule."
   },
   [ToolType.SALARY_CALC]: {
     title: "Salary Calculator 2026 - Take-Home Pay After Tax",
@@ -32,7 +32,7 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.LOAN_COMPARE]: {
     title: "Loan Comparison Calculator: Two Offers Side by Side",
-    desc: "Compare two loan offers side by side: monthly payment, fees, total interest and the month one becomes cheaper than the other."
+    desc: "Compare two loans side by side by monthly payment and total interest, or find the month a refinance pays back its closing costs."
   },
   [ToolType.CURRENCY_CONV]: {
     title: "Currency Converter With Markup and Fees",

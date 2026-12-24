@@ -36,7 +36,7 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
       <article className="max-w-4xl mx-auto px-6 py-16">
         {/* Quick Action CTA */}
         <div className="bg-indigo-600 text-white rounded-2xl p-6 mb-12 shadow-xl">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
             <div>
               <p className="font-black text-xl mb-2">Follow along in the modeler</p>
               <p className="text-indigo-200">Set growth, margin and WACC and see the enterprise value and sensitivity grid.</p>

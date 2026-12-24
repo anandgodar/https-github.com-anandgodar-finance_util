@@ -14,7 +14,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
         <div className="max-w-4xl mx-auto px-6">
           <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
            
-            className="text-purple-300 hover:text-white font-semibold text-sm mb-4"
+            className="inline-block text-purple-300 hover:text-white font-semibold text-sm mb-4"
           >
             ← Back to Academy
           </Link>
@@ -30,7 +30,7 @@ const IronCondorGuide: React.FC<IronCondorGuideProps> = ({ setActiveTool }) => {
       </div>
 
       <article className="max-w-4xl mx-auto px-6 py-16">
-        <div className="bg-purple-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex items-center justify-between">
+        <div className="bg-purple-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
           <div>
             <p className="font-black text-xl mb-2">Draw the payoff chart</p>
             <p className="text-purple-200">Visualize profit/loss, breakevens, and max risk at expiration</p>

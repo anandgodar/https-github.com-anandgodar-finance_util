@@ -34,7 +34,7 @@ const tools: Array<{ id: ToolType; name: string; how: string; not: string }> = [
   {
     id: ToolType.QUARTERLY_TAX,
     name: 'Quarterly estimated tax',
-    how: 'The smaller of 90% of this year’s tax and 100% of last year’s (110% above $150,000 of prior-year income), less withholding, over the due dates that are left.',
+    how: 'The smaller of 90% of this year’s tax and 100% of last year’s (110% above $150,000 of prior-year income), less withholding, split into four equal payments, plus the total still to pay by January 15 after payments you have made.',
     not: 'The annualized income method for uneven years.'
   },
   {
@@ -70,8 +70,56 @@ const tools: Array<{ id: ToolType; name: string; how: string; not: string }> = [
   {
     id: ToolType.RETIREMENT_OPTIMIZER,
     name: '401(k) and IRA',
-    how: 'The same yearly amount in each account after tax, with the employer match, contribution limits and income phase-outs applied, in today’s dollars.',
+    how: 'The same yearly amount in each account after tax, with the employer match, contribution limits, income phase-outs and the rule that catch-up money is Roth above $150,000 of pay applied, in today’s dollars.',
     not: 'Plan fees, vesting schedules and state tax.'
+  },
+  {
+    id: ToolType.CHILD_TAX_CREDIT,
+    name: 'Child tax credit',
+    how: 'The credit per qualifying child and other dependent, cut by $50 for each $1,000 (or part) of income above the threshold, then split into the part that offsets tax and the refundable part based on earned income.',
+    not: 'The separate refund rule for families with three or more children who pay a lot of payroll tax.'
+  },
+  {
+    id: ToolType.CRYPTO_TAX_LOSS,
+    name: 'Crypto tax loss',
+    how: 'Short-term and long-term results are netted the way Schedule D does it, up to $3,000 of what is left offsets other income, and the rest carries forward.',
+    not: 'Cost basis methods, fees and state tax.'
+  },
+  {
+    id: ToolType.LOAN_COMPARE,
+    name: 'Loan comparison',
+    how: 'Both loans on the amortization formula. Refinance divides closing costs by the monthly saving. Borrowing limit works back from the debt-to-income ratio you set.',
+    not: 'Fees when two offers are compared, and any approval decision.'
+  },
+  {
+    id: ToolType.DTI_CALCULATOR,
+    name: 'Debt-to-income ratio',
+    how: 'Housing cost, and housing plus all other monthly debt payments, each divided by gross monthly income.',
+    not: 'Credit score, savings and other things a lender weighs.'
+  },
+  {
+    id: ToolType.NET_WORTH,
+    name: 'Net worth and emergency fund',
+    how: 'Assets minus debts, and savings divided by monthly spending. The numbers are yours, with no market data behind them.',
+    not: 'Tax due if you sold an asset or emptied a retirement account.'
+  },
+  {
+    id: ToolType.EXCEL_MODELER,
+    name: 'DCF modeler',
+    how: 'Projected free cash flow and a terminal value, discounted at a cost of capital built from the inputs you set.',
+    not: 'Any company data. Small changes to growth or the discount rate move the result a lot.'
+  },
+  {
+    id: ToolType.OPTIONS_STRATEGY_VISUALIZER,
+    name: 'Options visualizer',
+    how: 'Profit or loss of each leg at expiration, added together and multiplied by 100 shares a contract. The line for before expiration uses the Black-Scholes formula and the volatility you set.',
+    not: 'Live prices, commissions, dividends and early assignment.'
+  },
+  {
+    id: ToolType.CURRENCY_CONV,
+    name: 'Currency converter',
+    how: 'Your amount times a dated reference rate shown on the page.',
+    not: 'Live quotes and the margin a bank or card adds.'
   }
 ];
 
@@ -140,7 +188,13 @@ const Methodology: React.FC = () => (
         employee contributions such as disability insurance or paid leave. Each{' '}
         <Link href="/salary-tax-estimator/" className={link}>state paycheck page</Link> shows the schedule it applies, links the
         state document and says where a figure is still a draft. Eight states tax no income at all, and Washington taxes
-        only some capital gains and high incomes from investments, so wages there are not taxed.
+        only large long-term capital gains, so wages there are not taxed.
+      </p>
+      <p>
+        Health premiums paid through a workplace cafeteria plan are left out of the wage base for payroll contributions in
+        Alaska, California, Connecticut, Delaware, Oregon (paid leave), Rhode Island and Vermont. We could not confirm the
+        rule for Hawaii, Maine, New York, Pennsylvania, Washington and Oregon&apos;s transit tax, so those are worked out on
+        gross pay, which can overstate them by a few dollars.
       </p>
     </section>
 

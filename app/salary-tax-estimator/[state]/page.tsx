@@ -94,10 +94,18 @@ export function generateMetadata({ params }: PageProps): Metadata {
       canonical: `https://quantcurb.com/salary-tax-estimator/${stateData.slug}/`
     },
     openGraph: {
-      title: `${stateData.name} Paycheck Calculator 2026 | Calculate Take Home Pay`,
-      description: `Free ${stateData.name} salary calculator. Calculate your net pay after federal and state taxes.`,
+      title: `${stateData.name} Paycheck Calculator 2026 | QuantCurb`,
+      description: clampDescription(description),
       url: `https://quantcurb.com/salary-tax-estimator/${stateData.slug}/`,
+      siteName: 'QuantCurb',
       type: 'website',
+      images: [{ url: 'https://quantcurb.com/og-image.png', width: 1200, height: 630, alt: 'QuantCurb' }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${stateData.name} Paycheck Calculator 2026`,
+      description: clampDescription(description),
+      images: ['https://quantcurb.com/og-image.png']
     }
   };
 }

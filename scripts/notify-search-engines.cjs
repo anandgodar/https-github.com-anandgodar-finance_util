@@ -144,11 +144,7 @@ async function main() {
    - Add site: quantcurb.com
    - Import from Google Search Console (easiest)
 
-3. UPDATE VERIFICATION CODES
-   - Edit app/layout.tsx
-   - Replace placeholder verification codes with real ones
-
-4. BUILD BACKLINKS
+3. BUILD BACKLINKS
    - Share on social media (Twitter, LinkedIn, Reddit)
    - Submit to calculator directories
    - Submit to Product Hunt

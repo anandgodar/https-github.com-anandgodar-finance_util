@@ -35,8 +35,7 @@ const PrivacyPolicy: React.FC = () => {
           <p>
             Calculator inputs such as income, loan amounts, balances and savings are processed in your browser. We do
             not ask for your name, account numbers or Social Security number, and we do not store or sell the figures
-            you enter. Some tools save your last inputs in your browser&apos;s local storage so they are still there
-            when you return. That data stays on your device and you can clear it at any time from your browser settings.
+            you enter. They are gone when you close or reload the page.
           </p>
         </Section>
 

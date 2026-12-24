@@ -2,7 +2,7 @@ import { ToolType } from '../types';
 
 /**
  * Maps blog post slugs to their relevant calculator tools
- * Used for sticky footer buttons and cross-linking
+ * Used for the calculator card under each guide
  */
 export const blogToCalculatorMap: Record<string, ToolType> = {
   'how-much-house-can-i-afford-2025': ToolType.MORTGAGE_CALC,
@@ -25,8 +25,8 @@ export const blogToCalculatorMap: Record<string, ToolType> = {
   'pmi-math-how-to-remove-faster': ToolType.MORTGAGE_CALC,
   'rent-vs-buy-5-percent-rule-2026': ToolType.MORTGAGE_CALC,
   '500k-house-monthly-cost-rate-sensitivity': ToolType.MORTGAGE_CALC,
-  'biweekly-mortgage-payments-interest-savings': ToolType.MORTGAGE_CALC,
-  '4-percent-rule-dead-safe-withdrawal-rates': ToolType.RETIREMENT_OPTIMIZER,
+  'biweekly-mortgage-payments-interest-savings': ToolType.EMI_CALC,
+  '4-percent-rule-dead-safe-withdrawal-rates': ToolType.FIRE_PLANNER,
   'coast-fire-how-to-retire-early': ToolType.FIRE_PLANNER,
   'cost-of-waiting-compound-interest': ToolType.INVESTMENT_CALC,
   'roth-vs-traditional-401k-tax-bracket-bet': ToolType.RETIREMENT_OPTIMIZER,
@@ -34,7 +34,7 @@ export const blogToCalculatorMap: Record<string, ToolType> = {
   '72-month-car-loan-true-cost': ToolType.EMI_CALC,
   'student-loan-refinance-math': ToolType.EMI_CALC,
   'credit-card-minimum-payments-20-years': ToolType.CREDIT_CARD_PAYOFF,
-  'financial-order-of-operations': ToolType.DASHBOARD,
+  'financial-order-of-operations': ToolType.EMERGENCY_FUND,
   'inflation-calculator-million-worth-retirement': ToolType.INVESTMENT_CALC,
   '6-month-emergency-fund-rule': ToolType.EMERGENCY_FUND,
   'lump-sum-vs-dollar-cost-averaging': ToolType.INVESTMENT_CALC,
@@ -43,14 +43,14 @@ export const blogToCalculatorMap: Record<string, ToolType> = {
   'student-loan-repayment-strategies-2025': ToolType.EMI_CALC,
   'tax-brackets-explained-2025': ToolType.SALARY_CALC,
   '401k-vs-ira-comparison-2025': ToolType.RETIREMENT_OPTIMIZER,
-  'budgeting-guide-2025': ToolType.DASHBOARD,
+  'budgeting-guide-2025': ToolType.EMERGENCY_FUND,
   'dti-calculator-guide-2025': ToolType.DTI_CALCULATOR,
   'no-wash-sale-rule-crypto-tax-loss-harvesting': ToolType.CRYPTO_TAX_LOSS,
   'child-tax-credit-2025-guide': ToolType.CHILD_TAX_CREDIT,
   'quarterly-estimated-taxes-complete-guide': ToolType.QUARTERLY_TAX,
   'self-employment-tax-guide-2025': ToolType.QUARTERLY_TAX,
   'tax-deductions-freelancers-2025': ToolType.QUARTERLY_TAX,
-  '1099-vs-w2-comparison-2025': ToolType.SALARY_CALC,
+  '1099-vs-w2-comparison-2025': ToolType.FREELANCE_PROFIT,
   'llc-vs-sole-proprietor-2025': ToolType.FREELANCE_PROFIT,
   'sep-ira-vs-solo-401k-2025': ToolType.RETIREMENT_OPTIMIZER,
   'home-office-deduction-2025': ToolType.QUARTERLY_TAX,
@@ -58,6 +58,8 @@ export const blogToCalculatorMap: Record<string, ToolType> = {
   'w4-multiple-jobs-worksheet-decoded': ToolType.SALARY_CALC,
   'remote-work-taxes-reciprocity-convenience-rule': ToolType.SALARY_CALC,
   'no-tax-on-tips-explained-2025': ToolType.SALARY_CALC,
+  'local-income-tax-by-city-2026': ToolType.SALARY_CALC,
+  'second-job-marginal-vs-effective-rate': ToolType.SALARY_CALC,
 };
 
 /**

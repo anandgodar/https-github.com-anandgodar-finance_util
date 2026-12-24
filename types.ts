@@ -97,8 +97,3 @@ export enum ToolType {
   DISCLAIMER = 'legal-disclaimer'
 }
 
-export interface CalculationResult {
-  monthlyPayment: number;
-  totalInterest: number;
-  totalAmount: number;
-}

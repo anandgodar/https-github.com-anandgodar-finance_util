@@ -24,11 +24,11 @@ const SiteShell: React.FC<SiteShellProps> = ({ activeTool = ToolType.BLOG_INDEX,
   }, [menuOpen]);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 flex-col md:flex-row">
+    <div className="flex min-h-screen bg-slate-50 flex-col xl:flex-row">
       <Sidebar activeTool={activeTool} />
 
       <div className="flex-1 flex flex-col min-h-screen min-w-0 overflow-x-hidden">
-        <header className="flex justify-between items-center px-4 py-3 md:hidden bg-white border-b">
+        <header className="flex justify-between items-center px-4 py-3 xl:hidden bg-white border-b">
           <Link href="/" className="text-xl font-black text-slate-900">
             Quant<span className="text-indigo-600">Curb</span>
           </Link>
@@ -43,7 +43,7 @@ const SiteShell: React.FC<SiteShellProps> = ({ activeTool = ToolType.BLOG_INDEX,
           </button>
         </header>
         {menuOpen && (
-          <div id="mobile-menu" className="md:hidden bg-white border-b px-2 py-4 space-y-6">
+          <div id="mobile-menu" className="xl:hidden bg-white border-b px-2 py-4 space-y-6">
             <NavLinks activeTool={activeTool} onClick={() => setMenuOpen(false)} />
           </div>
         )}

@@ -173,7 +173,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
                 return (
                   <tr key={row.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4">
-                      <input
+                      <input aria-label="Coin"
                         value={row.assetName}
                         onChange={(event) => updateRow(row.id, 'assetName', event.target.value)}
                         placeholder="BTC, ETH, SOL..."
@@ -181,7 +181,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
                       />
                     </td>
                     <td className="px-6 py-4">
-                      <input
+                      <input aria-label="Purchase date"
                         type="date"
                         value={row.purchaseDate}
                         onChange={(event) => updateRow(row.id, 'purchaseDate', event.target.value)}
@@ -189,7 +189,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
                       />
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <input
+                      <input aria-label="Purchase price ($)"
                         type="number" inputMode="decimal"
                         value={row.purchasePrice}
                         onChange={(event) => updateRow(row.id, 'purchasePrice', event.target.value)}
@@ -197,7 +197,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
                       />
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <input
+                      <input aria-label="Current price ($)"
                         type="number" inputMode="decimal"
                         value={row.currentPrice}
                         onChange={(event) => updateRow(row.id, 'currentPrice', event.target.value)}
@@ -205,7 +205,7 @@ const CryptoTaxLossHarvester: React.FC<CryptoTaxLossHarvesterProps> = () => {
                       />
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <input
+                      <input aria-label="Quantity"
                         type="number" inputMode="decimal"
                         step="0.0001"
                         value={row.quantity}

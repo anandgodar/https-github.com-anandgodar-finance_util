@@ -1,94 +1,71 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
-interface MortgageCalculatorsHubProps {
-  onNavigate?: (tool: ToolType) => void;
-}
-
-const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavigate }) => {
-  useEffect(() => {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Mortgage Calculators Hub - Free Mortgage Tools 2026",
-      "description": "Free mortgage and loan calculators: monthly payment with tax, insurance and PMI, side-by-side loan comparison, refinance break-even, debt-to-income ratio and extra payments.",
-      "url": "https://quantcurb.com/mortgage-calculators/",
-      "mainEntity": {
-        "@type": "ItemList",
-        "numberOfItems": 4,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Mortgage Payment Calculator",
-            "url": "https://quantcurb.com/mortgage-payment-calculator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Loan Comparison Tool",
-            "url": "https://quantcurb.com/loan-comparison-tool/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Loan EMI Calculator",
-            "url": "https://quantcurb.com/loan-emi-calculator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Debt-to-Income Ratio Calculator",
-            "url": "https://quantcurb.com/debt-to-income-ratio-calculator/"
-          }
-        ]
-      }
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    script.id = 'mortgage-calculators-hub-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('mortgage-calculators-hub-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
+const MortgageCalculatorsHub: React.FC = () => {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Mortgage Calculators Hub - Free Mortgage Tools 2026",
+    "description": "Free mortgage and loan calculators: monthly payment with tax, insurance and PMI, side-by-side loan comparison, refinance break-even, debt-to-income ratio and extra payments.",
+    "url": "https://quantcurb.com/mortgage-calculators/",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mortgage Payment Calculator",
+          "url": "https://quantcurb.com/mortgage-payment-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Loan Comparison Tool",
+          "url": "https://quantcurb.com/loan-comparison-tool/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Loan EMI Calculator",
+          "url": "https://quantcurb.com/loan-emi-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Debt-to-Income Ratio Calculator",
+          "url": "https://quantcurb.com/debt-to-income-ratio-calculator/"
+        }
+      ]
+    }
+  };
 
   const mortgageCalculators = [
     {
       id: ToolType.MORTGAGE_CALC,
       title: 'Mortgage Payment Calculator',
       description: 'Principal, interest, property tax, insurance, HOA and PMI for a 10, 15, 20 or 30-year loan, plus the month PMI can be cancelled and the month it must end.',
-      icon: '🏡',
-      keywords: ['PITI', 'PMI', 'Property tax', 'HOA']
+      icon: '🏡'
     },
     {
       id: ToolType.LOAN_COMPARE,
       title: 'Loan Comparison Tool',
       description: 'Two loans side by side, refinance break-even after closing costs, and the loan size a debt-to-income limit allows, with month-by-month schedules.',
-      icon: '⚖️',
-      keywords: ['Refinance', 'Loan comparison', 'Break-even', 'Schedule']
+      icon: '⚖️'
     },
     {
       id: ToolType.EMI_CALC,
       title: 'Loan EMI Calculator',
       description: 'The fixed monthly payment on any loan, and the months and interest an extra monthly payment saves.',
-      icon: '💳',
-      keywords: ['EMI', 'Loan repayment', 'Prepayment', 'Interest savings']
+      icon: '💳'
     },
     {
       id: ToolType.DTI_CALCULATOR,
       title: 'Debt-to-Income Ratio Calculator',
       description: 'Your housing and total debt ratios, next to the limits used by Fannie Mae, FHA, VA and USDA loans.',
-      icon: '📊',
-      keywords: ['DTI', '28/36', 'FHA', 'VA']
+      icon: '📊'
     }
   ];
 
@@ -117,6 +94,7 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
 
   return (
     <article className="max-w-7xl mx-auto space-y-16 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <header className="space-y-4">
         <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Mortgage Tools Hub</p>
         <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight">
@@ -129,7 +107,7 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
 
       <section>
         <h2 className="text-3xl font-black text-slate-900 mb-8">Mortgage Calculators</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
           {mortgageCalculators.map((calc) => (
             <Link href={toolPath(calc.id)}
               key={calc.id}
@@ -143,13 +121,6 @@ const MortgageCalculatorsHub: React.FC<MortgageCalculatorsHubProps> = ({ onNavig
               <p className="text-slate-600 text-sm leading-relaxed mb-4">
                 {calc.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {calc.keywords.map((keyword, idx) => (
-                  <span key={idx} className="text-[8px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-lg uppercase tracking-tighter">
-                    {keyword}
-                  </span>
-                ))}
-              </div>
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>

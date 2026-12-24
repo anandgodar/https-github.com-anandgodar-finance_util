@@ -63,7 +63,7 @@ const Footer: React.FC = () => (
         Results are estimates for learning and planning, not financial, tax, investment or legal advice. Check the
         figures that matter with the source named on the page or a qualified professional before you act on them.
       </p>
-      <p>&copy; {new Date().getFullYear()} QuantCurb</p>
+      <p>&copy; QuantCurb</p>
     </div>
   </footer>
 );

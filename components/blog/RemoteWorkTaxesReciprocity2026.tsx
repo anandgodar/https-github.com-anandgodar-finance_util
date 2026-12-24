@@ -29,7 +29,7 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
           you never moved, you just started working from home for an employer based in another state — and now
           two states each think they&apos;re owed tax on the same paycheck. In most state pairs that never happens.
           In a few it costs real money: a $95,000 remote job for a New York employer can cost a neighbor anywhere from
-          nothing to $4,566 extra a year, depending on the home state.
+          nothing to $4,565 extra a year, depending on the home state.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -249,7 +249,7 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
           <p className="text-lg text-slate-700 leading-relaxed">
             A single person earns <strong>$95,000</strong> from a New York employer, works from home full-time by choice, and
             never goes to the New York office. New York treats all of it as New York income. After the $8,000 standard
-            deduction, the 2026 rates give a New York tax of <strong>$4,566</strong>. What that costs depends on what the home
+            deduction, the 2026 rates give a New York tax of <strong>$4,565</strong>. What that costs depends on what the home
             state does next:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden overflow-x-auto">
@@ -264,10 +264,10 @@ const RemoteWorkTaxesReciprocity2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">New Hampshire or Florida</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$4,566</td><td className="p-4 font-mono text-red-800 text-right font-bold">$4,566</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Pennsylvania</td><td className="p-4 font-mono text-slate-900 text-right">$2,917</td><td className="p-4 font-mono text-slate-900 text-right">No credit allowed</td><td className="p-4 font-mono text-slate-900 text-right">$7,483</td><td className="p-4 font-mono text-red-800 text-right font-bold">$4,566</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">New Jersey</td><td className="p-4 font-mono text-slate-900 text-right">$3,862</td><td className="p-4 font-mono text-slate-900 text-right">$3,862</td><td className="p-4 font-mono text-slate-900 text-right">$4,566</td><td className="p-4 font-mono text-red-800 text-right font-bold">$704</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Connecticut</td><td className="p-4 font-mono text-slate-900 text-right">$4,675</td><td className="p-4 font-mono text-slate-900 text-right">$4,566</td><td className="p-4 font-mono text-slate-900 text-right">$4,675</td><td className="p-4 font-mono text-red-800 text-right font-bold">$0</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">New Hampshire or Florida</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$0</td><td className="p-4 font-mono text-slate-900 text-right">$4,565</td><td className="p-4 font-mono text-red-800 text-right font-bold">$4,565</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Pennsylvania</td><td className="p-4 font-mono text-slate-900 text-right">$2,917</td><td className="p-4 font-mono text-slate-900 text-right">No credit allowed</td><td className="p-4 font-mono text-slate-900 text-right">$7,483</td><td className="p-4 font-mono text-red-800 text-right font-bold">$4,565</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">New Jersey</td><td className="p-4 font-mono text-slate-900 text-right">$3,862</td><td className="p-4 font-mono text-slate-900 text-right">$3,862</td><td className="p-4 font-mono text-slate-900 text-right">$4,565</td><td className="p-4 font-mono text-red-800 text-right font-bold">$704</td></tr>
+                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Connecticut</td><td className="p-4 font-mono text-slate-900 text-right">$4,675</td><td className="p-4 font-mono text-slate-900 text-right">$4,565</td><td className="p-4 font-mono text-slate-900 text-right">$4,675</td><td className="p-4 font-mono text-red-800 text-right font-bold">$0</td></tr>
               </tbody>
             </table>
           </div>

@@ -14,7 +14,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
         <div className="max-w-4xl mx-auto px-6">
           <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
            
-            className="text-emerald-300 hover:text-white font-semibold text-sm mb-4"
+            className="inline-block text-emerald-300 hover:text-white font-semibold text-sm mb-4"
           >
             ← Back to Academy
           </Link>
@@ -30,7 +30,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
       </div>
 
       <article className="max-w-4xl mx-auto px-6 py-16">
-        <div className="bg-emerald-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex items-center justify-between">
+        <div className="bg-emerald-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
           <div>
             <p className="font-black text-xl mb-2">See a strategy&apos;s payoff</p>
             <p className="text-emerald-200">

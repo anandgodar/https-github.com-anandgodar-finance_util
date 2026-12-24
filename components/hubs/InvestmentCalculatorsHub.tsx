@@ -1,107 +1,83 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
-interface InvestmentCalculatorsHubProps {
-  onNavigate?: (tool: ToolType) => void;
-}
-
-const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onNavigate }) => {
-  useEffect(() => {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Investment Calculators Hub - Free Investment Tools 2026",
-      "description": "Free investment calculators: compound growth with monthly contributions, dividend reinvestment, FIRE planning, discounted cash flow valuation and options payoffs.",
-      "url": "https://quantcurb.com/investment-calculators/",
-      "mainEntity": {
-        "@type": "ItemList",
-        "numberOfItems": 5,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Investment Growth Calculator",
-            "url": "https://quantcurb.com/wealth-investment-projector/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Dividend Reinvestment Calculator",
-            "url": "https://quantcurb.com/dividend-reinvestment-calculator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "FIRE Calculator",
-            "url": "https://quantcurb.com/early-retirement-fire-planner/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "DCF Calculator",
-            "url": "https://quantcurb.com/excel-power-modeler/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "Options Strategy Visualizer",
-            "url": "https://quantcurb.com/options-strategy-visualizer/"
-          }
-        ]
-      }
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    script.id = 'investment-calculators-hub-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('investment-calculators-hub-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
+const InvestmentCalculatorsHub: React.FC = () => {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Investment Calculators Hub - Free Investment Tools 2026",
+    "description": "Free investment calculators: compound growth with monthly contributions, dividend reinvestment, FIRE planning, discounted cash flow valuation and options payoffs.",
+    "url": "https://quantcurb.com/investment-calculators/",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Investment Growth Calculator",
+          "url": "https://quantcurb.com/wealth-investment-projector/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dividend Reinvestment Calculator",
+          "url": "https://quantcurb.com/dividend-reinvestment-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FIRE Calculator",
+          "url": "https://quantcurb.com/early-retirement-fire-planner/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "DCF Calculator",
+          "url": "https://quantcurb.com/excel-power-modeler/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Options Strategy Visualizer",
+          "url": "https://quantcurb.com/options-strategy-visualizer/"
+        }
+      ]
+    }
+  };
 
   const investmentCalculators = [
     {
       id: ToolType.INVESTMENT_CALC,
       title: 'Investment Growth Calculator',
       description: 'A starting amount plus monthly contributions, in future dollars and in today\'s dollars, or the monthly amount a goal needs.',
-      icon: '📈',
-      keywords: ['Compound interest', 'Monthly investing', 'Inflation', 'Goals']
+      icon: '📈'
     },
     {
       id: ToolType.DRIP_CALCULATOR,
       title: 'Dividend Reinvestment Calculator',
       description: 'Reinvesting dividends against taking them in cash, after tax, with the monthly income at three points along the way.',
-      icon: '💹',
-      keywords: ['DRIP', 'Dividend yield', 'Passive income', 'Compounding']
+      icon: '💹'
     },
     {
       id: ToolType.FIRE_PLANNER,
       title: 'FIRE Calculator',
       description: 'The amount you need to stop working, the age you would reach it, Coast and Barista FIRE, and a Monte Carlo stress test.',
-      icon: '🔥',
-      keywords: ['FIRE', 'Early retirement', '4% rule', 'Coast FIRE']
+      icon: '🔥'
     },
     {
       id: ToolType.EXCEL_MODELER,
       title: 'DCF Calculator',
       description: 'What a business is worth from five years of cash flow and a terminal value, with a growth and discount-rate grid.',
-      icon: '🧮',
-      keywords: ['DCF', 'WACC', 'Terminal value', 'Valuation']
+      icon: '🧮'
     },
     {
       id: ToolType.OPTIONS_STRATEGY_VISUALIZER,
       title: 'Options Strategy Visualizer',
       description: 'Profit, loss and breakevens at expiration for calls, puts and spreads, plus an estimate before expiration.',
-      icon: '📉',
-      keywords: ['Options', 'Spreads', 'Breakeven', 'Black-Scholes']
+      icon: '📉'
     }
   ];
 
@@ -125,6 +101,7 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
 
   return (
     <article className="max-w-7xl mx-auto space-y-16 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <header className="space-y-4">
         <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Investment Tools Hub</p>
         <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight">
@@ -151,13 +128,6 @@ const InvestmentCalculatorsHub: React.FC<InvestmentCalculatorsHubProps> = ({ onN
               <p className="text-slate-600 text-sm leading-relaxed mb-4">
                 {calc.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {calc.keywords.map((keyword, idx) => (
-                  <span key={idx} className="text-[8px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-lg uppercase tracking-tighter">
-                    {keyword}
-                  </span>
-                ))}
-              </div>
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>

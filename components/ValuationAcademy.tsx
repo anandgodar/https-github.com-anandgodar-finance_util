@@ -83,7 +83,7 @@ const ValuationAcademy: React.FC = () => {
             Four guides to valuing a company and reading an options trade. Each one is built around a single
             worked example, so you can redo every number yourself.
           </p>
-          <div className="flex gap-6 mt-8 text-sm">
+          <div className="flex flex-wrap gap-6 mt-8 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-2xl">📊</span>
               <div>
@@ -224,13 +224,13 @@ const ValuationAcademy: React.FC = () => {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-black mb-4">Looking for something else?</h2>
           <p className="text-xl text-indigo-200 mb-8">
-            Paycheck, mortgage, debt and retirement calculators are on the dashboard.
+            Paycheck, mortgage, debt and retirement calculators are on the home page.
           </p>
           <Link href={toolPath(ToolType.DASHBOARD)}
            
             className="inline-block bg-white text-indigo-900 px-8 py-4 rounded-xl font-black text-lg hover:bg-indigo-50 transition-all shadow-xl text-center"
           >
-            Back to Dashboard
+            See all calculators
           </Link>
         </div>
       </div>

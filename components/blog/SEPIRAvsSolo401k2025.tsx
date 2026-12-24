@@ -46,7 +46,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
        
         className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800 mb-6 transition-colors"
       >
-        ← Back to Dashboard
+        ← All calculators
       </Link>
 
       {/* Hero Section */}

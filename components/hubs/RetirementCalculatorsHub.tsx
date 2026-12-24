@@ -1,95 +1,72 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 import ToolSources from '../ToolSources';
 
-interface RetirementCalculatorsHubProps {
-  onNavigate?: (tool: ToolType) => void;
-}
-
-const RetirementCalculatorsHub: React.FC<RetirementCalculatorsHubProps> = ({ onNavigate }) => {
-  useEffect(() => {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Retirement Calculators Hub - Free Retirement Planning Tools 2026",
-      "description": "Four free calculators for retirement saving: 401(k) and IRA comparison, FIRE number, investment growth and dividend reinvestment.",
-      "url": "https://quantcurb.com/retirement-calculators/",
-      "mainEntity": {
-        "@type": "ItemList",
-        "numberOfItems": 4,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "401(k) and IRA Calculator 2026",
-            "url": "https://quantcurb.com/retirement-account-optimizer/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "FIRE Calculator 2026",
-            "url": "https://quantcurb.com/early-retirement-fire-planner/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Investment Calculator 2026",
-            "url": "https://quantcurb.com/wealth-investment-projector/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Dividend Reinvestment Calculator",
-            "url": "https://quantcurb.com/dividend-reinvestment-calculator/"
-          }
-        ]
-      }
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    script.id = 'retirement-calculators-hub-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('retirement-calculators-hub-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
+const RetirementCalculatorsHub: React.FC = () => {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Retirement Calculators Hub - Free Retirement Planning Tools 2026",
+    "description": "Four free calculators for retirement saving: 401(k) and IRA comparison, FIRE number, investment growth and dividend reinvestment.",
+    "url": "https://quantcurb.com/retirement-calculators/",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "401(k) and IRA Calculator 2026",
+          "url": "https://quantcurb.com/retirement-account-optimizer/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FIRE Calculator 2026",
+          "url": "https://quantcurb.com/early-retirement-fire-planner/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Investment Calculator 2026",
+          "url": "https://quantcurb.com/wealth-investment-projector/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Dividend Reinvestment Calculator",
+          "url": "https://quantcurb.com/dividend-reinvestment-calculator/"
+        }
+      ]
+    }
+  };
 
   const retirementCalculators = [
     {
       id: ToolType.RETIREMENT_OPTIMIZER,
       title: '401(k) and IRA Calculator 2026',
       description: 'The same monthly contribution in a 401(k) with match, a traditional IRA and a Roth IRA, after tax and in today\'s dollars, with the 2026 limits applied.',
-      icon: '🎯',
-      keywords: ['401k', 'IRA', 'Roth', 'Employer match']
+      icon: '🎯'
     },
     {
       id: ToolType.FIRE_PLANNER,
       title: 'FIRE Calculator 2026',
       description: 'The savings that would cover your yearly spending at a withdrawal rate you choose, and how long it may take to get there.',
-      icon: '🔥',
-      keywords: ['FIRE', 'Early retirement', '4% rule', 'Financial independence']
+      icon: '🔥'
     },
     {
       id: ToolType.INVESTMENT_CALC,
       title: 'Investment Calculator 2026',
       description: 'Project a balance from a starting amount and monthly contributions, with an inflation-adjusted view.',
-      icon: '📈',
-      keywords: ['Compound interest', 'Monthly investing', 'Investment growth', 'Inflation']
+      icon: '📈'
     },
     {
       id: ToolType.DRIP_CALCULATOR,
       title: 'Dividend Reinvestment Calculator',
       description: 'Reinvesting dividends compared with taking them in cash, after tax, at a yield and price growth you set.',
-      icon: '💹',
-      keywords: ['DRIP', 'Dividend yield', 'Passive income', 'Compounding']
+      icon: '💹'
     }
   ];
 
@@ -118,6 +95,7 @@ const RetirementCalculatorsHub: React.FC<RetirementCalculatorsHubProps> = ({ onN
 
   return (
     <article className="max-w-7xl mx-auto space-y-16 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <header className="space-y-4">
         <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Retirement Tools Hub</p>
         <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight">
@@ -144,13 +122,6 @@ const RetirementCalculatorsHub: React.FC<RetirementCalculatorsHubProps> = ({ onN
               <p className="text-slate-600 text-sm leading-relaxed mb-4">
                 {calc.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {calc.keywords.map((keyword, idx) => (
-                  <span key={idx} className="text-[8px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-lg uppercase tracking-tighter">
-                    {keyword}
-                  </span>
-                ))}
-              </div>
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>

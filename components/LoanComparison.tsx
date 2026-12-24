@@ -137,7 +137,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
           <ToolTitle className="text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tighter">Loan Comparison <span className="text-indigo-600">Calculator</span></ToolTitle>
           <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg">Compare two loans, check whether a refinance pays for itself, or estimate how much you could borrow at a given debt-to-income limit.</p>
         </div>
-        <div className="flex bg-slate-50 p-1.5 rounded-2xl border border-slate-200 shadow-inner relative z-10">
+        <div className="flex flex-wrap bg-slate-50 p-1.5 rounded-2xl border border-slate-200 shadow-inner relative z-10">
            {(['compare', 'refinance', 'prequal'] as Mode[]).map(m => (
              <button 
                key={m} 
@@ -164,7 +164,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">{mode === 'refinance' ? 'Remaining Balance ($)' : 'Loan Amount ($)'}</label>
-                    <input type="number" inputMode="decimal" value={loan1.amount} onChange={e => setLoan1({...loan1, amount: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                    <input aria-label={mode === 'refinance' ? 'Remaining balance ($)' : 'First loan amount ($)'} type="number" inputMode="decimal" value={loan1.amount} onChange={e => setLoan1({...loan1, amount: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
@@ -173,7 +173,7 @@ const LoanComparison: React.FC<LoanComparisonProps> = ({ onNavigate }) => {
                     </div>
                     <div className="space-y-1">
                       <label className="text-[9px] font-black text-slate-400 uppercase ml-2 tracking-widest">{mode === 'refinance' ? 'Years Left' : 'Years'}</label>
-                      <input type="number" inputMode="decimal" value={loan1.tenure} onChange={e => setLoan1({...loan1, tenure: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                      <input aria-label={mode === 'refinance' ? 'Years left' : 'First loan years'} type="number" inputMode="decimal" value={loan1.tenure} onChange={e => setLoan1({...loan1, tenure: Number(e.target.value)})} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                     </div>
                   </div>
                 </div>

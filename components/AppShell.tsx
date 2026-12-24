@@ -76,7 +76,7 @@ const AppShell: React.FC<AppShellProps> = ({ initialTool, intro, prose }) => {
       case ToolType.CURRENCY_CONV: return <CurrencyConverter />;
       case ToolType.CREDIT_CARD_PAYOFF: return <CreditCardPayoff onNavigate={navigate} />;
       case ToolType.FIRE_PLANNER: return <FIREPlanner onNavigate={navigate} />;
-      case ToolType.FREELANCE_PROFIT: return <FreelanceHub onNavigate={navigate} />;
+      case ToolType.FREELANCE_PROFIT: return <FreelanceHub />;
       case ToolType.INVESTMENT_ACADEMY: return <InvestmentAcademy />;
       case ToolType.EXCEL_MODELER: return <ExcelModeler />;
       case ToolType.RETIREMENT_OPTIMIZER: return <RetirementOptimizer onNavigate={navigate} />;

@@ -1,122 +1,96 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 import ToolSources from '../ToolSources';
 
-interface TaxCalculatorsHubProps {
-  onNavigate?: (tool: ToolType) => void;
-}
-
-const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => {
-  useEffect(() => {
-    // Add CollectionPage schema for SEO
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Tax Calculators Hub - Free Tax Tools 2026",
-      "description": "Six free US tax calculators for tax year 2026: take-home pay, 1099 income, quarterly estimated tax, child tax credit, ACA subsidy and crypto losses.",
-      "url": "https://quantcurb.com/tax-calculators/",
-      "mainEntity": {
-        "@type": "ItemList",
-        "numberOfItems": 6,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Child Tax Credit Calculator 2026",
-            "url": "https://quantcurb.com/child-tax-credit-calculator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Quarterly Estimated Tax Calculator 2026",
-            "url": "https://quantcurb.com/quarterly-estimated-tax-calculator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "ACA Health Insurance Subsidy Calculator 2026-2027",
-            "url": "https://quantcurb.com/aca-health-insurance-subsidy-calculator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Salary Calculator 2026",
-            "url": "https://quantcurb.com/salary-tax-estimator/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "1099 Tax Calculator 2026",
-            "url": "https://quantcurb.com/freelance-profit-hub/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "name": "Crypto Tax Loss Harvesting Calculator 2026",
-            "url": "https://quantcurb.com/crypto-tax-loss-harvester/"
-          }
-        ]
-      }
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    script.id = 'tax-calculators-hub-schema';
-    document.head.appendChild(script);
-
-    return () => {
-      const existingScript = document.getElementById('tax-calculators-hub-schema');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
+const TaxCalculatorsHub: React.FC = () => {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Tax Calculators Hub - Free Tax Tools 2026",
+    "description": "Six free US tax calculators for tax year 2026: take-home pay, 1099 income, quarterly estimated tax, child tax credit, ACA subsidy and crypto losses.",
+    "url": "https://quantcurb.com/tax-calculators/",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Child Tax Credit Calculator 2026",
+          "url": "https://quantcurb.com/child-tax-credit-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Quarterly Estimated Tax Calculator 2026",
+          "url": "https://quantcurb.com/quarterly-estimated-tax-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ACA Health Insurance Subsidy Calculator 2026-2027",
+          "url": "https://quantcurb.com/aca-health-insurance-subsidy-calculator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Salary Calculator 2026",
+          "url": "https://quantcurb.com/salary-tax-estimator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "1099 Tax Calculator 2026",
+          "url": "https://quantcurb.com/freelance-profit-hub/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Crypto Tax Loss Harvesting Calculator 2026",
+          "url": "https://quantcurb.com/crypto-tax-loss-harvester/"
+        }
+      ]
+    }
+  };
 
   const taxCalculators = [
     {
       id: ToolType.CHILD_TAX_CREDIT,
       title: 'Child Tax Credit Calculator 2026',
       description: 'Tax year 2026 Child Tax Credit: $2,200 per child, up to $1,700 refundable, phase-out above $200,000 ($400,000 joint), with worked examples.',
-      icon: '👶',
-      keywords: ['CTC', 'ACTC', '$2,200 per child', 'Tax credit']
+      icon: '👶'
     },
     {
       id: ToolType.QUARTERLY_TAX,
       title: 'Quarterly Estimated Tax Calculator 2026',
       description: '2026 Form 1040-ES payments for freelancers: 90% / 100% / 110% safe harbors, self-employment tax and the January 15, 2027 deadline.',
-      icon: '📅',
-      keywords: ['1040-ES', 'Quarterly taxes', 'Freelance taxes', 'Self-employment']
+      icon: '📅'
     },
     {
       id: ToolType.ACA_SUBSIDY,
       title: 'ACA Health Insurance Subsidy Calculator 2026-2027',
       description: 'Premium tax credit for 2026 and 2027 coverage from the IRS tables: expected contribution, the 400% FPL cliff and Medicaid eligibility.',
-      icon: '🏥',
-      keywords: ['ACA', 'Obamacare', 'Health insurance', 'Premium tax credit']
+      icon: '🏥'
     },
     {
       id: ToolType.SALARY_CALC,
       title: 'Salary and Take-Home Pay Calculator 2026',
       description: 'Take-home pay per paycheck after 2026 federal tax, state tax, Social Security, Medicare, 401(k) and health premiums, for all 50 states and DC.',
-      icon: '💰',
-      keywords: ['Take home pay', 'Net pay', 'Salary after taxes', 'Paycheck calculator']
+      icon: '💰'
     },
     {
       id: ToolType.FREELANCE_PROFIT,
       title: '1099 Tax Calculator 2026',
       description: 'What a freelancer keeps after self-employment, federal and state tax, the real hourly rate, and the W-2 salary with the same take-home pay.',
-      icon: '💼',
-      keywords: ['1099 taxes', 'Self-employment tax', 'Freelance calculator', 'Contractor rate']
+      icon: '💼'
     },
     {
       id: ToolType.CRYPTO_TAX_LOSS,
       title: 'Crypto Tax Loss Harvesting Calculator 2026',
       description: 'Nets coin losses against your gains the way Schedule D does: tax saved in 2026, the $3,000 limit and the loss carried forward.',
-      icon: '🪙',
-      keywords: ['Schedule D', 'Form 8949', 'Capital loss', 'Wash sale']
+      icon: '🪙'
     }
   ];
 
@@ -155,6 +129,7 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
 
   return (
     <article className="max-w-7xl mx-auto space-y-16 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <header className="space-y-4">
         <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.3em]">Tax Tools Hub</p>
         <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight">
@@ -182,13 +157,6 @@ const TaxCalculatorsHub: React.FC<TaxCalculatorsHubProps> = ({ onNavigate }) => 
               <p className="text-slate-600 text-sm leading-relaxed mb-4">
                 {calc.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {calc.keywords.map((keyword, idx) => (
-                  <span key={idx} className="text-[8px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-lg uppercase tracking-tighter">
-                    {keyword}
-                  </span>
-                ))}
-              </div>
               <div className="mt-4 text-indigo-600 font-bold text-sm flex items-center gap-2">
                 Use Calculator <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>

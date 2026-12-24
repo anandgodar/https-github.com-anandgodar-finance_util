@@ -18,7 +18,16 @@ export const metadata: Metadata = {
   description: clampDescription(desc),
   alternates: {
     canonical: 'https://quantcurb.com/blog/'
-  }
+  },
+  openGraph: {
+    title,
+    description: desc,
+    url: 'https://quantcurb.com/blog/',
+    siteName: 'QuantCurb',
+    type: 'website',
+    images: [{ url: 'https://quantcurb.com/og-image.png', width: 1200, height: 630, alt: title }]
+  },
+  twitter: { card: 'summary_large_image', title, description: desc, images: ['https://quantcurb.com/og-image.png'] }
 };
 
 export default function BlogIndexPage() {

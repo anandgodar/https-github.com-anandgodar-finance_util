@@ -298,7 +298,7 @@ const OptionsStrategyVisualizer: React.FC = () => {
               {legs.map(leg => (
                 <div key={leg.id} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
                   <div className="flex justify-between items-center">
-                    <select
+                    <select aria-label="Position and option type"
                       value={`${leg.position}-${leg.type}`}
                       onChange={(e) => {
                         const [pos, type] = e.target.value.split('-');

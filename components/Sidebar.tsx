@@ -30,7 +30,7 @@ export const NavLinks: React.FC<{ activeTool: ToolType; onClick?: () => void }> 
 );
 
 const Sidebar: React.FC<{ activeTool: ToolType }> = ({ activeTool }) => (
-  <div className="w-72 bg-white border-r h-screen sticky top-0 hidden md:flex flex-col z-40">
+  <div className="w-72 bg-white border-r h-screen sticky top-0 hidden xl:flex flex-col z-40">
     <div className="p-6 border-b">
       <Link href="/" className="text-2xl font-black text-slate-900">
         Quant<span className="text-indigo-600">Curb</span>
