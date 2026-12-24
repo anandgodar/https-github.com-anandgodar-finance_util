@@ -243,7 +243,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Base Annual Salary ($)</label>
                   <span className="text-2xl font-black text-slate-900">${Math.max(0, annualGross || 0).toLocaleString()}</span>
                 </div>
-                <input 
+                <input aria-label="Base Annual Salary ($)" 
                   type="range" 
                   min="20000" 
                   max="1000000" 
@@ -252,7 +252,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                   onChange={e => setAnnualGross(Number(e.target.value))} 
                   className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600" 
                 />
-                <input 
+                <input aria-label="Base annual salary, exact amount ($)"
                   type="number" inputMode="decimal" 
                   value={annualGross} 
                   onChange={e => setAnnualGross(Number(e.target.value))} 
@@ -263,7 +263,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-3">
                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Annual Bonus ($)</label>
-                   <input 
+                   <input aria-label="Annual Bonus ($)" 
                      type="number" inputMode="decimal" 
                      value={bonus} 
                      onChange={e => setBonus(Number(e.target.value))} 
@@ -272,7 +272,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                 </div>
                 <div className="space-y-3">
                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">State</label>
-                   <select 
+                   <select aria-label="State" 
                      value={stateCode} 
                      onChange={e => setStateCode(e.target.value)} 
                      className="w-full p-4 bg-slate-900 text-white border-none rounded-2xl font-black text-sm appearance-none shadow-xl cursor-pointer"
@@ -299,7 +299,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                   <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Pre-Tax 401(k) (% of base salary)</label>
                   <span className="text-2xl font-black text-indigo-600">{contrib401kPercent}%</span>
                 </div>
-                <input 
+                <input aria-label="Pre-Tax 401(k) (% of base salary)" 
                   type="range" 
                   min="0" 
                   max="30" 
@@ -315,7 +315,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
 
               <div className="space-y-4">
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Pre-Tax Health Premiums ($/yr)</label>
-                <input 
+                <input aria-label="Pre-Tax Health Premiums ($/yr)" 
                   type="number" inputMode="decimal" 
                   value={healthInsurance} 
                   onChange={e => setHealthInsurance(Number(e.target.value))} 
@@ -325,7 +325,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
 
               <div className="space-y-4">
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Filing Status</label>
-                <select 
+                <select aria-label="Filing Status" 
                   value={filingStatus} 
                   onChange={e => setFilingStatus(e.target.value as 'single' | 'married' | 'hoh')} 
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-sm text-slate-700 shadow-inner"

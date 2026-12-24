@@ -201,7 +201,7 @@ const ExcelModeler: React.FC = () => {
                   <label className="text-[10px] font-black text-slate-900 uppercase">Last Year's Revenue ($)</label>
                   <span className="text-sm font-black text-green-600">${(revenueBase / 1000000).toFixed(1)}M</span>
                 </div>
-                <input type="range" min="1000000" max="100000000" step="1000000" value={revenueBase} onChange={e => setRevenueBase(Number(e.target.value))} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
+                <input aria-label="Last Year's Revenue ($)" type="range" min="1000000" max="100000000" step="1000000" value={revenueBase} onChange={e => setRevenueBase(Number(e.target.value))} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
               </div>
 
               <div className="space-y-4">
@@ -209,7 +209,7 @@ const ExcelModeler: React.FC = () => {
                   <label className="text-[10px] font-black text-slate-900 uppercase">Yearly Growth (%)</label>
                   <span className="text-sm font-black text-green-600">{growthRate}%</span>
                 </div>
-                <input type="range" min="0" max="100" step="1" value={growthRate} onChange={e => { setGrowthRate(Number(e.target.value)); setIndustry('custom'); }} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
+                <input aria-label="Yearly Growth (%)" type="range" min="0" max="100" step="1" value={growthRate} onChange={e => { setGrowthRate(Number(e.target.value)); setIndustry('custom'); }} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
               </div>
 
               <div className="space-y-4">
@@ -217,7 +217,7 @@ const ExcelModeler: React.FC = () => {
                   <label className="text-[10px] font-black text-slate-900 uppercase">EBITDA Margin (%)</label>
                   <span className="text-sm font-black text-green-600">{ebitdaMargin}%</span>
                 </div>
-                <input type="range" min="5" max="60" step="1" value={ebitdaMargin} onChange={e => { setEbitdaMargin(Number(e.target.value)); setIndustry('custom'); }} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
+                <input aria-label="EBITDA Margin (%)" type="range" min="5" max="60" step="1" value={ebitdaMargin} onChange={e => { setEbitdaMargin(Number(e.target.value)); setIndustry('custom'); }} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
               </div>
 
               <div className="space-y-4">
@@ -225,7 +225,7 @@ const ExcelModeler: React.FC = () => {
                   <label className="text-[10px] font-black text-slate-900 uppercase">Reinvestment: Capex + Working Capital (% of revenue)</label>
                   <span className="text-sm font-black text-green-600">{reinvestment}%</span>
                 </div>
-                <input type="range" min="0" max="30" step="1" value={reinvestment} onChange={e => setReinvestment(Number(e.target.value))} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
+                <input aria-label="Reinvestment: Capex + Working Capital (% of revenue)" type="range" min="0" max="30" step="1" value={reinvestment} onChange={e => setReinvestment(Number(e.target.value))} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
               </div>
 
               <div className="space-y-4">
@@ -233,7 +233,7 @@ const ExcelModeler: React.FC = () => {
                   <label className="text-[10px] font-black text-slate-900 uppercase">Tax Rate (%)</label>
                   <span className="text-sm font-black text-green-600">{taxRate}%</span>
                 </div>
-                <input type="range" min="0" max="40" step="1" value={taxRate} onChange={e => setTaxRate(Number(e.target.value))} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
+                <input aria-label="Tax Rate (%)" type="range" min="0" max="40" step="1" value={taxRate} onChange={e => setTaxRate(Number(e.target.value))} className="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-green-600" />
               </div>
             </div>
 
@@ -274,7 +274,7 @@ const ExcelModeler: React.FC = () => {
                       Risk-Free Rate (Rf)
                       <span className="cursor-help" title="US 10-Year Treasury Yield">ⓘ</span>
                     </label>
-                    <input
+                    <input aria-label="Risk-Free Rate (Rf)"
                       type="number" inputMode="decimal"
                       step="0.1"
                       value={riskFreeRate}
@@ -289,7 +289,7 @@ const ExcelModeler: React.FC = () => {
                       Beta (β)
                       <span className="cursor-help" title="How much the stock moves with the market; 1 = same as the market">ⓘ</span>
                     </label>
-                    <input
+                    <input aria-label="Beta (β)"
                       type="number" inputMode="decimal"
                       step="0.1"
                       value={beta}
@@ -304,7 +304,7 @@ const ExcelModeler: React.FC = () => {
                       Equity Risk Premium
                       <span className="cursor-help" title="Expected market return - Rf">ⓘ</span>
                     </label>
-                    <input
+                    <input aria-label="Equity Risk Premium"
                       type="number" inputMode="decimal"
                       step="0.1"
                       value={marketRiskPremium}
@@ -329,7 +329,7 @@ const ExcelModeler: React.FC = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label className="text-[9px] font-bold text-slate-400 uppercase">Cost of Debt (Kd)</label>
-                      <input
+                      <input aria-label="Cost of Debt (Kd)"
                         type="number" inputMode="decimal"
                         step="0.1"
                         value={costOfDebt}
@@ -341,7 +341,7 @@ const ExcelModeler: React.FC = () => {
 
                     <div className="space-y-2">
                       <label className="text-[9px] font-bold text-slate-400 uppercase">D/E Ratio</label>
-                      <input
+                      <input aria-label="D/E Ratio"
                         type="number" inputMode="decimal"
                         step="0.1"
                         value={debtToEquity}
@@ -376,14 +376,14 @@ const ExcelModeler: React.FC = () => {
                     <label className="text-[10px] font-black text-slate-400 uppercase">Cost of Capital (WACC)</label>
                     <span className="text-sm font-black text-green-400">{discountRate}%</span>
                   </div>
-                  <input type="range" min="5" max="25" step="0.1" value={discountRate} onChange={e => setDiscountRate(Number(e.target.value))} className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-green-500" />
+                  <input aria-label="Cost of Capital (WACC)" type="range" min="5" max="25" step="0.1" value={discountRate} onChange={e => setDiscountRate(Number(e.target.value))} className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-green-500" />
                 </div>
                 <div className="space-y-4">
                   <div className="flex justify-between items-end px-2">
                     <label className="text-[10px] font-black text-slate-400 uppercase">Terminal Growth Rate</label>
                     <span className="text-sm font-black text-green-400">{terminalGrowth}%</span>
                   </div>
-                  <input type="range" min="1" max="5" step="0.1" value={terminalGrowth} onChange={e => setTerminalGrowth(Number(e.target.value))} className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-green-500" />
+                  <input aria-label="Terminal Growth Rate" type="range" min="1" max="5" step="0.1" value={terminalGrowth} onChange={e => setTerminalGrowth(Number(e.target.value))} className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-green-500" />
                 </div>
               </div>
             )}

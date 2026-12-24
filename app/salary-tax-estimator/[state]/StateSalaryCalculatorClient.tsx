@@ -4,6 +4,7 @@ import React from 'react';
 import SalaryCalculator from '../../../components/SalaryCalculator';
 import SiteShell from '../../../components/SiteShell';
 import AuthorCredentials from '../../../components/AuthorCredentials';
+import { toolPath } from '../../../lib/paths';
 import { ToolType } from '../../../types';
 
 import { EmbeddedToolContext } from '../../../components/ToolTitle';
@@ -22,32 +23,12 @@ export default function StateSalaryCalculatorClient({
   depthContent
 }: StateSalaryCalculatorClientProps) {
   const handleNavigate = (tool: ToolType) => {
-    // Handle navigation if needed
-    if (tool === ToolType.DASHBOARD) {
-      if (typeof window !== 'undefined') {
-        window.location.href = '/';
-      }
-      return;
-    }
-    
-    // Handle blog posts
-    if (tool.toString().startsWith('blog/')) {
-      const blogSlug = tool.toString().replace('blog/', '');
-      if (typeof window !== 'undefined') {
-        window.location.href = `/blog/${blogSlug}`;
-      }
-      return;
-    }
-    
-    const path = `/${tool}`;
-    if (typeof window !== 'undefined') {
-      window.location.href = path;
-    }
+    window.location.href = toolPath(tool);
   };
 
   return (
     <SiteShell activeTool={ToolType.SALARY_CALC}>
-      <div className="w-full max-w-7xl mx-auto">
+      <main className="w-full max-w-7xl mx-auto">
         {/* Unique SEO Header */}
         <header className="mb-8 text-center bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-12">
           <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">
@@ -100,7 +81,7 @@ export default function StateSalaryCalculatorClient({
 
         {/* E-E-A-T: Author Credentials for Trust Signals */}
         <AuthorCredentials />
-      </div>
+      </main>
     </SiteShell>
   );
 }

@@ -63,7 +63,6 @@ export function generateMetadata({ params }: PageProps): Metadata {
     };
   }
 
-  const stateNameLower = stateData.name.toLowerCase();
   const noTax = stateData.taxStatus === 'none';
   const sourced = getSourcedStateTax(stateData.abbreviation);
 
@@ -91,7 +90,6 @@ export function generateMetadata({ params }: PageProps): Metadata {
   return {
     title: fitTitle(`${stateData.name} Paycheck Calculator 2026: Take-Home Pay`, `${stateData.name} Paycheck Calculator 2026`),
     description: clampDescription(description),
-    keywords: `${stateData.name} paycheck calculator, what is my take home pay ${stateNameLower}, ${stateNameLower} salary calculator, ${stateNameLower} income tax calculator, net pay ${stateNameLower}, how much tax in ${stateNameLower}, ${stateNameLower} tax rate`,
     alternates: {
       canonical: `https://quantcurb.com/salary-tax-estimator/${stateData.slug}/`
     },

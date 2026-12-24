@@ -138,7 +138,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
               <span className="text-2xl font-bold">{formatCurrency(initialPrincipal)}</span>
               <span className="text-xs text-slate-500">$0 - $500k</span>
             </div>
-            <input
+            <input aria-label="Initial Principal ($)"
               className={sliderClass}
               type="range"
               min={0}
@@ -155,7 +155,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
               <span className="text-2xl font-bold">{formatCurrency(annualContribution)}</span>
               <span className="text-xs text-slate-500">$0 - $100k</span>
             </div>
-            <input
+            <input aria-label="Annual Contribution ($)"
               className={sliderClass}
               type="range"
               min={0}
@@ -172,7 +172,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
               <span className="text-2xl font-bold">{dividendYield.toFixed(2)}%</span>
               <span className="text-xs text-slate-500">0% - 10%</span>
             </div>
-            <input
+            <input aria-label="Dividend Yield (%)"
               className={sliderClass}
               type="range"
               min={0}
@@ -189,7 +189,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
               <span className="text-2xl font-bold">{stockAppreciation.toFixed(2)}%</span>
               <span className="text-xs text-slate-500">0% - 15%</span>
             </div>
-            <input
+            <input aria-label="Share Price Growth (% a year)"
               className={sliderClass}
               type="range"
               min={0}
@@ -206,7 +206,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
               <span className="text-2xl font-bold">{timeHorizon} yrs</span>
               <span className="text-xs text-slate-500">1 - 40</span>
             </div>
-            <input
+            <input aria-label="Time Horizon (Years)"
               className={sliderClass}
               type="range"
               min={1}
@@ -223,7 +223,7 @@ const DividendReinvestmentCalculator: React.FC<DividendReinvestmentCalculatorPro
               <span className="text-2xl font-bold">{taxRate.toFixed(1)}%</span>
               <span className="text-xs text-slate-500">0% - 37%</span>
             </div>
-            <input
+            <input aria-label="Tax on Dividends (%)"
               className={sliderClass}
               type="range"
               min={0}

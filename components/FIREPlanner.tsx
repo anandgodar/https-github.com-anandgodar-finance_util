@@ -227,16 +227,16 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Age</label>
-                  <input type="number" inputMode="decimal" value={currentAge} onChange={e => setCurrentAge(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <input aria-label="Age" type="number" inputMode="decimal" value={currentAge} onChange={e => setCurrentAge(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Savings ($)</label>
-                  <input type="number" inputMode="decimal" value={currentSavings} onChange={e => setCurrentSavings(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <input aria-label="Savings ($)" type="number" inputMode="decimal" value={currentSavings} onChange={e => setCurrentSavings(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
               </div>
               <div>
                 <label className="block text-[10px] font-black text-orange-500 uppercase mb-2">Monthly Contribution ($)</label>
-                <input type="number" inputMode="decimal" value={monthlyContribution} onChange={e => setMonthlyContribution(Number(e.target.value))} className="w-full p-4 bg-orange-50 border-none rounded-2xl font-black text-orange-600 text-xl" />
+                <input aria-label="Monthly Contribution ($)" type="number" inputMode="decimal" value={monthlyContribution} onChange={e => setMonthlyContribution(Number(e.target.value))} className="w-full p-4 bg-orange-50 border-none rounded-2xl font-black text-orange-600 text-xl" />
               </div>
             </div>
           </section>
@@ -246,16 +246,16 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Yearly Spending in Retirement ($)</label>
-                <input type="number" inputMode="decimal" value={annualExpenses} onChange={e => setAnnualExpenses(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700 text-xl" />
+                <input aria-label="Yearly Spending in Retirement ($)" type="number" inputMode="decimal" value={annualExpenses} onChange={e => setAnnualExpenses(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700 text-xl" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Return After Inflation (%)</label>
-                  <input type="number" inputMode="decimal" value={expectedReturn} onChange={e => setExpectedReturn(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <input aria-label="Return After Inflation (%)" type="number" inputMode="decimal" value={expectedReturn} onChange={e => setExpectedReturn(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Withdrawal Rate (%)</label>
-                  <input type="number" inputMode="decimal" step="0.5" value={safeWithdrawalRate} onChange={e => setSafeWithdrawalRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <input aria-label="Withdrawal Rate (%)" type="number" inputMode="decimal" step="0.5" value={safeWithdrawalRate} onChange={e => setSafeWithdrawalRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
               </div>
 
@@ -284,7 +284,7 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
                 {showMonteCarlo && (
                   <div className="bg-purple-50 p-4 rounded-2xl border border-purple-200">
                     <label className="block text-[10px] font-black text-purple-700 uppercase mb-2">Yearly Volatility</label>
-                    <input
+                    <input aria-label="Yearly Volatility"
                       type="range"
                       min="5"
                       max="30"
@@ -309,7 +309,7 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Current COL Index</label>
-                <input 
+                <input aria-label="Current COL Index" 
                   type="number" inputMode="decimal" 
                   value={currentCOL} 
                   onChange={e => setCurrentCOL(Number(e.target.value))} 
@@ -320,7 +320,7 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
               </div>
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Target COL Index</label>
-                <input 
+                <input aria-label="Target COL Index" 
                   type="number" inputMode="decimal" 
                   value={targetCOL} 
                   onChange={e => setTargetCOL(Number(e.target.value))} 
@@ -348,7 +348,7 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Part-Time Income ($/yr)</label>
-                <input 
+                <input aria-label="Part-Time Income ($/yr)" 
                   type="number" inputMode="decimal" 
                   value={partTimeIncome} 
                   onChange={e => setPartTimeIncome(Number(e.target.value))} 

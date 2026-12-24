@@ -324,7 +324,7 @@ export const TOOL_METADATA: Record<ToolType, { title: string; desc: string }> = 
   },
   [ToolType.BLOG_HSA_VS_401K]: {
     title: "HSA vs 401(k): Why the HSA Saves More Tax (FICA)",
-    desc: "Payroll HSA contributions skip Social Security and Medicare tax as well as income tax. 401(k) contributions do not. Two worked examples show the difference."
+    desc: "Payroll HSA contributions skip Social Security and Medicare tax as well as income tax. 401(k) contributions do not. See two examples."
   },
   [ToolType.BLOG_MIDYEAR_MOVE]: {
     title: "Moved Mid-Year? Part-Year Resident Tax Guide 2026",

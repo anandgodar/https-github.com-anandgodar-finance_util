@@ -136,7 +136,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
           <div className="space-y-6">
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Current Age</label>
-              <input
+              <input aria-label="Current Age"
                 type="number" inputMode="decimal"
                 value={age}
                 onChange={e => setAge(Number(e.target.value))}
@@ -146,7 +146,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Annual Gross Income ($)</label>
-              <input
+              <input aria-label="Annual Gross Income ($)"
                 type="number" inputMode="decimal"
                 value={income}
                 onChange={e => setIncome(Number(e.target.value))}
@@ -156,7 +156,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Current Retirement Savings ($)</label>
-              <input
+              <input aria-label="Current Retirement Savings ($)"
                 type="number" inputMode="decimal"
                 value={currentSavings}
                 onChange={e => setCurrentSavings(Number(e.target.value))}
@@ -166,7 +166,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Monthly Contribution ($)</label>
-              <input
+              <input aria-label="Monthly Contribution ($)"
                 type="number" inputMode="decimal"
                 value={monthlyContribution}
                 onChange={e => setMonthlyContribution(Number(e.target.value))}
@@ -176,7 +176,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Employer Match (dollar for dollar, up to % of pay)</label>
-              <input
+              <input aria-label="Employer Match (dollar for dollar, up to % of pay)"
                 type="number" inputMode="decimal"
                 value={employerMatch}
                 onChange={e => setEmployerMatch(Number(e.target.value))}
@@ -187,7 +187,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Expected Annual Expenses in Retirement ($)</label>
-              <input
+              <input aria-label="Expected Annual Expenses in Retirement ($)"
                 type="number" inputMode="decimal"
                 value={annualExpenses}
                 onChange={e => setAnnualExpenses(Number(e.target.value))}
@@ -199,7 +199,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Filing Status</label>
-              <select
+              <select aria-label="Filing Status"
                 value={filing}
                 onChange={e => setFiling(e.target.value as RetirementFiling)}
                 className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-xl text-slate-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all cursor-pointer"
@@ -212,7 +212,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Federal Tax Bracket (2026 taxable income)</label>
-              <select
+              <select aria-label="Federal Tax Bracket (2026 taxable income)"
                 value={taxBracket}
                 onChange={e => setTaxBracket(Number(e.target.value))}
                 className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-xl text-slate-900 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all cursor-pointer"
@@ -225,7 +225,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Target Retirement Age</label>
-              <input
+              <input aria-label="Target Retirement Age"
                 type="number" inputMode="decimal"
                 value={retirementAge}
                 onChange={e => setRetirementAge(Number(e.target.value))}
@@ -235,7 +235,7 @@ const RetirementOptimizer: React.FC<RetirementOptimizerProps> = ({ onNavigate })
 
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Expected Annual Return After Inflation (%)</label>
-              <input
+              <input aria-label="Expected Annual Return After Inflation (%)"
                 type="number" inputMode="decimal"
                 value={expectedReturn}
                 onChange={e => setExpectedReturn(Number(e.target.value))}

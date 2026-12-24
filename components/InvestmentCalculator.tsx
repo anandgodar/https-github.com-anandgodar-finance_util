@@ -93,28 +93,28 @@ const InvestmentCalculator: React.FC<InvestmentCalculatorProps> = ({ onNavigate 
         <div className="lg:col-span-1 bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-6">
           <div>
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Initial Investment ($)</label>
-            <input type="number" inputMode="decimal" value={initialInvestment} onChange={(e) => setInitialInvestment(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
+            <input aria-label="Initial Investment ($)" type="number" inputMode="decimal" value={initialInvestment} onChange={(e) => setInitialInvestment(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Monthly Contribution ($)</label>
-            <input type="number" inputMode="decimal" value={monthlyContribution} onChange={(e) => setMonthlyContribution(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
+            <input aria-label="Monthly Contribution ($)" type="number" inputMode="decimal" value={monthlyContribution} onChange={(e) => setMonthlyContribution(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Expected Yearly Return (%)</label>
-            <input type="number" inputMode="decimal" step="0.1" value={expectedReturn} onChange={(e) => setExpectedReturn(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
+            <input aria-label="Expected Yearly Return (%)" type="number" inputMode="decimal" step="0.1" value={expectedReturn} onChange={(e) => setExpectedReturn(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
             <p className="text-xs text-slate-500 mt-1">Before inflation, compounded monthly. An assumption, not a forecast</p>
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Time Horizon (Years)</label>
-            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
+            <input aria-label="Time Horizon (Years)" type="number" inputMode="decimal" value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Inflation (%)</label>
-            <input type="number" inputMode="decimal" step="0.1" value={inflationRate} onChange={(e) => setInflationRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
+            <input aria-label="Inflation (%)" type="number" inputMode="decimal" step="0.1" value={inflationRate} onChange={(e) => setInflationRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold" />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Extra Dividend Yield (%)</label>
-            <input 
+            <input aria-label="Extra Dividend Yield (%)" 
               type="number" inputMode="decimal" 
               step="0.1" 
               value={dividendYield} 
@@ -140,7 +140,7 @@ const InvestmentCalculator: React.FC<InvestmentCalculatorProps> = ({ onNavigate 
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2">Target Amount ($)</label>
-                <input 
+                <input aria-label="Target Amount ($)" 
                   type="number" inputMode="decimal" 
                   value={targetGoal} 
                   onChange={(e) => setTargetGoal(Number(e.target.value))} 
@@ -150,7 +150,7 @@ const InvestmentCalculator: React.FC<InvestmentCalculatorProps> = ({ onNavigate 
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2">Years to Goal</label>
-                <input 
+                <input aria-label="Years to Goal" 
                   type="number" inputMode="decimal" 
                   value={targetDate} 
                   onChange={(e) => setTargetDate(Number(e.target.value))} 

@@ -28,6 +28,24 @@ const Disclaimer: React.FC = () => (
     </section>
 
     <section className="space-y-2">
+      <h2 className={h2}>Taxes and benefits</h2>
+      <p>
+        The tax calculators cover common situations: wages, self-employment income and the standard deduction. They do
+        not replace a tax return. Your refund or balance due depends on facts the calculators do not ask for, such as
+        itemized deductions, other credits, local taxes and income from more than one state. Subsidy and credit results
+        are estimates too. The IRS, your state or your health insurance marketplace makes the final decision.
+      </p>
+    </section>
+
+    <section className="space-y-2">
+      <h2 className={h2}>Borrowing</h2>
+      <p>
+        Payment results use the rate, term and costs you type in. They are not a loan offer, a quote or a sign that you
+        would be approved. The lender&apos;s own disclosure shows the rate, fees and payment you would actually get.
+      </p>
+    </section>
+
+    <section className="space-y-2">
       <h2 className={h2}>Investments and exchange rates</h2>
       <p>
         Projections assume a constant or simulated return. Real investments can lose money, and past results do not

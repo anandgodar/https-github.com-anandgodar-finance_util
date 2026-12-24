@@ -159,7 +159,7 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
             </div>
             <div>
               <label className="block text-[10px] font-black text-slate-400 uppercase mb-3">Total Monthly Payment ($)</label>
-              <input type="number" inputMode="decimal" value={targetMonthly} onChange={e => setTargetMonthly(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-2xl text-rose-600 focus:ring-2 focus:ring-rose-500" />
+              <input aria-label="Total Monthly Payment ($)" type="number" inputMode="decimal" value={targetMonthly} onChange={e => setTargetMonthly(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-2xl text-rose-600 focus:ring-2 focus:ring-rose-500" />
               {stats?.status === 'below-minimums' && <p className="mt-2 text-xs font-bold text-rose-500">This budget does not cover the minimum payments, so no payoff time is shown.</p>}
               {stats?.status === 'never' && <p className="mt-2 text-xs font-bold text-rose-500">At this payment the interest keeps the debt going for more than 50 years. Raise the budget.</p>}
             </div>
@@ -281,7 +281,7 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2">Transfer Rate (APR %)</label>
-              <input 
+              <input aria-label="Transfer Rate (APR %)" 
                 type="number" inputMode="decimal" 
                 step="0.1"
                 value={balanceTransferRate} 
@@ -293,7 +293,7 @@ const CreditCardPayoff: React.FC<CreditCardPayoffProps> = ({ onNavigate }) => {
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2">Transfer Fee (%)</label>
-              <input 
+              <input aria-label="Transfer Fee (%)" 
                 type="number" inputMode="decimal" 
                 step="0.1"
                 value={balanceTransferFee} 

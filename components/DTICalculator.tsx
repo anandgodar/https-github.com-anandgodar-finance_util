@@ -128,7 +128,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
             <div className="space-y-5">
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Gross Monthly Income</label>
-                <input
+                <input aria-label="Gross Monthly Income"
                   type="number" inputMode="decimal"
                   value={grossMonthlyIncome}
                   onChange={(e) => setGrossMonthlyIncome(Number(e.target.value))}
@@ -139,7 +139,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Additional Income (Optional)</label>
-                <input
+                <input aria-label="Additional Income (Optional)"
                   type="number" inputMode="decimal"
                   value={additionalIncome}
                   onChange={(e) => setAdditionalIncome(Number(e.target.value))}
@@ -156,7 +156,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
             <div className="space-y-5">
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Housing Payment</label>
-                <input
+                <input aria-label="Housing Payment"
                   type="number" inputMode="decimal"
                   value={mortgageOrRent}
                   onChange={(e) => setMortgageOrRent(Number(e.target.value))}
@@ -167,7 +167,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Car Payments</label>
-                <input
+                <input aria-label="Car Payments"
                   type="number" inputMode="decimal"
                   value={carPayments}
                   onChange={(e) => setCarPayments(Number(e.target.value))}
@@ -177,7 +177,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Student Loans</label>
-                <input
+                <input aria-label="Student Loans"
                   type="number" inputMode="decimal"
                   value={studentLoans}
                   onChange={(e) => setStudentLoans(Number(e.target.value))}
@@ -187,7 +187,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Credit Card Minimums</label>
-                <input
+                <input aria-label="Credit Card Minimums"
                   type="number" inputMode="decimal"
                   value={creditCards}
                   onChange={(e) => setCreditCards(Number(e.target.value))}
@@ -197,7 +197,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Personal Loans</label>
-                <input
+                <input aria-label="Personal Loans"
                   type="number" inputMode="decimal"
                   value={personalLoans}
                   onChange={(e) => setPersonalLoans(Number(e.target.value))}
@@ -207,7 +207,7 @@ const DTICalculator: React.FC<DTICalculatorProps> = ({ onNavigate }) => {
 
               <div>
                 <label className="block text-sm font-bold text-slate-700 mb-2">Other Debts</label>
-                <input
+                <input aria-label="Other Debts"
                   type="number" inputMode="decimal"
                   value={otherDebts}
                   onChange={(e) => setOtherDebts(Number(e.target.value))}

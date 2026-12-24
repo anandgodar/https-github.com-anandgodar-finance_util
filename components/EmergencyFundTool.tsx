@@ -93,7 +93,7 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                   <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Monthly Spending ($)</label>
                   <span className="text-xl font-black text-slate-900">{usd(stats.monthlyNeed)} used</span>
                 </div>
-                <input 
+                <input aria-label="Monthly Spending ($)" 
                   type="number" inputMode="decimal" 
                   value={monthlyExpenses} 
                   onChange={e => setMonthlyExpenses(Number(e.target.value))} 
@@ -106,7 +106,7 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                   <label className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Emergency Savings ($)</label>
                   <span className="text-xl font-black text-emerald-600">${currentCash.toLocaleString()}</span>
                 </div>
-                <input 
+                <input aria-label="Emergency Savings ($)" 
                   type="number" inputMode="decimal" 
                   value={currentCash} 
                   onChange={e => setCurrentCash(Number(e.target.value))} 
@@ -119,7 +119,7 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                    <label className="text-[10px] font-black text-rose-500 uppercase tracking-widest">If Costs Rose By (%)</label>
                    <span className="text-sm font-black text-rose-600">+{inflationStress}%</span>
                 </div>
-                <input 
+                <input aria-label="If Costs Rose By (%)" 
                   type="range" 
                   min="0" 
                   max="50" 

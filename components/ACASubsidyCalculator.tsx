@@ -162,7 +162,7 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Annual Household Income (MAGI)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -178,7 +178,7 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Household Size
               </label>
-              <input
+              <input aria-label="Household Size"
                 type="number" inputMode="decimal"
                 min="1"
                 max="15"
@@ -194,7 +194,7 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
                 <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                   State
                 </label>
-                <select
+                <select aria-label="State"
                   value={stateCode}
                   onChange={(e) => setStateCode(e.target.value)}
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
@@ -210,7 +210,7 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Filing Status
               </label>
-              <select
+              <select aria-label="Filing Status"
                 value={filingStatus}
                 onChange={(e) => setFilingStatus(e.target.value as FilingStatus)}
                 className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
@@ -227,7 +227,7 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Coverage Year
               </label>
-              <select
+              <select aria-label="Coverage Year"
                 value={coverageYear}
                 onChange={(e) => setCoverageYear(Number(e.target.value) as CoverageYear)}
                 className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
@@ -243,7 +243,7 @@ const ACASubsidyCalculator: React.FC<ACASubsidyCalculatorProps> = ({ onNavigate 
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
-                <input
+                <input aria-label="Benchmark Silver Premium (monthly)"
                   type="number" inputMode="decimal"
                   min="0"
                   placeholder="Monthly, from HealthCare.gov"

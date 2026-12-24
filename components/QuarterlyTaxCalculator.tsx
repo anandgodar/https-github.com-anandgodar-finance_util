@@ -152,7 +152,7 @@ END:VCALENDAR
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Self-Employment Income (Annual)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -170,7 +170,7 @@ END:VCALENDAR
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="W-2 Income (Annual)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -188,7 +188,7 @@ END:VCALENDAR
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Federal Tax Withheld (Annual)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="500"
@@ -206,7 +206,7 @@ END:VCALENDAR
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Business Expenses (Annual)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -223,7 +223,7 @@ END:VCALENDAR
                 <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                   Filing Status
                 </label>
-                <select
+                <select aria-label="Filing Status"
                   value={filingStatus}
                   onChange={(e) => setFilingStatus(e.target.value as FilingStatus)}
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
@@ -238,7 +238,7 @@ END:VCALENDAR
                 <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                   State
                 </label>
-                <select
+                <select aria-label="State"
                   value={stateCode}
                   onChange={(e) => setStateCode(e.target.value)}
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
@@ -262,7 +262,7 @@ END:VCALENDAR
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Prior Year Tax Liability"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -280,7 +280,7 @@ END:VCALENDAR
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Prior Year AGI"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
