@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 import Footer from './Footer';
-import Sidebar from './Sidebar';
+import Sidebar, { NavLinks } from './Sidebar';
 import { ToolType } from '../types';
 
 type SiteShellProps = {
@@ -12,86 +12,46 @@ type SiteShellProps = {
   children: React.ReactNode;
 };
 
+/** Page frame shared by every route: side menu, mobile menu, footer. All navigation is plain links. */
 const SiteShell: React.FC<SiteShellProps> = ({ activeTool = ToolType.BLOG_INDEX, children }) => {
-  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleNavigate = (tool: ToolType) => {
-    // Special handling for blog index - navigate to /blog route
-    if (tool === ToolType.BLOG_INDEX) {
-      router.push('/blog');
-      return;
-    }
-    
-    // Handle blog posts - navigate to /blog/[slug]
-    if (tool.toString().startsWith('blog/')) {
-      const blogSlug = tool.toString().replace('blog/', '');
-      router.push(`/blog/${blogSlug}`);
-      return;
-    }
-    
-    // Handle regular tools
-    const path = tool === ToolType.DASHBOARD ? '/' : `/${tool}`;
-    router.push(path);
-  };
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 flex-col md:flex-row">
-      <Sidebar activeTool={activeTool} setActiveTool={handleNavigate} />
+    <div className="flex min-h-screen bg-slate-50 flex-col xl:flex-row">
+      <Sidebar activeTool={activeTool} />
 
-      <main className="flex-1 flex flex-col min-h-screen overflow-x-hidden">
-        <header className="flex justify-between items-center p-6 md:hidden bg-white border-b sticky top-0 z-40">
-          <div className="text-xl font-black text-indigo-600 flex items-center gap-2">
-            <span>📈</span> QuantCurb
-          </div>
+      <div className="flex-1 flex flex-col min-h-screen min-w-0 overflow-x-hidden">
+        <header className="flex justify-between items-center px-4 py-3 xl:hidden bg-white border-b">
+          <Link href="/" className="text-xl font-black text-slate-900">
+            Quant<span className="text-indigo-600">Curb</span>
+          </Link>
           <button
-            onClick={() => handleNavigate(ToolType.DASHBOARD)}
-            className="p-3 bg-indigo-50 text-indigo-600 rounded-xl font-bold"
-            aria-label="Back to Home"
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm"
           >
-            🏠
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </header>
-
-        <div className="flex-1">
-          <div className="max-w-7xl mx-auto px-4 md:px-2 lg:px-3 py-0 md:py-2 lg:py-3">
-            {children}
+        {menuOpen && (
+          <div id="mobile-menu" className="xl:hidden bg-white border-b px-2 py-4 space-y-6">
+            <NavLinks activeTool={activeTool} onClick={() => setMenuOpen(false)} />
           </div>
-        </div>
+        )}
 
-        <Footer setActiveTool={handleNavigate} />
+        <div className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-6">{children}</div>
 
-        <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-slate-200 px-6 py-4 rounded-[2rem] shadow-2xl flex gap-10 z-50">
-          <button
-            onClick={() => handleNavigate(ToolType.DASHBOARD)}
-            className={`${activeTool === ToolType.DASHBOARD ? 'text-indigo-600 scale-125' : 'text-slate-400'} transition-all text-xl`}
-            aria-label="Dashboard"
-          >
-            📊
-          </button>
-          <button
-            onClick={() => handleNavigate(ToolType.BLOG_INDEX)}
-            className={`${activeTool === ToolType.BLOG_INDEX ? 'text-indigo-600 scale-125' : 'text-slate-400'} transition-all text-xl`}
-            aria-label="Blog"
-          >
-            📝
-          </button>
-          <button
-            onClick={() => handleNavigate(ToolType.NET_WORTH)}
-            className={`${activeTool === ToolType.NET_WORTH ? 'text-indigo-600 scale-125' : 'text-slate-400'} transition-all text-xl`}
-            aria-label="Net Worth"
-          >
-            💎
-          </button>
-          {/* MARKET_INSIGHTS retired Nov 2026 (AdSense fix) — nav icon removed. */}
-          <button
-            onClick={() => handleNavigate(ToolType.INVESTMENT_ACADEMY)}
-            className={`${activeTool === ToolType.INVESTMENT_ACADEMY ? 'text-indigo-600 scale-125' : 'text-slate-400'} transition-all text-xl`}
-            aria-label="Fund Academy"
-          >
-            🎓
-          </button>
-        </div>
-      </main>
+        <Footer />
+      </div>
     </div>
   );
 };

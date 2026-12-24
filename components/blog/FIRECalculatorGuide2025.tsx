@@ -1,40 +1,35 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
-import AdPlacement from '../AdPlacement';
 
 interface BlogProps {
   onNavigate?: (tool: ToolType) => void;
 }
 
 const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
-          <span>⏱️ 8 min read</span>
+          <span>⏱️ 9 min read</span>
           <span>•</span>
           <span>🔥 Early Retirement</span>
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          FIRE Calculator: Calculate Your Early Retirement Number - Complete 2026 Guide
+          FIRE Calculator Guide: Find Your Early Retirement Number (2026)
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          <strong>FIRE (Financial Independence Retire Early)</strong> is a movement focused on achieving financial
-          independence and retiring decades earlier than traditional retirement age. This comprehensive guide explains
-          the <strong>4% rule</strong>, how to calculate your FIRE number, and strategies to achieve early retirement.
+          Your <strong>FIRE number</strong> (financial independence, retire early) is the portfolio that can cover your yearly
+          spending. The common shortcut is 25 times spending. This guide shows where the 25 comes from, how the target changes
+          with taxes, Social Security and a longer retirement, and how many years it takes at different savings rates.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -44,15 +39,15 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Calculate Your FIRE Number
               </h3>
               <p className="text-sm text-slate-600">
-                Use our FIRE calculator to find your freedom number and retirement timeline
+                Enter savings, monthly contributions, yearly spending and a withdrawal rate. Use an after-inflation return (such as 5%), because the target stays in today&apos;s dollars.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.FIRE_PLANNER)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use FIRE Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -60,350 +55,288 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what-is-fire')} className="text-indigo-600 hover:underline">1. What is FIRE?</button></li>
-          <li><button onClick={() => scrollToSection('4-percent-rule')} className="text-indigo-600 hover:underline">2. The 4% Rule Explained</button></li>
-          <li><button onClick={() => scrollToSection('fire-number')} className="text-indigo-600 hover:underline">3. How to Calculate Your FIRE Number</button></li>
-          <li><button onClick={() => scrollToSection('fire-types')} className="text-indigo-600 hover:underline">4. Types of FIRE: Lean, Regular, Fat</button></li>
-          <li><button onClick={() => scrollToSection('savings-rate')} className="text-indigo-600 hover:underline">5. Savings Rate & Time to FIRE</button></li>
-          <li><button onClick={() => scrollToSection('strategies')} className="text-indigo-600 hover:underline">6. Strategies to Achieve FIRE</button></li>
-          <li><button onClick={() => scrollToSection('examples')} className="text-indigo-600 hover:underline">7. Hypothetical FIRE Examples</button></li>
-          <li><button onClick={() => scrollToSection('health-insurance')} className="text-indigo-600 hover:underline">8. Health Insurance Before Medicare (2026)</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">9. Common FIRE Calculator Mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">10. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">11. Sources</button></li>
+          <li><a href="#what-is-fire" className="block text-left text-indigo-600 hover:underline">1. FIRE in one formula</a></li>
+          <li><a href="#4-percent-rule" className="block text-left text-indigo-600 hover:underline">2. Where 25x comes from</a></li>
+          <li><a href="#fire-number" className="block text-left text-indigo-600 hover:underline">3. Adjust for income, tax and inflation</a></li>
+          <li><a href="#fire-types" className="block text-left text-indigo-600 hover:underline">4. LeanFIRE vs. FatFIRE</a></li>
+          <li><a href="#savings-rate" className="block text-left text-indigo-600 hover:underline">5. Savings rate and years to FIRE</a></li>
+          <li><a href="#strategies" className="block text-left text-indigo-600 hover:underline">6. Which accounts to use (2026 and 2027 limits)</a></li>
+          <li><a href="#examples" className="block text-left text-indigo-600 hover:underline">7. Hypothetical examples</a></li>
+          <li><a href="#health-insurance" className="block text-left text-indigo-600 hover:underline">8. Health insurance before Medicare</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">9. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">10. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">11. Sources</a></li>
         </ol>
       </nav>
 
       <article className="prose prose-lg max-w-none space-y-12">
         <section id="what-is-fire" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">What is FIRE?</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>FIRE (Financial Independence Retire Early)</strong> is a financial movement and lifestyle philosophy
-            focused on extreme savings and investment to allow retirement much earlier than traditional retirement age.
-            The goal is to accumulate assets worth 25 times your annual expenses, allowing you to live off investment
-            returns indefinitely.
-          </p>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl">
-            <p className="text-indigo-900 font-semibold text-lg">
-              💡 <strong>Key Concept:</strong> Financial Independence means your investments generate enough passive income
-              to cover your living expenses, giving you the freedom to work or not work as you choose.
-            </p>
+          <h2 className="text-3xl font-black text-slate-900">FIRE in one formula</h2>
+          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white text-center">
+            <p className="text-3xl font-black mb-2">FIRE Number = Annual Spending ÷ Withdrawal Rate</p>
+            <p className="text-indigo-100 text-lg">At a 4% withdrawal rate that is spending × 25, because 1 ÷ 0.04 = 25</p>
           </div>
-
-          <h3 className="text-2xl font-black text-slate-900 mt-8">The FIRE Philosophy</h3>
-
           <p className="text-lg text-slate-700 leading-relaxed">
-            People pursuing FIRE often aim to save <strong>50% or more of their income</strong> and invest it in low-cost,
-            diversified index funds. That is a target, not a requirement — any savings-rate increase shortens the timeline.
-            The movement emphasizes:
+            Spend $36,000 a year and the target at 4% is $36,000 × 25 = <strong>$900,000</strong>. At a more cautious 3.5% it is
+            $36,000 ÷ 0.035 = <strong>$1,028,571</strong>. The formula runs on spending, not income: every $1,000 of permanent
+            yearly spending you cut lowers a 25x target by $25,000.
           </p>
-
-          <ul className="list-disc list-inside space-y-2 text-slate-700 mt-4">
-            <li><strong>High savings rate</strong> - Maximize income, minimize expenses</li>
-            <li><strong>Low-cost investing</strong> - Index funds, ETFs, avoid high fees</li>
-            <li><strong>Geographic arbitrage</strong> - Live in lower cost-of-living areas</li>
-            <li><strong>Side hustles</strong> - Generate additional income streams</li>
-            <li><strong>Frugal living</strong> - Focus on value, not consumption</li>
-          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Start from 12 months of real spending taken from bank and card statements. Include the bills that do not arrive every
+            month (insurance, car registration, repairs), remove costs that will end (commuting, retirement contributions), and
+            add the ones that will start, above all health insurance before Medicare.
+          </p>
         </section>
 
         <section id="4-percent-rule" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">The 4% Rule Explained</h2>
-
+          <h2 className="text-3xl font-black text-slate-900">Where 25x comes from: the 4% rule</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The <strong>4% rule</strong> is the foundation of FIRE calculations. It states that you can safely withdraw
-            4% of your portfolio in the first year of retirement, then increase that dollar amount by inflation each
-            subsequent year, and your money has historically lasted at least 30 years in most periods. The idea comes from
-            William Bengen&apos;s 1994 research, and the 1998 &quot;Trinity study&quot; by Cooley, Hubbard and Walz found that a 4%
-            inflation-adjusted withdrawal from a 50/50 stock/bond portfolio survived about 95% of the historical 30-year
-            periods it tested.
+            Under the 4% rule you withdraw 4% of the starting balance in year one, then raise that dollar amount with inflation
+            each year. On $1,000,000 that is $40,000, then $41,200 and $42,436 if inflation runs at 3%, whatever the market did.
           </p>
-
-          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl">
-            <div className="text-emerald-900 font-semibold text-lg">
-              📊 <strong>Example:</strong> If you have $1,000,000 invested:
-              <ul className="mt-2 space-y-1 text-base">
-                <li>• 4% withdrawal = $40,000/year ($3,333/month)</li>
-                <li>• Year 2 at 3% inflation: $41,200; year 3: $42,436 — the dollar amount follows prices, not the market</li>
-                <li>• Based on historical U.S. returns, not a guarantee about future returns</li>
-                <li>• <strong>FIRE Number = Annual Expenses × 25</strong></li>
-              </ul>
-            </div>
-          </div>
-
-          <h3 className="text-2xl font-black text-slate-900 mt-8">Is the 4% Rule Still Valid in 2026?</h3>
-
           <p className="text-lg text-slate-700 leading-relaxed">
-            The Trinity study used U.S. market data from 1926–1995 and tested retirements of up to 30 years. Early retirees
-            may need their money to last 40–50 years, so many planners suggest a <strong>3.5% or 3% withdrawal rate</strong>
-            for people retiring before about age 50. The 4% rule remains a reasonable starting point, but treat it as an
-            estimate to stress test, not a promise. Our deeper look at{' '}
-            <a href="/blog/4-percent-rule-dead-safe-withdrawal-rates/" className="text-indigo-600 font-semibold hover:underline">whether the 4% rule still works</a>{' '}
-            walks through the trade-offs. The labels in the table below are general rules of thumb, not study results.
+            The research behind it tested retirements of about 30 years. A person who stops work at 40 may need 50. The table shows
+            what each rate means for $60,000 of yearly spending and what the published studies found.
           </p>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-4">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Withdrawal Rate</th>
-                  <th className="text-left p-4 font-black text-slate-900">Safety Level</th>
-                  <th className="text-left p-4 font-black text-slate-900">Best For</th>
+                  <th className="text-left p-4 font-black text-slate-900">Withdrawal rate</th>
+                  <th className="text-left p-4 font-black text-slate-900">Multiple</th>
+                  <th className="text-left p-4 font-black text-slate-900">Target for $60,000/yr</th>
+                  <th className="text-left p-4 font-black text-slate-900">What the research found</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-slate-900">3%</td>
-                  <td className="p-4 text-emerald-600 font-bold">Very Safe</td>
-                  <td className="p-4 text-slate-700">Early retirees (40-50), conservative investors</td>
+                  <td className="p-4 text-slate-700">33.3x</td>
+                  <td className="p-4 text-slate-700">$2,000,000</td>
+                  <td className="p-4 text-slate-700">Bengen called 3% &quot;absolutely safe&quot; as far as history can show: no starting year from 1926 ran out in under 50 years</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-slate-900">3.5%</td>
-                  <td className="p-4 text-indigo-600 font-bold">Safe</td>
-                  <td className="p-4 text-slate-700">Early retirees (50-55), balanced approach</td>
+                  <td className="p-4 text-slate-700">28.6x</td>
+                  <td className="p-4 text-slate-700">$1,714,286</td>
+                  <td className="p-4 text-slate-700">Bengen said the 50-year result held up to about 3.5%. Morningstar&apos;s 2027 estimate for a 40-year retirement is also 3.5%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-slate-900">4%</td>
-                  <td className="p-4 text-yellow-600 font-bold">Moderate</td>
-                  <td className="p-4 text-slate-700">Traditional retirement (60+), standard FIRE</td>
+                  <td className="p-4 text-slate-700">25x</td>
+                  <td className="p-4 text-slate-700">$1,500,000</td>
+                  <td className="p-4 text-slate-700">Bengen: no historical case ran out before 33 years. Trinity study: 95% of 30-year periods survived with 50% stocks and 50% bonds</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-slate-900">4.5%+</td>
-                  <td className="p-4 text-red-600 font-bold">Risky</td>
-                  <td className="p-4 text-slate-700">Not recommended for early retirement</td>
+                  <td className="p-4 font-bold text-slate-900">5%</td>
+                  <td className="p-4 text-slate-700">20x</td>
+                  <td className="p-4 text-slate-700">$1,200,000</td>
+                  <td className="p-4 text-slate-700">Bengen described 5% as risky</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="text-xs text-slate-500 p-4 italic">Bengen used U.S. returns from 1926; the Trinity study used 1926 to 1995. Neither is a guarantee about future returns.</p>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            For a traditional 30-year retirement 4% is a fair starting point. For 40 years or more, 3.5% has better support. See{' '}
+            <a href="/blog/4-percent-rule-dead-safe-withdrawal-rates/" className="text-indigo-600 font-semibold hover:underline">whether the 4% rule still holds up</a>{' '}
+            for the 2026 and 2027 updates.
+          </p>
+        </section>
+
+        <section id="fire-number" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Adjust your number for income, tax and inflation</h2>
+          <h3 className="text-2xl font-black text-slate-900 mt-8">Subtract income you can count on</h3>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Suppose you spend $64,000 a year, stop work at 62 and expect $24,000 a year of Social Security from 62. The
+            portfolio only has to supply $40,000, so the 25x target is $1,000,000 instead of $1,600,000. If the benefit starts
+            five years after you stop, add the gap: 5 × $24,000 = $120,000. Your own estimate is in your my Social Security
+            account at ssa.gov.
+          </p>
+          <h3 className="text-2xl font-black text-slate-900 mt-8">Add the tax on withdrawals</h3>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The multiple works on what you withdraw, not on what you keep. Withdrawals from a traditional 401(k) or IRA are taxed
+            as ordinary income, while qualified Roth withdrawals are not.
+          </p>
+          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
+            <div className="text-indigo-900 font-semibold">
+              <strong>Hypothetical example (2026 federal rules, single, age 60):</strong> you want $50,000 to spend, all from a
+              traditional IRA. A $54,300 withdrawal minus the $16,100 standard deduction leaves $38,200 taxable. Tax is 10% of
+              $12,400 plus 12% of $25,800, or $4,336, which leaves $49,964. The target becomes $54,300 × 25 =
+              <strong> $1,357,500</strong>, not $1,250,000. State income tax would add to it.
+            </div>
+          </div>
+          <h3 className="text-2xl font-black text-slate-900 mt-8">Keep everything in one kind of dollar</h3>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The simple way is to state the target in today&apos;s dollars and grow savings at a real (after-inflation) return. If
+            you prefer future dollars, inflate the spending first: $60,000 growing at 3% for 15 years is about $93,500, so the
+            25x target is about $2.34 million. Both describe the same goal. More on this in{' '}
+            <a href="/blog/inflation-calculator-million-worth-retirement/" className="text-indigo-600 font-semibold hover:underline">what $1 million will be worth when you retire</a>.
+          </p>
+        </section>
+
+        <section id="fire-types" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">LeanFIRE vs. FatFIRE: what each label costs</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            These are informal community terms with no agreed cutoff. This table uses $40,000 and $100,000 of yearly spending as round
+            numbers. The last two columns assume you start from $0, save $60,000 at the end of each year and earn 5% after inflation.
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Yearly spending</th>
+                  <th className="text-left p-4 font-black text-slate-900">Target at 25x</th>
+                  <th className="text-left p-4 font-black text-slate-900">Target at 30x</th>
+                  <th className="text-left p-4 font-black text-slate-900">Years to 25x</th>
+                  <th className="text-left p-4 font-black text-slate-900">Years to 30x</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">LeanFIRE, $40,000</td>
+                  <td className="p-4 text-slate-700">$1,000,000</td>
+                  <td className="p-4 text-slate-700">$1,200,000</td>
+                  <td className="p-4 text-slate-700">12.4</td>
+                  <td className="p-4 text-slate-700">14.2</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">FatFIRE, $100,000</td>
+                  <td className="p-4 text-slate-700">$2,500,000</td>
+                  <td className="p-4 text-slate-700">$3,000,000</td>
+                  <td className="p-4 text-slate-700">23.1</td>
+                  <td className="p-4 text-slate-700">25.7</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </section>
-
-        <section id="fire-number" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">How to Calculate Your FIRE Number</h2>
-
           <p className="text-lg text-slate-700 leading-relaxed">
-            Your <strong>FIRE number</strong> is the total amount of money you need to retire. The formula is simple:
+            The lean target arrives about ten years sooner, but nearly all of a lean budget is essentials, so there is little to cut
+            in a bad market. A larger budget takes longer and leaves room to trim. Our <a href="/early-retirement-fire-planner/" className="text-indigo-600 font-semibold hover:underline">FIRE planner</a> uses its own shorthand: it shows
+            &quot;Lean&quot; as 70% of your target and does not try to judge your lifestyle.
           </p>
-
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white text-center">
-            <h3 className="text-2xl font-black mb-4">FIRE Number Formula</h3>
-            <p className="text-4xl font-black mb-2">Annual Expenses × 25</p>
-            <p className="text-indigo-100 text-lg">(Based on 4% withdrawal rate)</p>
-          </div>
-
-          <div className="space-y-6 mt-6">
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">1</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate Your Annual Expenses</h3>
-                  <p className="text-slate-700 mb-3">Add up all your essential monthly expenses and multiply by 12.</p>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-600 mb-2">Example Monthly Expenses:</p>
-                    <p className="font-mono text-sm">Housing: $1,500</p>
-                    <p className="font-mono text-sm">Food: $400</p>
-                    <p className="font-mono text-sm">Transportation: $300</p>
-                    <p className="font-mono text-sm">Insurance: $200</p>
-                    <p className="font-mono text-sm">Other: $600</p>
-                    <p className="font-mono text-sm font-bold mt-2">Total: $3,000/month = $36,000/year</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">2</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Multiply by 25</h3>
-                  <p className="text-slate-700 mb-3">This gives you your FIRE number based on the 4% rule.</p>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-600 mb-2">Example Calculation:</p>
-                    <p className="font-mono text-sm font-bold text-lg">$36,000 × 25 = $900,000</p>
-                    <p className="text-xs text-slate-500 mt-2">This is your FIRE number!</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <div className="flex gap-4 items-start">
-                <div className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-lg">3</div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-2">Adjust for Your Situation</h3>
-                  <p className="text-slate-700 mb-3">Consider using 3.5% or 3% for early retirement, or if you want extra safety.</p>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-600 mb-2">Conservative Calculation (3.5% rule):</p>
-                    <p className="font-mono text-sm">$36,000 ÷ 0.035 = $1,028,571</p>
-                    <p className="text-xs text-slate-500 mt-2">More conservative, safer for early retirement</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="fire-types" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Types of FIRE: Lean, Regular, Fat</h2>
-
-          <p className="text-lg text-slate-700 leading-relaxed">
-            These spending bands are informal conventions used in the FIRE community, not official definitions — people draw
-            the lines differently depending on household size and where they live. Use them as rough labels; for a fuller
-            comparison see{' '}
-            <a href="/blog/leanfire-vs-fatfire-lifestyle-budget/" className="text-indigo-600 font-semibold hover:underline">LeanFIRE vs. FatFIRE budgets</a>.
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-6 mt-6">
-            <div className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-6">
-              <h3 className="font-black text-emerald-900 text-xl mb-3">Lean FIRE</h3>
-              <p className="text-emerald-800 mb-4">
-                <strong>Annual Expenses:</strong> $25,000 - $40,000
-              </p>
-              <p className="text-emerald-800 mb-4">
-                <strong>FIRE Number:</strong> $625,000 - $1,000,000
-              </p>
-              <p className="text-emerald-800 text-sm">
-                Minimalist lifestyle, very frugal living, often in low-cost areas. Requires strict budgeting but fastest path to FIRE.
-              </p>
-            </div>
-
-            <div className="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-6">
-              <h3 className="font-black text-indigo-900 text-xl mb-3">Regular FIRE</h3>
-              <p className="text-indigo-800 mb-4">
-                <strong>Annual Expenses:</strong> $40,000 - $100,000
-              </p>
-              <p className="text-indigo-800 mb-4">
-                <strong>FIRE Number:</strong> $1,000,000 - $2,500,000
-              </p>
-              <p className="text-indigo-800 text-sm">
-                Comfortable lifestyle, moderate spending, most common FIRE approach. Balance between savings and quality of life.
-              </p>
-            </div>
-
-            <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-6">
-              <h3 className="font-black text-purple-900 text-xl mb-3">Fat FIRE</h3>
-              <p className="text-purple-800 mb-4">
-                <strong>Annual Expenses:</strong> $100,000+
-              </p>
-              <p className="text-purple-800 mb-4">
-                <strong>FIRE Number:</strong> $2,500,000+
-              </p>
-              <p className="text-purple-800 text-sm">
-                Luxury lifestyle, high spending, no compromises. Requires high income and aggressive savings, but maintains pre-retirement lifestyle.
-              </p>
+          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
+            <div className="text-emerald-900 font-semibold">
+              <strong>Hypothetical middle path:</strong> a couple&apos;s floor budget is $40,000 and their ideal is $70,000. The 25x
+              targets are $1,000,000 and $1,750,000. If they leave full-time work at $1,400,000, a 4% withdrawal gives $56,000.
+              Adding $15,000 a year of part-time income brings them to $71,000, and they can fall back toward the floor if markets drop.
             </div>
           </div>
         </section>
 
         <section id="savings-rate" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Savings Rate & Time to FIRE</h2>
-
+          <h2 className="text-3xl font-black text-slate-900">Savings rate and years to FIRE</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Your <strong>savings rate</strong> (percentage of income saved) directly determines how quickly you reach FIRE.
-            Higher savings rates = faster path to financial independence.
+            Your savings rate sets the timeline from both ends: a higher rate adds more each year and also means you live on less, which
+            shrinks the target. Income drops out of the math.
           </p>
-
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Savings Rate</th>
-                  <th className="text-left p-4 font-black text-slate-900">Years to FIRE*</th>
-                  <th className="text-left p-4 font-black text-slate-900">Example</th>
+                  <th className="text-left p-4 font-black text-slate-900">Share of take-home pay saved</th>
+                  <th className="text-left p-4 font-black text-slate-900">Years to 25x (4%)</th>
+                  <th className="text-left p-4 font-black text-slate-900">Years to 28.6x (3.5%)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-slate-900">10%</td>
-                  <td className="p-4 font-bold text-slate-900">51 years</td>
-                  <td className="p-4 text-slate-700">Traditional retirement</td>
+                  <td className="p-4 text-slate-700">51</td>
+                  <td className="p-4 text-slate-700">54</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-slate-900">20%</td>
-                  <td className="p-4 font-bold text-slate-900">37 years</td>
-                  <td className="p-4 text-slate-700">Early retirement possible</td>
+                  <td className="p-4 text-slate-700">37</td>
+                  <td className="p-4 text-slate-700">39</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-indigo-600">50%</td>
-                  <td className="p-4 font-bold text-indigo-600">17 years</td>
-                  <td className="p-4 text-slate-700">FIRE territory</td>
+                  <td className="p-4 font-bold text-slate-900">30%</td>
+                  <td className="p-4 text-slate-700">28</td>
+                  <td className="p-4 text-slate-700">30</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-emerald-600">65%</td>
-                  <td className="p-4 font-bold text-emerald-600">10.5 years</td>
-                  <td className="p-4 text-slate-700">Aggressive FIRE</td>
+                  <td className="p-4 font-bold text-slate-900">40%</td>
+                  <td className="p-4 text-slate-700">22</td>
+                  <td className="p-4 text-slate-700">23</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 font-bold text-purple-600">75%</td>
-                  <td className="p-4 font-bold text-purple-600">7 years</td>
-                  <td className="p-4 text-slate-700">Extreme FIRE</td>
+                  <td className="p-4 font-bold text-slate-900">50%</td>
+                  <td className="p-4 text-slate-700">17</td>
+                  <td className="p-4 text-slate-700">18</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">65%</td>
+                  <td className="p-4 text-slate-700">10.5</td>
+                  <td className="p-4 text-slate-700">12</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">75%</td>
+                  <td className="p-4 text-slate-700">7</td>
+                  <td className="p-4 text-slate-700">8</td>
                 </tr>
               </tbody>
             </table>
-            <p className="text-xs text-slate-500 p-4 italic">*Assumes 5% real returns after inflation, starting from $0</p>
+            <p className="text-xs text-slate-500 p-4 italic">Our calculation: start from $0, invest at the end of each year, 5% return after inflation, spending in retirement equal to spending now.</p>
           </div>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
-            <p className="text-indigo-900 font-semibold">
-              💡 <strong>Key Insight:</strong> Increasing your savings rate from 20% to 50% cuts your time to FIRE in half!
-              Focus on both increasing income and reducing expenses.
-            </p>
-          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Going from 20% to 50% cuts the wait from about 37 years to 17. The return matters too: at 4% after inflation instead of 5%,
+            a 20% saver needs about 41 years.
+          </p>
         </section>
 
         <section id="strategies" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Strategies to Achieve FIRE</h2>
-
-          <div className="space-y-6 mt-6">
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-xl mb-3">1. Maximize Your Savings Rate</h3>
-              <ul className="space-y-2 text-slate-700">
-                <li>• <strong>Increase income:</strong> Negotiate raises, switch jobs, start side hustles</li>
-                <li>• <strong>Reduce expenses:</strong> Cut subscriptions, cook at home, buy used</li>
-                <li>• <strong>Geographic arbitrage:</strong> Move to lower cost-of-living areas</li>
-                <li>• <strong>House hacking:</strong> Rent out rooms, live in multi-unit properties</li>
-              </ul>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-xl mb-3">2. Invest Aggressively</h3>
-              <ul className="space-y-2 text-slate-700">
-                <li>• <strong>Low-cost index funds:</strong> VTSAX, VTI, VOO (expense ratios &lt; 0.1%)</li>
-                <li>• <strong>Maximize tax-advantaged accounts:</strong> 401(k), IRA, HSA</li>
-                <li>• <strong>Automate investments:</strong> Set up automatic monthly contributions</li>
-                <li>• <strong>Avoid high fees:</strong> Stay away from actively managed funds</li>
-              </ul>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-xl mb-3">3. Optimize Taxes</h3>
-              <ul className="space-y-2 text-slate-700">
-                <li>• <strong>Maximize 401(k) contributions:</strong> $24,500 employee limit in 2026 (plus $8,000 catch-up at 50+, and employer match)</li>
-                <li>• <strong>Contribute to IRAs:</strong> $7,500 in 2026 (Traditional or Roth; $1,100 catch-up at 50+)</li>
-                <li>• <strong>Use HSA:</strong> $4,400 self-only / $8,750 family in 2026, with a triple tax advantage for healthcare</li>
-                <li>• <strong>Tax-loss harvesting:</strong> Offset gains with losses</li>
-              </ul>
-            </div>
-
-            <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-xl mb-3">4. Generate Multiple Income Streams</h3>
-              <ul className="space-y-2 text-slate-700">
-                <li>• <strong>Side hustles:</strong> Freelancing, consulting, online business</li>
-                <li>• <strong>Rental properties:</strong> Real estate investing for passive income</li>
-                <li>• <strong>Dividend stocks:</strong> Build dividend income over time</li>
-                <li>• <strong>Digital products:</strong> Courses, ebooks, software</li>
-              </ul>
-            </div>
+          <h2 className="text-3xl font-black text-slate-900">Which accounts to use, and how to reach them early</h2>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Account</th>
+                  <th className="text-left p-4 font-black text-slate-900">2026 limit</th>
+                  <th className="text-left p-4 font-black text-slate-900">2027 limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">401(k), 403(b), most 457 plans</td>
+                  <td className="p-4 text-slate-700">$24,500 (+$8,000 at 50 and over, or +$11,250 at 60 to 63)</td>
+                  <td className="p-4 text-slate-700">$25,500 (+$8,500, or +$11,750 at 60 to 63)</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">Traditional and Roth IRA combined</td>
+                  <td className="p-4 text-slate-700">$7,500 (+$1,100 at 50 and over)</td>
+                  <td className="p-4 text-slate-700">$7,500 (+$1,100)</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">HSA</td>
+                  <td className="p-4 text-slate-700">$4,400 self-only, $8,750 family (+$1,000 at 55 and over)</td>
+                  <td className="p-4 text-slate-700">$4,500 self-only, $9,000 family (+$1,000)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Since January 2026, bronze and catastrophic plans that are available on an ACA marketplace count as HSA-eligible, which
+            matters for early retirees who buy their own coverage.
+          </p>
+          <h3 className="text-2xl font-black text-slate-900 mt-8">Getting at the money before 59½</h3>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Most retirement accounts add a 10% tax to withdrawals before 59½. The main ways around it for early retirees:
+          </p>
+          <ul className="list-disc list-inside space-y-2 text-lg text-slate-700">
+            <li><strong>Taxable brokerage account:</strong> no age rule. You owe tax on gains and dividends.</li>
+            <li><strong>Roth IRA contributions:</strong> the amounts you put in directly can come out at any time without tax or penalty. Earnings are different.</li>
+            <li><strong>Leaving a job at 55 or later:</strong> withdrawals from that employer&apos;s plan avoid the 10% tax. The exception does not cover IRAs, so think before you roll the plan over.</li>
+            <li><strong>Substantially equal periodic payments:</strong> a fixed series based on life expectancy, allowed from IRAs and from plans of a former employer.</li>
+            <li><strong>Roth conversions:</strong> move traditional money to a Roth IRA, pay income tax that year, and wait five years before spending the converted amount to avoid the 10% tax.</li>
+          </ul>
         </section>
 
         <section id="examples" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Hypothetical FIRE Examples</h2>
 
           <p className="text-lg text-slate-700 leading-relaxed">
-            These are illustrative households, not real people. Each assumes a <strong>5% real (after-inflation) return</strong>,
-            savings invested at the end of each year, and after-tax income — so the FIRE number stays in today&apos;s dollars.
+            These are made-up households. Each assumes a <strong>5% return after inflation</strong>, savings invested at the end of each year, and after-tax income, so the target stays in today&apos;s dollars.
           </p>
 
           <div className="space-y-6 mt-6">
@@ -415,7 +348,7 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <p><strong>Current Savings:</strong> $150,000</p>
                 <p><strong>Monthly Savings:</strong> $3,000 (60% savings rate on $5,000/month after-tax income)</p>
                 <p><strong>Time to FIRE:</strong> ~11 years (assuming 5% real returns)</p>
-                <p className="font-bold text-lg mt-2">Strategy: High savings rate, low expenses, aggressive investing</p>
+                
               </div>
             </div>
 
@@ -427,7 +360,7 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <p><strong>Current Savings:</strong> $300,000</p>
                 <p><strong>Monthly Savings:</strong> $5,000 (50% savings rate on $10,000/month after-tax income)</p>
                 <p><strong>Time to FIRE:</strong> ~12 years (assuming 5% real returns)</p>
-                <p className="font-bold text-lg mt-2">Strategy: Balanced approach, comfortable lifestyle, steady investing</p>
+                
               </div>
             </div>
 
@@ -439,88 +372,96 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <p><strong>Current Savings:</strong> $750,000</p>
                 <p><strong>Monthly Savings:</strong> $12,500 (50% savings rate on $25,000/month after-tax income)</p>
                 <p><strong>Time to FIRE:</strong> ~12 years (assuming 5% real returns)</p>
-                <p className="font-bold text-lg mt-2">Strategy: High income, aggressive savings, luxury lifestyle maintained</p>
+                
               </div>
             </div>
           </div>
         </section>
 
         <section id="health-insurance" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Health Insurance Before Medicare (2026)</h2>
-
+          <h2 className="text-3xl font-black text-slate-900">Health insurance before Medicare</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            If you retire before 65, health insurance is often the biggest line item a FIRE calculator leaves out. Many early
-            retirees buy coverage on the ACA marketplace, where premium tax credits depend on household income. The enhanced
-            subsidies that removed the upper income limit expired after 2025, so for 2026 coverage the <strong>400% of the
-            federal poverty level cutoff is back</strong> unless Congress changes the law. For 2026 coverage that is about
-            <strong> $62,600 for a single person</strong> and <strong>$128,600 for a family of four</strong> (based on 2025
-            poverty guidelines). Earn even $1 over the line and you can lose the credit entirely.
+            If you retire before 65 you will probably buy your own coverage on the ACA marketplace, where the premium tax credit depends on
+            household income. The enhanced credits ended after 2025, so the cutoff at <strong>400% of the federal poverty
+            level</strong> applies again. One dollar over the line and the whole credit is gone.
           </p>
-
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl">
-            <p className="text-indigo-900 font-semibold">
-              💡 <strong>Why it matters for FIRE:</strong> In early retirement your &quot;income&quot; is largely what you choose to
-              realize — Roth conversions, capital gains and IRA withdrawals all count. Planning withdrawals to stay below the
-              cliff can be worth thousands per year. Check current rules at HealthCare.gov and estimate your credit with our{' '}
-              <a href="/aca-health-insurance-subsidy-calculator/" className="text-indigo-600 font-semibold hover:underline">ACA subsidy calculator</a>.
-            </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto mt-6">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Coverage year</th>
+                  <th className="text-left p-4 font-black text-slate-900">Single person</th>
+                  <th className="text-left p-4 font-black text-slate-900">Family of four</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">2026 (2025 guidelines)</td>
+                  <td className="p-4 text-slate-700">$62,600</td>
+                  <td className="p-4 text-slate-700">$128,600</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-slate-900">2027 (2026 guidelines)</td>
+                  <td className="p-4 text-slate-700">$63,840</td>
+                  <td className="p-4 text-slate-700">$132,000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="text-xs text-slate-500 p-4 italic">400% of the poverty guideline for the 48 contiguous states. Alaska and Hawaii are higher.</p>
           </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            In early retirement your income is largely what you choose to realize: traditional withdrawals, Roth conversions and
+            capital gains all count, while Roth contributions and cash do not. Estimate your credit with the{' '}
+            <a href="/aca-health-insurance-subsidy-calculator/" className="text-indigo-600 font-semibold hover:underline">ACA subsidy calculator</a>{' '}
+            before you decide how much to withdraw or convert.
+          </p>
         </section>
 
         <section id="mistakes" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Common FIRE Calculator Mistakes</h2>
+          <h2 className="text-3xl font-black text-slate-900">Common mistakes</h2>
 
           <ul className="list-disc list-inside space-y-2 text-slate-700 mt-4">
             <li><strong>Using today&apos;s budget instead of retirement spending:</strong> Commuting may drop, but healthcare, travel and home repairs often rise.</li>
             <li><strong>Mixing nominal and real returns:</strong> If your FIRE number is in today&apos;s dollars, use an inflation-adjusted return (for example 5%), not a nominal 10%.</li>
             <li><strong>Ignoring taxes on withdrawals:</strong> Traditional 401(k) and IRA withdrawals are taxed as ordinary income, so $40,000 of spending may need a larger gross withdrawal.</li>
-            <li><strong>Forgetting the early-withdrawal gap:</strong> Most retirement accounts charge a 10% penalty before 59½ unless an exception applies, so you may need taxable savings or a Roth conversion plan to bridge the years.</li>
+            <li><strong>Forgetting the early-withdrawal gap:</strong> Money you cannot reach before 59½ does not pay for years 45 to 59. Plan the bridge using the list above.</li>
+            <li><strong>Counting home equity:</strong> The house you live in does not pay bills unless you plan to sell or downsize.</li>
             <li><strong>Treating the result as exact:</strong> A few years of poor returns right after you retire can change the outcome. Re-run the numbers yearly.</li>
           </ul>
 
           <p className="text-lg text-slate-700 leading-relaxed">
-            To see how account types fit together, try the{' '}
+            To compare projected balances in a 401(k), traditional IRA and Roth IRA, try the{' '}
             <a href="/retirement-account-optimizer/" className="text-indigo-600 font-semibold hover:underline">retirement account optimizer</a>.
           </p>
         </section>
 
         <section id="faq" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
-
           <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">What's the difference between FIRE and regular retirement?</h3>
-              <p className="text-slate-700">
-                FIRE focuses on achieving financial independence much earlier (often in your 30s-40s) through extreme
-                savings and aggressive investing. Regular retirement typically happens at 65+ with lower savings rates.
-              </p>
-            </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Is the 4% rule safe for early retirement?</h3>
               <p className="text-slate-700">
-                For early retirees (under 50), many experts recommend a <strong>3-3.5% withdrawal rate</strong> instead
-                of 4% due to longer retirement periods. The 4% rule was designed for 30-year retirements, not 50+ year
-                retirements.
+                It was built on 30-year retirements. For 40 to 50 years, a rate near 3.5% has more support: Bengen&apos;s data lasted at least 50 years at up to about 3.5%, and Morningstar&apos;s 2027 estimate for a 40-year horizon is 3.5%.
               </p>
             </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">How much do I need to save to reach FIRE?</h3>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Do retirement accounts count toward my FIRE number?</h3>
               <p className="text-slate-700">
-                Your FIRE number = Annual Expenses × 25 (for 4% rule). For example, if you spend $50,000/year,
-                you need $1,250,000. Use our <button onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)} className="text-indigo-600 hover:underline font-semibold">FIRE calculator</button> to find your exact number.
+                Yes. 401(k)s, IRAs, HSAs and brokerage accounts all count. Traditional balances carry a future tax bill, and you need a plan for reaching them before 59½.
               </p>
             </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Can I achieve FIRE with a normal salary?</h3>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Should I include my mortgage payment?</h3>
               <p className="text-slate-700">
-                It is possible, but slower. On a typical salary, the savings rate matters more than the income itself:
-                the table above shows that time to FIRE depends on the share of income you save. Lower housing and
-                transportation costs usually make the biggest difference. Some people on modest incomes aim for a partial
-                goal such as{' '}
-                <a href="/blog/coast-fire-how-to-retire-early/" className="text-indigo-600 font-semibold hover:underline">Coast FIRE</a> instead.
+                Only for the years you will still pay it. If the loan ends soon after you retire, set aside the remaining balance as a separate lump sum and leave the payment out of the 25x.
+              </p>
+            </div>
+            <div className="bg-white border border-slate-200 rounded-xl p-6">
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Can I reach FIRE on a normal salary?</h3>
+              <p className="text-slate-700">
+                It is slower, but the table above depends on the share you save, not the salary. If full FIRE looks out of reach,{' '}
+                <a href="/blog/coast-fire-how-to-retire-early/" className="text-indigo-600 font-semibold hover:underline">Coast FIRE</a>{' '}
+                is a smaller milestone: enough invested that growth alone may reach the target by a normal retirement age.
               </p>
             </div>
           </div>
@@ -529,11 +470,16 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="space-y-4">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="list-disc list-inside space-y-2 text-slate-700">
-            <li>Bengen, W. P. (1994), &quot;Determining Withdrawal Rates Using Historical Data,&quot; <em>Journal of Financial Planning</em>.</li>
-            <li>Cooley, P. L., Hubbard, C. M., &amp; Walz, D. T. (1998), &quot;Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable,&quot; <em>AAII Journal</em>.</li>
-            <li>IRS Notice 2025-67 (2026 401(k) and IRA limits) and Rev. Proc. 2025-19 (2026 HSA limits) — <a href="https://www.irs.gov/publications/p590a" className="text-indigo-600 hover:underline">IRS Publication 590-A</a>, <a href="https://www.irs.gov/publications/p969" className="text-indigo-600 hover:underline">IRS Publication 969</a></li>
-            <li><a href="https://www.irs.gov/publications/p590b" className="text-indigo-600 hover:underline">IRS Publication 590-B</a> (IRA distributions and early-withdrawal rules)</li>
-            <li><a href="https://www.healthcare.gov/" className="text-indigo-600 hover:underline">HealthCare.gov</a> (marketplace coverage and premium tax credits)</li>
+            <li><a href="https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf" className="text-indigo-600 hover:underline">Bengen, &quot;Determining Withdrawal Rates Using Historical Data&quot;</a> (Journal of Financial Planning, 1994; 2004 reprint)</li>
+            <li><a href="https://www.aaii.com/journal/article/will-your-savings-last-what-the-withdrawal-rate-studies-show" className="text-indigo-600 hover:underline">AAII Journal, &quot;Will Your Savings Last?&quot;</a>, which reviews the 1998 study by Cooley, Hubbard and Walz (the Trinity study)</li>
+            <li><a href="https://www.morningstar.com/retirement/morningstars-safe-withdrawal-rate-went-up-should-you-change-your-retirement-spending" className="text-indigo-600 hover:underline">Morningstar, safe withdrawal rate for 2027</a> (30-year and 40-year horizons)</li>
+            <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" className="text-indigo-600 hover:underline">IRS, 2026 401(k) and IRA limits</a> (Notice 2025-67)</li>
+            <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" className="text-indigo-600 hover:underline">IRS, 2027 401(k) and IRA limits</a> (Notice 2026-66)</li>
+            <li><a href="https://www.irs.gov/pub/irs-drop/rp-26-24.pdf" className="text-indigo-600 hover:underline">IRS Rev. Proc. 2026-24, 2027 HSA limits</a>, and <a href="https://www.irs.gov/pub/irs-drop/rp-25-19.pdf" className="text-indigo-600 hover:underline">IRS Rev. Proc. 2025-19, 2026 HSA limits</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-drop/n-26-05.pdf" className="text-indigo-600 hover:underline">IRS Notice 2026-5</a> (bronze and catastrophic plans and HSAs)</li>
+            <li><a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions" className="text-indigo-600 hover:underline">IRS, exceptions to the 10% early distribution tax</a> and <a href="https://www.irs.gov/taxtopics/tc558" className="text-indigo-600 hover:underline">IRS Topic 558, early distributions from plans other than IRAs</a></li>
+            <li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" className="text-indigo-600 hover:underline">IRS, 2026 tax brackets and standard deduction</a> (Rev. Proc. 2025-32)</li>
+            <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm" className="text-indigo-600 hover:underline">HHS 2025 poverty guidelines</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm" className="text-indigo-600 hover:underline">HHS 2026 poverty guidelines</a></li>
           </ul>
           <p className="text-sm text-slate-500 italic">
             This guide is educational and not individualized financial, tax, or investment advice.
@@ -543,19 +489,18 @@ const FIRECalculatorGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white text-center">
           <h2 className="text-3xl font-black mb-4">Calculate Your FIRE Number</h2>
           <p className="text-xl mb-6 text-indigo-100">
-            Use our FIRE calculator to find your freedom number, calculate your timeline, and plan your path to early retirement.
+            Try a 3.5% and a 4% withdrawal rate, and see how the target and the age change.
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-            className="bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg"
+          <Link href={toolPath(ToolType.FIRE_PLANNER)}
+           
+            className="inline-block bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl hover:bg-indigo-50 transition text-lg text-center"
           >
             Use FIRE Calculator →
-          </button>
+          </Link>
         </section>
 
         {/* Ad Placement */}
         <div className="my-12">
-          <AdPlacement size="responsive" position="middle" lazy={true} />
         </div>
 
       </article>

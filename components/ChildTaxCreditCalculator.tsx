@@ -1,7 +1,8 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
 
@@ -18,9 +19,6 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
   const [otherDependents, setOtherDependents] = useState<number>(0);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
   const [magi, setMagi] = useState<number>(75000);
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
   // Blank = treat all of MAGI as earned income (wages / net self-employment).
   const [earnedInput, setEarnedInput] = useState<string>('');
 
@@ -59,31 +57,6 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
     { name: 'Phased Out', value: calculations.phaseOutAmount, color: '#f43f5e' }
   ].filter(item => item.value > 0);
 
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    try {
-      const context = {
-        ...calculations,
-        childrenUnder17,
-        otherDependents,
-        filingStatus,
-        magi
-      };
-      const msg = await getFinancialAdvice(context, 'Child Tax Credit Optimization & Family Tax Planning');
-      setAdvice(msg || '');
-    } catch (error) {
-      console.error('Failed to fetch tax credit advice:', error);
-      setAdvice('Unable to load tax planning advice at this time. Please try again later.');
-    } finally {
-      setLoadingAdvice(false);
-    }
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [childrenUnder17, otherDependents, filingStatus, magi]);
-
   return (
     <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header>
@@ -91,7 +64,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           Child Tax Credit <span className="text-indigo-600">Calculator 2026</span>
         </ToolTitle>
         <p className="text-slate-500 mt-2 max-w-3xl font-medium">
-          Calculate your Child Tax Credit (CTC), the refundable Additional Child Tax Credit (ACTC), and check the EITC income limit for tax year 2026 (returns filed in 2027). The CTC amounts and phase-out are the same for tax year 2025.
+          Calculate your Child Tax Credit (CTC), the refundable Additional Child Tax Credit (ACTC), and check the EITC income limit for tax year 2026 (returns filed in 2027). The amounts and phase-out are the same for tax year 2025; for 2027 the credit rises to $2,300, with up to $1,800 refundable.
           Your credit: <strong>{usd(calculations.finalCredit)}</strong>.
         </p>
       </header>
@@ -108,7 +81,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Qualifying Children (Under 17)
               </label>
-              <input
+              <input aria-label="Qualifying Children (Under 17)"
                 type="number" inputMode="decimal"
                 min="0"
                 max="10"
@@ -123,7 +96,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Other Dependents (17+)
               </label>
-              <input
+              <input aria-label="Other Dependents (17+)"
                 type="number" inputMode="decimal"
                 min="0"
                 max="10"
@@ -138,7 +111,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
                 Filing Status
               </label>
-              <select
+              <select aria-label="Filing Status"
                 value={filingStatus}
                 onChange={(e) => setFilingStatus(e.target.value as FilingStatus)}
                 className="w-full p-4 bg-slate-50 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500"
@@ -155,7 +128,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Modified Adjusted Gross Income (MAGI)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -175,7 +148,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xl">$</span>
-                <input
+                <input aria-label="Earned Income (optional)"
                   type="number" inputMode="decimal"
                   min="0"
                   step="1000"
@@ -273,35 +246,20 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
             </div>
           </div>
 
-          {/* AI Advice Panel */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
-            <h4 className="text-indigo-600 font-black uppercase text-xs tracking-widest mb-4 flex items-center gap-2">
-              <span className="text-2xl">🤖</span> AI Tax Planning Insights
-            </h4>
-            {loadingAdvice ? (
-              <div className="space-y-3 animate-pulse">
-                <div className="h-4 bg-slate-100 rounded w-full"></div>
-                <div className="h-4 bg-slate-100 rounded w-5/6"></div>
-                <div className="h-4 bg-slate-100 rounded w-4/6"></div>
-              </div>
-            ) : (
-              <p className="text-lg text-slate-700 italic font-medium leading-relaxed">{advice}</p>
-            )}
-          </div>
         </div>
       </div>
 
-      {/* Educational Content - SEO Optimized */}
+      {/* Explainer */}
       <section className="mt-16 pt-12 border-t border-slate-200 space-y-12">
         <header className="max-w-3xl">
           <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest mb-4">
             Understanding 2026 Tax Credits
           </h3>
           <h2 className="text-4xl font-black text-slate-900 leading-tight">
-            Maximize Your <span className="text-indigo-600">Family Tax Benefits</span>
+            How the <span className="text-indigo-600">2026 credit</span> works
           </h2>
           <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
-            The Child Tax Credit (CTC) is one of the most valuable tax benefits for families, potentially worth up to $2,200 per qualifying child. Understanding how it works can save you thousands.
+            The credit is worth up to $2,200 for each qualifying child. It reduces the income tax you owe first; part of what is left can be paid to you as a refund.
           </p>
         </header>
 
@@ -337,6 +295,8 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
               <p><strong>Relationship:</strong> Your child, stepchild, foster child, sibling, or descendant.</p>
               <p><strong>Support:</strong> Did not provide more than half of their own support.</p>
               <p><strong>Residency:</strong> Lived with you for more than half the year.</p>
+              <p><strong>Citizenship:</strong> A U.S. citizen, U.S. national or U.S. resident alien.</p>
+              <p><strong>Joint return:</strong> Does not file one, except only to claim a refund.</p>
             </div>
           </div>
         </div>
@@ -378,13 +338,7 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
       </section>
 
       {/* Bottom Metadata Section */}
-      <section className="grid md:grid-cols-3 gap-12 pt-12 border-t border-slate-100">
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Why use this?</h4>
-          <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            The Child Tax Credit can dramatically reduce your tax bill or increase your refund. Families who owe little or no income tax can still receive up to <strong>$1,700 per child as a refund</strong> if they have earned income above $2,500. This calculator helps you plan ahead and maximize your benefits.
-          </p>
-        </div>
+      <section className="grid md:grid-cols-2 gap-12 pt-12 border-t border-slate-100">
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How it works</h4>
           <p className="text-sm text-slate-500 leading-relaxed font-medium">
@@ -394,9 +348,9 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
         <div className="space-y-4">
           <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Related Tools</h4>
           <ul className="text-sm text-slate-500 space-y-2 font-medium">
-            <li>• <a href="/quarterly-estimated-tax-calculator/" className="font-bold text-indigo-600 hover:underline">Quarterly Tax Calculator</a> - Plan estimated tax payments</li>
-            <li>• <a href="/aca-health-insurance-subsidy-calculator/" className="font-bold text-indigo-600 hover:underline">ACA Health Subsidy Calculator</a> - Healthcare costs for families</li>
-            <li>• <a href="/salary-tax-estimator/" className="font-bold text-indigo-600 hover:underline">Paycheck Calculator</a> - See how the credit affects your take-home pay</li>
+            <li>• <a href="/quarterly-estimated-tax-calculator/" className="font-bold text-indigo-600 hover:underline">Quarterly Tax Calculator</a>: work out your tax before the credit</li>
+            <li>• <a href="/aca-health-insurance-subsidy-calculator/" className="font-bold text-indigo-600 hover:underline">ACA Health Subsidy Calculator</a>: the marketplace premium credit</li>
+            <li>• <a href="/salary-tax-estimator/" className="font-bold text-indigo-600 hover:underline">Paycheck Calculator</a> - Take-home pay before credits</li>
           </ul>
         </div>
       </section>
@@ -405,45 +359,45 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_CTC_2025)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_CTC_2025)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">📖 Child Tax Credit Guide 2025</h3>
-            <p className="text-sm text-slate-600">Complete guide to Child Tax Credit, phase-out rules, ACTC, and how to maximize your tax savings.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <h3 className="font-bold text-slate-900 mb-2">📖 Child Tax Credit Guide 2026</h3>
+            <p className="text-sm text-slate-600">The Social Security number rule, phase-outs and worked refund examples.</p>
+          </Link>
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📊 Quarterly Tax Calculator</h3>
-            <p className="text-sm text-slate-600">Plan your estimated tax payments and see how Child Tax Credit affects your quarterly obligations.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <p className="text-sm text-slate-600">Estimate your 2026 tax before credits, then subtract the child tax credit yourself.</p>
+          </Link>
+          <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🏥 ACA Health Insurance Subsidy</h3>
-            <p className="text-sm text-slate-600">Calculate healthcare subsidies for families and see how CTC affects your eligibility.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <p className="text-sm text-slate-600">Estimate the marketplace premium credit for your household size. The child tax credit does not affect it.</p>
+          </Link>
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h3>
-            <p className="text-sm text-slate-600">Calculate your take-home pay and see how Child Tax Credit reduces your tax burden.</p>
-          </button>
+            <p className="text-sm text-slate-600">Estimate take-home pay from a salary. Credits are not included.</p>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Child Tax Credit Calculator"
-        calculatorUrl="https://quantcurb.com/child-tax-credit-calculator"
+        calculatorUrl="https://quantcurb.com/child-tax-credit-calculator/"
         faqs={[
           {
             question: "How much is the Child Tax Credit for 2026?",
-            answer: "The Child Tax Credit is $2,200 per child under 17 for 2026. Up to $1,700 per child can be refundable through the Additional Child Tax Credit (ACTC) if you have earned income over $2,500. Other dependents (17+) qualify for a $500 credit."
+            answer: "The Child Tax Credit is $2,200 per child under 17 for 2026. Up to $1,700 per child can be refundable through the Additional Child Tax Credit (ACTC) if you have earned income over $2,500. Other dependents (17+) qualify for a $500 credit. For 2027 the IRS has set $2,300 per child with up to $1,800 refundable (Rev. Proc. 2026-35)."
           },
           {
             question: "What is the income limit for Child Tax Credit?",
@@ -455,11 +409,11 @@ const ChildTaxCreditCalculator: React.FC<ChildTaxCreditCalculatorProps> = ({ onN
           },
           {
             question: "Can I claim Child Tax Credit if I'm divorced?",
-            answer: "Yes, but only the custodial parent (the parent the child lives with more than half the year) can claim the Child Tax Credit. The non-custodial parent cannot claim it, even if they pay child support. The custodial parent can release the claim to the non-custodial parent using Form 8332."
+            answer: "Usually the custodial parent, the one the child lived with for more nights in the year, claims it. The custodial parent can release the claim with Form 8332, and then the other parent claims the credit instead. Paying child support does not by itself give a right to the credit, and only one parent can claim it for a child in a given year."
           },
           {
             question: "Do I qualify for Child Tax Credit if I'm a single parent?",
-            answer: "Yes! Single parents can claim the full Child Tax Credit. The phase-out threshold is $200,000 for single filers and head of household. Single parents often also qualify for Earned Income Tax Credit (EITC), which can provide additional tax savings."
+            answer: "Yes, under the same rules as anyone else. The phase-out starts at $200,000 of modified AGI for single and head of household filers. If your income is lower, check the Earned Income Tax Credit too: for 2026 it ends at $51,593 with one child and $58,629 with two for unmarried filers."
           },
           {
             question: "What age do children qualify for Child Tax Credit?",

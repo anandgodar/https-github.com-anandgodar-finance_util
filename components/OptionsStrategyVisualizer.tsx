@@ -1,6 +1,8 @@
 
 import React, { useState, useMemo } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
+import ToolSources from './ToolSources';
+import { clampNumber } from '../lib/clamp-number';
 
 type OptionType = 'call' | 'put';
 type PositionType = 'long' | 'short';
@@ -14,6 +16,79 @@ interface OptionLeg {
   quantity: number;
 }
 
+// #region calc
+type Leg = Omit<OptionLeg, 'id'>;
+const SHARES = 100;
+const side = (leg: Leg) => (leg.position === 'long' ? 1 : -1) * clampNumber(leg.quantity, 0, 1e5) * SHARES;
+const strikeOf = (leg: Leg) => clampNumber(leg.strike, 0, 1e6);
+const premiumOf = (leg: Leg) => clampNumber(leg.premium, 0, 1e6);
+
+const intrinsic = (type: OptionType, price: number, strike: number) =>
+  Math.max(type === 'call' ? price - strike : strike - price, 0);
+
+/** Profit or loss in dollars if every leg is held to expiration. */
+const payoffAtExpiry = (legs: Leg[], price: number) =>
+  legs.reduce((sum, leg) => sum + side(leg) * (intrinsic(leg.type, price, strikeOf(leg)) - premiumOf(leg)), 0);
+
+/**
+ * The payoff is a set of straight lines joined at the strikes, so its extremes
+ * and zero crossings can be solved exactly instead of read off the chart.
+ */
+const analyzePayoff = (legs: Leg[]) => {
+  const kinks = Array.from(new Set([0, ...legs.map(strikeOf)])).sort((a, b) => a - b);
+  const values = kinks.map((k) => payoffAtExpiry(legs, k));
+  const slopeAbove = legs.reduce((sum, leg) => sum + (leg.type === 'call' ? side(leg) : 0), 0);
+  const roots: number[] = [];
+  kinks.forEach((k, i) => {
+    const v = values[i];
+    const last = i === kinks.length - 1;
+    const next = last ? v + slopeAbove : values[i + 1];
+    const slope = last ? slopeAbove : (next - v) / (kinks[i + 1] - k);
+    const slopeBefore = i > 0 ? (v - values[i - 1]) / (k - kinks[i - 1]) : 0;
+    if (Math.abs(v) < 1e-9) {
+      if (slope !== 0 || slopeBefore !== 0) roots.push(k);
+    } else if (slope !== 0) {
+      const root = k - v / slope;
+      if (root > k && (last || root < kinks[i + 1] - 1e-9)) roots.push(root);
+    }
+  });
+  return {
+    maxProfit: slopeAbove > 0 ? Infinity : Math.max(...values),
+    maxLoss: slopeAbove < 0 ? -Infinity : Math.min(...values),
+    breakevens: roots,
+  };
+};
+
+/** Standard normal cumulative distribution (Abramowitz and Stegun 26.2.17, error below 0.0000001). */
+const normalCdf = (x: number) => {
+  const t = 1 / (1 + 0.2316419 * Math.abs(x));
+  const tail =
+    (Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI)) *
+    t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return x >= 0 ? 1 - tail : tail;
+};
+
+/** Black-Scholes value per share: European exercise, no dividends. */
+const optionValue = (type: OptionType, price: number, strike: number, days: number, ivPct: number, ratePct: number) => {
+  const years = clampNumber(days, 0, 3650) / 365;
+  const spread = (clampNumber(ivPct, 0, 1000) / 100) * Math.sqrt(years);
+  const discounted = strike * Math.exp((-clampNumber(ratePct, 0, 100) / 100) * years);
+  if (spread === 0 || price <= 0 || strike <= 0) return Math.max(type === 'call' ? price - discounted : discounted - price, 0);
+  const d1 = Math.log(price / discounted) / spread + spread / 2;
+  const d2 = d1 - spread;
+  return type === 'call'
+    ? price * normalCdf(d1) - discounted * normalCdf(d2)
+    : discounted * normalCdf(-d2) - price * normalCdf(-d1);
+};
+
+/** Theoretical profit or loss in dollars with `days` left. */
+const profitBeforeExpiry = (legs: Leg[], price: number, days: number, ivPct: number, ratePct: number) =>
+  legs.reduce(
+    (sum, leg) => sum + side(leg) * (optionValue(leg.type, price, strikeOf(leg), days, ivPct, ratePct) - premiumOf(leg)),
+    0
+  );
+// #endregion calc
+
 interface StrategyTemplate {
   name: string;
   description: string;
@@ -24,7 +99,7 @@ interface StrategyTemplate {
 const STRATEGY_TEMPLATES: Record<string, StrategyTemplate> = {
   longCall: {
     name: 'Long Call',
-    description: 'Unlimited upside, limited downside. Bullish bet on stock price increase.',
+    description: 'Unlimited upside; the most you can lose is the premium.',
     category: 'bullish',
     legs: [{ type: 'call', position: 'long', strike: 150, premium: 5, quantity: 1 }]
   },
@@ -48,7 +123,7 @@ const STRATEGY_TEMPLATES: Record<string, StrategyTemplate> = {
   },
   ironCondor: {
     name: 'Iron Condor',
-    description: 'Profit from low volatility. Sell OTM call & put spreads. "Tent" P&L shape.',
+    description: 'Sell a put spread and a call spread. Keeps the net premium if the price finishes between the two sold strikes.',
     category: 'neutral',
     legs: [
       { type: 'put', position: 'long', strike: 135, premium: 1, quantity: 1 },
@@ -59,7 +134,7 @@ const STRATEGY_TEMPLATES: Record<string, StrategyTemplate> = {
   },
   ironButterfly: {
     name: 'Iron Butterfly',
-    description: 'Max profit at ATM strike. Extremely narrow profit zone.',
+    description: 'Like an iron condor with both sold strikes in the middle: a bigger credit, a narrower profit zone.',
     category: 'neutral',
     legs: [
       { type: 'put', position: 'long', strike: 140, premium: 2, quantity: 1 },
@@ -70,7 +145,7 @@ const STRATEGY_TEMPLATES: Record<string, StrategyTemplate> = {
   },
   straddle: {
     name: 'Long Straddle',
-    description: 'Bet on high volatility. Profit from big move in either direction.',
+    description: 'Buy a call and a put at the same strike. Profits from a large move in either direction.',
     category: 'volatile',
     legs: [
       { type: 'call', position: 'long', strike: 150, premium: 5, quantity: 1 },
@@ -79,7 +154,7 @@ const STRATEGY_TEMPLATES: Record<string, StrategyTemplate> = {
   },
   strangle: {
     name: 'Long Strangle',
-    description: 'Cheaper than straddle. Profit from large price swing.',
+    description: 'Cheaper than a straddle, but the price has to move further.',
     category: 'volatile',
     legs: [
       { type: 'call', position: 'long', strike: 155, premium: 3, quantity: 1 },
@@ -93,7 +168,9 @@ const OptionsStrategyVisualizer: React.FC = () => {
   const [legs, setLegs] = useState<OptionLeg[]>([
     { id: '1', type: 'call', position: 'long', strike: 150, premium: 5, quantity: 1 }
   ]);
-  const [ivAdjustment, setIVAdjustment] = useState<number>(0); // -50% to +50%
+  const [daysLeft, setDaysLeft] = useState<number>(30);
+  const [impliedVol, setImpliedVol] = useState<number>(30); // % a year
+  const [riskFree, setRiskFree] = useState<number>(4);
   const [selectedCategory, setSelectedCategory] = useState<string>('bullish');
 
   const loadStrategy = (templateKey: string) => {
@@ -117,58 +194,33 @@ const OptionsStrategyVisualizer: React.FC = () => {
   };
 
   const updateLeg = (id: string, field: keyof OptionLeg, value: any) => {
-    setLegs(legs.map(leg => leg.id === id ? { ...leg, [field]: value } : leg));
+    setLegs(current => current.map(leg => leg.id === id ? { ...leg, [field]: value } : leg));
   };
 
   const removeLeg = (id: string) => {
     if (legs.length > 1) setLegs(legs.filter(leg => leg.id !== id));
   };
 
-  const calculatePL = (price: number, leg: OptionLeg, iv: number): number => {
-    const intrinsic = leg.type === 'call'
-      ? Math.max(price - leg.strike, 0)
-      : Math.max(leg.strike - price, 0);
-
-    // Simplified IV effect: options gain/lose value with IV changes
-    const ivEffect = leg.premium * (iv / 100);
-    const optionValue = intrinsic + ivEffect;
-
-    const pl = leg.position === 'long'
-      ? (optionValue - leg.premium) * leg.quantity * 100
-      : (leg.premium - optionValue) * leg.quantity * 100;
-
-    return pl;
-  };
-
   const chartData = useMemo(() => {
-    const minStrike = Math.min(...legs.map(l => l.strike));
-    const maxStrike = Math.max(...legs.map(l => l.strike));
-    const range = maxStrike - minStrike || 50;
-    const start = Math.max(minStrike - range * 0.3, 0);
-    const end = maxStrike + range * 0.3;
-    const step = (end - start) / 100;
+    const anchors = [...legs.map(strikeOf), ...(stockPrice > 0 ? [clampNumber(stockPrice, 0, 1e6)] : [])];
+    const lo = Math.min(...anchors);
+    const hi = Math.max(...anchors);
+    const pad = Math.max((hi - lo) * 0.5, hi * 0.12, 1);
+    const start = Math.max(0, lo - pad);
+    const end = hi + pad;
+    const grid = Array.from({ length: 121 }, (_, i) => start + ((end - start) * i) / 120);
+    // Include the strikes themselves so the corners are drawn where they belong.
+    const prices = Array.from(new Set([...grid, ...legs.map(strikeOf)])).sort((a, b) => a - b);
+    return prices.map((price) => ({
+      price: Number(price.toFixed(2)),
+      plAtExpiry: Math.round(payoffAtExpiry(legs, price)),
+      plNow: Math.round(profitBeforeExpiry(legs, price, daysLeft, impliedVol, riskFree)),
+    }));
+  }, [legs, stockPrice, daysLeft, impliedVol, riskFree]);
 
-    const data = [];
-    for (let price = start; price <= end; price += step) {
-      const totalPL = legs.reduce((sum, leg) => sum + calculatePL(price, leg, ivAdjustment), 0);
-      data.push({
-        price: Math.round(price),
-        pl: Math.round(totalPL),
-        plAtExpiry: Math.round(legs.reduce((sum, leg) => sum + calculatePL(price, leg, 0), 0))
-      });
-    }
-    return data;
-  }, [legs, ivAdjustment]);
-
-  // Greeks panel removed Nov 2026: it displayed hardcoded constants (delta ±0.5,
-  // gamma 0.05/leg, theta 2% of premium) as live figures — invented numbers.
-
-  const maxProfit = Math.max(...chartData.map(d => d.plAtExpiry));
-  const maxLoss = Math.min(...chartData.map(d => d.plAtExpiry));
-  const breakevens = chartData.filter((d, i, arr) => {
-    if (i === 0) return false;
-    return (d.plAtExpiry >= 0 && arr[i - 1].plAtExpiry < 0) || (d.plAtExpiry <= 0 && arr[i - 1].plAtExpiry > 0);
-  });
+  const { maxProfit, maxLoss, breakevens } = useMemo(() => analyzePayoff(legs), [legs]);
+  const plNowAtPrice = profitBeforeExpiry(legs, clampNumber(stockPrice, 0, 1e6), daysLeft, impliedVol, riskFree);
+  const usd = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 pb-24 px-4 md:px-0">
@@ -182,7 +234,7 @@ const OptionsStrategyVisualizer: React.FC = () => {
             </h1>
           </div>
           <p className="text-slate-500 max-w-3xl font-medium text-sm md:text-base leading-relaxed">
-            Build multi-leg options strategies and see profit, loss and breakevens at expiration across the price range you choose.
+            Build multi-leg options strategies and see profit, loss and breakevens at expiration for one contract (100 shares) or many.
           </p>
         </div>
       </header>
@@ -246,7 +298,7 @@ const OptionsStrategyVisualizer: React.FC = () => {
               {legs.map(leg => (
                 <div key={leg.id} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
                   <div className="flex justify-between items-center">
-                    <select
+                    <select aria-label="Position and option type"
                       value={`${leg.position}-${leg.type}`}
                       onChange={(e) => {
                         const [pos, type] = e.target.value.split('-');
@@ -309,25 +361,25 @@ const OptionsStrategyVisualizer: React.FC = () => {
 
           {/* Risk Metrics */}
           <div className="bg-white p-6 rounded-3xl border border-slate-100 space-y-3">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider">Risk Profile</h3>
+            <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider">At Expiration</h3>
             <div className="space-y-2">
               <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-600">Max Profit</span>
-                <span className={`text-sm font-black ${maxProfit === Infinity ? 'text-green-600' : 'text-slate-900'}`}>
-                  {maxProfit === Infinity ? 'Unlimited' : `$${maxProfit.toLocaleString()}`}
+                <span className="text-xs font-bold text-slate-600">Most You Can Make</span>
+                <span className="text-sm font-black text-slate-900">
+                  {maxProfit === Infinity ? 'Unlimited' : usd(maxProfit)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-600">Max Loss</span>
+                <span className="text-xs font-bold text-slate-600">Most You Can Lose</span>
                 <span className={`text-sm font-black ${maxLoss === -Infinity ? 'text-red-600' : 'text-slate-900'}`}>
-                  {maxLoss === -Infinity ? 'Unlimited' : `$${maxLoss.toLocaleString()}`}
+                  {maxLoss === -Infinity ? 'Unlimited' : usd(maxLoss)}
                 </span>
               </div>
               {breakevens.length > 0 && (
                 <div className="flex justify-between items-center py-2">
                   <span className="text-xs font-bold text-slate-600">Breakeven{breakevens.length > 1 ? 's' : ''}</span>
                   <span className="text-sm font-black text-indigo-600">
-                    {breakevens.map(b => `$${b.price}`).join(', ')}
+                    {breakevens.map(b => `$${b.toFixed(2)}`).join(', ')}
                   </span>
                 </div>
               )}
@@ -360,9 +412,12 @@ const OptionsStrategyVisualizer: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                     <XAxis
                       dataKey="price"
+                      type="number"
+                      domain={['dataMin', 'dataMax']}
+                      tickFormatter={(value) => `$${Math.round(Number(value))}`}
                       stroke="#94a3b8"
                       fontSize={11}
-                      label={{ value: 'Stock Price at Expiry', position: 'insideBottom', offset: -5, fontSize: 10, fontWeight: 700 }}
+                      label={{ value: 'Stock Price', position: 'insideBottom', offset: -5, fontSize: 10, fontWeight: 700 }}
                     />
                     <YAxis
                       stroke="#94a3b8"
@@ -371,34 +426,38 @@ const OptionsStrategyVisualizer: React.FC = () => {
                     />
                     <Tooltip
                       contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                      formatter={(value: any) => [`$${value}`, 'P/L']}
+                      formatter={(value: any, name: any) => [usd(Number(value)), name]}
+                      labelFormatter={(value) => `Stock at $${value}`}
                     />
                     <ReferenceLine y={0} stroke="#64748b" strokeWidth={2} strokeDasharray="5 5" />
                     <ReferenceLine x={stockPrice} stroke="#6366f1" strokeWidth={2} label={{ value: 'Current', position: 'top', fontSize: 10, fontWeight: 700 }} />
-                    <Line type="monotone" dataKey="plAtExpiry" stroke="#10b981" strokeWidth={3} dot={false} name="At Expiry" />
-                    {ivAdjustment !== 0 && (
-                      <Line type="monotone" dataKey="pl" stroke="#f59e0b" strokeWidth={2} dot={false} strokeDasharray="5 5" name="With IV Change" />
+                    <Line type="linear" dataKey="plAtExpiry" stroke="#10b981" strokeWidth={3} dot={false} name="At expiration" />
+                    {daysLeft > 0 && (
+                      <Line type="monotone" dataKey="plNow" stroke="#f59e0b" strokeWidth={2} dot={false} strokeDasharray="5 5" name={`With ${daysLeft} days left`} />
                     )}
                   </LineChart>
                 </ResponsiveContainer>
               </div>
 
               <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold text-slate-500">Implied Volatility Adjustment</label>
-                  <span className="text-sm font-black text-orange-600">{ivAdjustment > 0 ? '+' : ''}{ivAdjustment}%</span>
+                <h4 className="text-xs font-bold text-slate-500">Before expiration (dashed line)</h4>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <label className="space-y-1">
+                    <span className="text-[10px] text-slate-500 font-bold">Days left: {daysLeft}</span>
+                    <input type="range" min="0" max="365" step="1" value={daysLeft} onChange={(e) => setDaysLeft(Number(e.target.value))} className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-orange-500" />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="text-[10px] text-slate-500 font-bold">Implied volatility: {impliedVol}% a year</span>
+                    <input type="range" min="5" max="150" step="1" value={impliedVol} onChange={(e) => setImpliedVol(Number(e.target.value))} className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-orange-500" />
+                  </label>
+                  <label className="space-y-1">
+                    <span className="text-[10px] text-slate-500 font-bold">Interest rate: {riskFree}%</span>
+                    <input type="range" min="0" max="10" step="0.25" value={riskFree} onChange={(e) => setRiskFree(Number(e.target.value))} className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-orange-500" />
+                  </label>
                 </div>
-                <input
-                  type="range"
-                  min="-50"
-                  max="50"
-                  step="5"
-                  value={ivAdjustment}
-                  onChange={(e) => setIVAdjustment(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-orange-500"
-                />
-                <p className="text-[10px] text-slate-400 leading-relaxed">
-                  Adjust to see impact of IV crush (earnings) or IV expansion (uncertainty). Orange dashed line shows current P/L before expiry.
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  With the stock at {usd(stockPrice)} and {daysLeft} days left, the position would show about <strong>{usd(plNowAtPrice)}</strong> by the
+                  Black-Scholes formula, using one volatility for every leg and no dividends. Lower the volatility to see what a drop after earnings does.
                 </p>
               </div>
             </div>
@@ -406,24 +465,32 @@ const OptionsStrategyVisualizer: React.FC = () => {
 
           {/* Educational Section */}
           <div className="bg-gradient-to-br from-indigo-900 to-slate-900 p-8 rounded-3xl text-white">
-            <h3 className="text-sm font-black text-indigo-300 uppercase tracking-wider mb-4">Understanding Options Strategies</h3>
+            <h3 className="text-sm font-black text-indigo-300 uppercase tracking-wider mb-4">Reading the Chart</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <h4 className="text-xs font-black text-white uppercase">Multi-Leg Strategies</h4>
+                <h4 className="text-xs font-black text-white uppercase">Solid line</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Combine multiple option positions to create asymmetric payoffs. Spreads limit both risk and reward, while straddles/strangles profit from volatility.
+                  Profit or loss if you hold every leg to expiration. Spreads flatten out on both sides because the bought option caps the sold one. A sold call with nothing against it keeps falling: its loss has no limit.
                 </p>
               </div>
               <div className="space-y-2">
-                <h4 className="text-xs font-black text-white uppercase">The Greeks</h4>
+                <h4 className="text-xs font-black text-white uppercase">Dashed line</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Delta measures directional exposure. Theta quantifies time decay. Vega captures IV risk. Gamma shows how delta changes with price.
+                  An estimate of the profit or loss with time left. Slide the days down to watch time value drain away, and the volatility up or down to see how much of the premium depends on it.
                 </p>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'OCC: Equity options product specifications (100 shares per contract, American-style exercise)', url: 'https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications' },
+          { label: 'FINRA: Options (what buyers and sellers can lose)', url: 'https://www.finra.org/investors/investing/investment-products/options' },
+        ]}
+      />
     </div>
   );
 };

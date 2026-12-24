@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const faqs = [
     {
@@ -27,8 +22,8 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
       answer: "Not in a way that raises your total. Contributions your business makes to both plans count toward the same $72,000 annual additions limit (2026), and many brokerage prototype Solo 401(k) documents don't allow you to maintain another plan for the same year. Your $24,500 employee deferral limit is also shared with any other 401(k) or 403(b) you contribute to, such as at a day job. Separately, you can still contribute to a traditional or Roth IRA ($7,500 limit for 2026, plus $1,100 if 50+). Most self-employed people choose ONE plan."
     },
     {
-      question: "What are the 2026 contribution limits for SEP-IRA vs Solo 401(k)?",
-      answer: "2026 SEP-IRA: up to 25% of compensation—for a sole proprietor, about 20% of net profit after deducting half of SE tax—max $72,000. 2026 Solo 401(k): employee deferrals up to $24,500 PLUS the same employer contribution, combined max $72,000. Age 50+ can add an $8,000 catch-up (total $80,000), and ages 60–63 can add $11,250 instead (total $83,250). SEP-IRAs have no catch-up provision."
+      question: "What are the 2026 and 2027 contribution limits?",
+      answer: "2026 SEP-IRA: up to 25% of compensation (for a sole proprietor, about 20% of net profit after deducting half of SE tax), max $72,000. 2026 Solo 401(k): employee deferrals up to $24,500 PLUS the same employer contribution, combined max $72,000. Age 50+ can add an $8,000 catch-up (total $80,000), and ages 60 to 63 can add $11,250 instead (total $83,250). SEP-IRAs have no catch-up. For 2027 the deferral limit is $25,500, the combined max is $75,000, and the catch-ups are $8,500 and $11,750."
     },
     {
       question: "Is Solo 401(k) setup more complicated than SEP-IRA?",
@@ -36,7 +31,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
     },
     {
       question: "When are the contribution deadlines for SEP-IRA vs Solo 401(k)?",
-      answer: "SEP-IRA: You can set up the plan and contribute up to your tax filing deadline, including extensions. Solo 401(k) EMPLOYEE deferrals: you generally must elect them by December 31 of the tax year; when the money must actually be deposited depends on your business type and plan rules. Solo 401(k) EMPLOYER contributions: can be made until the tax filing deadline (including extensions). SECURE 2.0 also lets a sole proprietor open a new Solo 401(k) after year-end and make first-year employee deferrals up to the filing deadline (without extensions)—confirm with your provider."
+      answer: "SEP-IRA: You can set up the plan and contribute up to your tax filing deadline, including extensions. For 2026 that is April 15, 2027, or October 15, 2027 with an extension. Solo 401(k) EMPLOYEE deferrals: you generally must elect them by December 31 of the tax year; when the money must actually be deposited depends on your business type and plan rules. Solo 401(k) EMPLOYER contributions: can be made until the tax filing deadline (including extensions). SECURE 2.0 also lets a sole proprietor open a new Solo 401(k) after year-end and make first-year employee deferrals up to the filing deadline (without extensions). Confirm with your provider."
     },
     {
       question: "Can I do a Roth Solo 401(k) but not a Roth SEP-IRA?",
@@ -47,12 +42,12 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Back Navigation */}
-      <button
-        onClick={() => onNavigate?.(ToolType.DASHBOARD)}
+      <Link href={toolPath(ToolType.DASHBOARD)}
+       
         className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800 mb-6 transition-colors"
       >
-        ← Back to Dashboard
-      </button>
+        ← All calculators
+      </Link>
 
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl p-8 mb-8">
@@ -61,17 +56,17 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h1 className="text-4xl font-bold">SEP-IRA vs Solo 401(k) 2026</h1>
         </div>
         <p className="text-xl text-indigo-50 mb-4">
-          Complete Contribution Limits & Comparison for Self-Employed
+          How much each plan lets you put in at your income, with 2026 and 2027 limits
         </p>
         <div className="flex flex-wrap gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <span>💰 $72k Max Contributions</span>
+            <span>💰 $72,000 for 2026, $75,000 for 2027</span>
           </div>
           <div className="flex items-center gap-2">
-            <span>📈 Tax-Deferred Growth</span>
+            <span>📈 Worked Examples</span>
           </div>
           <div className="flex items-center gap-2">
-            <span>📅 2026 Limits & Deadlines</span>
+            <span>Updated December 2026</span>
           </div>
         </div>
       </div>
@@ -83,33 +78,33 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
           Table of Contents
         </h2>
         <div className="grid md:grid-cols-2 gap-2">
-          <button onClick={() => scrollToSection('overview')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          <a href="#overview" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Quick Comparison Overview
-          </button>
-          <button onClick={() => scrollToSection('contribution-limits')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#contribution-limits" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → 2026 Contribution Limits
-          </button>
-          <button onClick={() => scrollToSection('sep-ira')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#sep-ira" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → SEP-IRA Deep Dive
-          </button>
-          <button onClick={() => scrollToSection('solo-401k')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#solo-401k" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Solo 401(k) Deep Dive
-          </button>
-          <button onClick={() => scrollToSection('scenarios')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#scenarios" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Hypothetical Contribution Scenarios
-          </button>
-          <button onClick={() => scrollToSection('decision')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#decision" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Which Plan to Choose
-          </button>
-          <button onClick={() => scrollToSection('setup')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#setup" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Setup Process & Costs
-          </button>
-          <button onClick={() => scrollToSection('faqs')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#faqs" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Frequently Asked Questions
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-indigo-600 hover:text-indigo-800 hover:underline">
+          </a>
+          <a href="#sources" className="block text-left text-left text-indigo-600 hover:text-indigo-800 hover:underline">
             → Sources
-          </button>
+          </a>
         </div>
       </div>
 
@@ -121,13 +116,13 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-bold mb-6 text-gray-900">SEP-IRA vs Solo 401(k): Quick Comparison</h2>
 
           <p className="text-lg text-gray-700 mb-6">
-            If you're self-employed, a freelancer, or run a one-person business, choosing between a <strong>SEP-IRA</strong> and <strong>Solo 401(k)</strong> is one of the most important retirement planning decisions you'll make. Both allow large tax-deferred contributions (up to $72,000 in 2026), but they work very differently. If you have a W-2 job too, see our <a href="/blog/401k-vs-ira-comparison-2025/" className="text-indigo-600 font-semibold hover:underline">401(k) vs IRA comparison</a> for how workplace plans fit in.
+            If you're self-employed, a freelancer, or run a one-person business, the choice between a <strong>SEP-IRA</strong> and a <strong>Solo 401(k)</strong> mostly comes down to one number: how much more than 20% of your profit you can afford to save. Both allow up to $72,000 for 2026 and $75,000 for 2027. If you have a W-2 job too, see our <a href="/blog/401k-vs-ira-comparison-2025/" className="text-indigo-600 font-semibold hover:underline">401(k) vs IRA comparison</a> for how workplace plans fit in.
           </p>
 
           <div className="bg-indigo-50 border-l-4 border-indigo-600 p-6 mb-6">
             <p className="text-gray-800 font-semibold mb-2">💡 Bottom Line Up Front</p>
             <p className="text-gray-700">
-              <strong>Solo 401(k)</strong> allows more for most one-person businesses because the $24,500 employee deferral (2026) stacks on top of the same employer contribution a SEP allows. <strong>SEP-IRA</strong> is simpler and fine if you only plan to contribute the employer-sized amount (about 20% of net profit). Both cap at $72,000 before catch-ups, but a Solo 401(k) reaches the cap at roughly $252,000 of net profit, while a SEP-IRA needs roughly $376,500.
+              <strong>Solo 401(k)</strong> allows more for most one-person businesses because the $24,500 employee deferral (2026) stacks on top of the same employer contribution a SEP allows. <strong>SEP-IRA</strong> is simpler and fine if you only plan to contribute the employer-sized amount (about 20% of net profit). Both cap at $72,000 before catch-ups, but a Solo 401(k) reaches the cap at roughly $252,000 of net profit, while a SEP-IRA needs roughly $376,500. For 2027 those points move to about $263,000 and $392,000.
             </p>
           </div>
 
@@ -224,7 +219,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-            <li><strong>Employee deferrals:</strong> Up to $24,500 (up to 100% of your net earnings) — this is the game-changer</li>
+            <li><strong>Employee deferrals:</strong> Up to $24,500 (up to 100% of your net earnings). This is the part a SEP does not have</li>
             <li><strong>Employer profit-sharing:</strong> Up to 25% of compensation (same formula as SEP-IRA: about 20% of net profit after half of SE tax)</li>
             <li><strong>Combined maximum:</strong> $72,000 in 2026 (catch-ups are on top)</li>
             <li><strong>Age 50+ catch-up:</strong> Additional $8,000 employee deferrals (total $80,000); ages 60–63 get $11,250 instead (total $83,250)</li>
@@ -242,6 +237,29 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Solo 401(k) allows $24,500 MORE than SEP-IRA on the same income.
               </p>
             </div>
+          </div>
+
+          <h3 className="text-2xl font-semibold mb-4 text-gray-800">2027 Limits</h3>
+
+          <p className="text-lg text-gray-700 mb-4">
+            2026 contributions can still be made in early 2027 (see the deadlines below), so check which year your deposit is for.
+          </p>
+
+          <div className="overflow-x-auto mb-8">
+            <table className="min-w-full border border-gray-300">
+              <thead className="bg-gray-100">
+                <tr><th className="border border-gray-300 px-4 py-3 text-left font-semibold">Limit</th><th className="border border-gray-300 px-4 py-3 text-left font-semibold">2026</th><th className="border border-gray-300 px-4 py-3 text-left font-semibold">2027</th></tr>
+              </thead>
+              <tbody>
+                <tr><td className="border border-gray-300 px-4 py-3">Employee deferral, Solo 401(k)</td><td className="border border-gray-300 px-4 py-3">$24,500</td><td className="border border-gray-300 px-4 py-3">$25,500</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">Catch-up, age 50 and over</td><td className="border border-gray-300 px-4 py-3">$8,000</td><td className="border border-gray-300 px-4 py-3">$8,500</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">Catch-up, ages 60 to 63</td><td className="border border-gray-300 px-4 py-3">$11,250</td><td className="border border-gray-300 px-4 py-3">$11,750</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">Total before catch-ups, either plan</td><td className="border border-gray-300 px-4 py-3">$72,000</td><td className="border border-gray-300 px-4 py-3">$75,000</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">Total at 50 and over / at 60 to 63, Solo 401(k)</td><td className="border border-gray-300 px-4 py-3">$80,000 / $83,250</td><td className="border border-gray-300 px-4 py-3">$83,500 / $86,750</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">Pay that can be counted</td><td className="border border-gray-300 px-4 py-3">$360,000</td><td className="border border-gray-300 px-4 py-3">$375,000</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">IRA (and age 50 catch-up)</td><td className="border border-gray-300 px-4 py-3">$7,500 (+$1,100)</td><td className="border border-gray-300 px-4 py-3">$7,500 (+$1,100)</td></tr>
+              </tbody>
+            </table>
           </div>
 
           <h3 className="text-2xl font-semibold mb-4 text-gray-800">Side-by-Side at Different Income Levels</h3>
@@ -319,13 +337,13 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         {/* SEP-IRA Deep Dive */}
         <section id="sep-ira" className="mb-12">
-          <h2 className="text-3xl font-bold mb-6 text-gray-900">SEP-IRA: Simple, Flexible Retirement Plan</h2>
+          <h2 className="text-3xl font-bold mb-6 text-gray-900">How a SEP-IRA Works</h2>
 
           <p className="text-lg text-gray-700 mb-6">
             SEP-IRA stands for <strong>Simplified Employee Pension Individual Retirement Account</strong>. It's the easiest self-employed retirement plan to set up and maintain.
           </p>
 
-          <h3 className="text-2xl font-semibold mb-4 text-gray-800">How SEP-IRA Works</h3>
+          <h3 className="text-2xl font-semibold mb-4 text-gray-800">The Rules</h3>
 
           <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
             <li><strong>Contributions:</strong> You (as the employer) contribute up to 25% of compensation (about 20% of net profit after half of SE tax for a sole proprietor)</li>
@@ -347,7 +365,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li><strong>Extremely simple setup:</strong> short online application or IRS Form 5305-SEP</li>
                 <li><strong>No annual filings:</strong> No Form 5500 required</li>
                 <li><strong>Flexible contributions:</strong> Contribute different amounts each year, from nothing up to the maximum</li>
-                <li><strong>Late contribution deadline:</strong> Contribute until tax filing deadline (April 15 + extensions)</li>
+                <li><strong>Late contribution deadline:</strong> Contribute until the tax filing deadline (April 15, 2027 for 2026, or October 15, 2027 with an extension)</li>
                 <li><strong>Low cost:</strong> often no setup fee at large brokerages</li>
                 <li><strong>Scales with employees:</strong> If you hire later, SEP-IRA contributions are same % for everyone</li>
               </ul>
@@ -362,36 +380,21 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li><strong>Limited Roth access:</strong> Roth SEP contributions are legal but few providers offer them</li>
                 <li><strong>No catch-up contributions:</strong> Age 50+ get no extra contribution room</li>
                 <li><strong>No loan provision:</strong> Cannot borrow from your SEP-IRA</li>
-                <li><strong>Must contribute same % for eligible employees:</strong> If you contribute for yourself, you must contribute the same percentage of pay for eligible employees</li>
+                <li><strong>Must contribute the same % for eligible employees:</strong> If you contribute for yourself, you must contribute the same percentage of pay for eligible employees</li>
               </ul>
             </div>
           </div>
-
-          <h3 className="text-2xl font-semibold mb-4 text-gray-800">Who Should Choose SEP-IRA?</h3>
-
-          <p className="text-lg text-gray-700 mb-4">
-            SEP-IRA is best for:
-          </p>
-
-          <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-            <li><strong>Simplicity seekers:</strong> You value minimal paperwork over maximum contributions</li>
-            <li><strong>Variable income:</strong> Your income fluctuates wildly year-to-year (easy to adjust contributions)</li>
-            <li><strong>Lower contribution goals:</strong> You only plan to save about 20% of net profit or less</li>
-            <li><strong>Very high earners (~$376k+ net profit):</strong> Both plans max at $72k (before catch-ups), so SEP-IRA's simplicity can win</li>
-            <li><strong>Future employees possible:</strong> You might hire W-2 employees (SEP-IRA scales better than Solo 401k)</li>
-            <li><strong>Last-minute savers:</strong> You often wait until tax time to decide retirement contributions</li>
-          </ul>
         </section>
 
         {/* Solo 401k Deep Dive */}
         <section id="solo-401k" className="mb-12">
-          <h2 className="text-3xl font-bold mb-6 text-gray-900">Solo 401(k): Maximum Contribution Power</h2>
+          <h2 className="text-3xl font-bold mb-6 text-gray-900">How a Solo 401(k) Works</h2>
 
           <p className="text-lg text-gray-700 mb-6">
             Solo 401(k) (also called Individual 401(k) or One-Participant 401(k)) is a traditional 401(k) plan designed for self-employed individuals with no employees (except a spouse).
           </p>
 
-          <h3 className="text-2xl font-semibold mb-4 text-gray-800">How Solo 401(k) Works</h3>
+          <h3 className="text-2xl font-semibold mb-4 text-gray-800">Two Contributions, One Limit</h3>
 
           <p className="text-lg text-gray-700 mb-4">
             You wear TWO hats with a Solo 401(k):
@@ -432,7 +435,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-purple-50 rounded-lg p-4 border-l-4 border-purple-600">
               <h4 className="font-semibold mb-2">🎯 Roth 401(k) Option</h4>
               <p className="text-gray-700 text-sm">
-                If your plan offers it, you can designate all or part of your employee deferrals (up to $24,500) as <strong>Roth contributions</strong>. These are after-tax now, and qualified withdrawals in retirement are tax-free. Roth SEP contributions are legally possible but much less widely available. Note: starting in 2026, people whose prior-year FICA wages exceeded an IRS threshold must make 401(k) catch-up contributions as Roth; this mainly affects S-Corp owners who pay themselves W-2 wages.
+                If your plan offers it, you can designate all or part of your employee deferrals (up to $24,500) as <strong>Roth contributions</strong>. These are after-tax now, and qualified withdrawals in retirement are tax-free. Roth SEP contributions are legally possible but much less widely available. Starting in 2026, people whose prior-year Social Security wages from the business were above a limit must make catch-up contributions as Roth: $150,000 of 2025 wages for 2026, and $155,000 of 2026 wages for 2027. This affects S-Corp owners who pay themselves W-2 wages, not sole proprietors, who have no wages.
               </p>
             </div>
 
@@ -482,21 +485,6 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
               </ul>
             </div>
           </div>
-
-          <h3 className="text-2xl font-semibold mb-4 text-gray-800">Who Should Choose Solo 401(k)?</h3>
-
-          <p className="text-lg text-gray-700 mb-4">
-            Solo 401(k) is best for:
-          </p>
-
-          <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-            <li><strong>Maximum savers:</strong> You want to shelter as much income as possible from taxes</li>
-            <li><strong>Enough income to save beyond ~20% of profit:</strong> The $24.5k employee deferral adds room at any income level</li>
-            <li><strong>Age 50+:</strong> The $8,000 catch-up ($11,250 at ages 60–63) is a real advantage</li>
-            <li><strong>Roth preference:</strong> You want tax-free retirement income (Roth 401k option)</li>
-            <li><strong>True solopreneurs:</strong> You're confident you won't hire employees (hiring complicates Solo 401k)</li>
-            <li><strong>December planners:</strong> You can decide contributions by end of year (not waiting until April)</li>
-          </ul>
         </section>
 
         {/* Real Scenarios */}
@@ -604,7 +592,7 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-bold mb-6 text-gray-900">Which Plan Should You Choose?</h2>
 
           <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-xl p-6 mb-8">
-            <h3 className="text-xl font-semibold mb-4 text-indigo-900">Decision Flowchart</h3>
+            <h3 className="text-xl font-semibold mb-4 text-indigo-900">Five Questions</h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
@@ -653,39 +641,10 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <h3 className="text-2xl font-semibold mb-4 text-gray-800">Quick Reference Guide</h3>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-600">
-              <h4 className="text-lg font-semibold mb-3 text-blue-800">Choose SEP-IRA If:</h4>
-              <ul className="space-y-2 text-sm text-gray-700">
-                <li>✓ You only plan to save about 20% of profit or less</li>
-                <li>✓ You want the simplest possible setup</li>
-                <li>✓ Your income fluctuates wildly (easy to adjust contributions)</li>
-                <li>✓ You often decide contributions at tax time (April deadline)</li>
-                <li>✓ You might hire employees soon</li>
-                <li>✓ Net profit around $376k+ (both plans max at $72k, so SEP is simpler)</li>
-              </ul>
-            </div>
-
-            <div className="bg-purple-50 rounded-lg p-6 border-l-4 border-purple-600">
-              <h4 className="text-lg font-semibold mb-3 text-purple-800">Choose Solo 401(k) If:</h4>
-              <ul className="space-y-2 text-sm text-gray-700">
-                <li>✓ You want to save more than ~20% of profit</li>
-                <li>✓ You want maximum tax-deferred contributions</li>
-                <li>✓ You're age 50+ (catch-up contributions)</li>
-                <li>✓ You want Roth option (tax-free retirement)</li>
-                <li>✓ You value loan access (if your plan offers it)</li>
-                <li>✓ You're a true solopreneur (no plans to hire)</li>
-                <li>✓ You can make your deferral election by December 31</li>
-              </ul>
-            </div>
-          </div>
-
           <div className="bg-yellow-50 border-l-4 border-yellow-600 p-6">
             <p className="text-gray-800 font-semibold mb-2">💡 Can You Switch Plans Later?</p>
             <p className="text-gray-700">
-              Yes. You can keep an old SEP-IRA open while using a Solo 401(k), but contributions for the same year share the $72k limit, and many prototype Solo 401(k) documents don't allow SEP contributions for the same year—check the plan's rules. Many people start with a SEP-IRA for simplicity and switch when they want to save more. Many Solo 401(k) plans accept rollovers of SEP-IRA money.
+              Yes. You can keep an old SEP-IRA open while using a Solo 401(k), but contributions for the same year share one limit ($72,000 for 2026), and many prototype Solo 401(k) documents don't allow SEP contributions for the same year. The IRS model SEP form (5305-SEP) also can't be used while you maintain another qualified plan. Many people start with a SEP-IRA for simplicity and switch when they want to save more. Many Solo 401(k) plans accept rollovers of SEP-IRA money.
             </p>
           </div>
         </section>
@@ -790,35 +749,35 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Financial Tools</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-              className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+             
+              className="block bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">🐷</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Retirement Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Calculate how much you need to save and project your retirement nest egg</p>
               <span className="text-indigo-600 text-sm font-medium group-hover:underline">Plan Retirement →</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📊</div>
-              <h3 className="font-semibold text-lg mb-2 text-gray-900">Self-Employment Tax Calculator</h3>
-              <p className="text-sm text-gray-600 mb-3">Calculate your 15.3% SE tax and see how retirement contributions reduce it</p>
-              <span className="text-purple-600 text-sm font-medium group-hover:underline">Calculate SE Tax →</span>
-            </button>
+              <h3 className="font-semibold text-lg mb-2 text-gray-900">Freelance Profit Hub</h3>
+              <p className="text-sm text-gray-600 mb-3">Rough monthly net after expenses, taxes and retirement saving</p>
+              <span className="text-purple-600 text-sm font-medium group-hover:underline">Open the hub →</span>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Quarterly Tax Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Estimate quarterly payments after retirement contributions</p>
               <span className="text-orange-600 text-sm font-medium group-hover:underline">Estimate Payments →</span>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -826,9 +785,9 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Tax & Retirement Guides</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -838,14 +797,14 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <h3 className="font-semibold text-lg mb-2 text-gray-900 group-hover:text-indigo-600 transition-colors">
                     Self-Employment Tax Guide 2026 →
                   </h3>
-                  <p className="text-sm text-gray-600">Understand the 15.3% SE tax and how SEP-IRA/Solo 401(k) contributions reduce your taxable income</p>
+                  <p className="text-sm text-gray-600">Why SEP-IRA and Solo 401(k) contributions do not lower the 15.3%</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -855,10 +814,10 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <h3 className="font-semibold text-lg mb-2 text-gray-900 group-hover:text-green-600 transition-colors">
                     Tax Deductions for Freelancers 2026 →
                   </h3>
-                  <p className="text-sm text-gray-600">Maximize write-offs (home office, mileage, equipment) to increase your retirement contribution room</p>
+                  <p className="text-sm text-gray-600">Every write-off lowers profit, which also lowers the most you can contribute</p>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -875,11 +834,9 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <span className="font-semibold text-gray-900">{faq.question}</span>
                   <span className="text-2xl text-gray-400">{openFAQ === index ? '−' : '+'}</span>
                 </button>
-                {openFAQ === index && (
-                  <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                <div className={openFAQ === index ? 'px-6 py-4 bg-gray-50 border-t border-gray-200' : 'hidden'}>
                     <p className="text-gray-700">{faq.answer}</p>
                   </div>
-                )}
               </div>
             ))}
           </div>
@@ -889,34 +846,37 @@ const SEPIRAvsSolo401k2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-gray-900">Sources</h2>
           <ul className="list-disc pl-6 text-gray-700 space-y-1">
+            <li>IRS Notice 2025-67, 2026 plan limits: <a href="https://www.irs.gov/pub/irs-drop/n-25-67.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-drop/n-25-67.pdf</a></li>
+            <li>IRS Notice 2026-66, 2027 plan limits: <a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-drop/n-26-66.pdf</a></li>
+            <li>IRS, One-participant 401(k) plans: <a href="https://www.irs.gov/retirement-plans/one-participant-401k-plans" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/retirement-plans</a></li>
             <li>IRS Publication 560, Retirement Plans for Small Business (SEP, SIMPLE, and Qualified Plans): <a href="https://www.irs.gov/publications/p560" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p560</a></li>
             <li>IRS Publication 590-A, Contributions to IRAs: <a href="https://www.irs.gov/publications/p590a" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p590a</a></li>
             <li>IRS Publication 590-B, Distributions from IRAs: <a href="https://www.irs.gov/publications/p590b" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p590b</a></li>
           </ul>
           <p className="text-sm text-gray-600 mt-4">
-            2026 limits from IRS Notice 2025-67 ($24,500 deferral, $8,000 catch-up, $11,250 ages 60–63, $72,000 total, $360,000 compensation limit). Contribution figures are rounded estimates for a sole proprietor with no other wages; use the Publication 560 worksheets or a tax professional for your own numbers. To see how contributions change your quarterly payments, try the <a href="/quarterly-estimated-tax-calculator/" className="text-indigo-600 font-semibold hover:underline">quarterly estimated tax calculator</a>, or model long-term growth with the <a href="/retirement-account-optimizer/" className="text-indigo-600 font-semibold hover:underline">retirement account optimizer</a>. Educational content, not individualized advice.
+            2026 limits are from IRS Notice 2025-67 and 2027 limits from IRS Notice 2026-66. Contribution figures are rounded estimates for a sole proprietor with no other wages; use the Publication 560 worksheets or a tax professional for your own numbers. To see how contributions change your quarterly payments, try the <a href="/quarterly-estimated-tax-calculator/" className="text-indigo-600 font-semibold hover:underline">quarterly estimated tax calculator</a>, or model long-term growth with the <a href="/retirement-account-optimizer/" className="text-indigo-600 font-semibold hover:underline">retirement account optimizer</a>. Educational content, not individualized advice.
           </p>
         </section>
 
         {/* Final CTA */}
         <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl p-8 text-center">
-          <h2 className="text-2xl font-bold mb-4">Ready to Maximize Your Retirement Savings?</h2>
+          <h2 className="text-2xl font-bold mb-4">See What the Contributions Add Up To</h2>
           <p className="text-lg text-indigo-50 mb-6">
-            Use our calculators to estimate your exact contribution limits and tax savings
+            Project what your contributions could grow to
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-              className="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition-colors"
+            <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+             
+              className="inline-block bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-50 transition-colors text-center"
             >
               Calculate Retirement Savings
-            </button>
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800 transition-colors"
+            </Link>
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="inline-block bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800 transition-colors text-center"
             >
-              Calculate SE Tax Impact
-            </button>
+              Open the Freelance Profit Hub
+            </Link>
           </div>
         </div>
 

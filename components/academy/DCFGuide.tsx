@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface DCFGuideProps {
@@ -12,20 +14,20 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
       <div className="bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-center gap-3 mb-4">
-            <button
-              onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
+            <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+             
               className="text-indigo-300 hover:text-white font-semibold text-sm"
             >
               ← Back to Academy
-            </button>
+            </Link>
           </div>
           <h1 className="text-5xl font-black mb-6 leading-tight">
-            DCF Valuation: The Complete Guide to Stock Valuation
+            DCF Valuation: A Worked Example You Can Check by Hand
           </h1>
           <div className="flex gap-6 text-sm text-indigo-200">
-            <span>📚 15 min read</span>
+            <span>📚 7 min read</span>
             <span>📊 Intermediate</span>
-            <span>Updated: January 2026</span>
+            <span>Updated: December 2026</span>
           </div>
         </div>
       </div>
@@ -34,409 +36,256 @@ const DCFGuide: React.FC<DCFGuideProps> = ({ setActiveTool }) => {
       <article className="max-w-4xl mx-auto px-6 py-16">
         {/* Quick Action CTA */}
         <div className="bg-indigo-600 text-white rounded-2xl p-6 mb-12 shadow-xl">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
             <div>
-              <p className="font-black text-xl mb-2">Want to Try It Now?</p>
-              <p className="text-indigo-200">Use our DCF Modeler with built-in WACC wizard to value your first stock.</p>
+              <p className="font-black text-xl mb-2">Follow along in the modeler</p>
+              <p className="text-indigo-200">Set growth, margin and WACC and see the enterprise value and sensitivity grid.</p>
             </div>
-            <button
-              onClick={() => setActiveTool(ToolType.EXCEL_MODELER)}
-              className="bg-white text-indigo-900 px-6 py-3 rounded-xl font-black hover:bg-indigo-50 transition-all whitespace-nowrap"
+            <Link href={toolPath(ToolType.EXCEL_MODELER)}
+             
+              className="inline-block bg-white text-indigo-900 px-6 py-3 rounded-xl font-black hover:bg-indigo-50 transition-all whitespace-nowrap text-center"
             >
               Open DCF Modeler →
-            </button>
+            </Link>
           </div>
         </div>
 
-        {/* Introduction */}
-        <section className="prose prose-lg max-w-none mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-4">What is DCF Valuation?</h2>
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-slate-900 mb-6">What a DCF does</h2>
           <p className="text-slate-700 leading-relaxed mb-4">
-            Discounted Cash Flow (DCF) valuation is the <strong>gold standard</strong> method that Wall Street analysts,
-            private equity firms, and institutional investors use to determine the intrinsic value of a company. Unlike
-            simple P/E ratios or market sentiment, DCF analysis asks a fundamental question:
+            A discounted cash flow (DCF) model values a business by the cash it should produce in future years. Money due later is worth less than money today, so each future year is &quot;discounted&quot;: divided by a rate that reflects the return investors could demand elsewhere for the same risk. That rate is the company&apos;s <a href="/academy/wacc-cost-of-capital-explained/" className="text-indigo-600 font-semibold hover:underline">WACC</a>.
           </p>
-          <div className="bg-slate-100 border-l-4 border-indigo-600 p-6 rounded-r-xl my-6">
-            <p className="text-lg font-bold text-slate-900 italic">
-              "What is this company worth based on the actual cash it will generate in the future?"
-            </p>
+          <div className="bg-slate-100 border-l-4 border-indigo-600 p-6 rounded-r-xl my-6 font-mono text-slate-900 space-y-2">
+            <p>Value of the business = each year&apos;s cash flow ÷ (1 + WACC)<sup>year</sup>, added up</p>
+            <p>+ terminal value ÷ (1 + WACC)<sup>last year</sup></p>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
-            The core principle is simple: <strong>a dollar today is worth more than a dollar tomorrow</strong>.
-            DCF valuation projects a company's future free cash flows and discounts them back to present value
-            using a discount rate (usually the company's WACC - Weighted Average Cost of Capital).
+            The <strong>terminal value</strong> stands for every year after the forecast ends. The result is <strong>enterprise value</strong>, the worth of the whole business to lenders and shareholders together. To get to a share price you still have to take off debt and add cash.
           </p>
         </section>
 
-        {/* Why DCF Matters */}
         <section className="mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-6">Why DCF Matters for Investors</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-slate-200">
-              <div className="text-3xl mb-3">🎯</div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Intrinsic Value</h3>
-              <p className="text-slate-600">
-                DCF tells you what a stock is <em>actually worth</em>, not just what the market is willing to pay today.
-                This helps you identify undervalued opportunities.
-              </p>
-            </div>
-            <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-slate-200">
-              <div className="text-3xl mb-3">📊</div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Institutional Methodology</h3>
-              <p className="text-slate-600">
-                Warren Buffett, JPMorgan, and Goldman Sachs all use DCF. Learning this method puts you on equal
-                footing with professional investors.
-              </p>
-            </div>
-            <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-slate-200">
-              <div className="text-3xl mb-3">🔬</div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Scenario Testing</h3>
-              <p className="text-slate-600">
-                DCF models let you test "what if" scenarios: What if growth slows? What if margins improve?
-                You can quantify the impact on valuation.
-              </p>
-            </div>
-            <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-slate-200">
-              <div className="text-3xl mb-3">💡</div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Independent Analysis</h3>
-              <p className="text-slate-600">
-                Stop relying on analyst price targets. Build your own DCF model and form independent investment
-                opinions based on fundamentals.
-              </p>
-            </div>
-          </div>
+          <h2 className="text-3xl font-black text-slate-900 mb-6">The four inputs</h2>
+          <ul className="list-disc list-inside space-y-2 text-slate-700 mb-4">
+            <li><strong>Free cash flow (FCF).</strong> Operating profit after tax, plus depreciation, minus capital spending, minus any increase in working capital. Take three to five years of figures from the company&apos;s 10-K filings and check that capital spending rises with sales.</li>
+            <li><strong>Growth.</strong> Fast growth rarely lasts. Let the rate fall toward a mature level by the last forecast year.</li>
+            <li><strong>WACC.</strong> Use a current Treasury yield, not one from an old article. The 10-year yield was 5.02% on December 22, 2026.</li>
+            <li><strong>Terminal growth.</strong> The rate the business grows forever after. It has to stay below WACC, and no company outgrows the whole economy forever, so 2% to 3% is the usual range.</li>
+          </ul>
         </section>
 
-        {/* The DCF Formula */}
         <section className="mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-6">The DCF Formula Explained</h2>
-          <p className="text-slate-700 leading-relaxed mb-6">
-            The DCF valuation formula consists of two main components:
-          </p>
-
-          <div className="bg-gradient-to-br from-indigo-900 to-purple-900 text-white rounded-2xl p-8 mb-6">
-            <p className="text-2xl font-black mb-4 text-center">Enterprise Value (EV)</p>
-            <div className="bg-white/10 rounded-xl p-6 font-mono text-lg text-center">
-              EV = Σ [FCFₜ / (1 + WACC)ᵗ] + Terminal Value / (1 + WACC)ⁿ
-            </div>
-            <div className="mt-6 space-y-2 text-sm text-indigo-200">
-              <p><strong>FCFₜ</strong> = Free Cash Flow in year t</p>
-              <p><strong>WACC</strong> = Weighted Average Cost of Capital (discount rate)</p>
-              <p><strong>t</strong> = Year number (1, 2, 3, 4, 5...)</p>
-              <p><strong>n</strong> = Final year of projection period</p>
-              <p><strong>Terminal Value</strong> = Value of all cash flows beyond the projection period</p>
-            </div>
-          </div>
-
+          <h2 className="text-3xl font-black text-slate-900 mb-6">Worked example: from cash flow to a share price</h2>
           <p className="text-slate-700 leading-relaxed mb-4">
-            Then convert Enterprise Value to <strong>Equity Value</strong> (the actual stock price):
+            <strong>Hypothetical company:</strong> $100 million of free cash flow last year, growing 5% a year for five years. WACC is 9% and terminal growth 2.5%. It has $250 million of debt, $50 million of cash and 100 million shares.
           </p>
-
-          <div className="bg-slate-100 rounded-xl p-6 mb-6">
-            <div className="font-mono text-lg text-center mb-4 text-slate-900">
-              Equity Value = EV - Net Debt + Cash
-            </div>
-            <div className="font-mono text-lg text-center text-slate-900">
-              Price Per Share = Equity Value / Shares Outstanding
-            </div>
+          <div className="bg-white rounded-xl shadow-lg overflow-x-auto mb-6">
+            <table className="w-full text-left">
+              <thead className="bg-slate-100">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">Year</th>
+                  <th className="p-4 font-black text-slate-900">Free cash flow</th>
+                  <th className="p-4 font-black text-slate-900">Discount factor at 9%</th>
+                  <th className="p-4 font-black text-slate-900">Value today</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">1</td><td className="p-4 text-slate-700">$105.0M</td><td className="p-4 text-slate-700">0.917</td><td className="p-4 text-slate-700">$96.3M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">2</td><td className="p-4 text-slate-700">$110.3M</td><td className="p-4 text-slate-700">0.842</td><td className="p-4 text-slate-700">$92.8M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">3</td><td className="p-4 text-slate-700">$115.8M</td><td className="p-4 text-slate-700">0.772</td><td className="p-4 text-slate-700">$89.4M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">4</td><td className="p-4 text-slate-700">$121.6M</td><td className="p-4 text-slate-700">0.708</td><td className="p-4 text-slate-700">$86.1M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">5</td><td className="p-4 text-slate-700">$127.6M</td><td className="p-4 text-slate-700">0.650</td><td className="p-4 text-slate-700">$82.9M</td></tr>
+              </tbody>
+            </table>
           </div>
+          <ol className="list-decimal list-inside space-y-2 text-slate-700 mb-4">
+            <li>Add the last column: <strong>$447.6M</strong>.</li>
+            <li>Terminal value at year 5: $127.6M × 1.025 ÷ (0.09 - 0.025) = <strong>$2,012.6M</strong>.</li>
+            <li>Discount it: $2,012.6M ÷ 1.09<sup>5</sup> = <strong>$1,308.1M</strong>.</li>
+            <li>Enterprise value: $447.6M + $1,308.1M = <strong>$1,755.6M</strong> (rounded at the end).</li>
+            <li>Take off debt, add cash: $1,755.6M - $250M + $50M = <strong>$1,555.6M</strong> of equity.</li>
+            <li>Divide by 100 million shares: <strong>$15.56 a share</strong>.</li>
+          </ol>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            Net debt already means debt minus cash. If you start from net debt ($200M here), do not add the cash a second time. That is an easy way to overstate a share price.
+          </p>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            About 75% of the value sits in the terminal value. That is normal for a five-year forecast. It also means two inputs, WACC and terminal growth, matter more than any single year you forecast.
+          </p>
         </section>
 
-        {/* Step-by-Step Process */}
         <section className="mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-6">Step-by-Step: Building Your First DCF Model</h2>
-
-          {/* Step 1 */}
-          <div className="bg-white rounded-2xl p-8 mb-6 shadow-lg border-l-8 border-indigo-600">
-            <div className="flex items-start gap-4">
-              <div className="bg-indigo-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">
-                1
-              </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-black text-slate-900 mb-3">Project Free Cash Flow (FCF)</h3>
-                <p className="text-slate-700 mb-4">
-                  Free Cash Flow is the cash a company generates after capital expenditures. It represents money
-                  that can be returned to investors or reinvested for growth.
-                </p>
-                <div className="bg-slate-50 rounded-xl p-4 font-mono text-sm">
-                  <p className="text-slate-900 mb-2"><strong>FCF = Operating Cash Flow - CapEx</strong></p>
-                  <p className="text-slate-600">Or more detailed:</p>
-                  <p className="text-slate-900">FCF = EBIT × (1 - Tax Rate) + D&amp;A - CapEx - ΔNWC</p>
-                </div>
-                <p className="text-slate-600 text-sm mt-4">
-                  <strong>Pro tip:</strong> Look at the past 5 years of FCF to identify trends. Is it growing?
-                  Stable? Declining? Project the next 5-10 years based on realistic growth assumptions.
-                </p>
-              </div>
-            </div>
+          <h2 className="text-3xl font-black text-slate-900 mb-6">How far the answer moves</h2>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            Same company, enterprise value in millions, with only WACC and terminal growth changed:
+          </p>
+          <div className="bg-white rounded-xl shadow-lg overflow-x-auto mb-6">
+            <table className="w-full text-left">
+              <thead className="bg-slate-100">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">WACC</th>
+                  <th className="p-4 font-black text-slate-900">2.0% growth</th>
+                  <th className="p-4 font-black text-slate-900">2.5% growth</th>
+                  <th className="p-4 font-black text-slate-900">3.0% growth</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">8%</td><td className="p-4 text-slate-700">$1,936</td><td className="p-4 text-slate-700">$2,079</td><td className="p-4 text-slate-700">$2,249</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">9%</td><td className="p-4 text-slate-700">$1,656</td><td className="p-4 text-slate-900 font-bold">$1,756</td><td className="p-4 text-slate-700">$1,872</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">10%</td><td className="p-4 text-slate-700">$1,446</td><td className="p-4 text-slate-700">$1,519</td><td className="p-4 text-slate-700">$1,602</td></tr>
+              </tbody>
+            </table>
           </div>
-
-          {/* Step 2 */}
-          <div className="bg-white rounded-2xl p-8 mb-6 shadow-lg border-l-8 border-purple-600">
-            <div className="flex items-start gap-4">
-              <div className="bg-purple-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">
-                2
-              </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-black text-slate-900 mb-3">Calculate WACC (Discount Rate)</h3>
-                <p className="text-slate-700 mb-4">
-                  WACC is the average rate a company pays to finance its assets. It's your discount rate -
-                  the hurdle rate that future cash flows must clear.
-                </p>
-                <div className="bg-slate-50 rounded-xl p-4 font-mono text-sm mb-4">
-                  <p className="text-slate-900">WACC = (E/(E+D) × Kₑ) + (D/(E+D) × Kd × (1-Tax))</p>
-                </div>
-                <p className="text-slate-600 text-sm">
-                  <strong>Don't know how to calculate WACC?</strong> Use our built-in WACC Wizard with CAPM calculator.
-                  It walks you through cost of equity, cost of debt, and capital structure.
-                </p>
-                <button
-                  onClick={() => setActiveTool(ToolType.ACADEMY_WACC_GUIDE)}
-                  className="mt-4 text-purple-600 font-bold hover:underline"
-                >
-                  → Read our WACC Guide
-                </button>
-              </div>
-            </div>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            One point of WACC moves the value by 13% to 20%. Growth in the forecast years matters as well. This second grid is the default company in our modeler ($5M of revenue, 20% margin, 21% tax, 2.5% terminal growth), with first-five-year growth down the side and WACC across the top:
+          </p>
+          <div className="bg-white rounded-xl shadow-lg overflow-x-auto mb-6">
+            <table className="w-full text-left">
+              <thead className="bg-slate-100">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">Growth</th>
+                  <th className="p-4 font-black text-slate-900">8%</th>
+                  <th className="p-4 font-black text-slate-900">9%</th>
+                  <th className="p-4 font-black text-slate-900">10%</th>
+                  <th className="p-4 font-black text-slate-900">11%</th>
+                  <th className="p-4 font-black text-slate-900">12%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">11%</td><td className="p-4 text-slate-700">$21.2M</td><td className="p-4 text-slate-700">$17.8M</td><td className="p-4 text-slate-700">$15.4M</td><td className="p-4 text-slate-700">$13.5M</td><td className="p-4 text-slate-700">$12.0M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">13%</td><td className="p-4 text-slate-700">$23.0M</td><td className="p-4 text-slate-700">$19.3M</td><td className="p-4 text-slate-700">$16.6M</td><td className="p-4 text-slate-700">$14.6M</td><td className="p-4 text-slate-700">$13.0M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">15%</td><td className="p-4 text-slate-700">$24.9M</td><td className="p-4 text-slate-700">$20.9M</td><td className="p-4 text-slate-900 font-bold">$18.0M</td><td className="p-4 text-slate-700">$15.8M</td><td className="p-4 text-slate-700">$14.0M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">17%</td><td className="p-4 text-slate-700">$27.0M</td><td className="p-4 text-slate-700">$22.7M</td><td className="p-4 text-slate-700">$19.5M</td><td className="p-4 text-slate-700">$17.0M</td><td className="p-4 text-slate-700">$15.1M</td></tr>
+                <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">19%</td><td className="p-4 text-slate-700">$29.2M</td><td className="p-4 text-slate-700">$24.5M</td><td className="p-4 text-slate-700">$21.0M</td><td className="p-4 text-slate-700">$18.4M</td><td className="p-4 text-slate-700">$16.3M</td></tr>
+              </tbody>
+            </table>
           </div>
-
-          {/* Step 3 */}
-          <div className="bg-white rounded-2xl p-8 mb-6 shadow-lg border-l-8 border-emerald-600">
-            <div className="flex items-start gap-4">
-              <div className="bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">
-                3
-              </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-black text-slate-900 mb-3">Calculate Terminal Value</h3>
-                <p className="text-slate-700 mb-4">
-                  You can't project cash flows forever. Terminal Value captures all cash flows beyond your
-                  projection period (usually years 6+). It often represents 60-80% of total value.
-                </p>
-                <div className="bg-slate-50 rounded-xl p-4 mb-4">
-                  <p className="text-slate-900 font-bold mb-2">Perpetuity Growth Method (most common):</p>
-                  <p className="font-mono text-sm text-slate-900">TV = FCFₙ × (1 + g) / (WACC - g)</p>
-                  <p className="text-slate-600 text-sm mt-2">
-                    Where <strong>g</strong> = perpetual growth rate (typically 2-3%, roughly GDP growth)
-                  </p>
-                </div>
-                <div className="bg-slate-50 rounded-xl p-4">
-                  <p className="text-slate-900 font-bold mb-2">Exit Multiple Method (alternative):</p>
-                  <p className="font-mono text-sm text-slate-900">TV = EBITDAₙ × Exit Multiple</p>
-                  <p className="text-slate-600 text-sm mt-2">
-                    Use industry average EBITDA multiples (e.g., SaaS companies trade at 10-15x)
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Step 4 */}
-          <div className="bg-white rounded-2xl p-8 mb-6 shadow-lg border-l-8 border-orange-600">
-            <div className="flex items-start gap-4">
-              <div className="bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">
-                4
-              </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-black text-slate-900 mb-3">Discount Everything to Present Value</h3>
-                <p className="text-slate-700 mb-4">
-                  Apply the discount rate (WACC) to bring all future cash flows back to today's dollars.
-                </p>
-                <div className="bg-slate-50 rounded-xl p-4">
-                  <p className="text-slate-900 mb-2"><strong>Example:</strong></p>
-                  <p className="font-mono text-sm text-slate-700">Year 1: $100M / (1.10)¹ = $90.9M</p>
-                  <p className="font-mono text-sm text-slate-700">Year 2: $110M / (1.10)² = $90.9M</p>
-                  <p className="font-mono text-sm text-slate-700">Year 3: $121M / (1.10)³ = $90.9M</p>
-                  <p className="font-mono text-sm text-slate-700">Year 5 TV: $2,000M / (1.10)⁵ = $1,242M</p>
-                  <p className="font-mono text-sm text-slate-900 font-bold mt-2">Enterprise Value = Sum of all PVs</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Step 5 */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg border-l-8 border-blue-600">
-            <div className="flex items-start gap-4">
-              <div className="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">
-                5
-              </div>
-              <div className="flex-1">
-                <h3 className="text-2xl font-black text-slate-900 mb-3">Convert to Price Per Share</h3>
-                <p className="text-slate-700 mb-4">
-                  Adjust for debt and cash to get equity value, then divide by shares outstanding.
-                </p>
-                <div className="bg-slate-50 rounded-xl p-4">
-                  <p className="font-mono text-sm text-slate-700">Enterprise Value: $10,000M</p>
-                  <p className="font-mono text-sm text-slate-700">- Total Debt: $2,000M</p>
-                  <p className="font-mono text-sm text-slate-700">+ Cash &amp; Equivalents: $500M</p>
-                  <p className="font-mono text-sm text-slate-900 font-bold border-t border-slate-300 mt-2 pt-2">
-                    = Equity Value: $8,500M
-                  </p>
-                  <p className="font-mono text-sm text-slate-900 font-bold mt-2">
-                    ÷ Shares Outstanding: 100M
-                  </p>
-                  <p className="font-mono text-lg text-emerald-700 font-black mt-2">
-                    = Fair Value Per Share: $85.00
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            The headline is $18.0M. The corners are $12.0M and $29.2M, a spread of 2.4 times, and neither corner uses an extreme input. Use the grid as a decision tool: if the market price is below nearly every cell you find believable, that is a real signal. If your view flips from &quot;cheap&quot; to &quot;expensive&quot; inside the grid, the honest answer is that you cannot tell.
+          </p>
         </section>
 
-        {/* Common Mistakes */}
         <section className="mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-6">Common DCF Mistakes to Avoid</h2>
-          <div className="space-y-4">
-            <div className="bg-red-50 border-l-4 border-red-600 rounded-r-xl p-6">
-              <h3 className="font-black text-red-900 mb-2">❌ Overly Optimistic Growth</h3>
-              <p className="text-red-800">
-                Projecting 20% FCF growth forever is unrealistic. Be conservative. Most mature companies grow
-                at 3-7% long-term. High growth rarely lasts more than 5 years.
-              </p>
-            </div>
-            <div className="bg-red-50 border-l-4 border-red-600 rounded-r-xl p-6">
-              <h3 className="font-black text-red-900 mb-2">❌ Ignoring WACC Sensitivity</h3>
-              <p className="text-red-800">
-                A 1% change in WACC can swing valuation by 20-30%. Always run sensitivity analysis: What if
-                WACC is 9% vs 11%? Test multiple scenarios.
-              </p>
-            </div>
-            <div className="bg-red-50 border-l-4 border-red-600 rounded-r-xl p-6">
-              <h3 className="font-black text-red-900 mb-2">❌ Terminal Value Dominating (80%+ of Value)</h3>
-              <p className="text-red-800">
-                If Terminal Value represents more than 80% of Enterprise Value, your projection period is
-                too short or your near-term FCF is too low. Extend projections to 10 years.
-              </p>
-            </div>
-            <div className="bg-red-50 border-l-4 border-red-600 rounded-r-xl p-6">
-              <h3 className="font-black text-red-900 mb-2">❌ Using Net Income Instead of FCF</h3>
-              <p className="text-red-800">
-                Net income includes non-cash items (depreciation) and ignores capital needs (CapEx).
-                Always use Free Cash Flow - it's the actual cash available to investors.
-              </p>
-            </div>
-          </div>
+          <h2 className="text-3xl font-black text-slate-900 mb-6">Turn it around: what is the price assuming?</h2>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            A reverse DCF starts from the share price. Keep WACC and terminal growth fixed and change the growth rate until the model matches the market.
+          </p>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            For the company above, a $20 share price (instead of $15.56) needs free cash flow to grow about <strong>10.4% a year</strong> for five years, twice the 5% we assumed. Now you have a question you can research: has this company ever grown that fast, and what would have to happen for it to do so again?
+          </p>
         </section>
 
-        {/* Real Example */}
         <section className="mb-12">
-          <h2 className="text-3xl font-black text-slate-900 mb-6">Real Example: Tech Company DCF</h2>
-          <div className="bg-gradient-to-br from-slate-900 to-indigo-900 text-white rounded-2xl p-8">
-            <h3 className="text-2xl font-black mb-4">Case Study: High-Growth SaaS Company</h3>
-            <div className="space-y-3 text-indigo-200">
-              <p><strong>Assumptions:</strong></p>
-              <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>Current FCF: $50M (Year 0)</li>
-                <li>Growth: 25% (Yr 1-3), 15% (Yr 4-5), 10% (Yr 6-10)</li>
-                <li>WACC: 10%</li>
-                <li>Terminal Growth: 3%</li>
-                <li>Shares Outstanding: 100M</li>
-                <li>Net Debt: $200M</li>
-              </ul>
-            </div>
-            <div className="mt-6 bg-white/10 rounded-xl p-4 font-mono text-sm">
-              <p>PV of Years 1-10: $800M</p>
-              <p>Terminal Value: $2,500M</p>
-              <p>PV of Terminal Value: $964M</p>
-              <p className="border-t border-white/20 mt-2 pt-2 font-bold">Enterprise Value: $1,764M</p>
-              <p className="mt-2">- Net Debt: $200M</p>
-              <p className="font-bold text-emerald-400 text-lg mt-2">= Fair Value Per Share: $15.64</p>
-            </div>
-            <p className="text-indigo-200 mt-4 text-sm">
-              If the stock trades at $12, it's <strong className="text-emerald-400">undervalued by 30%</strong>.
-              If it trades at $20, it's <strong className="text-red-400">overvalued by 28%</strong>.
-            </p>
-          </div>
+          <h2 className="text-3xl font-black text-slate-900 mb-6">What our DCF modeler does, and what it leaves out</h2>
+          <p className="text-slate-700 leading-relaxed mb-4">
+            The modeler projects five years from revenue, growth and margin, applies your WACC and terminal growth, and draws a grid like the one above, rounded to whole millions. Two things to know before you rely on it:
+          </p>
+          <ul className="list-disc list-inside space-y-2 text-slate-700 mb-4">
+            <li><strong>It stops at enterprise value.</strong> You take off debt, add cash and divide by shares yourself, as in steps 5 and 6.</li>
+            <li><strong>It treats EBITDA minus tax as free cash flow.</strong> Capital spending and working capital are not subtracted, so a company that has to invest heavily will look worth more than it is. Enter a margin that is already net of capital spending to correct for that.</li>
+          </ul>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-slate-900 mb-6">Common mistakes</h2>
+          <ul className="list-disc list-inside space-y-2 text-slate-700 mb-4">
+            <li><strong>Using net income.</strong> It leaves out capital spending and includes non-cash charges.</li>
+            <li><strong>Mixing cash flows and rates.</strong> Cash flow before interest goes with WACC. Cash flow after interest goes with the cost of equity.</li>
+            <li><strong>Terminal growth close to WACC.</strong> The formula divides by the gap between them, so a small gap gives a huge number.</li>
+            <li><strong>Basic instead of diluted shares.</strong> Options and stock grants count too.</li>
+            <li><strong>Valuing a bank this way.</strong> Banks, insurers and companies with no profit yet need other methods.</li>
+          </ul>
         </section>
 
         {/* Try It Now CTA */}
         <section className="mb-12">
           <div className="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl p-12 text-center">
-            <h2 className="text-4xl font-black mb-4">Ready to Build Your First DCF Model?</h2>
+            <h2 className="text-4xl font-black mb-4">Build the grid for your own inputs</h2>
             <p className="text-xl text-indigo-100 mb-8 max-w-2xl mx-auto">
-              Our Excel Power Modeler includes a built-in WACC wizard, sensitivity analysis, and real-time
-              calculations. No spreadsheet required.
+              The modeler runs in your browser, with a WACC wizard and a five-by-five sensitivity grid. No spreadsheet
+              needed.
             </p>
-            <button
-              onClick={() => setActiveTool(ToolType.EXCEL_MODELER)}
-              className="bg-white text-indigo-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-indigo-50 transition-all shadow-2xl"
+            <Link href={toolPath(ToolType.EXCEL_MODELER)}
+             
+              className="inline-block bg-white text-indigo-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-indigo-50 transition-all shadow-2xl text-center"
             >
               Launch DCF Modeler →
-            </button>
+            </Link>
           </div>
         </section>
 
-        {/* FAQ Section */}
         <section className="mb-12">
           <h2 className="text-3xl font-black text-slate-900 mb-6">Frequently Asked Questions</h2>
           <div className="space-y-4">
             <details className="bg-white rounded-xl p-6 shadow-lg">
               <summary className="font-black text-lg text-slate-900 cursor-pointer">
-                What's a good WACC for tech companies?
+                What discount rate should I use for a tech company?
               </summary>
               <p className="text-slate-600 mt-3">
-                Tech companies typically have WACC between 8-12%. High-growth startups might be 12-15%,
-                while mature tech (Microsoft, Apple) might be 7-9%. It depends on leverage and beta.
+                Work out the company&apos;s own WACC. As a check, NYU Stern&apos;s January 2026 averages were 9.34% for US software companies and 10.55% for semiconductor companies.
               </p>
             </details>
             <details className="bg-white rounded-xl p-6 shadow-lg">
               <summary className="font-black text-lg text-slate-900 cursor-pointer">
-                How far out should I project cash flows?
+                How many years should I forecast?
               </summary>
               <p className="text-slate-600 mt-3">
-                5-10 years is standard. For stable businesses (utilities, consumer staples), 5 years is fine.
-                For high-growth companies, use 10 years to capture the growth trajectory before terminal value.
+                Five to ten. Five is enough for a steady business. Use ten when growth is still well above the economy&apos;s, so that it has time to slow down before the terminal value takes over.
               </p>
             </details>
             <details className="bg-white rounded-xl p-6 shadow-lg">
               <summary className="font-black text-lg text-slate-900 cursor-pointer">
-                What if a company doesn't have positive FCF yet?
+                Is it a problem if the terminal value is 75% of the total?
               </summary>
               <p className="text-slate-600 mt-3">
-                Many growth companies (Amazon 1997-2015) have negative FCF. Project when FCF turns positive,
-                then run DCF from that point. Alternatively, use revenue multiples or comparable company analysis.
+                Not by itself. It becomes one when terminal growth is set too high or when nobody has tested other values. In the modeler grid above the share runs from 68% to 82%.
               </p>
             </details>
             <details className="bg-white rounded-xl p-6 shadow-lg">
               <summary className="font-black text-lg text-slate-900 cursor-pointer">
-                Is DCF accurate for cyclical industries (oil, automotive)?
+                What if free cash flow is negative?
               </summary>
               <p className="text-slate-600 mt-3">
-                DCF works but requires normalized assumptions. Use average FCF margins over a full cycle (5-7 years)
-                rather than peak or trough margins. Consider using exit multiples instead of perpetuity growth.
+                Forecast until it turns positive and discount every year, including the negative ones. The result will depend almost entirely on guesses about distant years, so treat it as a story with numbers, not a valuation.
               </p>
             </details>
           </div>
+          <p className="text-slate-500 text-sm mt-6">
+            Educational only, not investment advice. The companies are invented. Sources:{' '}
+            <a href="https://www.sec.gov/search-filings/edgar-search-assistance/using-edgar-research-investments" className="text-indigo-600 font-semibold hover:underline">SEC, how to find 10-K filings on EDGAR</a>,{' '}
+            <a href="https://www.federalreserve.gov/releases/h15/" className="text-indigo-600 font-semibold hover:underline">Federal Reserve H.15 (Treasury yields)</a>,{' '}
+            <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wacc.html" className="text-indigo-600 font-semibold hover:underline">Damodaran, NYU Stern (cost of capital by industry, January 2026)</a>.
+          </p>
         </section>
 
         {/* Next Steps */}
         <section>
           <h2 className="text-3xl font-black text-slate-900 mb-6">Continue Your Learning</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_WACC_GUIDE)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
+            <Link href={toolPath(ToolType.ACADEMY_WACC_GUIDE)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-black text-slate-900 mb-2">WACC Deep Dive</h3>
-              <p className="text-slate-600 text-sm">Master cost of capital calculations</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_GREEKS_GUIDE)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
+              <p className="text-slate-600 text-sm">Where the discount rate comes from</p>
+            </Link>
+            <Link href={toolPath(ToolType.ACADEMY_GREEKS_GUIDE)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-black text-slate-900 mb-2">Options Greeks</h3>
-              <p className="text-slate-600 text-sm">Learn Delta, Theta, Vega, Gamma</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
+              <p className="text-slate-600 text-sm">Delta, theta, vega and gamma</p>
+            </Link>
+            <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-indigo-500"
             >
               <div className="text-3xl mb-3">🎓</div>
               <h3 className="font-black text-slate-900 mb-2">All Guides</h3>
               <p className="text-slate-600 text-sm">Back to Valuation Academy</p>
-            </button>
+            </Link>
           </div>
         </section>
       </article>

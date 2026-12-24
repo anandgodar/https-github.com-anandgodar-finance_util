@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 6 min read</span>
           <span>•</span>
@@ -29,8 +25,8 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          A lower rate can save thousands, but refinancing federal loans can mean losing protections like income-driven
-          repayment and forgiveness. Here&apos;s how to run the math.
+          On $60,000 with 10 years left, cutting the rate from 7% to 5.5% saves about $5,500 of interest if you keep the same term. Stretching to
+          15 years costs more than not refinancing. With federal loans you also give up income-driven plans and forgiveness for good.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -38,15 +34,15 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Simulate your new monthly payment</h3>
               <p className="text-sm text-slate-600">
-                Compare your current payment to a refinanced rate.
+                Compare the payment and total interest of your current loan and an offer.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.LOAN_COMPARE)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Loan Comparison →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,14 +50,14 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what')} className="text-indigo-600 hover:underline">1. What refinancing actually does</button></li>
-          <li><button onClick={() => scrollToSection('math')} className="text-indigo-600 hover:underline">2. Refinancing math: a worked example</button></li>
-          <li><button onClick={() => scrollToSection('tradeoffs')} className="text-indigo-600 hover:underline">3. Federal protections you lose</button></li>
-          <li><button onClick={() => scrollToSection('when')} className="text-indigo-600 hover:underline">4. When refinancing makes sense</button></li>
-          <li><button onClick={() => scrollToSection('steps')} className="text-indigo-600 hover:underline">5. Step-by-step: how to evaluate an offer</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">6. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#what" className="block text-left text-indigo-600 hover:underline">1. What refinancing actually does</a></li>
+          <li><a href="#math" className="block text-left text-indigo-600 hover:underline">2. Refinancing math: a worked example</a></li>
+          <li><a href="#tradeoffs" className="block text-left text-indigo-600 hover:underline">3. Federal protections you lose</a></li>
+          <li><a href="#when" className="block text-left text-indigo-600 hover:underline">4. When refinancing makes sense</a></li>
+          <li><a href="#steps" className="block text-left text-indigo-600 hover:underline">5. Step-by-step: how to evaluate an offer</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">6. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
@@ -103,7 +99,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             outcome, using standard amortization:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Scenario</th>
@@ -133,7 +129,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-slate-900">$28,245</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Keeping the same 10-year term saves about <strong>$5,459</strong> in interest and $45 a month. The 15-year
@@ -145,10 +141,9 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <a href="/loan-emi-calculator/" className="text-indigo-600 font-semibold hover:underline">loan payment calculator</a>.
           </p>
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
-            <p className="text-emerald-900 font-semibold text-lg mb-2">✅ Quick rule of thumb</p>
+            <p className="text-emerald-900 font-semibold text-lg mb-2">✅ Federal loans: count the auto pay cut first</p>
             <p className="text-emerald-800">
-              Match the refinance term to your current remaining term (or shorter). If you only need a lower payment, a
-              federal income-driven plan may lower it without giving up protections.
+              Eligible federal Direct Loans enrolled in auto pay by December 31, 2026 get a 1-point rate cut through June 30, 2028 (0.25 points after that). In this example, keeping the 7% federal loan with that cut and the same $696.65 payment brings interest down to about $21,100, so refinancing at 5.5% saves about $3,000 instead of $5,459. If you only need a lower payment, an income-driven plan may give it without losing federal protections.
             </p>
           </div>
         </section>
@@ -160,18 +155,16 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             move it back into the federal system later. The main protections you give up:
           </p>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• <strong>Income-driven repayment plans:</strong> payments tied to your income instead of your balance, including the new Repayment Assistance Plan (RAP) that opens July 1, 2026.</li>
+            <li>• <strong>Income-driven repayment plans:</strong> payments tied to your income instead of your balance, including the Repayment Assistance Plan (RAP), which opened on July 1, 2026.</li>
             <li>• <strong>Public Service Loan Forgiveness eligibility:</strong> payments on a private loan never count toward PSLF.</li>
-            <li>• <strong>Deferment and forbearance options:</strong> federal pauses for unemployment, economic hardship, military service, and similar situations. Private lenders may offer some forbearance, but terms are set by the lender.</li>
+            <li>• <strong>Deferment and forbearance options:</strong> federal pauses for unemployment, economic hardship, military service, and similar situations. (Hardship and unemployment deferments end for loans made on or after July 1, 2027.) Private lenders may offer some forbearance, but terms are set by the lender.</li>
             <li>• <strong>Death and disability discharge:</strong> federal loans are discharged on the borrower&apos;s death or total and permanent disability; private lender policies vary.</li>
             <li>• <strong>Fixed federal rates:</strong> federal loans have fixed rates for life. A variable-rate private loan can become more expensive if rates rise.</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Federal repayment rules changed under the One Big Beautiful Bill Act (signed July 2025): the SAVE plan is
-            ending, RAP launches July 1, 2026, and new federal loans made on or after that date can only use the standard
-            plan or RAP. Before you refinance, check which plans <em>your</em> loans qualify for at{' '}
-            <a href="https://studentaid.gov/" className="text-indigo-600 font-semibold hover:underline">studentaid.gov</a>, so
-            you know exactly what you&apos;d be trading away.
+            The federal plans changed in 2026: SAVE ended, RAP opened on July 1, and borrowers with any loan paid out since then can use only RAP or
+            the Tiered Standard plan. Our{' '}<a href="/blog/student-loan-repayment-strategies-2025/" className="text-indigo-600 font-semibold hover:underline">student loan repayment guide</a>{' '}
+            shows what RAP and IBR would cost at your income, so you know what you&apos;d be trading away.
           </p>
         </section>
 
@@ -218,7 +211,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">2. Price your federal alternative</h3>
-              <p className="text-slate-700">Use the Loan Simulator at studentaid.gov to see your payment under the plans available to you. That is the baseline a private offer has to beat.</p>
+              <p className="text-slate-700">Use the Repayment Calculator at studentaid.gov to see your payment under the plans available to you. That is the baseline a private offer has to beat.</p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">3. Prequalify with several lenders</h3>
@@ -241,7 +234,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <li>• <strong>Judging by monthly payment alone.</strong> A longer term can turn a lower rate into a higher total cost.</li>
             <li>• <strong>Refinancing federal loans while unsure about your career.</strong> A future public-service job could have made PSLF valuable.</li>
             <li>• <strong>Picking variable just because it starts lower.</strong> On a 10- to 15-year loan, rates can move a lot.</li>
-            <li>• <strong>Forgetting the tax deduction still applies.</strong> Interest on a qualified refinanced education loan can still count toward the student loan interest deduction (up to $2,500 a year, subject to income limits; see IRS Publication 970).</li>
+            <li>• <strong>Forgetting the tax deduction still applies.</strong> Interest on a refinanced education loan can still count toward the student loan interest deduction, up to $2,500 a year. For 2026 it phases out between $85,000 and $100,000 of modified AGI ($175,000 to $205,000 filing jointly). For 2027 the ranges are $90,000 to $105,000 and $180,000 to $210,000.</li>
             <li>• <strong>Skipping the emergency fund.</strong> Without federal hardship options, a cash cushion matters more. See our <a href="/blog/6-month-emergency-fund-rule/" className="text-indigo-600 font-semibold hover:underline">emergency fund guide</a>.</li>
           </ul>
         </section>
@@ -263,7 +256,7 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Is federal consolidation a cheaper alternative?</h3>
-              <p className="text-slate-700">It won&apos;t lower your rate, but it can simplify payments and may help some older loan types qualify for federal plans. It keeps your federal protections.</p>
+              <p className="text-slate-700">It won&apos;t lower your rate. It keeps the loan federal, but it counts as a new loan, so check with your servicer first: one made after July 1, 2026 can limit you to RAP or the Tiered Standard plan.</p>
             </div>
           </div>
           <p className="text-sm text-slate-500">This article is educational and not individualized financial advice.</p>
@@ -271,11 +264,15 @@ const StudentLoanRefinanceMath2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-slate-700">
-            <li>• <a href="https://studentaid.gov/" className="text-indigo-600 hover:underline">Federal Student Aid (studentaid.gov)</a>: repayment plans, consolidation, PSLF, Loan Simulator</li>
-            <li>• <a href="https://www.consumerfinance.gov/" className="text-indigo-600 hover:underline">Consumer Financial Protection Bureau</a>: student loan and private lending guidance</li>
-            <li>• <a href="https://www.irs.gov/publications/p970" className="text-indigo-600 hover:underline">IRS Publication 970</a>: student loan interest deduction</li>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• <a href="https://studentaid.gov/sites/default/files/IncomeDrivenRepayment-en-us.pdf" className="text-indigo-600 font-semibold hover:underline">Federal Student Aid: income-driven repayment plan request</a>: payment formulas, eligibility and the July 1, 2028 end of PAYE and ICR</li>
+            <li>• <a href="https://studentaid.gov/sites/default/files/MasterPromissoryNoteMPNDirectSubsidizedLoansandDirectUnsubsidizedLoans-en-us.pdf" className="text-indigo-600 font-semibold hover:underline">Federal Student Aid: Master Promissory Note</a>: Tiered Standard terms and RAP benefits</li>
+            <li>• <a href="https://edfinancial.studentaid.gov/lower-payment-options" className="text-indigo-600 font-semibold hover:underline">Edfinancial (federal loan servicer)</a>: plan rules, the 1% auto pay reduction and its December 31, 2026 deadline</li>
+            <li>• <a href="https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf" className="text-indigo-600 font-semibold hover:underline">U.S. Department of Education: final rule fact sheet</a>: new loan limits</li>
+            <li>• <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" className="text-indigo-600 font-semibold hover:underline">IRS Rev. Proc. 2025-32</a>: 2026 student loan interest income limits</li>
+            <li>• <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" className="text-indigo-600 font-semibold hover:underline">IRS Rev. Proc. 2026-35</a>: 2027 student loan interest income limits</li>
           </ul>
+          <p className="text-sm text-slate-500">Examples use standard monthly amortization and hypothetical rates.</p>
         </section>
       </article>
     </div>

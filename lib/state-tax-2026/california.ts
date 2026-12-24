@@ -1,12 +1,11 @@
 import type { StateTaxSpec } from './types';
 
-const RETRIEVED = '2026-10-23';
+const RETRIEVED = '2026-12-24';
 
 const CA_RATE_SCHEDULE = {
-  source: 'California Franchise Tax Board, 2025 Form 540 Tax Rate Schedules (Schedules X, Y, Z)',
-  sourceUrl: 'https://www.ftb.ca.gov/forms/2025/2025-540-tax-rate-schedules.pdf',
+  source: 'California Franchise Tax Board, Tax News October 2026: 2026 tax brackets after a 3.4% inflation adjustment',
+  sourceUrl: 'https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html',
   retrievedAt: RETRIEVED,
-  note: 'FTB had not published 2026 schedules at retrieval; EDD\'s 2026 Method B withholding tables use these same bracket thresholds.',
 };
 
 const CA_EDD_METHOD_B = {
@@ -16,10 +15,15 @@ const CA_EDD_METHOD_B = {
 };
 
 const CA_STD_DEDUCTION = {
-  source: 'California Franchise Tax Board, Deductions — 2025 standard deduction amounts',
-  sourceUrl: 'https://www.ftb.ca.gov/file/personal/deductions/index.html',
+  source: 'California Franchise Tax Board, Tax News October 2026: 2026 standard deduction $5,900 / $11,800 and personal exemption credit $158',
+  sourceUrl: 'https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html',
   retrievedAt: RETRIEVED,
-  note: '2025 amounts; FTB had not published 2026 amounts at retrieval. EDD\'s 2026 withholding tables use the same $5,706 / $11,412.',
+};
+
+const CA_CREDIT_LIMIT = {
+  source: 'California Franchise Tax Board, 2025 Form 540 booklet: exemption credits shrink once federal AGI passes $252,203 single, $504,411 joint or $378,310 head of household',
+  sourceUrl: 'https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html',
+  retrievedAt: RETRIEVED,
 };
 
 const CA_SDI = {
@@ -53,53 +57,67 @@ export const CALIFORNIA: StateTaxSpec = {
   taxYear: 2026,
   rateLead: '1%–12.3% tax + 1.3% SDI',
   summary:
-    'California taxes wages on nine brackets from 1% to 12.3% (plus a 1% mental health services tax on taxable income over $1 million), after a $5,706 standard deduction for a single filer, and every California paycheck also carries a 1.3% State Disability Insurance contribution on all wages in 2026.',
+    'California taxes wages on nine brackets from 1% to 12.3% (plus a 1% mental health services tax on taxable income over $1 million), after a $5,900 standard deduction for a single filer and less a $158 exemption credit, and every California paycheck also carries a 1.3% State Disability Insurance contribution on all wages in 2026.',
   wageTax: {
     kind: 'brackets',
     single: [
-      { upTo: 11079, rate: 0.01 },
-      { upTo: 26264, rate: 0.02 },
-      { upTo: 41452, rate: 0.04 },
-      { upTo: 57542, rate: 0.06 },
-      { upTo: 72724, rate: 0.08 },
-      { upTo: 371479, rate: 0.093 },
-      { upTo: 445771, rate: 0.103 },
-      { upTo: 742953, rate: 0.113 },
+      { upTo: 11456, rate: 0.01 },
+      { upTo: 27157, rate: 0.02 },
+      { upTo: 42861, rate: 0.04 },
+      { upTo: 59498, rate: 0.06 },
+      { upTo: 75197, rate: 0.08 },
+      { upTo: 384109, rate: 0.093 },
+      { upTo: 460927, rate: 0.103 },
+      { upTo: 768213, rate: 0.113 },
       { upTo: 1000000, rate: 0.123 },
       { upTo: null, rate: 0.133 },
     ],
     married: [
-      { upTo: 22158, rate: 0.01 },
-      { upTo: 52528, rate: 0.02 },
-      { upTo: 82904, rate: 0.04 },
-      { upTo: 115084, rate: 0.06 },
-      { upTo: 145448, rate: 0.08 },
-      { upTo: 742958, rate: 0.093 },
-      { upTo: 891542, rate: 0.103 },
+      { upTo: 22912, rate: 0.01 },
+      { upTo: 54314, rate: 0.02 },
+      { upTo: 85722, rate: 0.04 },
+      { upTo: 118996, rate: 0.06 },
+      { upTo: 150394, rate: 0.08 },
+      { upTo: 768218, rate: 0.093 },
+      { upTo: 921854, rate: 0.103 },
       { upTo: 1000000, rate: 0.113 },
-      { upTo: 1485906, rate: 0.123 },
+      { upTo: 1536426, rate: 0.123 },
       { upTo: null, rate: 0.133 },
     ],
     hoh: [
-      { upTo: 22173, rate: 0.01 },
-      { upTo: 52530, rate: 0.02 },
-      { upTo: 67716, rate: 0.04 },
-      { upTo: 83805, rate: 0.06 },
-      { upTo: 98990, rate: 0.08 },
-      { upTo: 505208, rate: 0.093 },
-      { upTo: 606251, rate: 0.103 },
+      { upTo: 22927, rate: 0.01 },
+      { upTo: 54316, rate: 0.02 },
+      { upTo: 70018, rate: 0.04 },
+      { upTo: 86654, rate: 0.06 },
+      { upTo: 102356, rate: 0.08 },
+      { upTo: 522385, rate: 0.093 },
+      { upTo: 626864, rate: 0.103 },
       { upTo: 1000000, rate: 0.113 },
-      { upTo: 1010417, rate: 0.123 },
+      { upTo: 1044771, rate: 0.123 },
       { upTo: null, rate: 0.133 },
     ],
     ...CA_RATE_SCHEDULE,
   },
   deduction: {
     kind: 'standard',
-    single: 5706,
-    married: 11412,
-    hoh: 11412,
+    single: 5900,
+    married: 11800,
+    hoh: 11800,
     ...CA_STD_DEDUCTION,
+  },
+  adjustments: {
+    // $158 per filer for 2026. The phase-out start is the 2025 figure; above it the credit is dropped, which overstates tax by at most $158 per filer.
+    credit: {
+      single: 158,
+      married: 316,
+      hoh: 158,
+      tiers: {
+        single: [{ upTo: 252203, value: 158 }, { upTo: null, value: 0 }],
+        married: [{ upTo: 504411, value: 316 }, { upTo: null, value: 0 }],
+        hoh: [{ upTo: 378310, value: 158 }, { upTo: null, value: 0 }],
+      },
+      ...CA_CREDIT_LIMIT,
+    },
   },
   payrollDeductions: [
     {
@@ -116,7 +134,7 @@ export const CALIFORNIA: StateTaxSpec = {
       rateText: '1% to 12.3% (nine brackets), after the standard deduction',
       computed: true,
       detail:
-        'Single filers: 1% to $11,079, 2% to $26,264, 4% to $41,452, 6% to $57,542, 8% to $72,724, 9.3% to $371,479, 10.3% to $445,771, 11.3% to $742,953, 12.3% above. Joint filers get roughly doubled thresholds (Schedule Y); head of household uses Schedule Z. The $153 personal exemption credit is not applied, so the state figure is slightly conservative.',
+        'Single filers: 1% to $11,456, 2% to $27,157, 4% to $42,861, 6% to $59,498, 8% to $75,197, 9.3% to $384,109, 10.3% to $460,927, 11.3% to $768,213, 12.3% above. Joint filers get roughly doubled thresholds (Schedule Y); head of household uses Schedule Z.',
       ...CA_RATE_SCHEDULE,
     },
     {
@@ -128,9 +146,16 @@ export const CALIFORNIA: StateTaxSpec = {
     },
     {
       label: 'Standard deduction',
-      rateText: '$5,706 single / $11,412 joint or head of household',
+      rateText: '$5,900 single / $11,800 joint or head of household (2026)',
       computed: true,
-      detail: 'Subtracted from wages before the brackets apply. 2025 amounts; FTB had not published the 2026 inflation-adjusted figures at the time of review.',
+      detail: 'Subtracted from wages before the brackets apply. The FTB raised it from $5,706 and $11,412 for 2026.',
+      ...CA_STD_DEDUCTION,
+    },
+    {
+      label: 'Personal exemption credit',
+      rateText: '$158 single or head of household / $316 joint (2026)',
+      computed: true,
+      detail: 'Comes off the tax itself. It shrinks for high incomes (from $252,203 of federal income for a single filer in 2025), so the calculator drops it above that point. The $491 credit per dependent is not counted.',
       ...CA_STD_DEDUCTION,
     },
     {
@@ -163,9 +188,9 @@ export const CALIFORNIA: StateTaxSpec = {
       ...CA_SDI,
     },
     {
-      title: 'Why 2025 thresholds appear here',
+      title: 'Your withholding lags the brackets by a year',
       body:
-        'The FTB publishes each year\'s inflation-indexed brackets and standard deduction late in the year. At the time of review only the 2025 schedules were out; the EDD\'s 2026 Method B withholding tables (published for payrolls from 1 January 2026) use the same bracket thresholds and the same $5,706 / $11,412 standard deduction, so the figures on this page match what employers are withholding against in 2026.',
+        'The FTB sets each year\'s brackets in the autumn, after employers have already loaded that year\'s withholding tables. The EDD\'s 2026 tables use the older 2025 thresholds and the $5,706 deduction, while your 2026 return uses the higher 2026 figures on this page. For a single filer on $60,000 the difference is roughly $60 a year, which comes back at filing.',
       ...CA_EDD_METHOD_B,
     },
   ],
@@ -178,10 +203,7 @@ export const CALIFORNIA: StateTaxSpec = {
   _meta: {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
-    priorYearFigures: [
-      'Bracket thresholds and the $5,706 / $11,412 standard deduction are the FTB\'s 2025 figures (the FTB had not published 2026 inflation adjustments; EDD\'s 2026 withholding tables use the same thresholds)',
-    ],
     description:
-      'Brackets from the FTB 2025 Form 540 rate schedules (Schedules X/Y/Z), with the 1% Mental Health Services Tax over $1 million. Standard deduction from the FTB deductions page (2025). SDI 1.3%, no wage cap, from EDD 2026 rates. The $153 personal exemption credit is not applied.',
+      '2026 brackets and standard deduction from the FTB\'s October 2026 Tax News, with the 1% Mental Health Services Tax over $1 million. SDI 1.3%, no wage cap, from EDD 2026 rates. The $158 personal exemption credit is applied below the 2025 phase-out threshold.',
   },
 };

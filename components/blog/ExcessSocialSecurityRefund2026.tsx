@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated September 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 8 min read</span>
           <span>•</span>
@@ -31,8 +27,8 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
         <p className="text-xl text-slate-600 leading-relaxed">
           Every employer withholds Social Security tax up to the same annual wage base — but none of them know
           about your other job. Switch employers mid-year, or work two jobs at once, and the two withholdings
-          can add up to more than the real cap. The overage comes back as a tax credit most people never think
-          to check for.
+          can add up to more than the real cap. The overage comes back as a credit on your federal return, and
+          for high earners a second line, the Additional Medicare Tax, can take a small part of it back.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -45,12 +41,12 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 below. For that, add up Box 4 across your actual W-2s as this article walks through.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -58,12 +54,12 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-mechanism')} className="text-indigo-600 hover:underline">1. Why this happens: employers can&apos;t see each other</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. Worked example: two $130,000 half-year stints</button></li>
-          <li><button onClick={() => scrollToSection('how-to-check')} className="text-indigo-600 hover:underline">3. How to check if this happened to you</button></li>
-          <li><button onClick={() => scrollToSection('how-to-claim')} className="text-indigo-600 hover:underline">4. How to claim it: Schedule 3, Line 11</button></li>
-          <li><button onClick={() => scrollToSection('employer-error')} className="text-indigo-600 hover:underline">5. The one case this doesn&apos;t cover: a single employer&apos;s mistake</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-mechanism" className="block text-left text-indigo-600 hover:underline">1. Why this happens: employers can&apos;t see each other</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">2. Worked example: two $130,000 half-year stints</a></li>
+          <li><a href="#how-to-check" className="block text-left text-indigo-600 hover:underline">3. How to check if this happened to you</a></li>
+          <li><a href="#how-to-claim" className="block text-left text-indigo-600 hover:underline">4. How to claim it: Schedule 3, Line 11</a></li>
+          <li><a href="#employer-error" className="block text-left text-indigo-600 hover:underline">5. The one case this doesn&apos;t cover: a single employer&apos;s mistake</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 
@@ -72,7 +68,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
           <h2 className="text-3xl font-black text-slate-900">Why this happens: employers can&apos;t see each other</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
             Social Security tax is withheld at a flat <strong>6.2%</strong> on wages up to an annual cap called
-            the wage base — <strong>$184,500 for 2026</strong>, up from $176,100 in 2025. Once your wages at a
+            the wage base — <strong>$184,500 for 2026</strong>, up from $176,100 in 2025, and $192,300 for 2027. Once your wages at a
             given employer cross that line, that employer stops withholding Social Security tax for the rest of
             the year. Medicare tax has no such cap and keeps applying to every dollar.
           </p>
@@ -98,7 +94,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
             the $184,500 cap on their own:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Employer</th>
@@ -130,13 +126,21 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                   <td className="p-4 font-mono text-emerald-800 text-right font-bold">$4,681</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Neither employer did anything wrong — each correctly withheld on the wages it paid, with no way to
             know about the other. The <strong>$4,681</strong> difference isn&apos;t a rounding error or a
             withholding quirk that fixes itself; it&apos;s money the filer is owed back, and unless it&apos;s
             claimed on the return, it just isn&apos;t refunded.
+          </p>
+          <h3 className="text-2xl font-black text-slate-900">The part that goes the other way: Additional Medicare Tax</h3>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The same blind spot works against you on Medicare. An employer only starts withholding the 0.9% Additional
+            Medicare Tax once it has paid you more than $200,000 itself. Neither employer here did, yet a single filer
+            with $260,000 of wages owes 0.9% on the $60,000 above $200,000, or <strong>$540</strong>, worked out on
+            Form 8959. So the return shows a $4,681 credit and a $540 tax, and the filer is ahead by{' '}
+            <strong>$4,141</strong> on these two lines, before regular income tax.
           </p>
         </section>
 
@@ -145,11 +149,12 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
           <p className="text-lg text-slate-700 leading-relaxed">
             You need two or more W-2s covering the same calendar year — from a mid-year job change, a second
             job worked alongside a primary one, or any combination of employers. Add up <strong>Box 4</strong>{' '}
-            (&quot;Social Security tax withheld&quot;) across every W-2. If that total is more than the annual
-            cap for the year in question, the difference is excess withholding:
+            (&quot;Social Security tax withheld&quot;) across every W-2. If that total is more than the maximum tax
+            for the year in the last column, the difference is excess withholding. On a joint return, do this for
+            each spouse separately: one spouse&apos;s unused room can&apos;t absorb the other&apos;s excess.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Tax year</th>
@@ -158,6 +163,11 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                 </tr>
               </thead>
               <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">2027</td>
+                  <td className="p-4 text-slate-700">$192,300</td>
+                  <td className="p-4 font-mono text-slate-900 text-right">$11,922.60</td>
+                </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 text-slate-700">2026</td>
                   <td className="p-4 text-slate-700">$184,500</td>
@@ -169,7 +179,7 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
                   <td className="p-4 font-mono text-slate-900 text-right">$10,918.20</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             If a prior year&apos;s W-2s show combined Box 4 withholding above that year&apos;s cap and it was
@@ -204,9 +214,9 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
             employers</strong> each correctly withholding on their own wages. If a single employer withheld more
             than 6.2% of your wages from them, or kept withholding past the point your wages with just that
             employer crossed the cap, that&apos;s a payroll error, not the multiple-employer situation this
-            piece covers — and the IRS is explicit that you can&apos;t claim it on your return. The fix is to go
-            back to that employer and have them correct it and refund the difference directly, since they&apos;re
-            the ones who over-withheld it.
+            piece covers, and IRS Topic 608 says you generally can&apos;t claim it on your return. Ask that employer to
+            correct it and refund the difference. If the employer won&apos;t, you can ask the IRS for the refund
+            on <strong>Form 843</strong> with your W-2s attached.
           </p>
         </section>
 
@@ -223,13 +233,22 @@ const ExcessSocialSecurityRefund2026: React.FC<BlogProps> = ({ onNavigate }) => 
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Do I lose any Social Security benefit by getting this refund?</h3>
-              <p className="text-lg text-slate-700">No. Your future Social Security benefit is based on your actual wages up to the cap at each employer, which is exactly what the government is entitled to collect tax on. Getting the excess refunded doesn't reduce your earnings record or your eventual benefit — it just returns tax that was never legitimately owed in the first place.</p>
+              <p className="text-lg text-slate-700">No. Social Security counts your earnings only up to one wage base per year, added across all employers ($184,500 for 2026). Wages above that never count toward a benefit, whichever employer paid them, so getting the excess tax back doesn&apos;t change your record.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">What if my combined wages didn't actually cross the cap?</h3>
-              <p className="text-lg text-slate-700">Then there's no excess to claim — this only triggers when your total wages across all employers for the year exceed the annual wage base ($184,500 for 2026). Two jobs paying $90,000 each, for example, total $180,000 and stay under the cap, so nothing was over-withheld.</p>
+              <p className="text-lg text-slate-700">Then there's no excess to claim — this only triggers when your total wages across all employers for the year exceed the annual wage base ($184,500 for 2026). Two jobs paying $90,000 each, for example, total $180,000 and stay under the 2026 cap, so nothing was over-withheld.</p>
             </div>
           </div>
+        </section>
+        <section id="sources" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Sources</h2>
+          <ul className="space-y-2 text-slate-700">
+            <li>• IRS Topic no. 608, Excess Social Security and RRTA tax withheld: <a href="https://www.irs.gov/taxtopics/tc608" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/taxtopics/tc608</a></li>
+            <li>• Social Security Administration, 2027 fact sheet (2026 and 2027 maximum taxable earnings, tax rates): <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ssa.gov/news/en/cola/factsheets/2027.html</a></li>
+            <li>• IRS, 2026 Schedule 3 (Form 1040): <a href="https://www.irs.gov/pub/irs-pdf/f1040s3.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/pub/irs-pdf/f1040s3.pdf</a></li>
+            <li>• IRS Topic no. 560, Additional Medicare Tax: <a href="https://www.irs.gov/taxtopics/tc560" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/taxtopics/tc560</a></li>
+          </ul>
         </section>
       </article>
     </div>

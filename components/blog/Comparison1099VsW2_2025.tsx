@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
@@ -26,24 +21,24 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8 shadow-xl">
         <h1 className="text-4xl font-bold mb-4">
-          1099 vs W-2: Complete Tax & Benefits Comparison for 2026
+          1099 vs W-2 in 2026: Taxes, Benefits and the Rate That Breaks Even
         </h1>
         <p className="text-xl mb-6 text-purple-50">
-          Understand the critical differences between independent contractor (1099) and employee (W-2) status. Compare taxes, benefits, take-home pay, and legal implications to make informed career decisions. Updated October 2026 with 2026 tax figures.
+          What changes when you are paid on a 1099 instead of a W-2: the extra tax, the benefits you replace yourself, and how to work out the contract rate that matches a salary. Updated December 2026.
         </p>
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors shadow-lg"
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors shadow-lg text-center"
           >
             Calculate Take-Home Pay
-          </button>
-          <button
-            onClick={() => scrollToSection('calculator-section')}
-            className="bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-400 transition-colors"
+          </Link>
+          <a href="#take-home-pay"
+           
+            className="inline-block bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-400 transition-colors text-center"
           >
-            View Comparison Charts
-          </button>
+            See the Break-Even Math
+          </a>
         </div>
       </div>
 
@@ -54,12 +49,12 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="text-gray-700 font-medium">Self-Employment Tax on 1099 Income (vs 7.65% for W-2)</div>
         </div>
         <div className="bg-pink-50 border-l-4 border-pink-500 p-6 rounded-lg">
-          <div className="text-3xl font-bold text-pink-600 mb-2">30-40%</div>
-          <div className="text-gray-700 font-medium">Common Rule of Thumb: Higher 1099 Rate Needed for Salary Equivalence</div>
+          <div className="text-3xl font-bold text-pink-600 mb-2">23%</div>
+          <div className="text-gray-700 font-medium">More yearly income needed to match an $80,000 job in our example (33% more per hour)</div>
         </div>
         <div className="bg-fuchsia-50 border-l-4 border-fuchsia-500 p-6 rounded-lg">
-          <div className="text-3xl font-bold text-fuchsia-600 mb-2">$12-24k</div>
-          <div className="text-gray-700 font-medium">Illustrative Annual Value of a W-2 Benefits Package (varies widely)</div>
+          <div className="text-3xl font-bold text-fuchsia-600 mb-2">30%</div>
+          <div className="text-gray-700 font-medium">Benefits as a share of what private employers spend per employee (BLS, September 2026)</div>
         </div>
       </div>
 
@@ -67,39 +62,36 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-white border-2 border-gray-200 rounded-lg p-6">
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Table of Contents</h2>
         <div className="grid md:grid-cols-2 gap-3">
-          <button onClick={() => scrollToSection('key-differences')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          <a href="#key-differences" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             1. Key Differences Overview
-          </button>
-          <button onClick={() => scrollToSection('tax-comparison')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#tax-comparison" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             2. Tax Differences (SE Tax vs Payroll Tax)
-          </button>
-          <button onClick={() => scrollToSection('benefits')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#benefits" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             3. Benefits Comparison
-          </button>
-          <button onClick={() => scrollToSection('take-home-pay')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            4. Take-Home Pay Calculator
-          </button>
-          <button onClick={() => scrollToSection('legal-classification')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+          </a>
+          <a href="#take-home-pay" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+            4. The Break-Even Rate
+          </a>
+          <a href="#legal-classification" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
             5. Legal Classification Rules
-          </button>
-          <button onClick={() => scrollToSection('pros-cons')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            6. Pros & Cons Comparison
-          </button>
-          <button onClick={() => scrollToSection('when-to-choose')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            7. When to Negotiate for Each
-          </button>
-          <button onClick={() => scrollToSection('conversion')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            8. W-2 to 1099 Conversion
-          </button>
-          <button onClick={() => scrollToSection('scenarios')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            9. Worked Scenarios
-          </button>
-          <button onClick={() => scrollToSection('faq')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            10. Frequently Asked Questions
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
-            11. Sources
-          </button>
+          </a>
+          <a href="#when-to-choose" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+            6. When Each One Fits
+          </a>
+          <a href="#conversion" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+            7. W-2 to 1099 Conversion
+          </a>
+          <a href="#scenarios" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+            8. Worked Scenarios
+          </a>
+          <a href="#faq" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+            9. Frequently Asked Questions
+          </a>
+          <a href="#sources" className="block text-left text-left text-purple-600 hover:text-purple-800 hover:underline font-medium">
+            10. Sources
+          </a>
         </div>
       </nav>
 
@@ -113,7 +105,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <div className="bg-white border-2 border-gray-200 rounded-xl overflow-hidden mb-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-purple-50">
                 <tr>
                   <th className="text-left p-4 font-black text-gray-900">Category</th>
@@ -139,13 +131,13 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </tr>
                 <tr className="border-t border-gray-100 bg-gray-50">
                   <td className="p-4 font-semibold text-gray-900">Business Deductions</td>
-                  <td className="p-4 text-gray-700">Very limited (unreimbursed expenses)</td>
+                  <td className="p-4 text-gray-700">None on the federal return for unreimbursed job expenses</td>
                   <td className="p-4 text-gray-700">Full Schedule C deductions</td>
                 </tr>
                 <tr className="border-t border-gray-100">
                   <td className="p-4 font-semibold text-gray-900">Job Security</td>
                   <td className="p-4 text-gray-700">Employment protections, unemployment</td>
-                  <td className="p-4 text-gray-700">At-will, no unemployment benefits</td>
+                  <td className="p-4 text-gray-700">Set by the contract; generally no unemployment benefits</td>
                 </tr>
                 <tr className="border-t border-gray-100 bg-gray-50">
                   <td className="p-4 font-semibold text-gray-900">Control</td>
@@ -153,7 +145,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-gray-700">You control methods & schedule</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-purple-50 border-l-4 border-purple-500 p-6 my-6 rounded-r-lg">
@@ -256,7 +248,9 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <ul className="text-gray-700 space-y-2">
               <li>• Social Security wage base: <strong>$184,500</strong> (applies to W-2 wages and SE earnings combined)</li>
               <li>• Qualified business income (QBI) deduction: up to <strong>20%</strong> of qualified business income, now permanent</li>
-              <li>• Business mileage rate: <strong>72.5 cents per mile</strong></li>
+              <li>• For 2027 the wage base rises to <strong>$192,300</strong></li>
+              <li>• Business mileage rate: <strong>72.5 cents</strong> per mile to June 30, 2026 and <strong>76 cents</strong> from July 1</li>
+              <li>• Clients must send a 1099-NEC at <strong>$2,000</strong> or more for 2026 (it was $600) and $2,100 for 2027. You owe tax on smaller amounts too</li>
               <li>• Estimated tax due dates for 2026: <strong>April 15, June 15, September 15, 2026 and January 15, 2027</strong></li>
             </ul>
             <p className="text-gray-700 mt-3">
@@ -271,16 +265,16 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
       {/* Calculator CTA */}
       <div id="calculator-section" className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8 shadow-xl text-center">
-        <h3 className="text-2xl font-bold mb-3">Calculate Your 1099 vs W-2 Take-Home Pay</h3>
+        <h3 className="text-2xl font-bold mb-3">Try Your Own Rate</h3>
         <p className="text-lg mb-6 text-purple-50">
-          See exactly how much you'd take home under each employment type with our free calculator.
+          The Freelance Profit Hub turns monthly income, hours and expenses into a net figure and a salary equivalent. It uses the 2026 federal brackets, self-employment tax and your state&apos;s rates. Credits, itemized deductions and local taxes are left out.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-          className="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+         
+          className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg text-center"
         >
-          Calculate Take-Home Pay →
-        </button>
+          Open the Freelance Profit Hub →
+        </Link>
       </div>
 
       {/* Section 3: Benefits Comparison */}
@@ -289,182 +283,71 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <div className="prose prose-lg max-w-none">
           <p className="text-gray-700 mb-6">
-            Depending on the employer, W-2 benefits can be worth <strong>$12,000-$24,000 or more per year</strong> (illustrative range; your offer may differ). This is the "hidden compensation" that 1099 contractors must account for.
+            In September 2026, benefits made up 30% of what private employers spend on an employee: $14.22 of every $47.39 an hour
+            (Bureau of Labor Statistics). A contractor&apos;s rate has to replace that.
           </p>
 
-          <div className="bg-white border-2 border-gray-200 rounded-xl overflow-hidden mb-6">
-            <table className="w-full">
+          <div className="bg-white border-2 border-gray-200 rounded-xl overflow-x-auto mb-6">
+            <table className="w-full text-sm">
               <thead className="bg-purple-50">
                 <tr>
                   <th className="text-left p-4 font-black text-gray-900">Benefit</th>
                   <th className="text-left p-4 font-black text-purple-700">W-2 Employee</th>
                   <th className="text-left p-4 font-black text-pink-700">1099 Contractor</th>
-                  <th className="text-left p-4 font-black text-gray-900">Annual Value</th>
                 </tr>
               </thead>
-              <tbody className="text-sm">
-                <tr className="border-t border-gray-100">
-                  <td className="p-4 font-semibold">Health Insurance</td>
-                  <td className="p-4 text-green-600">Employer pays 50-100%</td>
-                  <td className="p-4 text-red-600">You pay 100%</td>
-                  <td className="p-4">$7,000-$20,000</td>
-                </tr>
-                <tr className="border-t border-gray-100 bg-gray-50">
-                  <td className="p-4 font-semibold">401(k) Match</td>
-                  <td className="p-4 text-green-600">3-6% match typical</td>
-                  <td className="p-4 text-red-600">No match</td>
-                  <td className="p-4">$2,400-$6,000</td>
-                </tr>
-                <tr className="border-t border-gray-100">
-                  <td className="p-4 font-semibold">Paid Time Off</td>
-                  <td className="p-4 text-green-600">15-25 days/year</td>
-                  <td className="p-4 text-red-600">Unpaid time off</td>
-                  <td className="p-4">$4,600-$9,600</td>
-                </tr>
-                <tr className="border-t border-gray-100 bg-gray-50">
-                  <td className="p-4 font-semibold">Unemployment Insurance</td>
-                  <td className="p-4 text-green-600">Eligible if laid off</td>
-                  <td className="p-4 text-red-600">Not eligible</td>
-                  <td className="p-4">N/A (when needed)</td>
-                </tr>
-                <tr className="border-t border-gray-100">
-                  <td className="p-4 font-semibold">Workers' Compensation</td>
-                  <td className="p-4 text-green-600">Covered</td>
-                  <td className="p-4 text-red-600">Not covered</td>
-                  <td className="p-4">N/A (when needed)</td>
-                </tr>
-                <tr className="border-t border-gray-100 bg-gray-50">
-                  <td className="p-4 font-semibold">Employer Payroll Tax</td>
-                  <td className="p-4 text-green-600">Employer pays 7.65%</td>
-                  <td className="p-4 text-red-600">You pay both halves</td>
-                  <td className="p-4">$4,800-$6,000</td>
-                </tr>
+              <tbody>
+                <tr className="border-t border-gray-100"><td className="p-4 font-semibold">Health insurance</td><td className="p-4 text-gray-700">Employers pay about $8,132 of a $9,804 single premium, or $20,832 of a $28,303 family premium (2026 average)</td><td className="p-4 text-gray-700">You pay the whole premium, less any premium tax credit; it is deductible</td></tr>
+                <tr className="border-t border-gray-100"><td className="p-4 font-semibold">Retirement</td><td className="p-4 text-gray-700">Employers spend 3.4% of total pay costs on retirement plans, on average</td><td className="p-4 text-gray-700">You fund your own SEP-IRA or Solo 401(k)</td></tr>
+                <tr className="border-t border-gray-100"><td className="p-4 font-semibold">Paid leave</td><td className="p-4 text-gray-700">7.5% of total pay costs, on average</td><td className="p-4 text-gray-700">Unpaid: bill for fewer weeks</td></tr>
+                <tr className="border-t border-gray-100"><td className="p-4 font-semibold">Payroll tax</td><td className="p-4 text-gray-700">Employer pays 7.65%</td><td className="p-4 text-gray-700">You pay both halves</td></tr>
+                <tr className="border-t border-gray-100"><td className="p-4 font-semibold">Unemployment and workers&apos; compensation</td><td className="p-4 text-gray-700">Generally covered</td><td className="p-4 text-gray-700">Generally not covered</td></tr>
               </tbody>
             </table>
           </div>
-
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-300 p-6 rounded-lg">
-            <h4 className="font-semibold text-green-900 mb-4 text-lg">Total Benefits Package Example: $80k Salary</h4>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-gray-700">Health insurance (employer pays 70%):</span>
-                <span className="font-semibold">$8,400</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-700">401(k) match (4% of $80k):</span>
-                <span className="font-semibold">$3,200</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-700">Employer payroll tax (7.65%):</span>
-                <span className="font-semibold">$6,120</span>
-              </div>
-              <div className="flex justify-between border-t-2 border-green-300 pt-2 mt-2">
-                <span className="font-bold text-green-900">Total benefits value (on top of salary):</span>
-                <span className="font-bold text-green-700">$17,720</span>
-              </div>
-            </div>
-            <p className="text-sm text-gray-600 mt-4">
-              This means a hypothetical $80,000 W-2 job has a <strong>total compensation of ~$97,720</strong> when benefits are included.
-              Paid time off (20 days ≈ $6,160) is already part of the $80,000 salary, so it isn&apos;t added again; a contractor accounts
-              for it by billing fewer hours.
-            </p>
-          </div>
+          <p className="text-sm text-gray-600">
+            Premiums are national averages for employer plans from the KFF 2026 Employer Health Benefits Survey. Pay-cost shares are
+            from the BLS. Your offer will differ, so use the numbers in it.
+          </p>
         </div>
       </section>
 
       {/* Section 4: Take-Home Pay Calculator */}
       <section id="take-home-pay" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">4. Take-Home Pay: What You Actually Keep</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">4. The Break-Even Rate, Step by Step</h2>
 
         <div className="prose prose-lg max-w-none">
           <p className="text-gray-700 mb-6">
-            To match a W-2 salary as a 1099 contractor, you typically need to charge <strong>30-40% more</strong> to account for taxes, benefits, and unpaid time off.
+            You will see &quot;charge 30% to 40% more&quot; quoted as a rule. It is better to work it out from the offer in front of you,
+            because the answer depends on the benefits and on how many hours you can really bill.
           </p>
 
           <div className="bg-purple-50 border-2 border-purple-300 p-6 rounded-lg mb-6">
-            <h3 className="text-xl font-bold text-purple-900 mb-4">The 1099 Rate Formula</h3>
-            <div className="bg-white p-5 rounded-lg space-y-3 text-sm">
-              <p className="font-semibold text-gray-900">To calculate your 1099 rate equivalent:</p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <span className="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">1</span>
-                  <span className="text-gray-700">Take your desired W-2 salary</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">2</span>
-                  <span className="text-gray-700">Add value of benefits (health, 401k match, employer payroll tax)</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">3</span>
-                  <span className="text-gray-700">Divide by realistic billable hours (often 1,800-2,000/year, which builds in unpaid time off)</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">4</span>
-                  <span className="text-gray-700">Add 10-15% profit margin</span>
-                </div>
-              </div>
-            </div>
+            <h3 className="text-xl font-bold text-purple-900 mb-4">Break-even formula</h3>
+            <ol className="list-decimal list-inside space-y-2 text-gray-700">
+              <li>Add up the salary, the employer&apos;s share of health insurance and the 401(k) match.</li>
+              <li>Divide by 0.929. That covers the extra half of self-employment tax (7.65% of 92.35% of profit).</li>
+              <li>Add the business expenses you would have as a contractor.</li>
+              <li>Divide by the hours you can bill in a year, not by 2,080.</li>
+            </ol>
           </div>
 
           <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-300 p-6 rounded-lg">
-            <h4 className="font-semibold text-purple-900 mb-4 text-lg">Example: $80k W-2 Salary Equivalent</h4>
-            <div className="space-y-3">
-              <div className="bg-white p-4 rounded">
-                <p className="font-semibold text-gray-900 mb-2">W-2 Salary Package:</p>
-                <div className="space-y-1 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Base salary:</span>
-                    <span>$80,000</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Health insurance:</span>
-                    <span>$8,400</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">401(k) match (4%):</span>
-                    <span>$3,200</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Employer payroll tax:</span>
-                    <span>$6,120</span>
-                  </div>
-                  <div className="flex justify-between border-t-2 border-gray-300 pt-2 mt-2 font-semibold">
-                    <span>Total compensation:</span>
-                    <span>$97,720</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white p-4 rounded">
-                <p className="font-semibold text-gray-900 mb-2">1099 Rate Calculation:</p>
-                <div className="space-y-1 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Target compensation:</span>
-                    <span>$97,720</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Billable hours (1,920/year):</span>
-                    <span>1,920 hrs</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Base hourly rate:</span>
-                    <span>$50.90/hr</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-700">Add profit margin (15%):</span>
-                    <span>$7.63/hr</span>
-                  </div>
-                  <div className="flex justify-between border-t-2 border-purple-300 pt-2 mt-2 font-bold text-purple-900">
-                    <span>1099 Rate Needed:</span>
-                    <span className="text-purple-700">~$58.53/hr or ~$112,380/yr</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-pink-600 text-white p-4 rounded font-bold text-center">
-                In this example you&apos;d need to bill about 40% more as a 1099 to match this W-2 job.
-              </div>
+            <h4 className="font-semibold text-purple-900 mb-4 text-lg">Example: matching an $80,000 job</h4>
+            <div className="bg-white p-4 rounded space-y-1 text-sm">
+              <div className="flex justify-between"><span className="text-gray-700">Salary</span><span>$80,000</span></div>
+              <div className="flex justify-between"><span className="text-gray-700">Employer&apos;s share of single health coverage (2026 average)</span><span>$8,132</span></div>
+              <div className="flex justify-between"><span className="text-gray-700">401(k) match (4%, assumed)</span><span>$3,200</span></div>
+              <div className="flex justify-between border-t-2 border-gray-300 pt-2 mt-2 font-semibold"><span>Value to replace</span><span>$91,332</span></div>
+              <div className="flex justify-between"><span className="text-gray-700">Divided by 0.92935</span><span>$98,275</span></div>
+              <div className="flex justify-between"><span className="text-gray-700">Hourly, billing 48 weeks × 40 hours</span><span>$51.18</span></div>
             </div>
+            <p className="text-gray-700 mt-4">
+              That is <strong>23% more than the salary</strong> for the year, but <strong>33% more per hour</strong> than the
+              employee&apos;s $38.46, because the employee is paid for 2,080 hours including leave. Every unbilled week raises the
+              rate you need. At 1,600 billable hours it is $61.42. Income tax is left out: a contractor may also get the 20% QBI
+              deduction, which works in the contractor&apos;s favor.
+            </p>
           </div>
         </div>
       </section>
@@ -475,7 +358,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <div className="prose prose-lg max-w-none">
           <p className="text-gray-700 mb-6">
-            The IRS uses a <strong>multi-factor test</strong> to determine if someone is an employee or contractor. Misclassification can result in severe penalties for the hiring company.
+            The IRS uses a <strong>multi-factor test</strong> to determine if someone is an employee or contractor. No single factor decides it, and what the contract calls you does not settle it.
           </p>
 
           <div className="bg-red-50 border-l-4 border-red-500 p-6 my-6 rounded-r-lg">
@@ -571,85 +454,17 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </div>
 
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-yellow-900 mb-2">Gray Areas</h3>
+            <h3 className="text-xl font-bold text-yellow-900 mb-2">Two tests, two agencies</h3>
             <p className="text-gray-700">
-              Many modern work arrangements (remote work, gig economy) fall into gray areas. When in doubt, consult IRS Form SS-8 to request an official determination, or speak with a tax attorney.
+              The IRS test decides taxes; you or the company can ask for a ruling with Form SS-8. A separate Department of Labor test decides minimum wage and overtime. In November 2026 the Department finalized a new version that gives most weight to two factors, who controls the work and whether the worker can make a profit or loss. It takes effect 60 days after publication, around late January 2027. Some states use stricter tests of their own.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 6: Pros & Cons */}
-      <section id="pros-cons" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">6. Pros & Cons: Which is Right for You?</h2>
-
-        <div className="prose prose-lg max-w-none">
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-purple-50 border-2 border-purple-300 p-6 rounded-lg">
-              <h3 className="font-bold text-purple-900 mb-4 text-xl">W-2 Employee</h3>
-
-              <div className="mb-4">
-                <p className="font-semibold text-green-900 mb-2">Pros:</p>
-                <ul className="text-sm text-gray-700 space-y-1">
-                  <li>✅ Employer pays half of payroll taxes</li>
-                  <li>✅ Benefits (health, 401k, PTO)</li>
-                  <li>✅ Unemployment insurance if laid off</li>
-                  <li>✅ Workers' comp coverage</li>
-                  <li>✅ Simpler taxes (W-2, no quarterly payments)</li>
-                  <li>✅ Legal protections (overtime, discrimination)</li>
-                  <li>✅ Steady paycheck</li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="font-semibold text-red-900 mb-2">Cons:</p>
-                <ul className="text-sm text-gray-700 space-y-1">
-                  <li>❌ Less flexibility/autonomy</li>
-                  <li>❌ Fixed schedule and location</li>
-                  <li>❌ Limited business deductions</li>
-                  <li>❌ Can't deduct unreimbursed expenses</li>
-                  <li>❌ Income ceiling (salary cap)</li>
-                  <li>❌ Must follow company policies</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="bg-pink-50 border-2 border-pink-300 p-6 rounded-lg">
-              <h3 className="font-bold text-pink-900 mb-4 text-xl">1099 Contractor</h3>
-
-              <div className="mb-4">
-                <p className="font-semibold text-green-900 mb-2">Pros:</p>
-                <ul className="text-sm text-gray-700 space-y-1">
-                  <li>✅ Full autonomy over schedule/methods</li>
-                  <li>✅ Can work for multiple clients</li>
-                  <li>✅ Business expense deductions (home office, etc.)</li>
-                  <li>✅ Typically higher hourly rates</li>
-                  <li>✅ Control over work location</li>
-                  <li>✅ Unlimited income potential</li>
-                  <li>✅ Build own business</li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="font-semibold text-red-900 mb-2">Cons:</p>
-                <ul className="text-sm text-gray-700 space-y-1">
-                  <li>❌ Pay full 15.3% SE tax</li>
-                  <li>❌ No employer benefits</li>
-                  <li>❌ No unemployment insurance</li>
-                  <li>❌ Quarterly estimated taxes</li>
-                  <li>❌ Income instability</li>
-                  <li>❌ Fewer legal protections</li>
-                  <li>❌ Must manage own health insurance</li>
-                </ul>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* Section 7: When to Choose Each */}
       <section id="when-to-choose" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">7. When to Negotiate for W-2 vs 1099</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">6. When Each One Fits</h2>
 
         <div className="prose prose-lg max-w-none">
           <div className="space-y-6">
@@ -662,7 +477,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li>• You want <strong>unemployment insurance</strong> as a safety net</li>
                 <li>• You're okay with <strong>fixed schedule and location</strong></li>
                 <li>• You want <strong>employer 401(k) match</strong> and PTO</li>
-                <li>• The W-2 offer includes <strong>strong benefits package</strong> (valued at $15k+)</li>
+                <li>• The W-2 offer includes <strong>strong benefits package</strong></li>
               </ul>
             </div>
 
@@ -670,7 +485,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="text-xl font-bold text-pink-900 mb-3">Choose 1099 When:</h3>
               <ul className="text-gray-700 space-y-2">
                 <li>• You value <strong>autonomy and flexibility</strong> over security</li>
-                <li>• You can negotiate a <strong>40%+ higher rate</strong> than W-2 equivalent</li>
+                <li>• The rate beats your <strong>break-even figure</strong> from section 4</li>
                 <li>• You have <strong>significant business expenses</strong> to deduct (home office, equipment)</li>
                 <li>• You want to <strong>work for multiple clients</strong> simultaneously</li>
                 <li>• You have <strong>health insurance through a spouse</strong> or can afford ACA marketplace</li>
@@ -680,9 +495,9 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
 
             <div className="bg-blue-50 border-2 border-blue-300 p-6 rounded-lg">
-              <h4 className="font-semibold text-blue-900 mb-3 text-lg">Negotiation Tip: Ask for Hybrid Arrangements</h4>
+              <h4 className="font-semibold text-blue-900 mb-3 text-lg">Contract-to-Hire</h4>
               <p className="text-gray-700">
-                Some companies offer <strong>contract-to-hire</strong> arrangements: Start as 1099 for a trial period (3-6 months), then convert to W-2 if it's a good fit. This gives you short-term flexibility while keeping W-2 benefits as a future option.
+                Some companies offer <strong>contract-to-hire</strong> arrangements: you start as a contractor and may convert to W-2 later. Get the conversion terms in writing, and remember that the classification rules apply from day one: a trial employee is still an employee.
               </p>
             </div>
           </div>
@@ -691,7 +506,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
       {/* Section 8: W-2 to 1099 Conversion */}
       <section id="conversion" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">8. W-2 to 1099 Conversion: What You Need to Know</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">7. If Your Employer Wants to Switch You to 1099</h2>
 
         <div className="prose prose-lg max-w-none">
           <p className="text-gray-700 mb-6">
@@ -719,21 +534,21 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
               <h4 className="font-bold text-green-900 mb-2">Scenario 1: Remote Work with Autonomy</h4>
               <p className="text-gray-700 text-sm">
-                You transition to full remote work, set your own hours, use your own equipment, and deliver results without direct supervision. Rate: <strong>+35% minimum</strong>.
+                You transition to full remote work, set your own hours, use your own equipment, and deliver results without direct supervision. 
               </p>
             </div>
 
             <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
               <h4 className="font-bold text-green-900 mb-2">Scenario 2: Project-Based Work</h4>
               <p className="text-gray-700 text-sm">
-                You shift from ongoing employment to <strong>specific project contracts</strong> with defined deliverables and end dates. Rate: <strong>+40% minimum</strong>.
+                You shift from ongoing employment to <strong>specific project contracts</strong> with defined deliverables and end dates. 
               </p>
             </div>
 
             <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
               <h4 className="font-bold text-green-900 mb-2">Scenario 3: Multi-Client Consultant</h4>
               <p className="text-gray-700 text-sm">
-                You leave to start your own consulting practice, and your former employer becomes <strong>one of several clients</strong>. Rate: <strong>+50% minimum</strong>.
+                You leave to start your own consulting practice, and your former employer becomes <strong>one of several clients</strong>. 
               </p>
             </div>
           </div>
@@ -741,7 +556,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="bg-purple-50 border-2 border-purple-300 p-6 rounded-lg mt-6">
             <h4 className="font-semibold text-purple-900 mb-3 text-lg">What to Negotiate When Converting</h4>
             <ul className="text-sm text-gray-700 space-y-2">
-              <li>1. <strong>Hourly/project rate:</strong> Use formula from Section 4 (add 30-40%)</li>
+              <li>1. <strong>Hourly/project rate:</strong> Use the formula in section 4</li>
               <li>2. <strong>Contract terms:</strong> Length, scope, deliverables, termination clause</li>
               <li>3. <strong>Payment schedule:</strong> Net-15 or Net-30 invoice payment</li>
               <li>4. <strong>Expense policy:</strong> What equipment/software will you provide vs. them?</li>
@@ -754,7 +569,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
       {/* Section 9: Real-World Scenarios */}
       <section id="scenarios" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">9. Worked Scenarios (Hypothetical)</h2>
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">8. Worked Scenarios (Hypothetical)</h2>
 
         <div className="prose prose-lg max-w-none">
           <div className="space-y-6">
@@ -762,7 +577,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-purple-900 mb-4 text-lg">Scenario 1: Software Developer Choosing Between Two Offers</h3>
               <div className="bg-white p-4 rounded mb-4">
                 <p className="text-sm text-gray-600 mb-3">
-                  <strong>Offer A (W-2):</strong> $120,000 salary + health insurance ($12k value) + 401(k) match ($6k) + 3 weeks PTO ($6,900 value)
+                  <strong>Offer A (W-2):</strong> $120,000 salary + health insurance ($12k value) + 401(k) match ($6k) + 3 weeks PTO (inside the salary)
                 </p>
                 <p className="text-sm text-gray-600 mb-3">
                   <strong>Offer B (1099):</strong> $150,000 contract rate
@@ -772,7 +587,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <div className="ml-4 space-y-1 text-gray-700">
                     <div className="flex justify-between">
                       <span>Salary + benefits + employer tax:</span>
-                      <span className="font-bold">$154,080</span>
+                      <span className="font-bold">$147,180</span>
                     </div>
                   </div>
 
@@ -941,32 +756,32 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="bg-white rounded-lg shadow-md p-8">
         <h2 className="text-2xl font-bold mb-6 text-gray-900">Calculate Your 1099 vs W-2 Comparison</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="block bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">💰</div>
             <h3 className="font-bold text-purple-900 mb-2 group-hover:text-purple-700">Freelance Profit Calculator</h3>
-            <p className="text-sm text-gray-600">Calculate take-home pay as 1099 contractor</p>
-          </button>
+            <p className="text-sm text-gray-600">Rough monthly net from income, hours and expenses</p>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">📅</div>
             <h3 className="font-bold text-pink-900 mb-2 group-hover:text-pink-700">Quarterly Tax Calculator</h3>
             <p className="text-sm text-gray-600">Plan estimated tax payments for 1099 income</p>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-fuchsia-50 hover:bg-fuchsia-100 border-2 border-fuchsia-200 p-6 rounded-lg text-left transition-colors group"
+          <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+           
+            className="block bg-fuchsia-50 hover:bg-fuchsia-100 border-2 border-fuchsia-200 p-6 rounded-lg text-left transition-colors group"
           >
             <div className="text-3xl mb-3">🏥</div>
             <h3 className="font-bold text-fuchsia-900 mb-2 group-hover:text-fuchsia-700">ACA Health Subsidy Calculator</h3>
-            <p className="text-sm text-gray-600">Calculate health insurance costs as contractor</p>
-          </button>
+            <p className="text-sm text-gray-600">Estimate a premium tax credit</p>
+          </Link>
         </div>
       </div>
 
@@ -983,8 +798,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="font-semibold text-gray-900">Can I have both W-2 and 1099 income in the same year?</span>
               <span className="text-2xl text-gray-400">{openFAQ === 0 ? '−' : '+'}</span>
             </button>
-            {openFAQ === 0 && (
-              <div className="p-6 bg-white border-t border-gray-200">
+            <div className={openFAQ === 0 ? 'p-6 bg-white border-t border-gray-200' : 'hidden'}>
                 <p className="text-gray-700 mb-3">
                   <strong>Yes!</strong> You can have a W-2 day job and 1099 freelance side income. This is very common. You'll file:
                 </p>
@@ -997,7 +811,6 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   Your W-2 employer withholds taxes from your paycheck. You'll need to make <strong>quarterly estimated tax payments</strong> for the 1099 side income to avoid penalties.
                 </p>
               </div>
-            )}
           </div>
 
           <div className="border border-gray-200 rounded-lg overflow-hidden">
@@ -1008,8 +821,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="font-semibold text-gray-900">If I'm 1099, can I still contribute to a retirement account?</span>
               <span className="text-2xl text-gray-400">{openFAQ === 1 ? '−' : '+'}</span>
             </button>
-            {openFAQ === 1 && (
-              <div className="p-6 bg-white border-t border-gray-200">
+            <div className={openFAQ === 1 ? 'p-6 bg-white border-t border-gray-200' : 'hidden'}>
                 <p className="text-gray-700 mb-3">
                   <strong>Absolutely!</strong> As a 1099 contractor, you have access to <strong>self-employed retirement plans</strong> with higher contribution limits than traditional IRAs:
                 </p>
@@ -1023,7 +835,6 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <a href="/blog/sep-ira-vs-solo-401k-2025/" className="text-indigo-600 font-semibold hover:underline">SEP-IRA vs Solo 401(k) guide</a>.
                 </p>
               </div>
-            )}
           </div>
 
           <div className="border border-gray-200 rounded-lg overflow-hidden">
@@ -1034,24 +845,22 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="font-semibold text-gray-900">What's the minimum 1099 rate I should accept to match a $75k W-2 salary?</span>
               <span className="text-2xl text-gray-400">{openFAQ === 2 ? '−' : '+'}</span>
             </button>
-            {openFAQ === 2 && (
-              <div className="p-6 bg-white border-t border-gray-200">
+            <div className={openFAQ === 2 ? 'p-6 bg-white border-t border-gray-200' : 'hidden'}>
                 <p className="text-gray-700 mb-3">
-                  To match a <strong>$75,000 W-2 salary</strong>, you'd need approximately <strong>$100,000-$110,000</strong> in 1099 income, or <strong>$52-$57/hour</strong> assuming 1,920 billable hours per year (hypothetical benefit values below).
+                  About <strong>$92,680</strong> a year, or <strong>$48.27 an hour</strong> over 1,920 billable hours, before any business expenses:
                 </p>
                 <p className="text-gray-700 mb-3">
                   <strong>Calculation breakdown:</strong>
                 </p>
                 <ul className="text-gray-700 space-y-2 text-sm">
                   <li>• Base salary: $75,000</li>
-                  <li>• Health insurance (employer pays 70%): +$8,400</li>
+                  <li>• Employer's share of single health coverage (2026 average): +$8,132</li>
                   <li>• 401(k) match (4%): +$3,000</li>
-                  <li>• Employer payroll tax (7.65%): +$5,738</li>
-                  <li>• <strong>Total compensation: $92,138</strong> (PTO is already inside the salary)</li>
-                  <li>• Add 15% profit margin: <strong>~$106,000 needed as 1099</strong>, or about $55/hour over 1,920 billable hours</li>
+                  <li>• <strong>Value to replace: $86,132</strong> (PTO is already inside the salary)</li>
+                  <li>• Divided by 0.92935 for the extra half of self-employment tax: <strong>$92,680</strong></li>
+                  <li>• At 1,600 billable hours the same income takes $57.93 an hour</li>
                 </ul>
               </div>
-            )}
           </div>
 
           <div className="border border-gray-200 rounded-lg overflow-hidden">
@@ -1062,10 +871,9 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="font-semibold text-gray-900">Can my employer change me from W-2 to 1099 without my consent?</span>
               <span className="text-2xl text-gray-400">{openFAQ === 3 ? '−' : '+'}</span>
             </button>
-            {openFAQ === 3 && (
-              <div className="p-6 bg-white border-t border-gray-200">
+            <div className={openFAQ === 3 ? 'p-6 bg-white border-t border-gray-200' : 'hidden'}>
                 <p className="text-gray-700 mb-3">
-                  <strong>No.</strong> Your employer cannot unilaterally force you to become a 1099 contractor doing the same job. This is <strong>illegal misclassification</strong>.
+                  <strong>No.</strong> Changing the label does not change your status. If the company still controls what you do and how you do it, you are an employee under the IRS test, and paying you on a 1099 is <strong>misclassification</strong>.
                 </p>
                 <p className="text-gray-700 mb-3">
                   If your employer wants to reclassify you as 1099 for the same role, you should:
@@ -1080,7 +888,6 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   Legitimate conversions require <strong>substantial changes</strong> to the work arrangement (autonomy, schedule, location, multiple clients).
                 </p>
               </div>
-            )}
           </div>
 
           <div className="border border-gray-200 rounded-lg overflow-hidden">
@@ -1091,8 +898,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="font-semibold text-gray-900">Do I need an LLC or S-Corp as a 1099 contractor?</span>
               <span className="text-2xl text-gray-400">{openFAQ === 4 ? '−' : '+'}</span>
             </button>
-            {openFAQ === 4 && (
-              <div className="p-6 bg-white border-t border-gray-200">
+            <div className={openFAQ === 4 ? 'p-6 bg-white border-t border-gray-200' : 'hidden'}>
                 <p className="text-gray-700 mb-3">
                   <strong>No, it's not required.</strong> You can work as a 1099 contractor under your own name as a <strong>sole proprietor</strong>.
                 </p>
@@ -1108,7 +914,7 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <strong>When to consider S-Corp election:</strong>
                 </p>
                 <ul className="text-gray-700 space-y-2">
-                  <li>• <strong>Higher, steady profit:</strong> an S-Corp can save on payroll taxes once profit is comfortably above a reasonable salary for your work (a commonly cited starting point is $60k-$80k of profit)</li>
+                  <li>• <strong>Higher, steady profit:</strong> an S-Corp can save on payroll taxes once profit is comfortably above a reasonable salary for your work (our LLC guide shows the 2026 math at several profit levels)</li>
                   <li>• <strong>Trade-off:</strong> Requires payroll processing, quarterly payroll taxes, more complex accounting</li>
                 </ul>
                 <p className="text-gray-700 mt-3">
@@ -1117,7 +923,6 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   for the trade-offs.
                 </p>
               </div>
-            )}
           </div>
 
           <div className="border border-gray-200 rounded-lg overflow-hidden">
@@ -1128,10 +933,9 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="font-semibold text-gray-900">Can I negotiate a higher 1099 rate if I'm currently W-2?</span>
               <span className="text-2xl text-gray-400">{openFAQ === 5 ? '−' : '+'}</span>
             </button>
-            {openFAQ === 5 && (
-              <div className="p-6 bg-white border-t border-gray-200">
+            <div className={openFAQ === 5 ? 'p-6 bg-white border-t border-gray-200' : 'hidden'}>
                 <p className="text-gray-700 mb-3">
-                  <strong>Absolutely!</strong> If your employer wants to convert you from W-2 to 1099, you should <strong>negotiate a 30-40% higher rate</strong> to compensate for:
+                  <strong>Absolutely!</strong> If your employer wants to convert you from W-2 to 1099, ask for a rate that covers:
                 </p>
                 <ul className="text-gray-700 space-y-2">
                   <li>• Loss of employer's 7.65% payroll tax contribution</li>
@@ -1139,10 +943,9 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <li>• Taking on additional business expenses (equipment, software)</li>
                 </ul>
                 <p className="text-gray-700 mt-3">
-                  <strong>Example negotiation:</strong> If you currently earn $60/hr W-2, request $80-$85/hr as 1099 (33-42% increase). Come prepared with a breakdown showing the value of benefits you're losing.
+                  <strong>How to argue it:</strong> Bring the break-even breakdown from section 4 with your own salary, premium and match filled in. A number the company can check is easier to defend than a percentage.
                 </p>
               </div>
-            )}
           </div>
         </div>
       </section>
@@ -1154,7 +957,11 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <li>• IRS Publication 15, Employer&apos;s Tax Guide (employee vs. contractor, payroll taxes): <a href="https://www.irs.gov/publications/p15" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p15</a></li>
           <li>• IRS Publication 334, Tax Guide for Small Business: <a href="https://www.irs.gov/publications/p334" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p334</a></li>
           <li>• IRS Publication 505, Tax Withholding and Estimated Tax: <a href="https://www.irs.gov/publications/p505" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p505</a></li>
-          <li>• IRS Notice 2025-67 (2026 retirement plan limits): <a href="https://www.irs.gov/" className="text-indigo-600 font-semibold hover:underline">irs.gov</a></li>
+          <li>• Bureau of Labor Statistics, Employer Costs for Employee Compensation, September 2026: <a href="https://www.bls.gov/news.release/ecec.nr0.htm" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">bls.gov</a></li>
+          <li>• KFF, 2026 Employer Health Benefits Survey: <a href="https://www.kff.org/ehbs" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">kff.org/ehbs</a></li>
+          <li>• IRS, Independent contractor or employee: <a href="https://www.irs.gov/taxtopics/tc762" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/taxtopics/tc762</a></li>
+          <li>• Department of Labor, independent contractor final rule, November 19, 2026: <a href="https://www.dol.gov/index.php/newsroom/releases/whd/whd20261119" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">dol.gov</a></li>
+          <li>• IRS Notice 2025-67 (2026 retirement plan limits): <a href="https://www.irs.gov/pub/irs-drop/n-25-67.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-drop/n-25-67.pdf</a></li>
           <li>• Social Security Administration, 2026 contribution and benefit base: <a href="https://www.ssa.gov/oact/cola/cbb.html" className="text-indigo-600 font-semibold hover:underline">ssa.gov/oact/cola/cbb.html</a></li>
           <li>• HealthCare.gov, marketplace coverage and savings: <a href="https://www.healthcare.gov/" className="text-indigo-600 font-semibold hover:underline">healthcare.gov</a></li>
         </ul>
@@ -1167,13 +974,13 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
       {/* Related Articles */}
       <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-xl p-8">
-        <h2 className="text-2xl font-bold mb-4 text-gray-900">Complete 1099 Contractor Tax Guide Series</h2>
-        <p className="text-gray-600 mb-6">Master freelance taxes and business decisions with our comprehensive guides:</p>
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">Related Guides</h2>
+        <p className="text-gray-600 mb-6">If you go the 1099 route:</p>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-            className="text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+           
+            className="block text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <div className="flex items-start gap-4">
               <div className="text-4xl">💼</div>
@@ -1182,18 +989,18 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   Self-Employment Tax Guide 2026
                 </h3>
                 <p className="text-sm text-gray-600 mb-3">
-                  Understand the 15.3% SE tax that 1099 contractors pay and strategies to minimize it.
+                  Schedule SE line by line, and how a W-2 job changes it.
                 </p>
                 <div className="text-xs font-semibold text-purple-600">
                   Read Guide →
                 </div>
               </div>
             </div>
-          </button>
+          </Link>
 
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-            className="text-left bg-white hover:bg-pink-50 border-2 border-pink-200 hover:border-pink-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+           
+            className="block text-left bg-white hover:bg-pink-50 border-2 border-pink-200 hover:border-pink-400 rounded-xl p-6 transition-all group shadow-sm"
           >
             <div className="flex items-start gap-4">
               <div className="text-4xl">📅</div>
@@ -1202,14 +1009,14 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   Quarterly Estimated Taxes Guide
                 </h3>
                 <p className="text-sm text-gray-600 mb-3">
-                  Learn payment deadlines and safe harbor rules for 1099 quarterly tax payments.
+                  Due dates, safe harbor targets and what a late payment costs.
                 </p>
                 <div className="text-xs font-semibold text-pink-600">
                   Read Guide →
                 </div>
               </div>
             </div>
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -1217,16 +1024,16 @@ const Comparison1099VsW2_2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8 shadow-xl text-center">
         <h2 className="text-3xl font-bold mb-4">Make the Right 1099 vs W-2 Decision</h2>
         <p className="text-xl mb-6 text-purple-50">
-          Calculate your true take-home pay and compare both employment types with real numbers.
+          Fill in your own rate, hours and expenses.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-          className="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+         
+          className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg text-center"
         >
           Calculate Take-Home Pay Now →
-        </button>
+        </Link>
         <p className="mt-6 text-sm text-purple-100">
-          Free forever · 100% private · No signup required
+          Free · No signup required
         </p>
       </div>
     </div>

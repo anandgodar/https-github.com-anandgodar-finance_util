@@ -1,9 +1,141 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, ReferenceLine, ComposedChart, Line } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
+import ToolSources from './ToolSources';
 import { ToolType } from '../types';
+import { clampNumber } from '../lib/clamp-number';
+
+// #region calc
+// Everything here is in today's dollars: the return input is after inflation.
+const COAST_AGE = 65;
+const LAST_AGE = 85;
+const RETIREMENT_YEARS = 30;
+
+interface FireInputs {
+  currentAge: number;
+  currentSavings: number;
+  monthlyContribution: number;
+  realReturn: number;
+  annualExpenses: number;
+  withdrawalRate: number;
+  currentCOL: number;
+  targetCOL: number;
+  partTimeIncome: number;
+}
+
+const computeFire = (raw: FireInputs) => {
+  const age0 = Math.floor(clampNumber(raw.currentAge, 0, LAST_AGE));
+  const savings = clampNumber(raw.currentSavings, 0, 1e12);
+  const contribution = clampNumber(raw.monthlyContribution, 0, 1e9);
+  const expenses = clampNumber(raw.annualExpenses, 0, 1e9);
+  const swr = clampNumber(raw.withdrawalRate, 0.5, 20) / 100;
+  const yearly = 1 + clampNumber(raw.realReturn, -20, 30) / 100;
+  const growth = Math.pow(yearly, 1 / 12);
+
+  const fireNumber = expenses / swr;
+  const leanFireNumber = fireNumber * 0.7;
+  const fatFireNumber = fireNumber * 1.5;
+  const baristaFireNumber = Math.max(0, expenses - clampNumber(raw.partTimeIncome, 0, 1e9)) / swr;
+  const coastFireNumber = fireNumber / Math.pow(yearly, Math.max(0, COAST_AGE - age0));
+  const adjustedExpenses = (expenses * clampNumber(raw.targetCOL, 0, 1000)) / clampNumber(raw.currentCOL, 1, 1000);
+
+  const data: Array<{ age: number; balance: number; target: number }> = [];
+  let balance = savings;
+  let fireAge: number | null = null;
+  let yearsToFire: number | null = null; // rounded up to a whole year
+  let leanFireAge: number | null = null;
+  let baristaFireAge: number | null = null;
+  for (let m = 0; m <= (LAST_AGE - age0) * 12; m++) {
+    const age = age0 + Math.floor(m / 12);
+    if (m % 12 === 0) data.push({ age, balance: Math.round(balance), target: Math.round(fireNumber) });
+    if (leanFireAge === null && balance >= leanFireNumber) leanFireAge = age;
+    if (baristaFireAge === null && balance >= baristaFireNumber) baristaFireAge = age;
+    if (fireAge === null && balance >= fireNumber) {
+      fireAge = age;
+      yearsToFire = Math.ceil(m / 12);
+    }
+    balance = balance * growth + contribution;
+  }
+
+  return {
+    fireNumber,
+    leanFireNumber,
+    fatFireNumber,
+    baristaFireNumber,
+    coastFireNumber,
+    isCoastFire: savings >= coastFireNumber,
+    fireAge,
+    yearsToFire,
+    leanFireAge,
+    baristaFireAge,
+    data,
+    monthlySpending: expenses / 12,
+    colSavings: expenses - adjustedExpenses,
+    fireNumberAfterMove: adjustedExpenses / swr,
+  };
+};
+
+/** Small seeded generator, so the same inputs always give the same result. */
+const seededRandom = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+/**
+ * Random yearly returns (lognormal, median equal to the return entered). You save
+ * until the planned retirement age, then withdraw your expenses for 30 years.
+ */
+const simulateRetirement = (raw: FireInputs, retireAge: number, volatility: number, runs = 1000) => {
+  const age0 = Math.floor(clampNumber(raw.currentAge, 0, LAST_AGE));
+  const workYears = Math.round(clampNumber(retireAge - age0, 0, 100));
+  const years = workYears + RETIREMENT_YEARS;
+  const monthlySpend = clampNumber(raw.annualExpenses, 0, 1e9) / 12;
+  const contribution = clampNumber(raw.monthlyContribution, 0, 1e9);
+  const yearly = 1 + clampNumber(raw.realReturn, -20, 30) / 100;
+  const mu = Math.log(yearly);
+  const sigma = Math.sqrt(Math.log(1 + Math.pow(clampNumber(volatility, 0, 60) / 100 / yearly, 2)));
+  const random = seededRandom(20261224);
+  const byYear: number[][] = Array.from({ length: years + 1 }, () => []);
+  let survived = 0;
+
+  for (let i = 0; i < runs; i++) {
+    let balance = clampNumber(raw.currentSavings, 0, 1e12);
+    let failed = false;
+    byYear[0].push(balance);
+    for (let y = 1; y <= years; y++) {
+      const z = Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+      const growth = Math.exp((mu + sigma * z) / 12);
+      const retired = y > workYears;
+      for (let m = 0; m < 12 && !failed; m++) {
+        if (retired) {
+          balance -= monthlySpend;
+          if (balance < 0) {
+            balance = 0;
+            failed = true;
+          }
+          balance *= growth;
+        } else {
+          balance = balance * growth + contribution;
+        }
+      }
+      byYear[y].push(balance);
+    }
+    if (!failed) survived++;
+  }
+
+  const chart = byYear.map((values, y) => {
+    const sorted = values.sort((a, b) => a - b);
+    const p = (q: number) => Math.round(sorted[Math.floor(runs * q)]);
+    return { age: age0 + y, p10: p(0.1), p25: p(0.25), p50: p(0.5), p75: p(0.75), p90: p(0.9) };
+  });
+  return { successRate: (survived / runs) * 100, chart, retireAge: age0 + workYears };
+};
+// #endregion calc
 
 import ToolTitle from './ToolTitle';
 interface FIREPlannerProps {
@@ -14,7 +146,7 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
   const [currentAge, setCurrentAge] = useState<number>(30);
   const [currentSavings, setCurrentSavings] = useState<number>(50000);
   const [monthlyContribution, setMonthlyContribution] = useState<number>(2500);
-  const [expectedReturn, setExpectedReturn] = useState<number>(8);
+  const [expectedReturn, setExpectedReturn] = useState<number>(5);
   const [annualExpenses, setAnnualExpenses] = useState<number>(60000);
   const [safeWithdrawalRate, setSafeWithdrawalRate] = useState<number>(4);
   const [currentCOL, setCurrentCOL] = useState<number>(100); // Cost of living index (100 = average US)
@@ -23,197 +155,25 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
   const [volatility, setVolatility] = useState<number>(15); // Market volatility (std dev)
   const [showMonteCarlo, setShowMonteCarlo] = useState<boolean>(false);
 
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
-  // Monte Carlo simulation helper
-  const runMonteCarloSimulation = (
-    startBalance: number,
-    monthlyContrib: number,
-    years: number,
-    meanReturn: number,
-    stdDev: number,
-    annualWithdrawal: number
-  ): number[] => {
-    const balances: number[] = [];
-    let balance = startBalance;
-    const months = years * 12;
-
-    for (let month = 0; month < months; month++) {
-      // Generate random annual return using Box-Muller transform
-      const u1 = Math.random();
-      const u2 = Math.random();
-      const z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
-      const annualReturn = (meanReturn / 100) + (stdDev / 100) * z0;
-      const monthlyReturn = Math.pow(1 + annualReturn, 1/12) - 1;
-
-      // Apply contribution and growth
-      balance = (balance + monthlyContrib) * (1 + monthlyReturn);
-
-      // After retirement age, start withdrawals
-      if (month >= (65 - currentAge) * 12) {
-        balance -= annualWithdrawal / 12;
-      }
-
-      if (month % 12 === 0) {
-        balances.push(balance);
-      }
-    }
-
-    return balances;
+  const inputs: FireInputs = {
+    currentAge,
+    currentSavings,
+    monthlyContribution,
+    realReturn: expectedReturn,
+    annualExpenses,
+    withdrawalRate: safeWithdrawalRate,
+    currentCOL,
+    targetCOL,
+    partTimeIncome,
   };
+  const deps = [currentAge, currentSavings, monthlyContribution, expectedReturn, annualExpenses, safeWithdrawalRate, currentCOL, targetCOL, partTimeIncome];
 
-  const stats = useMemo(() => {
-    // Geographic arbitrage: adjust expenses based on COL
-    const adjustedExpenses = annualExpenses * (targetCOL / currentCOL);
-    
-    // 25x expenses is the standard 4% rule
-    const fireNumber = (annualExpenses * 100) / safeWithdrawalRate;
-    const leanFireNumber = fireNumber * 0.7; // 70% of target
-    const fatFireNumber = fireNumber * 1.5;  // 150% of target
-    
-    // Calculate Coast FIRE: when your current savings will grow to FIRE number without more contributions
-    const retirementAge = 65;
-    const yearsToRetirement = retirementAge - currentAge;
-    const monthlyRate = expectedReturn / 100 / 12;
-    const monthsToRetirement = yearsToRetirement * 12;
-    const futureValue = currentSavings * Math.pow(1 + monthlyRate, monthsToRetirement);
-    const coastFireNumberNeeded = fireNumber / Math.pow(1 + expectedReturn / 100, yearsToRetirement);
-    const isCoastFire = currentSavings >= coastFireNumberNeeded;
-    const coastFireAge = isCoastFire ? currentAge : null;
-    
-    // Calculate Barista FIRE: when savings + part-time income covers expenses
-    const baristaFireNumber = (adjustedExpenses - partTimeIncome) * 25;
-    
-    let balance = currentSavings;
-    let age = currentAge;
-    const data = [];
-    let fireAge = null;
-    let leanFireAge = null;
-    let baristaFireAge = null;
-    
-    // Simulate until age 85
-    for (let month = 0; age <= 85; month++) {
-      if (month % 12 === 0) {
-        data.push({ 
-          age, 
-          balance: Math.round(balance),
-          target: Math.round(fireNumber),
-          leanTarget: Math.round(leanFireNumber),
-          baristaTarget: Math.round(baristaFireNumber),
-          passiveIncome: Math.round((balance * (safeWithdrawalRate/100)) / 12)
-        });
-        age++;
-      }
-      
-      if (balance >= leanFireNumber && leanFireAge === null) leanFireAge = age - 1;
-      if (balance >= baristaFireNumber && baristaFireAge === null) baristaFireAge = age - 1;
-      if (balance >= fireNumber && fireAge === null) fireAge = age - 1;
-      
-      const monthlyRate = expectedReturn / 100 / 12;
-      balance = (balance + monthlyContribution) * (1 + monthlyRate);
-    }
-
-    // Monte Carlo simulation (1,000 runs)
-    let monteCarloData: any[] = [];
-    let successRate = 0;
-    let worstCaseBalance = Infinity;
-
-    if (showMonteCarlo) {
-      const numSimulations = 1000;
-      const simulationYears = 55; // Simulate to age 85
-      const allSimulations: number[][] = [];
-
-      // Run simulations
-      for (let i = 0; i < numSimulations; i++) {
-        const balances = runMonteCarloSimulation(
-          currentSavings,
-          monthlyContribution,
-          simulationYears,
-          expectedReturn,
-          volatility,
-          adjustedExpenses
-        );
-        allSimulations.push(balances);
-      }
-
-      // Calculate percentiles for each year
-      for (let year = 0; year < simulationYears; year++) {
-        const yearBalances = allSimulations.map(sim => sim[year] || 0).sort((a, b) => a - b);
-
-        const p10 = yearBalances[Math.floor(numSimulations * 0.10)];
-        const p25 = yearBalances[Math.floor(numSimulations * 0.25)];
-        const p50 = yearBalances[Math.floor(numSimulations * 0.50)];
-        const p75 = yearBalances[Math.floor(numSimulations * 0.75)];
-        const p90 = yearBalances[Math.floor(numSimulations * 0.90)];
-
-        monteCarloData.push({
-          age: currentAge + year,
-          p10: Math.round(p10),
-          p25: Math.round(p25),
-          p50: Math.round(p50),
-          p75: Math.round(p75),
-          p90: Math.round(p90)
-        });
-
-        if (p10 < worstCaseBalance) {
-          worstCaseBalance = p10;
-        }
-      }
-
-      // Calculate success rate (% of simulations that don't run out of money)
-      const retirementYearIndex = 65 - currentAge;
-      const successfulRuns = allSimulations.filter(sim => {
-        // Check if balance stays positive for 30 years after retirement
-        for (let i = retirementYearIndex; i < Math.min(retirementYearIndex + 30, sim.length); i++) {
-          if (sim[i] <= 0) return false;
-        }
-        return true;
-      }).length;
-
-      successRate = (successfulRuns / numSimulations) * 100;
-    }
-
-    return {
-      fireNumber,
-      leanFireNumber,
-      fatFireNumber,
-      coastFireNumber: coastFireNumberNeeded,
-      baristaFireNumber,
-      fireAge,
-      leanFireAge,
-      baristaFireAge,
-      coastFireAge,
-      isCoastFire,
-      data,
-      monteCarloData,
-      successRate,
-      worstCaseBalance,
-      monthlyPassive: (fireNumber * (safeWithdrawalRate/100)) / 12,
-      adjustedExpenses,
-      colSavings: annualExpenses - adjustedExpenses
-    };
-  }, [currentAge, currentSavings, monthlyContribution, expectedReturn, annualExpenses, safeWithdrawalRate, currentCOL, targetCOL, partTimeIncome, volatility, showMonteCarlo]);
-
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const contextData = {
-      currentAge,
-      fireAge: stats.fireAge,
-      fireNumber: stats.fireNumber,
-      savings: currentSavings,
-      contribution: monthlyContribution,
-      expenses: annualExpenses
-    };
-    const msg = await getFinancialAdvice(contextData, 'FIRE Early Retirement Strategy');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [currentAge, currentSavings, monthlyContribution, expectedReturn, annualExpenses]);
+  const stats = useMemo(() => computeFire(inputs), deps);
+  const simulation = useMemo(
+    () => (showMonteCarlo ? simulateRetirement(inputs, stats.yearsToFire === null ? COAST_AGE : Math.floor(clampNumber(currentAge, 0, LAST_AGE)) + stats.yearsToFire, volatility) : null),
+    [...deps, volatility, showMonteCarlo, stats.yearsToFire]
+  );
+  const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
   return (
     <div className="max-w-7xl mx-auto space-y-10 animate-in fade-in duration-500 pb-24">
@@ -222,8 +182,9 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
         <h2 className="text-2xl font-black text-slate-900 mb-4">What is the 4% Rule for FIRE?</h2>
         <div className="prose prose-slate max-w-none">
           <p className="text-slate-700 leading-relaxed font-medium mb-4">
-            The <strong>4% rule</strong> is a retirement withdrawal strategy that states you can safely withdraw 4% of your portfolio in the first year of retirement, 
-            then adjust that amount for inflation each subsequent year, and your money should last 30 years.
+            The <strong>4% rule</strong> says that if you withdraw 4% of your portfolio in the first year of retirement and raise that
+            dollar amount with inflation each year, the money has historically lasted 30 years in most cases. In the 1998 study by
+            Cooley, Hubbard and Walz (the &ldquo;Trinity study&rdquo;), a half-stock, half-bond portfolio lasted in 95% of the 30-year periods from 1926 to 1995.
           </p>
           <p className="text-slate-700 leading-relaxed font-medium mb-4">
             <strong>To calculate your FIRE number:</strong> Multiply your annual expenses by 25 (or divide by 0.04).
@@ -234,12 +195,12 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
               If you need $60,000/year to live: $60,000 × 25 = <strong>$1,500,000 FIRE number</strong>
             </p>
             <p className="text-slate-600 text-sm mt-2">
-              This means you need $1.5 million saved to safely withdraw $60,000/year (4%) adjusted for inflation.
+              This means you need $1.5 million invested to withdraw $60,000 in the first year (4%) and raise it with inflation after that.
             </p>
           </div>
           <p className="text-slate-600 text-sm mt-6">
-            Our calculator automatically calculates your FIRE number, Lean FIRE (70% of target), Fat FIRE (150% of target), 
-            Coast FIRE, and Barista FIRE based on your inputs.
+            The calculator works out this number, plus Lean FIRE (70% of it), Fat FIRE (150%), Coast FIRE and Barista FIRE. The 70% and
+            150% are our own simple cut-offs; there is no official definition.
           </p>
         </div>
       </section>
@@ -247,11 +208,12 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
           <ToolTitle className="text-3xl font-black text-slate-900 leading-tight">FIRE <span className="text-orange-500">Calculator</span></ToolTitle>
-          <p className="text-slate-500 mt-2 max-w-lg font-medium">Early retirement modeling based on the 4% safe withdrawal rule.</p>
+          <p className="text-slate-500 mt-2 max-w-lg font-medium">Your FIRE number, the age you would reach it, and how it holds up when returns vary. All amounts are in today's dollars.</p>
         </div>
         <div className="bg-orange-600 px-10 py-6 rounded-[2.5rem] shadow-2xl text-white relative overflow-hidden">
-           <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-1">Total Freedom Goal</p>
-           <p className="text-4xl font-black tracking-tighter">${Math.round(stats.fireNumber).toLocaleString()}</p>
+           <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 mb-1">FIRE Number</p>
+           <p className="text-4xl font-black tracking-tighter">{usd(stats.fireNumber)}</p>
+           <p className="mt-2 text-xs font-bold opacity-80">Lean {usd(stats.leanFireNumber)} · Fat {usd(stats.fatFireNumber)}</p>
            <div className="absolute -right-4 -top-4 w-12 h-12 bg-white/10 rounded-full blur-xl"></div>
         </div>
       </header>
@@ -260,48 +222,52 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
         {/* Left: Planning Controls */}
         <div className="lg:col-span-4 space-y-6">
           <section className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-8">
-            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Current Vitals</h3>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Where You Are Now</h3>
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Age</label>
-                  <input type="number" inputMode="decimal" value={currentAge} onChange={e => setCurrentAge(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <input aria-label="Age" type="number" inputMode="decimal" value={currentAge} onChange={e => setCurrentAge(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Savings ($)</label>
-                  <input type="number" inputMode="decimal" value={currentSavings} onChange={e => setCurrentSavings(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <input aria-label="Savings ($)" type="number" inputMode="decimal" value={currentSavings} onChange={e => setCurrentSavings(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
               </div>
               <div>
                 <label className="block text-[10px] font-black text-orange-500 uppercase mb-2">Monthly Contribution ($)</label>
-                <input type="number" inputMode="decimal" value={monthlyContribution} onChange={e => setMonthlyContribution(Number(e.target.value))} className="w-full p-4 bg-orange-50 border-none rounded-2xl font-black text-orange-600 text-xl" />
+                <input aria-label="Monthly Contribution ($)" type="number" inputMode="decimal" value={monthlyContribution} onChange={e => setMonthlyContribution(Number(e.target.value))} className="w-full p-4 bg-orange-50 border-none rounded-2xl font-black text-orange-600 text-xl" />
               </div>
             </div>
           </section>
 
           <section className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-8">
-            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Future Assumptions</h3>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Assumptions</h3>
             <div className="space-y-6">
               <div>
-                <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Annual Lifestyle Cost ($)</label>
-                <input type="number" inputMode="decimal" value={annualExpenses} onChange={e => setAnnualExpenses(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700 text-xl" />
+                <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Yearly Spending in Retirement ($)</label>
+                <input aria-label="Yearly Spending in Retirement ($)" type="number" inputMode="decimal" value={annualExpenses} onChange={e => setAnnualExpenses(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700 text-xl" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Market Return (%)</label>
-                  <input type="number" inputMode="decimal" value={expectedReturn} onChange={e => setExpectedReturn(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Return After Inflation (%)</label>
+                  <input aria-label="Return After Inflation (%)" type="number" inputMode="decimal" value={expectedReturn} onChange={e => setExpectedReturn(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">SWR (%)</label>
-                  <input type="number" inputMode="decimal" step="0.5" value={safeWithdrawalRate} onChange={e => setSafeWithdrawalRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
+                  <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Withdrawal Rate (%)</label>
+                  <input aria-label="Withdrawal Rate (%)" type="number" inputMode="decimal" step="0.5" value={safeWithdrawalRate} onChange={e => setSafeWithdrawalRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
               </div>
+
+              <p className="text-xs text-slate-500">
+                Enter the return minus inflation, because the target is in today&apos;s dollars. For example, 8% growth with 3% inflation is about 5%.
+              </p>
 
               <div className="pt-6 border-t border-slate-100">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h4 className="text-[10px] font-black text-purple-600 uppercase tracking-wider">Monte Carlo Simulation</h4>
-                    <p className="text-[9px] text-slate-500 mt-1">1,000 scenarios with market volatility</p>
+                    <p className="text-[9px] text-slate-500 mt-1">1,000 random return paths</p>
                   </div>
                   <button
                     onClick={() => setShowMonteCarlo(!showMonteCarlo)}
@@ -317,8 +283,8 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
 
                 {showMonteCarlo && (
                   <div className="bg-purple-50 p-4 rounded-2xl border border-purple-200">
-                    <label className="block text-[10px] font-black text-purple-700 uppercase mb-2">Market Volatility (σ)</label>
-                    <input
+                    <label className="block text-[10px] font-black text-purple-700 uppercase mb-2">Yearly Volatility</label>
+                    <input aria-label="Yearly Volatility"
                       type="range"
                       min="5"
                       max="30"
@@ -329,7 +295,7 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
                     />
                     <div className="flex justify-between items-center mt-2">
                       <span className="text-xs text-purple-700 font-bold">{volatility}% std dev</span>
-                      <span className="text-[9px] text-purple-600">Historical S&P 500: ~15%</span>
+                      <span className="text-[9px] text-purple-600">US stocks 1928-2024: 19.5%</span>
                     </div>
                   </div>
                 )}
@@ -339,22 +305,22 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
 
           {/* Geographic Arbitrage Section */}
           <section className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-8">
-            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Geographic Arbitrage</h3>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest border-b pb-4">Moving Somewhere Cheaper</h3>
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Current COL Index</label>
-                <input 
+                <input aria-label="Current COL Index" 
                   type="number" inputMode="decimal" 
                   value={currentCOL} 
                   onChange={e => setCurrentCOL(Number(e.target.value))} 
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" 
                   placeholder="100"
                 />
-                <p className="text-xs text-slate-500 mt-1">100 = US average. Lower = cheaper area</p>
+                <p className="text-xs text-slate-500 mt-1">Cost-of-living index, 100 = US average</p>
               </div>
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Target COL Index</label>
-                <input 
+                <input aria-label="Target COL Index" 
                   type="number" inputMode="decimal" 
                   value={targetCOL} 
                   onChange={e => setTargetCOL(Number(e.target.value))} 
@@ -366,10 +332,10 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
               {stats.colSavings > 0 && (
                 <div className="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
                   <p className="text-emerald-800 font-bold text-sm">
-                    💰 Annual Savings: ${Math.round(stats.colSavings).toLocaleString()}
+                    Yearly spending falls by {usd(stats.colSavings)}
                   </p>
                   <p className="text-emerald-700 text-xs mt-1">
-                    Moving to {targetCOL} COL reduces your FIRE number by ${Math.round((stats.fireNumber - (stats.adjustedExpenses * 25))).toLocaleString()}
+                    That cuts the FIRE number by {usd(stats.fireNumber - stats.fireNumberAfterMove)}, to {usd(stats.fireNumberAfterMove)}. The ages on this page do not include the move.
                   </p>
                 </div>
               )}
@@ -382,22 +348,22 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black text-slate-400 uppercase mb-2">Part-Time Income ($/yr)</label>
-                <input 
+                <input aria-label="Part-Time Income ($/yr)" 
                   type="number" inputMode="decimal" 
                   value={partTimeIncome} 
                   onChange={e => setPartTimeIncome(Number(e.target.value))} 
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" 
                   placeholder="20000"
                 />
-                <p className="text-xs text-slate-500 mt-1">Income from part-time work, side hustle, or passive income</p>
+                <p className="text-xs text-slate-500 mt-1">Work income you would keep earning. It must cover any gap for as long as you rely on it</p>
               </div>
-              {stats.baristaFireAge && (
+              {stats.baristaFireAge !== null && (
                 <div className="bg-indigo-50 p-4 rounded-2xl border border-indigo-200">
                   <p className="text-indigo-800 font-bold text-sm">
                     ☕ Barista FIRE Age: {stats.baristaFireAge}
                   </p>
                   <p className="text-indigo-700 text-xs mt-1">
-                    You can retire with part-time income at age {stats.baristaFireAge} with ${Math.round(stats.baristaFireNumber).toLocaleString()} saved
+                    Part-time income covers part of your spending; savings of {usd(stats.baristaFireNumber)} cover the rest
                   </p>
                 </div>
               )}
@@ -409,75 +375,67 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
         <div className="lg:col-span-8 space-y-8">
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-slate-900 p-8 rounded-[3rem] text-white shadow-xl flex flex-col justify-center text-center">
-               <p className="text-orange-400 text-[10px] font-black uppercase tracking-widest mb-1">Independence Age</p>
-               <h3 className="text-5xl font-black text-white tracking-tighter">{stats.fireAge || '∞'}</h3>
+               <p className="text-orange-400 text-[10px] font-black uppercase tracking-widest mb-1">FIRE Age</p>
+               <h3 className="text-4xl font-black text-white tracking-tighter">{stats.fireAge ?? 'After 85'}</h3>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center">
                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Lean FIRE Age</p>
-               <h4 className="text-3xl font-black text-slate-900">{stats.leanFireAge || '---'}</h4>
+               <h4 className="text-3xl font-black text-slate-900">{stats.leanFireAge ?? 'After 85'}</h4>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center">
                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Barista FIRE Age</p>
-               <h4 className="text-3xl font-black text-slate-900">{stats.baristaFireAge || '---'}</h4>
+               <h4 className="text-3xl font-black text-slate-900">{stats.baristaFireAge ?? 'After 85'}</h4>
             </div>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center">
                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Coast FIRE Status</p>
-               <h4 className="text-3xl font-black text-slate-900">{stats.isCoastFire ? '✅ Achieved' : 'Not Yet'}</h4>
-               {!stats.isCoastFire && (
-                 <p className="text-xs text-slate-500 mt-2">Need ${Math.round(stats.coastFireNumber).toLocaleString()}</p>
-               )}
+               <h4 className="text-3xl font-black text-slate-900">{stats.isCoastFire ? 'Reached' : 'Not yet'}</h4>
+               <p className="text-xs text-slate-500 mt-2">
+                 {usd(stats.coastFireNumber)} today would grow to your FIRE number by {COAST_AGE} with no more saving
+               </p>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center">
-               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Monthly Yield</p>
-               <h4 className="text-3xl font-black text-emerald-600">${Math.round(stats.monthlyPassive).toLocaleString()}</h4>
+               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Monthly Spending Covered</p>
+               <h4 className="text-3xl font-black text-emerald-600">{usd(stats.monthlySpending)}</h4>
             </div>
           </div>
 
           {/* Monte Carlo Success Rate (when enabled) */}
-          {showMonteCarlo && stats.successRate !== undefined && (
+          {simulation && (
             <div className="bg-gradient-to-br from-purple-900 to-indigo-900 p-8 rounded-[3rem] shadow-2xl border border-purple-800">
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-4xl">🎲</span>
-                <div>
-                  <h4 className="text-lg font-black text-white uppercase tracking-wider">Monte Carlo Analysis</h4>
-                  <p className="text-xs text-purple-300">1,000 simulations with {volatility}% volatility</p>
-                </div>
-              </div>
+              <h4 className="text-lg font-black text-white uppercase tracking-wider">Monte Carlo Simulation</h4>
+              <p className="text-xs text-purple-200 mt-1 mb-6">
+                1,000 random paths with {volatility}% yearly volatility: you save until age {simulation.retireAge}, stop working then whatever the market has done, and spend {usd(annualExpenses)} a year (in today&apos;s dollars) for {RETIREMENT_YEARS} years.
+              </p>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white/10 backdrop-blur p-6 rounded-2xl border border-white/20">
-                  <p className="text-xs font-black text-purple-300 uppercase tracking-widest mb-2">Success Rate</p>
-                  <p className={`text-4xl font-black ${stats.successRate >= 90 ? 'text-green-400' : stats.successRate >= 75 ? 'text-yellow-400' : 'text-red-400'}`}>
-                    {stats.successRate.toFixed(1)}%
+                  <p className="text-xs font-black text-purple-300 uppercase tracking-widest mb-2">Money Lasted</p>
+                  <p className={`text-4xl font-black ${simulation.successRate >= 90 ? 'text-green-400' : simulation.successRate >= 75 ? 'text-yellow-400' : 'text-red-400'}`}>
+                    {simulation.successRate.toFixed(0)}%
                   </p>
-                  <p className="text-[10px] text-purple-200 mt-2">Portfolios that last 30+ yrs</p>
+                  <p className="text-[10px] text-purple-200 mt-2">of paths, for all {RETIREMENT_YEARS} years</p>
                 </div>
 
                 <div className="bg-white/10 backdrop-blur p-6 rounded-2xl border border-white/20">
-                  <p className="text-xs font-black text-purple-300 uppercase tracking-widest mb-2">Worst 10th Percentile</p>
-                  <p className="text-4xl font-black text-white">
-                    ${stats.worstCaseBalance > 0 ? (stats.worstCaseBalance / 1000).toFixed(0) + 'K' : '0'}
-                  </p>
-                  <p className="text-[10px] text-purple-200 mt-2">Portfolio floor in bad scenarios</p>
+                  <p className="text-xs font-black text-purple-300 uppercase tracking-widest mb-2">Weak Case at Retirement</p>
+                  <p className="text-4xl font-black text-white">{usd((simulation.chart.find((c) => c.age === simulation.retireAge) ?? simulation.chart[0]).p10)}</p>
+                  <p className="text-[10px] text-purple-200 mt-2">1 path in 10 has less than this at age {simulation.retireAge}</p>
                 </div>
               </div>
 
-              {stats.successRate < 90 && (
-                <div className="mt-4 p-4 bg-red-900/30 border border-red-500/30 rounded-2xl">
-                  <p className="text-xs text-red-200">
-                    <strong className="text-red-100">⚠️ Success rate below 90%:</strong> Consider increasing contributions, reducing expenses, or adjusting your withdrawal rate to improve odds.
-                  </p>
-                </div>
-              )}
+              <p className="mt-4 text-xs text-purple-200">
+                Real returns are not random draws from a neat curve, so read this as a stress test, not a probability you can rely on. Working a little
+                longer after a bad stretch, or spending less in it, improves the result.
+              </p>
             </div>
           )}
 
           <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-sm">
              <div className="flex justify-between items-center mb-8">
                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                  {showMonteCarlo ? 'Cone of Uncertainty (1,000 Simulations)' : 'Wealth Accrual vs Target'}
+                  {showMonteCarlo ? 'Range of Outcomes (1,000 Paths)' : 'Savings vs FIRE Number'}
                 </h4>
                 {!showMonteCarlo && (
                   <div className="flex gap-4">
@@ -488,17 +446,17 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
              </div>
              <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  {showMonteCarlo && stats.monteCarloData ? (
-                    <AreaChart data={stats.monteCarloData}>
+                  {simulation ? (
+                    <AreaChart data={simulation.chart}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                       <XAxis dataKey="age" stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} />
                       <YAxis stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} />
-                      <Tooltip contentStyle={{ borderRadius: '20px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                      <Area type="monotone" dataKey="p90" stroke="#c084fc" strokeWidth={1} fill="#c084fc" fillOpacity={0.1} />
-                      <Area type="monotone" dataKey="p75" stroke="#a855f7" strokeWidth={1} fill="#a855f7" fillOpacity={0.1} />
-                      <Area type="monotone" dataKey="p50" stroke="#9333ea" strokeWidth={3} fill="#9333ea" fillOpacity={0.15} />
-                      <Area type="monotone" dataKey="p25" stroke="#7c3aed" strokeWidth={1} fill="#7c3aed" fillOpacity={0.1} />
-                      <Area type="monotone" dataKey="p10" stroke="#6b21a8" strokeWidth={2} fill="#6b21a8" fillOpacity={0.05} />
+                      <Tooltip formatter={(value: any) => usd(Number(value))} contentStyle={{ borderRadius: '20px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                      <Area type="monotone" dataKey="p90" name="90th percentile" stroke="#c084fc" strokeWidth={1} fill="#c084fc" fillOpacity={0.1} />
+                      <Area type="monotone" dataKey="p75" name="75th percentile" stroke="#a855f7" strokeWidth={1} fill="#a855f7" fillOpacity={0.1} />
+                      <Area type="monotone" dataKey="p50" name="Median" stroke="#9333ea" strokeWidth={3} fill="#9333ea" fillOpacity={0.15} />
+                      <Area type="monotone" dataKey="p25" name="25th percentile" stroke="#7c3aed" strokeWidth={1} fill="#7c3aed" fillOpacity={0.1} />
+                      <Area type="monotone" dataKey="p10" name="10th percentile" stroke="#6b21a8" strokeWidth={2} fill="#6b21a8" fillOpacity={0.05} />
                       <ReferenceLine y={stats.fireNumber} stroke="#f97316" strokeDasharray="5 5" label={{ value: 'FIRE Target', position: 'right', fontSize: 10, fontWeight: 900, fill: '#f97316' }} />
                     </AreaChart>
                   ) : (
@@ -506,112 +464,52 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                       <XAxis dataKey="age" stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} />
                       <YAxis stroke="#94a3b8" fontSize={10} axisLine={false} tickLine={false} />
-                      <Tooltip contentStyle={{ borderRadius: '20px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                      <Area type="monotone" dataKey="balance" stroke="#f97316" strokeWidth={4} fill="#f97316" fillOpacity={0.05} />
-                      <Area type="monotone" dataKey="target" stroke="#e2e8f0" strokeWidth={2} fill="transparent" strokeDasharray="5 5" />
-                      {stats.fireAge && <ReferenceLine x={stats.fireAge} stroke="#f97316" label={{ value: 'FIRE', position: 'top', fontSize: 10, fontWeight: 900, fill: '#f97316' }} />}
+                      <Tooltip formatter={(value: any) => usd(Number(value))} contentStyle={{ borderRadius: '20px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                      <Area type="monotone" dataKey="balance" name="Savings" stroke="#f97316" strokeWidth={4} fill="#f97316" fillOpacity={0.05} />
+                      <Area type="monotone" dataKey="target" name="FIRE number" stroke="#e2e8f0" strokeWidth={2} fill="transparent" strokeDasharray="5 5" />
+                      {stats.fireAge !== null && <ReferenceLine x={stats.fireAge} stroke="#f97316" label={{ value: 'FIRE', position: 'top', fontSize: 10, fontWeight: 900, fill: '#f97316' }} />}
                     </AreaChart>
                   )}
                 </ResponsiveContainer>
              </div>
              {showMonteCarlo && (
                <div className="mt-6 flex justify-center gap-4 text-xs">
-                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-900"></div><span className="font-bold text-slate-600">10th %ile (Worst)</span></div>
-                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-600"></div><span className="font-bold text-slate-600">25th %ile</span></div>
-                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-500"></div><span className="font-bold text-slate-600">50th %ile (Median)</span></div>
-                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-400"></div><span className="font-bold text-slate-600">75th %ile</span></div>
-                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-300"></div><span className="font-bold text-slate-600">90th %ile (Best)</span></div>
+                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-900"></div><span className="font-bold text-slate-600">10th percentile</span></div>
+                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-600"></div><span className="font-bold text-slate-600">25th</span></div>
+                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-500"></div><span className="font-bold text-slate-600">Median</span></div>
+                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-400"></div><span className="font-bold text-slate-600">75th</span></div>
+                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-purple-300"></div><span className="font-bold text-slate-600">90th percentile</span></div>
                </div>
              )}
           </div>
 
-          <div className="bg-orange-50 p-10 rounded-[3rem] border border-orange-100 flex items-start gap-8 shadow-sm">
-             <div className="text-5xl">🤖</div>
-             <div className="flex-1">
-                <h4 className="text-orange-600 font-black uppercase text-[10px] tracking-widest mb-4">Gemini Strategic Freedom Advice</h4>
-                {loadingAdvice ? (
-                  <div className="space-y-2 animate-pulse"><div className="h-4 bg-orange-100 rounded w-full"></div><div className="h-4 bg-orange-100 rounded w-2/3"></div></div>
-                ) : (
-                  <p className="text-lg text-slate-700 italic font-medium leading-relaxed">
-                    {advice || 'Analyzing your contribution velocity for early crossover potential...'}
-                  </p>
-                )}
-             </div>
-          </div>
         </div>
       </div>
 
-      {/* Educational Grounding Section */}
-      <section className="mt-20 pt-16 border-t border-slate-200 space-y-16">
-        <header className="max-w-3xl">
-          <h3 className="text-[10px] font-black text-orange-500 uppercase tracking-[0.3em] mb-4">Financial Philosophy</h3>
-          <h2 className="text-4xl font-black text-slate-900 leading-tight">The Mechanics of <span className="text-orange-600">Financial Independence</span></h2>
-          <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
-            FIRE is not just about quitting your job; it's about shifting from selling your time for money to letting your money buy back your time.
-          </p>
-        </header>
-
-        <div className="grid md:grid-cols-3 gap-12">
-          <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-orange-600 pl-6">The 4% Rule</h4>
+      <section className="mt-20 pt-16 border-t border-slate-200 space-y-10">
+        <h2 className="text-3xl font-black text-slate-900 leading-tight">How the numbers are worked out</h2>
+        <div className="grid md:grid-cols-3 gap-10">
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-orange-600 pl-6">FIRE number</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Originating from the Trinity Study, the 4% Rule suggests that if you withdraw 4% of your initial portfolio value in the first year of retirement (and adjust for inflation thereafter), your money has a high probability of lasting 30+ years.
+              Yearly spending divided by the withdrawal rate. At 4% that is 25 times spending; at 3% it is about 33 times. Include health
+              insurance, taxes and irregular costs such as a new roof or car, not only monthly bills.
             </p>
           </div>
-          <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-slate-900 pl-6">Savings Rate is King</h4>
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-slate-900 pl-6">FIRE age</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              While market returns matter, your <strong>Savings Rate</strong> (percentage of income saved) is the biggest driver of FIRE. A 50% savings rate means you earn 1 year of freedom for every 1 year worked.
+              Savings grow every month at the after-inflation return, then your contribution is added, until the balance reaches the
+              target. Contributions are assumed to rise with inflation. The search stops at age 85.
             </p>
           </div>
-          <div className="space-y-6">
-            <h4 className="text-xl font-black text-slate-900 border-l-4 border-emerald-600 pl-6">Lean vs. Fat FIRE</h4>
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900 border-l-4 border-emerald-600 pl-6">What it leaves out</h3>
             <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              <strong>Lean FIRE</strong> covers basic necessities (minimalism). <strong>Fat FIRE</strong> accounts for a more luxurious lifestyle. Determining which path you want dictates your "Freedom Number."
+              Social Security, pensions, taxes on withdrawals, fund fees and early-withdrawal rules. The main result assumes a steady
+              return; a crash in the first years of retirement does the most damage, which is what the Monte Carlo switch lets you test.
             </p>
           </div>
-        </div>
-
-        <div className="bg-slate-900 p-12 rounded-[3.5rem] flex flex-col md:flex-row items-center gap-12 text-white shadow-2xl">
-          <div className="flex-1 space-y-4">
-            <h4 className="text-2xl font-black">Sequence of Returns Risk</h4>
-            <p className="text-slate-400 font-medium">
-              The biggest threat to a FIRE plan is a market crash in the first few years of retirement. This tool assumes a steady return, but in reality, volatility can impact your withdrawal strategy. Diversification into bonds or cash buffers is recommended as you approach your target age.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-4 w-full md:w-auto">
-             <div className="bg-white/5 border border-white/10 p-6 rounded-3xl text-center">
-                <p className="text-[10px] font-black text-orange-400 uppercase mb-1">Standard FIRE</p>
-                <p className="text-xl font-black">25x Expenses</p>
-             </div>
-             <div className="bg-white/5 border border-white/10 p-6 rounded-3xl text-center">
-                <p className="text-[10px] font-black text-orange-400 uppercase mb-1">Ultra Safe</p>
-                <p className="text-xl font-black">33x Expenses</p>
-             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="grid md:grid-cols-3 gap-12 pt-12 border-t border-slate-100">
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Calculated Logic</h4>
-          <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            We use a compound growth algorithm. Monthly contributions are added to the balance, and interest is compounded monthly. The "Freedom Number" is calculated by dividing your annual expenses by your safe withdrawal rate.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">How to use</h4>
-          <p className="text-sm text-slate-500 leading-relaxed font-medium">
-            Be honest about your "Annual Lifestyle Cost." It should include taxes, health insurance, and travel—not just your current rent. Adjust the SWR to 3% for a more conservative, multi-generational plan.
-          </p>
-        </div>
-        <div className="space-y-4">
-          <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest">Expert Tips</h4>
-          <ul className="text-sm text-slate-500 space-y-2 font-medium">
-            <li>• Use HSA accounts to lower taxable income</li>
-            <li>• Focus on gross savings rate &gt; 30%</li>
-            <li>• AI Triage: Check your advice for "Coast" targets</li>
-          </ul>
         </div>
       </section>
 
@@ -619,74 +517,82 @@ const FIREPlanner: React.FC<FIREPlannerProps> = ({ onNavigate }) => {
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_FIRE_GUIDE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_FIRE_GUIDE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">📖 FIRE Calculator Guide 2025</h3>
+            <h3 className="font-bold text-slate-900 mb-2">📖 FIRE Calculator Guide</h3>
             <p className="text-sm text-slate-600">Complete guide to FIRE, the 4% rule, Lean FIRE vs Fat FIRE, and early retirement strategies.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🎯 Retirement Account Optimizer</h3>
             <p className="text-sm text-slate-600">Maximize your 401(k) and IRA contributions to reach FIRE faster.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
             <p className="text-sm text-slate-600">Project your investment growth with compound interest to reach your FIRE number.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h3>
             <p className="text-sm text-slate-600">Calculate your take-home pay to optimize your savings rate for FIRE.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="FIRE Planner"
-        calculatorUrl="https://quantcurb.com/early-retirement-fire-planner"
+        calculatorUrl="https://quantcurb.com/early-retirement-fire-planner/"
         faqs={[
           {
             question: "What is FIRE and how do I calculate my FIRE number?",
-            answer: "FIRE (Financial Independence Retire Early) is achieving financial independence to retire decades earlier than traditional retirement age. Your FIRE number = Annual Expenses × 25 (based on the 4% rule). For example, if you spend $60,000/year, you need $1,500,000 saved. Use our calculator above to find your exact FIRE number and timeline."
+            answer: "FIRE stands for financial independence, retire early: having enough invested that withdrawals cover your spending. The FIRE number is yearly spending divided by your withdrawal rate. At 4%, $60,000 a year needs $60,000 / 0.04 = $1,500,000; at 3.5% it needs about $1,714,000."
           },
           {
             question: "What's the difference between Lean FIRE, Regular FIRE, and Fat FIRE?",
-            answer: "Lean FIRE = 70% of your target (minimalist lifestyle, $25k-$40k/year expenses). Regular FIRE = 100% of target (comfortable lifestyle, $40k-$100k/year). Fat FIRE = 150% of target (luxury lifestyle, $100k+/year expenses). Our calculator shows when you'll reach each milestone."
+            answer: "The names describe spending levels, and there is no official line between them. This calculator treats Lean FIRE as 70% of your FIRE number and Fat FIRE as 150%. With a $1,500,000 number that is $1,050,000 (about $42,000 a year at 4%) and $2,250,000 (about $90,000 a year). It shows the age you reach the lean and regular targets."
           },
           {
             question: "What is Coast FIRE?",
-            answer: "Coast FIRE means you have enough saved that it will grow to your full FIRE number by traditional retirement age (65) without any more contributions. You can 'coast' - work less, take lower-paying but more enjoyable jobs, or take extended breaks. Our calculator shows if you've reached Coast FIRE."
+            answer: "Coast FIRE means your savings, left alone, would grow to your full FIRE number by a later retirement age, so you only need to earn enough for today's bills. The calculator uses age 65: Coast number = FIRE number / (1 + return)^(65 - age). At 30, with a $1,500,000 number and a 5% return after inflation, it is about $271,900."
           },
           {
             question: "What is Barista FIRE?",
-            answer: "Barista FIRE is when your savings + part-time income (like working at a coffee shop) covers your expenses. You need less saved because part-time work fills the gap. For example, if you need $60k/year and earn $20k part-time, you only need $1,000,000 saved (25x the $40k gap). Our calculator shows your Barista FIRE age."
+            answer: "Barista FIRE means part-time income covers part of your spending and savings cover the rest. If you spend $60,000 a year and earn $20,000, savings must cover $40,000, which at a 4% withdrawal rate is $1,000,000. When the part-time income stops, the remaining savings have to cover everything."
           },
           {
             question: "Is the 4% rule safe for early retirement?",
-            answer: "The 4% rule was designed for 30-year retirements. For early retirees (under 50), many experts recommend 3-3.5% for longer retirement periods. However, 4% remains a solid starting point. Our calculator lets you adjust the withdrawal rate to see the impact on your FIRE number."
+            answer: "It was tested on 30-year retirements. In the Trinity study a 50/50 stock and bond portfolio lasted in 95% of the 30-year periods from 1926 to 1995, so even then it was not certain, and someone retiring at 40 may need 50 years. A lower rate such as 3% to 3.5%, or a plan to spend less after bad years, leaves more margin. Change the withdrawal rate above to see the cost: going from 4% to 3.5% raises the target by about 14%."
           },
           {
-            question: "How does geographic arbitrage help with FIRE?",
-            answer: "Geographic arbitrage means moving to a lower cost-of-living area to reduce expenses and your FIRE number. For example, moving from San Francisco (COL 150) to Austin (COL 100) can reduce your FIRE number by 33%. Our calculator shows how adjusting COL affects your FIRE timeline."
+            question: "How much does moving to a cheaper area change my FIRE number?",
+            answer: "In proportion to your spending. If the cost-of-living index falls from 150 to 100 and all your spending follows it, both yearly spending and the FIRE number fall by a third. In practice travel, health care and online shopping cost much the same everywhere, so the real drop is usually smaller. Check state taxes too."
           },
           {
             question: "What savings rate do I need to reach FIRE?",
-            answer: "Higher savings rates = faster FIRE. At 50% savings rate, you can reach FIRE in ~17 years. At 65%, it's ~10.5 years. At 75%, it's ~7 years. The key is maximizing income and minimizing expenses. Our calculator shows your timeline based on your current savings rate."
+            answer: "Starting from zero with a 5% return after inflation and a 4% withdrawal rate, saving 50% of take-home pay takes about 17 years, 65% about 10.5 years and 75% about 7 years. A higher savings rate works twice: you add more, and you need less. To test your own rate, enter your actual monthly saving and yearly spending above."
           },
           {
             question: "Should I pay off debt or invest for FIRE?",
-            answer: "Generally, if your debt interest rate is higher than expected investment returns (7-8%), pay off debt first. If debt rate is lower, invest for FIRE while making minimum payments. High-interest credit card debt should always be paid off first. Use our 'Should I Pay Off Debt or Invest' calculator to see the math."
+            answer: "Compare the debt's interest rate, which you save for certain, with an after-tax investment return you cannot be sure of. Clear credit cards first. A low-rate mortgage is a closer call, but remember that its payment stays in your yearly spending, and so in your FIRE number, until it is gone."
           }
+        ]}
+      />
+
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'AAII Journal: what the withdrawal rate studies show (Cooley, Hubbard and Walz results)', url: 'https://www.aaii.com/journal/article/will-your-savings-last-what-the-withdrawal-rate-studies-show' },
+          { label: 'Aswath Damodaran, NYU Stern: historical returns on stocks, bonds and bills, 1928-2024 (volatility)', url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html' },
         ]}
       />
     </div>

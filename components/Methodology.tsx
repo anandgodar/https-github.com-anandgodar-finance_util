@@ -1,277 +1,250 @@
-
 import React from 'react';
+import Link from 'next/link';
+import { FEDERAL_2026, FICA_2026 } from '../lib/state-tax-2026/federal';
+import { RETIREMENT_LIMITS_2026, RETIREMENT_LIMITS_2027 } from '../lib/retirement-2026';
+import { ToolType } from '../types';
+import { toolPath } from '../lib/paths';
 
-const Methodology: React.FC = () => {
-  return (
-    <article className="max-w-5xl mx-auto space-y-16 pb-24 animate-in fade-in duration-500">
-      {/* Header */}
-      <header className="bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 p-12 md:p-16 rounded-[4rem] text-white shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-[120px]"></div>
-        <div className="relative z-10">
-          <span className="inline-block px-4 py-1.5 bg-indigo-600 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-6">Mathematical Transparency v2.0</span>
-          <h1 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter leading-tight">
-            Methodology & <span className="text-indigo-400">Assumptions</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-slate-300 leading-relaxed font-medium max-w-4xl">
-            Full disclosure of all data sources, tax logic, calculation methodologies, and update frequencies powering QuantCurb's financial modeling.
-          </p>
-          <div className="mt-8 inline-block px-6 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl">
-            <p className="text-sm font-bold text-white">Last Updated: <span className="text-indigo-400">September 18, 2026</span></p>
-          </div>
-        </div>
-      </header>
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const link = 'text-indigo-600 font-semibold hover:underline';
+const card = 'bg-white rounded-3xl border border-slate-200 p-6 md:p-8 space-y-4';
+const h2 = 'text-2xl font-black text-slate-900';
+const th = 'py-2 pr-4 text-left font-bold text-slate-900 border-b border-slate-300';
+const td = 'py-2 pr-4 border-b border-slate-100';
 
-      {/* Core Principles */}
-      <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-8">
-        <header className="border-b border-slate-50 pb-6">
-          <h2 className="text-3xl font-black text-slate-900">Core Principles</h2>
-          <p className="text-slate-500 mt-2 font-medium">Mathematical rigor and algorithmic sovereignty</p>
-        </header>
-
-        <div className="space-y-6">
-          <div className="flex gap-6">
-            <div className="w-16 h-16 bg-indigo-50 rounded-3xl flex items-center justify-center text-4xl flex-shrink-0">🎯</div>
-            <div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Precision Over Estimation</h3>
-              <p className="text-slate-600 leading-relaxed">All calculations use exact mathematical formulas, not approximations. We employ reducing balance amortization, compound interest with continuous compounding where applicable, and precise tax bracket marginal calculations.</p>
-            </div>
-          </div>
-
-          <div className="flex gap-6">
-            <div className="w-16 h-16 bg-emerald-50 rounded-3xl flex items-center justify-center text-4xl flex-shrink-0">📊</div>
-            <div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Transparent Data Sources</h3>
-              <p className="text-slate-600 leading-relaxed">Every data point is traceable to official government sources, central bank publications, or verified financial institutions. We cite IRS tax tables, Federal Reserve economic data, and State Department of Revenue publications.</p>
-            </div>
-          </div>
-
-          <div className="flex gap-6">
-            <div className="w-16 h-16 bg-purple-50 rounded-3xl flex items-center justify-center text-4xl flex-shrink-0">🔄</div>
-            <div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">Regular Updates</h3>
-              <p className="text-slate-600 leading-relaxed">Tax brackets, contribution limits, and regulatory thresholds are updated annually (typically January-February). Interest rate data and currency exchange rates refresh monthly. Market sentiment analysis updates in real-time via AI.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tax & Salary Calculations */}
-      <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-8">
-        <header className="border-b border-slate-50 pb-6">
-          <h2 className="text-3xl font-black text-slate-900">Tax & Salary Calculations</h2>
-          <p className="text-slate-500 mt-2 font-medium">2026 tax year specifications</p>
-        </header>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="space-y-4">
-            <h3 className="text-xl font-black text-slate-900">Federal Tax Brackets (2026)</h3>
-            <div className="bg-slate-50 p-6 rounded-3xl space-y-2 font-mono text-sm">
-              <p>10%: $0 - $12,400</p>
-              <p>12%: $12,401 - $50,400</p>
-              <p>22%: $50,401 - $105,700</p>
-              <p>24%: $105,701 - $201,775</p>
-              <p>32%: $201,776 - $256,225</p>
-              <p>35%: $256,226 - $640,600</p>
-              <p>37%: $640,601+</p>
-            </div>
-            <p className="text-xs text-slate-500 italic">Source: IRS Revenue Procedure 2025-32 (Single Filer)</p>
-          </div>
-
-          <div className="space-y-4">
-            <h3 className="text-xl font-black text-slate-900">FICA & Payroll Taxes</h3>
-            <div className="bg-slate-50 p-6 rounded-3xl space-y-3">
-              <div>
-                <p className="font-bold text-slate-900">Social Security: 6.2%</p>
-                <p className="text-sm text-slate-600">Wage base limit: $184,500 (2026)</p>
-              </div>
-              <div>
-                <p className="font-bold text-slate-900">Medicare: 1.45%</p>
-                <p className="text-sm text-slate-600">Additional 0.9% on income &gt; $200k</p>
-              </div>
-              <div>
-                <p className="font-bold text-slate-900">Self-Employment: 15.3%</p>
-                <p className="text-sm text-slate-600">(12.4% SS + 2.9% Medicare)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-indigo-50 p-8 rounded-3xl border border-indigo-100">
-          <h4 className="text-lg font-black text-indigo-900 mb-3">State Tax Handling</h4>
-          <p className="text-indigo-800 leading-relaxed">Our Salary Estimator models all 50 states' income tax structures. For states with progressive brackets (e.g., California, New York), we use marginal bracket math. For flat-tax states (e.g., Illinois, Colorado), we apply the single rate. Nine states have no income tax (Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, Wyoming, New Hampshire).</p>
-        </div>
-      </section>
-
-      {/* Loan & Mortgage Calculations */}
-      <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-8">
-        <header className="border-b border-slate-50 pb-6">
-          <h2 className="text-3xl font-black text-slate-900">Loan & Mortgage Calculations</h2>
-          <p className="text-slate-500 mt-2 font-medium">Amortization methodology and assumptions</p>
-        </header>
-
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-xl font-black text-slate-900 mb-3">EMI Formula (Reducing Balance)</h3>
-            <div className="bg-slate-900 p-6 rounded-3xl font-mono text-green-400 text-sm overflow-x-auto">
-              <code>EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)</code>
-              <p className="mt-4 text-slate-400 font-sans">Where:</p>
-              <p className="text-slate-300 font-sans">P = Principal loan amount</p>
-              <p className="text-slate-300 font-sans">r = Monthly interest rate (annual rate / 12)</p>
-              <p className="text-slate-300 font-sans">n = Total number of monthly payments</p>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-black text-slate-900 mb-3">Mortgage PITI Breakdown</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-purple-50 p-6 rounded-3xl">
-                <p className="font-black text-purple-900 mb-2">Principal & Interest</p>
-                <p className="text-purple-800 text-sm">Standard amortization formula (above)</p>
-              </div>
-              <div className="bg-purple-50 p-6 rounded-3xl">
-                <p className="font-black text-purple-900 mb-2">Property Taxes</p>
-                <p className="text-purple-800 text-sm">User input, typically 0.5-2.5% of home value annually</p>
-              </div>
-              <div className="bg-purple-50 p-6 rounded-3xl">
-                <p className="font-black text-purple-900 mb-2">Insurance</p>
-                <p className="text-purple-800 text-sm">User input, avg $800-2000/year</p>
-              </div>
-              <div className="bg-purple-50 p-6 rounded-3xl">
-                <p className="font-black text-purple-900 mb-2">PMI (if LTV &gt; 80%)</p>
-                <p className="text-purple-800 text-sm">0.3-1.5% of loan amount annually</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-rose-50 p-8 rounded-3xl border border-rose-100">
-            <h4 className="text-lg font-black text-rose-900 mb-3">⚠️ Prepayment Assumptions</h4>
-            <p className="text-rose-800 leading-relaxed">When modeling extra principal payments, we assume: (1) Payments are applied immediately to principal, (2) No prepayment penalties, (3) Monthly payment remains constant unless explicitly recalculated. Always verify your loan agreement allows penalty-free prepayment.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Investment & Retirement Calculations */}
-      <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-8">
-        <header className="border-b border-slate-50 pb-6">
-          <h2 className="text-3xl font-black text-slate-900">Investment & Retirement Calculations</h2>
-          <p className="text-slate-500 mt-2 font-medium">Growth projections and compounding logic</p>
-        </header>
-
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-xl font-black text-slate-900 mb-3">Compound Interest (Future Value)</h3>
-            <div className="bg-slate-900 p-6 rounded-3xl font-mono text-green-400 text-sm overflow-x-auto">
-              <code>FV = PV × (1 + r)^t + PMT × [((1 + r)^t - 1) / r]</code>
-              <p className="mt-4 text-slate-400 font-sans">Where:</p>
-              <p className="text-slate-300 font-sans">PV = Present value (initial investment)</p>
-              <p className="text-slate-300 font-sans">PMT = Periodic contribution (monthly SIP)</p>
-              <p className="text-slate-300 font-sans">r = Periodic return rate</p>
-              <p className="text-slate-300 font-sans">t = Number of periods</p>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-black text-slate-900 mb-3">2026 Retirement Contribution Limits</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-emerald-50 p-6 rounded-3xl text-center">
-                <p className="text-4xl font-black text-emerald-600 mb-2">$24,500</p>
-                <p className="text-sm font-bold text-emerald-900">401(k) Limit</p>
-                <p className="text-xs text-emerald-700 mt-1">+$8,000 catch-up (50+)</p>
-              </div>
-              <div className="bg-emerald-50 p-6 rounded-3xl text-center">
-                <p className="text-4xl font-black text-emerald-600 mb-2">$7,500</p>
-                <p className="text-sm font-bold text-emerald-900">IRA Limit</p>
-                <p className="text-xs text-emerald-700 mt-1">+$1,100 catch-up (50+)</p>
-              </div>
-              <div className="bg-emerald-50 p-6 rounded-3xl text-center">
-                <p className="text-4xl font-black text-emerald-600 mb-2">$7,500</p>
-                <p className="text-sm font-bold text-emerald-900">Roth IRA Limit</p>
-                <p className="text-xs text-emerald-700 mt-1">Income phase-outs apply</p>
-              </div>
-            </div>
-            <p className="text-xs text-slate-500 italic mt-4">Source: IRS Notice 2025-67</p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-black text-slate-900 mb-3">FIRE Planning (4% Rule)</h3>
-            <div className="bg-slate-50 p-6 rounded-3xl">
-              <p className="text-slate-700 leading-relaxed mb-4">The "4% Safe Withdrawal Rate" is based on the Trinity Study (1998, updated 2020). It models a 95% success probability of sustaining withdrawals over 30 years with a 50/50 stock/bond portfolio.</p>
-              <div className="bg-white p-4 rounded-2xl border border-slate-200">
-                <p className="font-mono text-sm text-slate-900">Freedom Number = Annual Expenses × 25</p>
-                <p className="text-xs text-slate-500 mt-2">Example: $60,000/year × 25 = $1,500,000 portfolio target</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Currency & Market Data */}
-      <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-sm space-y-8">
-        <header className="border-b border-slate-50 pb-6">
-          <h2 className="text-3xl font-black text-slate-900">Currency & Market Data</h2>
-          <p className="text-slate-500 mt-2 font-medium">Exchange rates and AI sentiment analysis</p>
-        </header>
-
-        <div className="space-y-6">
-          <div className="bg-sky-50 p-8 rounded-3xl border border-sky-100">
-            <h4 className="text-lg font-black text-sky-900 mb-3">Forex Exchange Rates</h4>
-            <p className="text-sky-800 leading-relaxed mb-4">Currency conversion rates are based on interbank mid-market rates (the midpoint between buy and sell prices). These represent the "true" market rate without retail markup. Data refreshes monthly from central bank publications and OECD Economic Outlook reports.</p>
-            <p className="text-xs text-sky-700 italic">Note: Actual consumer rates at banks/exchanges typically include 1-5% markup. Our tool shows the benchmark for auditing provider spreads.</p>
-          </div>
-
-          <div className="bg-indigo-50 p-8 rounded-3xl border border-indigo-100">
-            <h4 className="text-lg font-black text-indigo-900 mb-3">AI Market Sentiment</h4>
-            <p className="text-indigo-800 leading-relaxed">Market insights and sentiment analysis are generated using Google's Gemini AI (gemini-3-flash-preview for data synthesis, gemini-3-pro-preview for advice). The AI analyzes: (1) Interest rate differentials, (2) Geopolitical stability indices, (3) Historical volatility patterns, (4) Institutional vs retail app ecosystem trends.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Limitations & Disclaimers */}
-      <section className="bg-rose-50 p-12 rounded-[4rem] border-2 border-rose-200 space-y-8">
-        <header className="border-b border-rose-200 pb-6">
-          <h2 className="text-3xl font-black text-rose-900">Important Limitations</h2>
-          <p className="text-rose-700 mt-2 font-medium">What our calculators DO NOT account for</p>
-        </header>
-
-        <div className="space-y-6">
-          <div className="flex gap-4">
-            <span className="text-3xl">⚠️</span>
-            <div>
-              <h3 className="text-lg font-black text-rose-900 mb-2">Individual Circumstances</h3>
-              <p className="text-rose-800 leading-relaxed">Our tools use standardized assumptions. They cannot account for: specific state tax credits, municipal tax variations, unique loan terms, employer-specific benefit structures, or personal risk tolerance.</p>
-            </div>
-          </div>
-
-          <div className="flex gap-4">
-            <span className="text-3xl">📉</span>
-            <div>
-              <h3 className="text-lg font-black text-rose-900 mb-2">Market Volatility</h3>
-              <p className="text-rose-800 leading-relaxed">Investment projections assume constant returns. Real markets experience volatility, sequence-of-returns risk, and black swan events. Historical performance does not guarantee future results.</p>
-            </div>
-          </div>
-
-          <div className="flex gap-4">
-            <span className="text-3xl">🏛️</span>
-            <div>
-              <h3 className="text-lg font-black text-rose-900 mb-2">Regulatory Changes</h3>
-              <p className="text-rose-800 leading-relaxed">Tax laws, contribution limits, and financial regulations change. Congress can modify tax brackets, deduction limits, and retirement account rules. Always verify current year regulations with official IRS publications or a licensed tax professional.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-slate-900 p-12 rounded-[4rem] text-white text-center space-y-6">
-        <h2 className="text-3xl font-black">Not Financial Advice</h2>
-        <p className="text-slate-300 max-w-3xl mx-auto leading-relaxed text-lg">
-          QuantCurb provides <strong>mathematical models</strong>, not financial advice. We are educators and engineers, not licensed financial advisors or CPAs. For personalized guidance on taxes, investments, or major financial decisions, consult a qualified professional.
-        </p>
-        <div className="pt-6 border-t border-white/10">
-          <p className="text-sm text-slate-400 uppercase tracking-widest">Last Methodology Update: January 3, 2026</p>
-        </div>
-      </footer>
-    </article>
-  );
+const range = (list: { upTo: number | null }[], i: number) => {
+  const from = i === 0 ? 0 : (list[i - 1].upTo as number);
+  const to = list[i].upTo;
+  return to === null ? `Over ${usd(from)}` : `${usd(from)} to ${usd(to)}`;
 };
+
+const tools: Array<{ id: ToolType; name: string; how: string; not: string }> = [
+  {
+    id: ToolType.SALARY_CALC,
+    name: 'Paycheck',
+    how: 'Pay less pre-tax deductions, then the federal standard deduction and brackets, the state schedule for your filing status, Social Security, Medicare and any state payroll contributions.',
+    not: 'City and county income tax, tax credits, itemized deductions and pay that changes during the year.'
+  },
+  {
+    id: ToolType.FREELANCE_PROFIT,
+    name: '1099 income',
+    how: 'Schedule C profit, self-employment tax on 92.35% of it, half of that tax deducted, the standard deduction, the 20% business income deduction below its threshold, then the brackets.',
+    not: 'S corporations, and the wage and service-business limits above the threshold. State tax is a rough guide.'
+  },
+  {
+    id: ToolType.QUARTERLY_TAX,
+    name: 'Quarterly estimated tax',
+    how: 'The smaller of 90% of this year’s tax and 100% of last year’s (110% above $150,000 of prior-year income), less withholding, split into four equal payments, plus the total still to pay by January 15 after payments you have made.',
+    not: 'The annualized income method for uneven years.'
+  },
+  {
+    id: ToolType.ACA_SUBSIDY,
+    name: 'ACA subsidy',
+    how: 'Household income as a percentage of the prior year’s poverty line, the IRS applicable percentage for it, and the benchmark premium you enter.',
+    not: 'It does not look up plans or premiums. HealthCare.gov or your state marketplace shows those.'
+  },
+  {
+    id: ToolType.MORTGAGE_CALC,
+    name: 'Mortgage and loan payments',
+    how: 'The standard amortization formula: payment = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan, r the monthly rate and n the number of payments. Tax, insurance, HOA and PMI are added from your inputs.',
+    not: 'It does not look up rates or tax bills, or predict changes to escrow.'
+  },
+  {
+    id: ToolType.CREDIT_CARD_PAYOFF,
+    name: 'Credit card payoff',
+    how: 'Month by month: interest at the annual rate ÷ 12, minimums on every card, the rest of the budget to the target card, and freed minimums rolled to the next one.',
+    not: 'New purchases, fees and promotional rates that end.'
+  },
+  {
+    id: ToolType.INVESTMENT_CALC,
+    name: 'Investment growth and dividends',
+    how: 'Compound growth at the constant return you set, with contributions each period and an inflation adjustment to today’s dollars.',
+    not: 'Real markets do not return the same amount every year, so treat the result as a midpoint, not a forecast.'
+  },
+  {
+    id: ToolType.FIRE_PLANNER,
+    name: 'Early retirement',
+    how: 'Yearly spending divided by the withdrawal rate you choose, growth after inflation, and a simulation that draws a random return for each year.',
+    not: 'Taxes in retirement and future changes to Social Security.'
+  },
+  {
+    id: ToolType.RETIREMENT_OPTIMIZER,
+    name: '401(k) and IRA',
+    how: 'The same yearly amount in each account after tax, with the employer match, contribution limits, income phase-outs and the rule that catch-up money is Roth above $150,000 of pay applied, in today’s dollars.',
+    not: 'Plan fees, vesting schedules and state tax.'
+  },
+  {
+    id: ToolType.CHILD_TAX_CREDIT,
+    name: 'Child tax credit',
+    how: 'The credit per qualifying child and other dependent, cut by $50 for each $1,000 (or part) of income above the threshold, then split into the part that offsets tax and the refundable part based on earned income.',
+    not: 'The separate refund rule for families with three or more children who pay a lot of payroll tax.'
+  },
+  {
+    id: ToolType.CRYPTO_TAX_LOSS,
+    name: 'Crypto tax loss',
+    how: 'Short-term and long-term results are netted the way Schedule D does it, up to $3,000 of what is left offsets other income, and the rest carries forward.',
+    not: 'Cost basis methods, fees and state tax.'
+  },
+  {
+    id: ToolType.LOAN_COMPARE,
+    name: 'Loan comparison',
+    how: 'Both loans on the amortization formula. Refinance divides closing costs by the monthly saving. Borrowing limit works back from the debt-to-income ratio you set.',
+    not: 'Fees when two offers are compared, and any approval decision.'
+  },
+  {
+    id: ToolType.DTI_CALCULATOR,
+    name: 'Debt-to-income ratio',
+    how: 'Housing cost, and housing plus all other monthly debt payments, each divided by gross monthly income.',
+    not: 'Credit score, savings and other things a lender weighs.'
+  },
+  {
+    id: ToolType.NET_WORTH,
+    name: 'Net worth and emergency fund',
+    how: 'Assets minus debts, and savings divided by monthly spending. The numbers are yours, with no market data behind them.',
+    not: 'Tax due if you sold an asset or emptied a retirement account.'
+  },
+  {
+    id: ToolType.EXCEL_MODELER,
+    name: 'DCF modeler',
+    how: 'Projected free cash flow and a terminal value, discounted at a cost of capital built from the inputs you set.',
+    not: 'Any company data. Small changes to growth or the discount rate move the result a lot.'
+  },
+  {
+    id: ToolType.OPTIONS_STRATEGY_VISUALIZER,
+    name: 'Options visualizer',
+    how: 'Profit or loss of each leg at expiration, added together and multiplied by 100 shares a contract. The line for before expiration uses the Black-Scholes formula and the volatility you set.',
+    not: 'Live prices, commissions, dividends and early assignment.'
+  },
+  {
+    id: ToolType.CURRENCY_CONV,
+    name: 'Currency converter',
+    how: 'Your amount times a dated reference rate shown on the page.',
+    not: 'Live quotes and the margin a bank or card adds.'
+  }
+];
+
+const Methodology: React.FC = () => (
+  <article className="max-w-4xl space-y-8 pb-10 text-slate-700 leading-relaxed">
+    <header className="space-y-4 pt-4">
+      <h1 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">How we calculate</h1>
+      <p className="text-lg text-slate-600">
+        The formula, the source and the limits behind the calculators. The tax tables on this page are read from the same
+        file the calculators use, so the two cannot differ.
+      </p>
+      <p className="text-sm text-slate-500">Figures last checked December 24, 2026.</p>
+    </header>
+
+    <section className={card}>
+      <h2 className={h2}>Federal income tax, tax year 2026</h2>
+      <p>
+        The standard deduction is {usd(FEDERAL_2026.standardDeduction.single)} for a single filer,{' '}
+        {usd(FEDERAL_2026.standardDeduction.married)} for a married couple filing jointly and{' '}
+        {usd(FEDERAL_2026.standardDeduction.hoh)} for a head of household. What is left is taxed in slices:
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr><th className={th}>Rate</th><th className={th}>Single</th><th className={th}>Married filing jointly</th><th className={th}>Head of household</th></tr>
+          </thead>
+          <tbody>
+            {FEDERAL_2026.brackets.single.map((b, i) => (
+              <tr key={b.rate}>
+                <td className={`${td} font-bold`}>{Math.round(b.rate * 100)}%</td>
+                <td className={td}>{range(FEDERAL_2026.brackets.single, i)}</td>
+                <td className={td}>{range(FEDERAL_2026.brackets.married, i)}</td>
+                <td className={td}>{range(FEDERAL_2026.brackets.hoh, i)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm">
+        Source: <a className={link} href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS Rev. Proc. 2025-32</a>. These
+        apply to the return filed in early 2027.
+      </p>
+    </section>
+
+    <section className={card}>
+      <h2 className={h2}>Payroll taxes, 2026</h2>
+      <ul className="list-disc pl-6 space-y-1">
+        <li>Social Security: {(FICA_2026.socialSecurity.rate * 100).toFixed(1)}% of wages up to {usd(FICA_2026.socialSecurity.wageBase)}.</li>
+        <li>Medicare: {(FICA_2026.medicare.rate * 100).toFixed(2)}% of all wages.</li>
+        <li>
+          Additional Medicare Tax: {(FICA_2026.medicare.additionalRate * 100).toFixed(1)}% above{' '}
+          {usd(FICA_2026.medicare.additionalThreshold.single)}, or {usd(FICA_2026.medicare.additionalThreshold.married)} on a joint return.
+        </li>
+        <li>Self-employed people pay both halves, 15.3%, on 92.35% of net earnings.</li>
+      </ul>
+      <p className="text-sm">
+        Sources: <a className={link} href={FICA_2026.socialSecurity.sourceUrl}>SSA 2026 fact sheet</a> and{' '}
+        <a className={link} href={FICA_2026.medicare.sourceUrl}>IRS Topic 751</a>.
+      </p>
+    </section>
+
+    <section className={card}>
+      <h2 className={h2}>State income tax and payroll contributions</h2>
+      <p>
+        Every state and DC has its own 2026 schedule in the calculator: brackets, deductions, exemptions or credits, and
+        employee contributions such as disability insurance or paid leave. Each{' '}
+        <Link href="/salary-tax-estimator/" className={link}>state paycheck page</Link> shows the schedule it applies, links the
+        state document and says where a figure is still a draft. Eight states tax no income at all, and Washington taxes
+        only large long-term capital gains, so wages there are not taxed.
+      </p>
+      <p>
+        Health premiums paid through a workplace cafeteria plan are left out of the wage base for payroll contributions in
+        Alaska, California, Connecticut, Delaware, Oregon (paid leave), Rhode Island and Vermont. We could not confirm the
+        rule for Hawaii, Maine, New York, Pennsylvania, Washington and Oregon&apos;s transit tax, so those are worked out on
+        gross pay, which can overstate them by a few dollars.
+      </p>
+    </section>
+
+    <section className={card}>
+      <h2 className={h2}>Retirement contribution limits</h2>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead><tr><th className={th}>Limit</th><th className={th}>2026</th><th className={th}>2027</th></tr></thead>
+          <tbody>
+            {[
+              ['401(k) contributions', RETIREMENT_LIMITS_2026.k401, RETIREMENT_LIMITS_2027.k401],
+              ['401(k) catch-up, age 50 and over', RETIREMENT_LIMITS_2026.k401CatchUp, RETIREMENT_LIMITS_2027.k401CatchUp],
+              ['401(k) catch-up, ages 60 to 63', RETIREMENT_LIMITS_2026.k401CatchUp60to63, RETIREMENT_LIMITS_2027.k401CatchUp60to63],
+              ['IRA contributions', RETIREMENT_LIMITS_2026.ira, RETIREMENT_LIMITS_2027.ira],
+              ['IRA catch-up, age 50 and over', RETIREMENT_LIMITS_2026.iraCatchUp, RETIREMENT_LIMITS_2027.iraCatchUp]
+            ].map(([k, a, b]) => (
+              <tr key={k as string}><td className={td}>{k}</td><td className={td}>{usd(a as number)}</td><td className={td}>{usd(b as number)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm">Sources: IRS Notice 2025-67 for 2026 and IRS Notice 2026-66 for 2027.</p>
+    </section>
+
+    <section className={card}>
+      <h2 className={h2}>What each calculator does and leaves out</h2>
+      <dl className="space-y-6">
+        {tools.map((t) => (
+          <div key={t.id}>
+            <dt className="font-bold text-slate-900"><Link href={toolPath(t.id)} className="hover:underline">{t.name}</Link></dt>
+            <dd className="mt-1">{t.how}</dd>
+            <dd className="mt-1 text-sm text-slate-600"><strong>Left out:</strong> {t.not}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section className={card}>
+      <h2 className={h2}>Testing and updates</h2>
+      <p>
+        In December 2026 the calculators were run through close to a thousand test cases against separately written
+        calculations. Federal and state tax tables are replaced when the new tax year&apos;s documents are published.
+        Exchange rates in the currency converter are dated on the page and are not live.
+      </p>
+      <p>
+        Found a figure that does not match its source? <Link href="/contact-us/" className={link}>Send it to us</Link> with the
+        page address and your inputs.
+      </p>
+    </section>
+  </article>
+);
 
 export default Methodology;

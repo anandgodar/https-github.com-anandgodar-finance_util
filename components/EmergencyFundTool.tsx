@@ -1,8 +1,38 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
 import CalculatorFAQ from './CalculatorFAQ';
+import ToolSources from './ToolSources';
 import { ToolType } from '../types';
+import { clampNumber } from '../lib/clamp-number';
+
+// #region calc
+const ESSENTIAL_SHARE = 0.7; // our assumption for what is left after cutting non-essentials
+const LIFE_COVER_YEARS = 10;
+
+const computeEmergencyFund = (
+  monthlyExpenses: number,
+  savings: number,
+  targetMonths: number,
+  essentialsOnly: boolean,
+  costIncreasePct: number,
+  debts: number
+) => {
+  const spending = clampNumber(monthlyExpenses, 0, 1e9);
+  const cash = clampNumber(savings, 0, 1e12);
+  const monthlyNeed = spending * (essentialsOnly ? ESSENTIAL_SHARE : 1) * (1 + clampNumber(costIncreasePct, 0, 1000) / 100);
+  const target = monthlyNeed * clampNumber(targetMonths, 0, 600);
+  return {
+    monthlyNeed,
+    target,
+    runwayMonths: monthlyNeed > 0 ? cash / monthlyNeed : null,
+    progress: target > 0 ? Math.min(100, (cash / target) * 100) : 100,
+    shortfall: Math.max(0, target - cash),
+    lifeCover: Math.max(0, clampNumber(debts, 0, 1e12) + spending * 12 * LIFE_COVER_YEARS - cash),
+  };
+};
+// #endregion calc
 
 interface EmergencyFundToolProps {
   onNavigate?: (tool: ToolType) => void;
@@ -12,68 +42,30 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
   const [monthlyExpenses, setMonthlyExpenses] = useState<number>(4500);
   const [currentCash, setCurrentCash] = useState<number>(12000);
   const [targetMonths, setTargetMonths] = useState<number>(6);
-  const [totalDebts, setTotalDebts] = useState<number>(350000);
+  const [totalDebts, setTotalDebts] = useState<number>(250000);
   
-  // New Expert Gaps
   const [essentialsOnly, setEssentialsOnly] = useState<boolean>(false);
   const [inflationStress, setInflationStress] = useState<number>(0); // 0% to 50% increase
 
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
-  const stats = useMemo(() => {
-    // Determine the baseline cost
-    const baseline = essentialsOnly ? monthlyExpenses * 0.7 : monthlyExpenses;
-    const stressedMonthly = baseline * (1 + inflationStress / 100);
-    
-    const survivalNumber = stressedMonthly * targetMonths;
-    const currentRunway = stressedMonthly > 0 ? currentCash / stressedMonthly : 0;
-    const progress = Math.min(100, (currentCash / survivalNumber) * 100);
-    
-    // Insurance need logic (Term Life)
-    const incomeReplacementNeed = monthlyExpenses * 12 * 10; // 10 years replacement
-    const insuranceNeed = Math.max(0, (totalDebts + incomeReplacementNeed) - currentCash);
-
-    return { 
-      survivalNumber, 
-      currentRunway, 
-      progress, 
-      insuranceNeed, 
-      stressedMonthly,
-      essentialMonthly: monthlyExpenses * 0.7 
-    };
-  }, [monthlyExpenses, currentCash, targetMonths, totalDebts, essentialsOnly, inflationStress]);
-
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const contextData = { ...stats, essentialsOnly, inflationStress };
-    const msg = await getFinancialAdvice(contextData, 'Emergency Fund Risk, Inflation Stress & Protection Audit');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2500);
-    return () => clearTimeout(timer);
-  }, [currentCash, monthlyExpenses, essentialsOnly, inflationStress]);
+  const stats = useMemo(
+    () => computeEmergencyFund(monthlyExpenses, currentCash, targetMonths, essentialsOnly, inflationStress, totalDebts),
+    [monthlyExpenses, currentCash, targetMonths, totalDebts, essentialsOnly, inflationStress]
+  );
+  const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
   return (
     <article className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-500 pb-24">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 bg-white p-12 rounded-[4.5rem] border border-slate-100 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-[100px] -mr-32 -mt-32"></div>
         <div className="relative z-10 flex-1">
-          <div className="flex items-center gap-3 mb-4">
-             <span className="px-4 py-1.5 bg-emerald-600 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg shadow-emerald-100">Protection Layer</span>
-             <span className="text-slate-400 font-bold text-[10px] uppercase tracking-widest">Protocol v4.1</span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter leading-tight">Emergency <span className="text-emerald-600">Guard</span></h1>
-          <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg leading-relaxed">The bedrock of your financial fortress. Calculate your liquid safety net and stress-test your survival runway against inflation.</p>
+          <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter leading-tight">Emergency Fund <span className="text-emerald-600">Calculator</span></h1>
+          <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg leading-relaxed">See how many months your savings would cover, how much a 3, 6, 12 or 24 month fund takes, and what higher prices would do to it.</p>
         </div>
         <div className="bg-emerald-600 px-12 py-10 rounded-[3.5rem] text-white shadow-2xl relative overflow-hidden flex flex-col items-center justify-center min-w-[300px] border border-emerald-500">
           <div className="relative z-10 text-center">
-            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-100 mb-2">Liquid Survival Runway</h2>
+            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-100 mb-2">Your Savings Cover</h2>
             <div className="flex items-end justify-center gap-2">
-               <p className="text-6xl font-black tracking-tighter leading-none">{stats.currentRunway.toFixed(1)}</p>
+               <p className="text-6xl font-black tracking-tighter leading-none">{stats.runwayMonths === null ? '---' : stats.runwayMonths > 999 ? '999+' : stats.runwayMonths.toFixed(1)}</p>
                <span className="text-lg font-black text-emerald-100 uppercase mb-1">Months</span>
             </div>
           </div>
@@ -87,21 +79,21 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
         <div className="lg:col-span-5 space-y-8">
           <section className="bg-white p-10 rounded-[3.5rem] border border-slate-100 shadow-sm space-y-10">
             <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-6 flex justify-between items-center">
-               <span>Baseline Parameters</span>
+               <span>Your Figures</span>
                <button 
                   onClick={() => setEssentialsOnly(!essentialsOnly)} 
                   className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${essentialsOnly ? 'bg-slate-900 text-white shadow-lg' : 'bg-slate-50 text-slate-400'}`}
                >
-                  {essentialsOnly ? 'Essentials Mode ON' : 'Essentials Only?'}
+                  {essentialsOnly ? 'Essentials (70%) on' : 'Essentials only?'}
                </button>
             </h3>
             <div className="space-y-10">
               <div className="space-y-4">
                 <div className="flex justify-between items-end px-2">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Target Survival Cost ($/mo)</label>
-                  <span className="text-xl font-black text-slate-900">${Math.round(stats.stressedMonthly).toLocaleString()}</span>
+                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Monthly Spending ($)</label>
+                  <span className="text-xl font-black text-slate-900">{usd(stats.monthlyNeed)} used</span>
                 </div>
-                <input 
+                <input aria-label="Monthly Spending ($)" 
                   type="number" inputMode="decimal" 
                   value={monthlyExpenses} 
                   onChange={e => setMonthlyExpenses(Number(e.target.value))} 
@@ -111,10 +103,10 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
 
               <div className="space-y-4">
                 <div className="flex justify-between items-end px-2">
-                  <label className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Liquid Shield Balance ($)</label>
+                  <label className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Emergency Savings ($)</label>
                   <span className="text-xl font-black text-emerald-600">${currentCash.toLocaleString()}</span>
                 </div>
-                <input 
+                <input aria-label="Emergency Savings ($)" 
                   type="number" inputMode="decimal" 
                   value={currentCash} 
                   onChange={e => setCurrentCash(Number(e.target.value))} 
@@ -124,10 +116,10 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
 
               <div className="pt-6 space-y-4">
                 <div className="flex justify-between items-end px-2">
-                   <label className="text-[10px] font-black text-rose-500 uppercase tracking-widest">Inflation Stress Test (%)</label>
+                   <label className="text-[10px] font-black text-rose-500 uppercase tracking-widest">If Costs Rose By (%)</label>
                    <span className="text-sm font-black text-rose-600">+{inflationStress}%</span>
                 </div>
-                <input 
+                <input aria-label="If Costs Rose By (%)" 
                   type="range" 
                   min="0" 
                   max="50" 
@@ -136,13 +128,13 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                   className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-rose-500" 
                 />
                 <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase tracking-widest px-1">
-                   <span>Stability</span>
-                   <span>High Inflation Scenario</span>
+                   <span>Today&apos;s prices</span>
+                   <span>50% higher</span>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Shield Target Duration</label>
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Target Size</label>
                 <div className="grid grid-cols-4 gap-3">
                   {[3, 6, 12, 24].map(m => (
                     <button 
@@ -163,8 +155,8 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
           <div className="grid md:grid-cols-2 gap-8">
             <section className="bg-white p-12 rounded-[4rem] border border-slate-100 shadow-xl space-y-10 flex flex-col items-center justify-center text-center">
               <div className="space-y-2">
-                <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Shield Progress</h3>
-                <p className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest">Target: {targetMonths} Months of Capital</p>
+                <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Progress to Target</h3>
+                <p className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest">Target: {targetMonths} months, {usd(stats.target)}</p>
               </div>
               <div className="relative w-56 h-56 flex items-center justify-center">
                  <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
@@ -184,12 +176,12 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                  </svg>
                  <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <span className="text-4xl font-black text-slate-900">{Math.round(stats.progress)}%</span>
-                    <span className="text-[9px] font-black text-slate-400 uppercase mt-1 tracking-widest">Capitalized</span>
+                    <span className="text-[9px] font-black text-slate-400 uppercase mt-1 tracking-widest">saved</span>
                  </div>
               </div>
               <div className="space-y-4">
-                <p className="text-sm font-bold text-slate-500 max-w-[240px] leading-relaxed italic">
-                  "You need <strong>${Math.max(0, stats.survivalNumber - currentCash).toLocaleString()}</strong> more to reach full immunity at current burn rates."
+                <p className="text-sm font-bold text-slate-500 max-w-[240px] leading-relaxed">
+                  {stats.shortfall > 0 ? <>You need <strong>{usd(stats.shortfall)}</strong> more to reach {targetMonths} months.</> : <>You have reached {targetMonths} months.</>}
                 </p>
                 <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
                    <div style={{ width: `${stats.progress}%` }} className="h-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></div>
@@ -205,189 +197,166 @@ const EmergencyFundTool: React.FC<EmergencyFundToolProps> = ({ onNavigate }) => 
                 <div className="space-y-1">
                   <h4 className="text-[10px] font-black text-indigo-200 uppercase tracking-widest flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-indigo-300"></span>
-                    Protection Protocol
+                    A related question
                   </h4>
-                  <h3 className="text-3xl font-black tracking-tighter">Insurance Triage</h3>
+                  <h3 className="text-3xl font-black tracking-tighter">Life Insurance Gap</h3>
                 </div>
                 
                 <div className="space-y-6">
                   <div className="bg-white/10 p-6 rounded-3xl border border-white/10 backdrop-blur-md">
-                     <p className="text-[10px] font-black text-indigo-100 uppercase mb-1">Recommended Term Life Coverage</p>
-                     <p className="text-4xl font-black tracking-tighter">${(stats.insuranceNeed / 1000000).toFixed(1)}M</p>
+                     <p className="text-[10px] font-black text-indigo-100 uppercase mb-1">Debts + 10 Years of Spending - Savings</p>
+                     <p className="text-4xl font-black tracking-tighter">{usd(stats.lifeCover)}</p>
                   </div>
                   <div className="space-y-4">
-                     <p className="text-xs text-indigo-100 opacity-80 leading-relaxed font-medium">
-                       Based on modeled liabilities (${totalDebts.toLocaleString()}) and 10-year income replacement metrics.
+                     <label className="block text-[10px] font-black text-indigo-100 uppercase tracking-widest">
+                       Debts to pay off, including mortgage ($)
+                       <input
+                         type="number" inputMode="decimal"
+                         value={totalDebts}
+                         onChange={e => setTotalDebts(Number(e.target.value))}
+                         className="mt-2 w-full p-3 bg-white/10 border border-white/20 rounded-2xl font-black text-lg text-white"
+                       />
+                     </label>
+                     <p className="text-xs text-indigo-100 leading-relaxed font-medium">
+                       A rough size for a term life policy if someone depends on your income. It ignores Social Security survivor benefits, college costs and cover you already have.
                      </p>
-                     <button className="w-full py-4 bg-white text-indigo-600 rounded-[1.2rem] font-black text-[10px] uppercase tracking-widest shadow-xl hover:scale-105 transition-all">
-                        Audit Protection Plan
-                     </button>
                   </div>
                 </div>
               </div>
             </section>
           </div>
 
-          <aside className="bg-slate-900 p-12 rounded-[4.5rem] text-white flex items-start gap-12 shadow-2xl relative overflow-hidden group min-h-[320px]">
-            <div className="text-7xl relative z-10 transition-transform group-hover:scale-110" aria-hidden="true">🤖</div>
-            <div className="flex-1 space-y-6 relative z-10">
-               <div className="flex items-center gap-3">
-                 <h4 className="text-emerald-400 font-black uppercase text-[10px] tracking-widest">Risk Triage Intelligence</h4>
-                 <div className="h-px flex-1 bg-white/10"></div>
-               </div>
-               {loadingAdvice ? (
-                 <div className="space-y-3 animate-pulse">
-                   <div className="h-4 bg-white/10 rounded w-full"></div>
-                   <div className="h-4 bg-white/10 rounded w-4/5"></div>
-                   <div className="h-4 bg-white/10 rounded w-3/4"></div>
-                 </div>
-               ) : (
-                 <p className="text-2xl text-slate-200 italic font-medium leading-relaxed">{advice}</p>
-               )}
-            </div>
-            <div className="absolute -left-20 -bottom-20 text-[280px] font-black text-white/[0.03] pointer-events-none select-none tracking-tighter">GUARD</div>
-          </aside>
         </div>
       </div>
 
-      <section className="mt-20 pt-20 border-t border-slate-200 space-y-24">
-        <header className="max-w-4xl text-center mx-auto space-y-6">
-          <h3 className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.5em]">The Safety Tiers</h3>
-          <h2 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight">Anatomy of the <span className="text-emerald-600">Liquid Fortress</span></h2>
-          <p className="text-slate-500 text-xl font-medium leading-relaxed max-w-2xl mx-auto">
-            Emergency funds are not just for disasters. They are "Freedom Capital" that allows you to take risks in other asset classes without the fear of liquidation.
+      <section className="mt-20 pt-16 border-t border-slate-200 space-y-10">
+        <header className="max-w-3xl space-y-4">
+          <h2 className="text-3xl font-black text-slate-900 leading-tight tracking-tight">Choosing 3, 6 or 12 months</h2>
+          <p className="text-slate-600 leading-relaxed font-medium">
+            Three to six months of spending is a common guideline, not a rule with a formula behind it. The main risk it covers is losing
+            your income, so how long jobs take to replace is a useful check. In November 2026, half of unemployed people in the US had
+            been looking for 12.2 weeks or less, but the average was 27.4 weeks, and 28% had been looking for 27 weeks or more (Bureau of Labor Statistics).
           </p>
         </header>
-
-        <div className="grid md:grid-cols-3 gap-16">
-          <section className="space-y-6 group">
-            <div className="w-16 h-16 bg-slate-900 text-white rounded-[1.5rem] flex items-center justify-center text-2xl group-hover:rotate-6 transition-transform shadow-xl">🛡️</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight uppercase tracking-tight">Tier 1: <br/>The Starter Shield</h4>
-            <p className="text-slate-500 text-base leading-relaxed font-medium">
-              A mandatory <strong>$2,500 - $5,000</strong> reserve designed to stop the "Debt Loop." This tier covers 90% of minor household or automotive emergencies, preventing you from ever touching high-interest credit again.
-            </p>
-          </section>
-          <section className="space-y-6 group">
-            <div className="w-16 h-16 bg-emerald-600 text-white rounded-[1.5rem] flex items-center justify-center text-2xl group-hover:rotate-6 transition-transform shadow-xl shadow-emerald-100">🌊</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight uppercase tracking-tight">Tier 2: <br/>The Core 6 Runway</h4>
-            <p className="text-slate-500 text-base leading-relaxed font-medium">
-              The professional benchmark. <strong>6 months</strong> of living expenses adjusted for inflation. This tier protects you during full employment gaps or medical hiatus, ensuring your investment portfolio remains untouched during market lows.
-            </p>
-          </section>
-          <section className="space-y-6 group">
-            <div className="w-16 h-16 bg-indigo-600 text-white rounded-[1.5rem] flex items-center justify-center text-2xl group-hover:rotate-6 transition-transform shadow-xl shadow-indigo-100">🚀</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight uppercase tracking-tight">Tier 3: <br/>Opportunity Cash</h4>
-            <p className="text-slate-500 text-base leading-relaxed font-medium">
-              <strong>12+ months</strong> of capital. At this stage, your safety net transitions into an "Opportunity Fund." This cash allows for aggressive asset acquisition during market crashes (Blood-in-the-streets strategy).
-            </p>
-          </section>
+        <div className="overflow-x-auto bg-white rounded-3xl border border-slate-200 p-6">
+          <h3 className="text-lg font-black text-slate-900 mb-4">What each target costs</h3>
+          <div className="overflow-x-auto"><table className="w-full text-sm text-left">
+            <thead>
+              <tr className="border-b border-slate-300 text-slate-900">
+                <th className="py-2 pr-4">Monthly spending</th><th className="py-2 pr-4">3 months</th><th className="py-2 pr-4">6 months</th><th className="py-2 pr-4">12 months</th><th className="py-2">6 months, essentials at 70%</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700">
+              {[3000, 4500, 6000, 8000].map((m) => (
+                <tr key={m} className="border-b border-slate-100">
+                  <td className="py-2 pr-4">{usd(m)}</td><td className="py-2 pr-4">{usd(m * 3)}</td><td className="py-2 pr-4">{usd(m * 6)}</td><td className="py-2 pr-4">{usd(m * 12)}</td><td className="py-2">{usd(m * 6 * ESSENTIAL_SHARE)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
         </div>
-
-        <div className="bg-slate-50 p-12 md:p-16 rounded-[4rem] border border-slate-100 grid lg:grid-cols-2 gap-16 items-center">
-           <div className="space-y-6">
-              <h4 className="text-2xl font-black text-slate-900">Why Stress-Testing Matters</h4>
-              <p className="text-slate-500 font-medium leading-relaxed">
-                Most people plan their safety net based on today's prices. However, inflation and personal "Lifestyle Creep" can erode a 6-month fund into a 4-month fund in just a few years. Our **Inflation Stress Test** helps you visualize this decay and proactively over-capitalize your protection layer.
-              </p>
-           </div>
-           <div className="grid grid-cols-2 gap-6">
-              <div className="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
-                 <p className="text-[10px] font-black text-emerald-500 uppercase mb-2">Essential Cost</p>
-                 <p className="text-2xl font-black text-slate-900">${Math.round(stats.essentialMonthly).toLocaleString()}</p>
-                 <p className="text-[9px] text-slate-400 font-bold uppercase mt-1">Lean Survival Burn</p>
-              </div>
-              <div className="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
-                 <p className="text-[10px] font-black text-rose-500 uppercase mb-2">Stressed Cost</p>
-                 <p className="text-2xl font-black text-slate-900">${Math.round(stats.stressedMonthly).toLocaleString()}</p>
-                 <p className="text-[9px] text-slate-400 font-bold uppercase mt-1">With {inflationStress}% Inflation</p>
-              </div>
-           </div>
+        <div className="grid md:grid-cols-3 gap-10">
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900">About 3 months can do</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">Two steady paychecks, no dependents, low fixed bills, or skills that are easy to re-hire.</p>
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900">Aim for 6 or more</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">One income for the household, children, a mortgage, or a specialized job where openings are rare.</p>
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-xl font-black text-slate-900">Consider 12</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">Self-employment, commission pay or a health condition that could stop you working. Cash beyond that loses ground to inflation.</p>
+          </div>
         </div>
+        <p className="text-slate-600 leading-relaxed font-medium max-w-3xl">
+          The cost slider shows how rising prices shrink a fund. If your costs rise 20%, savings that covered 6 months cover 5. The
+          Essentials button assumes you could cut spending to 70%; if you know your own bare-bones figure, enter that as monthly spending instead.
+        </p>
       </section>
 
       {/* Related Resources Section */}
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_EMERGENCY_FUND)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_EMERGENCY_RULE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">📖 How Much Emergency Fund Do I Need?</h3>
-            <p className="text-sm text-slate-600">Complete guide to emergency fund planning, the 3-6 month rule, and where to keep your savings.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.NET_WORTH)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <h3 className="font-bold text-slate-900 mb-2">📖 The 6-Month Emergency Fund Rule</h3>
+            <p className="text-sm text-slate-600">When six months is right, when it is not, and where to keep the money.</p>
+          </Link>
+          <Link href={toolPath(ToolType.NET_WORTH)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📊 Net Worth Tracker</h3>
             <p className="text-sm text-slate-600">Track your total net worth including emergency fund, investments, and assets.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.INVESTMENT_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.INVESTMENT_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📈 Investment Calculator</h3>
-            <p className="text-sm text-slate-600">See how your emergency fund could grow if invested, but remember: emergency funds should be liquid!</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <p className="text-sm text-slate-600">Project long-term savings once the emergency fund is full.</p>
+          </Link>
+          <Link href={toolPath(ToolType.SALARY_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💰 Salary Calculator</h3>
             <p className="text-sm text-slate-600">Calculate your take-home pay to determine how much you can save for your emergency fund each month.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="Emergency Fund Calculator"
-        calculatorUrl="https://quantcurb.com/emergency-fund-guard"
+        calculatorUrl="https://quantcurb.com/emergency-fund-guard/"
         faqs={[
           {
             question: "How much should I have in my emergency fund?",
-            answer: "The general rule is 3-6 months of expenses. Start with 3 months if you're building your fund, then work toward 6 months. If you have variable income, are self-employed, or have dependents, aim for 6-12 months. Our calculator helps you determine the exact amount based on your monthly expenses and target duration."
+            answer: "A common guideline is three to six months of spending. On $4,500 a month that is $13,500 to $27,000. Lean toward six or more if you have one income, children, irregular pay or a job that would take a long time to replace. If you are starting from nothing, one month's spending is a sensible first target."
           },
           {
             question: "What is the 3-6 month rule for emergency funds?",
-            answer: "The 3-6 month rule means having enough cash to cover 3-6 months of living expenses. This provides a financial buffer if you lose your job, face medical expenses, or encounter unexpected expenses. Our calculator shows how many months your current savings will last and how much more you need to reach your target."
+            answer: "It means keeping enough cash to pay three to six months of living costs, mainly in case your income stops. Count spending, not salary: if you earn $6,000 after tax but spend $4,500, six months is $27,000, not $36,000. The calculator shows how many months your current savings cover."
           },
           {
             question: "Should I include my emergency fund in my net worth?",
-            answer: "Yes, your emergency fund is part of your net worth. However, it should be kept separate from your investment portfolio. Emergency funds should be liquid (easily accessible) and low-risk, while investments can be in stocks, bonds, or real estate for long-term growth."
+            answer: "Yes. It is cash you own, so it counts as an asset. Just keep it apart from money you invest, so that you are not forced to sell investments after prices have fallen."
           },
           {
             question: "Where should I keep my emergency fund?",
-            answer: "Keep your emergency fund in a high-yield savings account, money market account, or short-term CD. These accounts are FDIC-insured, liquid (you can access funds quickly), and earn some interest. Don't invest emergency funds in stocks or bonds, as you may need to access them during market downturns."
+            answer: "In a savings account or money market deposit account you can draw on within a day or two, ideally one that pays a competitive rate. At an FDIC-insured bank, deposits are covered up to $250,000 per depositor, per bank, per ownership category. A CD is insured too but usually charges a penalty for early withdrawal. Money market mutual funds are investments, not deposits, so FDIC insurance does not cover them."
           },
           {
             question: "How do I calculate my emergency fund if I'm self-employed?",
-            answer: "Self-employed individuals should aim for 6-12 months of expenses due to variable income. Use your average monthly expenses and multiply by your target duration. Our calculator includes an inflation stress test to account for rising costs and helps you see how your fund would hold up during tough times."
+            answer: "Use personal spending, not business revenue, and aim higher than an employee would, for example 6 to 12 months, because income can drop without warning and most self-employed people cannot claim regular unemployment benefits. Keep money set aside for quarterly taxes in a separate account so it does not count toward the fund."
           },
           {
             question: "What expenses should I include in my emergency fund calculation?",
-            answer: "Include all essential expenses: housing (rent/mortgage), utilities, food, transportation, insurance, minimum debt payments, and healthcare. You can use 'Essentials Only' mode in our calculator, which calculates based on 70% of your expenses (cutting non-essential spending during emergencies)."
+            answer: "Rent or mortgage, utilities, food, transport, insurance, health care, minimum debt payments and child care. If you would lose employer health insurance along with your job, add the cost of replacing it. The Essentials button applies a flat 70% to whatever you enter."
           },
           {
             question: "Should I use my emergency fund to pay off debt?",
-            answer: "Generally, no. Your emergency fund protects you from going into more debt during emergencies. However, if you have high-interest debt (credit cards >20% APR) and a small emergency fund, you might keep a minimal fund ($1,000-$2,500) while aggressively paying off debt, then rebuild your fund. Our calculator helps you see the trade-offs."
+            answer: "Not all of it. With no cash, the next repair goes back on the card. A common compromise is to keep about one month of spending, put everything else toward debt that costs around 20% a year or more, then rebuild the fund. With low-rate debt there is less reason to drain savings."
           },
           {
             question: "How often should I review my emergency fund?",
-            answer: "Review your emergency fund annually or whenever your expenses change significantly (new job, move, family changes). Use our inflation stress test to see how rising costs affect your fund's purchasing power. If your expenses increase by 20%, your 6-month fund might only last 5 months."
+            answer: "Once a year, and whenever your rent, household or job changes. If your costs have gone up 20%, a fund that covered 6 months now covers 5."
           }
         ]}
       />
 
-      <footer className="text-center pt-12 border-t border-slate-100 flex flex-col items-center gap-6">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">QuantCurb Survival Hub v4.5 • Risk Mitigation Modeling Protocol</p>
-        <div className="flex gap-4">
-           {['Stress Tested', 'Inflation Guard', 'Tiered Liquidity', 'Triage Protocol'].map(tag => (
-             <span key={tag} className="text-[8px] font-black text-slate-400 bg-slate-50 px-3 py-1 rounded-full border border-slate-100 uppercase tracking-widest">{tag}</span>
-           ))}
-        </div>
-      </footer>
+      <ToolSources
+        checked="December 24, 2026"
+        items={[
+          { label: 'Bureau of Labor Statistics, Table A-12: unemployed people by duration of unemployment, November 2026', url: 'https://www.bls.gov/news.release/empsit.t12.htm' },
+          { label: 'FDIC: Understanding Deposit Insurance', url: 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance' },
+        ]}
+      />
     </article>
   );
 };

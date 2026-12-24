@@ -3,9 +3,15 @@ import type { StateTaxSpec } from './types';
 const RETRIEVED = '2026-10-24';
 
 const IN_DN1 = {
-  source: 'Indiana Department of Revenue, Departmental Notice #1 (R47 / 10-26, effective 1 Oct 2026) — "For 2026, the state adjusted gross income tax rate for individuals is 2.95%"; $1,000 per exemption; county rates by county',
+  source: 'Indiana Department of Revenue, Departmental Notice #1: $1,000 per exemption and withholding rates by county (the page now shows the January 2027 edition)',
   sourceUrl: 'https://www.in.gov/dor/files/dn01.pdf',
   retrievedAt: RETRIEVED,
+};
+
+const IN_RATE = {
+  source: 'Indiana Department of Revenue, Rates, Fees and Penalties: "The Indiana Individual adjusted gross income tax rate for 2026 is 2.95% and will adjust in 2027 to 2.90%"',
+  sourceUrl: 'https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/',
+  retrievedAt: '2026-12-24',
 };
 
 const IN_IB33 = {
@@ -22,7 +28,7 @@ export const INDIANA: StateTaxSpec = {
   rateLead: 'flat 2.95% state tax + county tax',
   summary:
     'Indiana taxes 2026 wages at a flat 2.95% after a $1,000 personal exemption, and every county adds its own local income tax — 2.02% in Marion County (Indianapolis), for example — which this calculator lists but does not add.',
-  wageTax: { kind: 'flat', rate: 0.0295, ...IN_DN1 },
+  wageTax: { kind: 'flat', rate: 0.0295, ...IN_RATE },
   deduction: { kind: 'exemption', single: 1000, married: 2000, hoh: 1000, ...IN_DN1 },
   payrollDeductions: [],
   lines: [
@@ -30,8 +36,8 @@ export const INDIANA: StateTaxSpec = {
       label: 'Indiana state income tax',
       rateText: '2.95% flat (2026)',
       computed: true,
-      detail: 'Departmental Notice #1 sets the 2026 state adjusted gross income tax rate for individuals at 2.95%. The same rate applies to every filing status and income level.',
-      ...IN_DN1,
+      detail: 'The same rate applies to every filing status and income level. The Department lists 2.90% for 2027.',
+      ...IN_RATE,
     },
     {
       label: 'Personal exemption',
@@ -80,6 +86,6 @@ export const INDIANA: StateTaxSpec = {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
     description:
-      'Flat 2.95% for 2026 and $1,000 per exemption from Indiana DOR Departmental Notice #1 (effective 1 Oct 2026). County income taxes are listed but not computed. Reciprocity from Information Bulletin #33.',
+      'Flat 2.95% for 2026 from the Indiana DOR rates page; $1,000 per exemption and county rates from Departmental Notice #1. County income taxes are listed but not computed. Reciprocity from Information Bulletin #33.',
   },
 };

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated September 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 11 min read</span>
           <span>•</span>
@@ -25,17 +21,14 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          Moved Mid-Year? The Part-Year-Resident Withholding Problem No Calculator Warns You About
+          Moved Mid-Year? How Two States Split Your Tax
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          &quot;Just calculate each state separately&quot; is the advice you&apos;ll find almost everywhere on a
-          literal interstate move. It&apos;s also missing the one mechanic that actually surprises people: several
-          states with graduated tax brackets don&apos;t look at your new-state income in isolation. They look at
-          your <em>whole year&apos;s</em> income to decide what rate applies, then tax only the slice you earned as
-          a resident. That can mean a higher effective rate on the new state&apos;s income than a standalone
-          calculation would suggest — and it&apos;s a separate question from reciprocity or a remote-work sourcing
-          rule, which can still apply on top of it if you keep working for an out-of-state employer after the move.
+          Move from one income-tax state to another mid-year and you usually file a part-year return in each. Some
+          states, California and New York among them, set your tax rate from your <em>whole year&apos;s</em> income and
+          then tax only the part you earned as a resident. Others, like New Jersey, look only at what you earned while you
+          lived there. In the California example below, that difference is worth about $1,692 on a $90,000 paycheck.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -43,17 +36,17 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Estimate each state's liability separately first</h3>
               <p className="text-sm text-slate-600">
-                Run the calculator once for your old state on the income you earned there, and once for your new
-                state on the income you earned there — that gives you the two raw numbers this piece shows you how
-                to actually combine, instead of just adding them together.
+                For a state that uses the whole-year method, run the calculator on your full year&apos;s income with
+                that state selected, then take the share you earned there. For a state like New Jersey, run it on the
+                income you earned while living there.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Tax Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -61,11 +54,11 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('not-the-same')} className="text-indigo-600 hover:underline">1. Why this isn&apos;t the reciprocity or remote-work question</button></li>
-          <li><button onClick={() => scrollToSection('two-methods')} className="text-indigo-600 hover:underline">2. The rate-setting mechanic that catches people off guard</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">3. Worked example: what the same $90,000 actually owes</button></li>
-          <li><button onClick={() => scrollToSection('checklist')} className="text-indigo-600 hover:underline">4. The first-paycheck-after-a-move checklist</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">5. FAQ</button></li>
+          <li><a href="#not-the-same" className="block text-left text-indigo-600 hover:underline">1. Why this isn&apos;t the reciprocity or remote-work question</a></li>
+          <li><a href="#two-methods" className="block text-left text-indigo-600 hover:underline">2. The rate-setting mechanic that catches people off guard</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">3. Worked example: what the same $90,000 actually owes</a></li>
+          <li><a href="#checklist" className="block text-left text-indigo-600 hover:underline">4. The first-paycheck-after-a-move checklist</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">5. FAQ</a></li>
         </ol>
       </nav>
 
@@ -77,7 +70,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             question you&apos;re actually asking:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Situation</th>
@@ -98,7 +91,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                   <td className="p-4 text-slate-900 font-semibold">Residency: you were a resident of state A for part of the year and state B for the rest, and each state's own part-year mechanics decide how much of your total income it gets to tax, and at what rate.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             That third row is this piece. If you also keep working remotely for an out-of-state employer after the
@@ -111,14 +104,12 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
         <section id="two-methods" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">The rate-setting mechanic that catches people off guard</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Every state with a part-year resident category taxes you as a full resident on income earned while you
-            lived there, and (if it has an income tax at all) on its own in-state-source income for the rest of the
-            year. That part is universal and not the trap. The trap is <em>which tax rate</em> gets applied to the
-            income earned during the resident period — and the two biggest states by population, checked directly
-            against their own instructions, both use the mechanic people don&apos;t expect:
+            States with an income tax generally tax everything you earned while you lived there, plus anything you
+            earned from work inside the state before or after. What differs is <em>which tax rate</em> applies. We
+            checked three states&apos; own instructions:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">State</th>
@@ -128,18 +119,22 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
               <tbody>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">California</td>
-                  <td className="p-4 text-slate-700">Schedule CA (540NR) computes a hypothetical tax on your <em>entire year&apos;s income from everywhere</em>, as if you&apos;d been a full-year resident, to find which brackets that income touches — then applies only the share of that tax equal to (California-source income ÷ total income).</td>
+                  <td className="p-4 text-slate-700"><strong>Whole year sets the rate.</strong> Form 540NR works out the tax on your <em>entire year&apos;s income from everywhere</em>, as if you had been a full-year resident. That tax divided by total taxable income is your effective rate, and it is applied to your California taxable income.</td>
                 </tr>
                 <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">New York</td>
-                  <td className="p-4 text-slate-700">Form IT-203 does the same base-then-ratio computation (lines 44-47 of the instructions): a base tax on full-year income, multiplied by an &quot;income percentage&quot; equal to the New York-source amount over the federal total. IT-203-B&apos;s own job is narrower than it looks — it only decides which wages count as New York-source in that ratio&apos;s numerator (allocating by where the work was physically performed), not whether the rate itself is exposed to your total income. It is.</td>
+                  <td className="p-4 text-slate-700"><strong>Whole year sets the rate.</strong> Form IT-203 starts with a base tax worked out as if you had been a full-year resident, then keeps only the share of it that matches your New York income.</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">New Jersey</td>
+                  <td className="p-4 text-slate-700"><strong>Only resident income counts.</strong> A part-year Form NJ-1040 reports only income received while you lived in New Jersey, and the brackets apply to that amount. The price is that exemptions, deductions and credits are cut to the share of the year you lived there. If you also had New Jersey wages while living elsewhere, that part goes on an NJ-1040NR.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">
             <p className="text-amber-900 font-semibold">
-              ⚠️ Under this base-then-ratio mechanic, a raise or a new, higher-paying job that came with the move can
+              ⚠️ Under the whole-year method, a raise or a new, higher-paying job that came with the move can
               push the tax rate on your new state&apos;s income higher than the same dollar amount would face if it
               were your only income for the year. This isn&apos;t a penalty for moving — it&apos;s the same logic
               graduated brackets use for anyone: your marginal rate is set by your total income, and a part-year
@@ -151,9 +146,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             Don&apos;t assume every state works this way, and don&apos;t assume none do — check the part-year
             resident instructions for each state&apos;s own return (usually a form named something like
             &quot;Nonresident and Part-Year Resident,&quot; e.g. Form 540NR or IT-203) rather than guessing from
-            either example above. What can genuinely vary state to state is which income counts toward the
-            in-state numerator (physical work location, days present, or something else) — not necessarily
-            whether the rate itself gets set off your full-year income.
+            the examples above.
           </p>
         </section>
 
@@ -161,20 +154,17 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
           <h2 className="text-3xl font-black text-slate-900">Worked example: what the same $90,000 actually owes</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
             A single filer earns <strong>$60,000</strong> in a flat-tax state for the first half of the year, then
-            relocates and takes a new job paying <strong>$90,000</strong> for the second half — a raise that came
-            with the move, common enough that it&apos;s worth modeling rather than assuming income stays flat.
-            Total income for the year: <strong>$150,000</strong>. Using California&apos;s published 2026 bracket
-            structure (approximate — the Franchise Tax Board finalizes exact inflation-indexed thresholds closer to
-            the tax year) and its standard deduction, here&apos;s what the base-then-ratio mechanic actually does to
-            the $90,000 earned there:
+            moves to California and earns <strong>$90,000</strong> there in the second half. Total income for the year:{' '}
+            <strong>$150,000</strong>. With the Franchise Tax Board&apos;s 2026 rate schedule and $5,900 standard deduction,
+            here is what California charges on the $90,000:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
-                  <td className="p-4 text-slate-700">Hypothetical tax on the full $150,000 (all income, as if a full-year resident) run through CA&apos;s brackets</td>
-                  <td className="p-4 font-mono text-slate-900 text-right">≈ $10,072</td>
+                  <td className="p-4 text-slate-700">Tax on the full $150,000 as if a full-year resident ($144,100 after the standard deduction)</td>
+                  <td className="p-4 font-mono text-slate-900 text-right">$9,719</td>
                 </tr>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">2</td>
@@ -184,38 +174,35 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                 <tr className="border-b border-slate-100 bg-indigo-50">
                   <td className="p-4 font-bold text-indigo-600">3</td>
                   <td className="p-4 text-slate-700 font-semibold">Actual California tax owed (line 1 × line 2) — this is what the part-year return produces</td>
-                  <td className="p-4 font-mono text-slate-900 text-right font-bold">≈ $6,043</td>
+                  <td className="p-4 font-mono text-slate-900 text-right font-bold">$5,831</td>
                 </tr>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">4</td>
-                  <td className="p-4 text-slate-700">What the same $90,000 would owe if California taxed it alone, as if it were the year&apos;s only income</td>
-                  <td className="p-4 font-mono text-slate-900 text-right">≈ $4,492</td>
+                  <td className="p-4 text-slate-700">What $90,000 would owe if it were the year&apos;s only income</td>
+                  <td className="p-4 font-mono text-slate-900 text-right">$4,139</td>
                 </tr>
                 <tr className="bg-red-50">
                   <td className="p-4 font-bold text-red-700">5</td>
                   <td className="p-4 text-slate-900 font-semibold">Gap between the actual bill and the isolated-income assumption (line 3 − line 4)</td>
-                  <td className="p-4 font-mono text-red-800 text-right font-bold">≈ $1,551</td>
+                  <td className="p-4 font-mono text-red-800 text-right font-bold">$1,692</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            That $1,551 isn&apos;t double taxation and it isn&apos;t a fee for moving — it&apos;s the direct result
-            of the $60,000 earned before the move pushing the household into higher brackets that the ratio method
-            then applies to the California share. It&apos;s a gap between two <em>liability</em> estimates, not a
-            withholding shortfall by itself: what actually gets withheld from each paycheck follows its own separate
-            payroll formula (an annualized wage rate against the state withholding form on file with that employer),
-            which doesn&apos;t automatically track this year-end liability math one way or the other. Treat the
-            $1,551 as a reason to check your actual withholding and, if you have other income or deductions, run an
-            estimated payment — not as a guaranteed dollar amount you&apos;ll owe. And this isn&apos;t a
-            California-specific quirk: New York&apos;s IT-203 runs the identical base-then-ratio computation (see
-            above), so a New York mover in the same situation would face the same kind of gap, not the isolated,
-            line-4-style result many people assume.
+            That $1,692 isn&apos;t double taxation. It comes from the $60,000 earned before the move pushing more of the total
+            into the 9.3% bracket, and California then using that average rate, 6.74%, on its share. Figures are before the
+            $158 personal exemption credit, which is prorated too, and leave out the 1.3% SDI contribution.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            The old flat-tax state in this example doesn&apos;t have this problem at all — a single flat rate
-            applies to the $60,000 regardless of what was earned afterward elsewhere, which is a real, if minor,
-            simplicity advantage flat-tax states have over graduated ones for a part-year filer.
+            It isn&apos;t automatically an April bill either. Payroll withholds as if each check repeated all year. A $90,000
+            half-year is a $180,000 annual pace, so in this example the California employer may well withhold more than the
+            $5,831 owed and the return may give some back. The risk is larger the other way round: a high-paying first half
+            followed by a lower-paid job in a whole-year state, where the new employer withholds at a rate that is too low.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            In the old flat-tax state the second-half income can&apos;t push the rate up, because there is only one rate.
+            Check whether its deduction or exemption is prorated for a part-year resident.
           </p>
         </section>
 
@@ -226,7 +213,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             withholding — payroll systems don&apos;t always catch a mid-year address change cleanly:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-bold text-indigo-600 w-12">1</td>
@@ -246,10 +233,10 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
                 </tr>
                 <tr className="bg-emerald-50">
                   <td className="p-4 font-bold text-emerald-700">5</td>
-                  <td className="p-4 text-slate-900 font-semibold">If you have any 1099 or self-employment income for the year, re-check estimated tax payment vouchers — a payment addressed to the wrong state after the move doesn&apos;t automatically transfer, and each state's part-year filing threshold is separate from the withholding question entirely.</td>
+                  <td className="p-4 text-slate-900 font-semibold">If you have any 1099 or self-employment income for the year, re-check your estimated tax payments. States don&apos;t pass payments to each other, so money sent to the old state after the move has to be claimed back there. The last 2026 federal payment is due January 15, 2027; check each state&apos;s own date.</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         </section>
 
@@ -258,7 +245,7 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
           <div className="space-y-4">
             <div>
               <h3 className="text-xl font-black text-slate-900">Do I have to file a part-year return in both states?</h3>
-              <p className="text-lg text-slate-700">If both states have an income tax, generally yes — each one taxes you as a resident for its portion of the year, using that state&apos;s own part-year resident form. Check each state&apos;s specific filing threshold; a very short residency period with little income there can sometimes fall under it.</p>
+              <p className="text-lg text-slate-700">If both states have an income tax, generally yes — each one taxes you as a resident for its portion of the year, using that state&apos;s own part-year resident form. Check the filing threshold, and read how it is measured. New Jersey, for example, uses your income from everywhere for the whole year ($10,000 for a single filer, $20,000 for a joint return), so a short stay with little New Jersey income can still mean a return.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Is this the same as the reciprocity or convenience-of-the-employer situation?</h3>
@@ -266,13 +253,23 @@ const MidYearMovePartYearResident2026: React.FC<BlogProps> = ({ onNavigate }) =>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Does moving to a no-income-tax state mid-year at least cut my tax bill for those months?</h3>
-              <p className="text-lg text-slate-700">Generally yes for the months after the move — a no-income-tax state doesn&apos;t tax the income you earn while you live there. It doesn&apos;t erase what your former state is owed for the months you lived there before moving, and if your former state uses the full-year-rate method, income earned after the move (even from a no-tax state) can still affect the bracket calculation on what you owed before you left.</p>
+              <p className="text-lg text-slate-700">Generally yes for the months after the move — a no-income-tax state doesn&apos;t tax the income you earn while you live there. It doesn&apos;t erase what your former state is owed for the months you lived there before moving, and if your former state uses the full-year-rate method, income earned after the move (even from a no-tax state) can still raise the rate on what you owed before you left. California and New York both work that way.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">How do I find out which method my specific states use?</h3>
-              <p className="text-lg text-slate-700">Search for your state&apos;s "part-year resident" or "nonresident and part-year resident" tax form instructions directly on that state&apos;s department of revenue site — the form name and the line-by-line instructions state the method explicitly. This is worth five minutes before assuming either mechanic applies to your specific move.</p>
+              <p className="text-lg text-slate-700">Open the instructions for the state&apos;s part-year or nonresident return on its revenue department site and find the tax computation. If it tells you to work out tax &quot;as if you were a full-year resident&quot; and then multiply by a percentage, your whole year sets the rate.</p>
             </div>
           </div>
+        </section>
+        <section id="sources" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Sources</h2>
+          <ul className="space-y-2 text-slate-700">
+            <li>• California FTB, 2026 tax rate schedules: <a href="https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ftb.ca.gov</a></li>
+            <li>• California FTB, Tax News October 2026 (2026 standard deduction and exemption credit): <a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ftb.ca.gov</a></li>
+            <li>• California FTB Publication 1100, individuals who change residency: <a href="https://www.ftb.ca.gov/forms/misc/1100.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ftb.ca.gov</a></li>
+            <li>• New York Tax Department, instructions for Form IT-203: <a href="https://www.tax.ny.gov/forms/current-forms/it/it203i.htm" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">tax.ny.gov</a></li>
+            <li>• New Jersey Division of Taxation, part-year residents: <a href="https://www.nj.gov/treasury/taxation/njit26.shtml" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">nj.gov</a></li>
+          </ul>
         </section>
       </article>
     </div>

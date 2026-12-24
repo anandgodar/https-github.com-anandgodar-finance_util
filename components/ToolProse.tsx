@@ -3,7 +3,11 @@ import { ToolType } from '../types';
 import { COVERAGE_RULES, POVERTY_GUIDELINES, computePremiumCredit, ptcPovertyLine, type CoverageYear } from '../lib/aca-ptc';
 import { CTC_RULES, computeCtc, ctcGoneAtMagi } from '../lib/ctc-2026';
 import { ESTIMATED_TAX_2026, computeEstimatedTax } from '../lib/estimated-tax-2026';
-import { computeFederalTax } from '../lib/paycheck-engine';
+import { computeFederalTax, computePaycheck } from '../lib/paycheck-engine';
+import { getSourcedStateTax } from '../lib/state-tax-2026';
+import { computeFreelance } from '../lib/freelance-2026';
+import { RETIREMENT_LIMITS_2026, computeRetirement, k401LimitForAge } from '../lib/retirement-2026';
+import { computeHarvest } from '../lib/crypto-loss';
 
 /**
  * Server-rendered explanatory prose for tool pages whose interactive island
@@ -17,7 +21,7 @@ import { computeFederalTax } from '../lib/paycheck-engine';
  * inputs), name its limits plainly, and state no external figure that is not
  * either user-supplied or stable law/mechanics. No invented statistics.
  *
- * The tax pages (ACA, quarterly estimated tax, child tax credit) compute every
+ * The tax and retirement pages compute every
  * worked example and table below from the same lib/ modules the calculator
  * islands use, so the prose cannot drift from the tool. Their figures are
  * sourced in those modules; the Sources section on each page lists them.
@@ -26,7 +30,7 @@ import { computeFederalTax } from '../lib/paycheck-engine';
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 const pct = (n: number, d = 2) => `${n.toFixed(d)}%`;
-const CHECKED = 'December 10, 2026';
+const CHECKED = 'December 24, 2026';
 
 const linkCls = 'text-indigo-600 font-semibold hover:underline';
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -75,19 +79,18 @@ const PROSE: Partial<Record<ToolType, React.ReactNode>> = {
       <Section title="How this DRIP calculator works">
         <p>
           The calculator grows your balance year by year from the inputs you control: starting principal,
-          annual contribution, dividend yield, expected share-price appreciation, your dividend tax rate, and
+          annual contribution, dividend yield, share-price growth, your dividend tax rate, and
           the time horizon. Each year it adds your contribution, computes the dividend on the new balance, and
-          subtracts tax at the rate you set. With reinvestment on, the after-tax dividend goes back into the
-          balance before that year&apos;s price appreciation is applied; with it off, the dividend simply leaves
-          the projection — the chart tracks portfolio value only and does not keep the skipped dividends as a
-          cash pile on the side. Running both paths side by side is the point: the gap between the two lines is
-          the after-tax dividends themselves plus everything they go on to earn once reinvested — not a verdict
-          on picking better stocks.
+          subtracts tax at the rate you set. With reinvestment, the after-tax dividend goes back into the
+          balance before that year&apos;s price growth is applied. Without it, the dividend is counted as cash you
+          took out; the cash earns nothing further. &ldquo;What reinvesting adds&rdquo; is the reinvested portfolio minus the
+          other portfolio and that cash, so it shows only the growth on the reinvested dividends.
         </p>
         <p>
-          Reinvested dividends buy more shares, and those shares produce their own dividends — that is the whole
-          mechanism. The two paths start close together; the divergence shows up in the back
-          half of a multi-decade horizon, which is why the chart matters more than the final number.
+          As a formula, one year with reinvestment is (balance + contribution) x (1 + yield x (1 - tax rate)) x (1 + price growth).
+          For $10,000 with no contributions, a 3% yield, 15% tax and 6% price growth, that is $10,000 x 1.0255 x 1.06 = $10,870
+          after one year and $53,068 after 20. Without reinvestment the shares are worth $32,071 and you have collected $9,380 in cash,
+          so reinvesting adds $11,617.
         </p>
       </Section>
       <Section title="What it deliberately does not model">
@@ -117,45 +120,23 @@ const PROSE: Partial<Record<ToolType, React.ReactNode>> = {
           chart is already in dollar terms: it counts each contract as 100 shares of the per-share premium you enter.
         </p>
         <p>
-          The three numbers to read off the solid expiration line are maximum profit, maximum loss, and the
-          breakeven price(s) where it crosses zero. A defined-risk spread shows both extremes as flat plateaus;
-          an undefined-risk position (like a naked short call) keeps falling off the edge of the chart, which is
-          the picture worth internalizing before placing one.
+          The numbers to read off the solid expiration line are the most you can make, the most you can lose, and the
+          breakeven price or prices where it crosses zero. They are solved exactly from the strikes, not read from the picture.
+          The starting example, one $150 call bought for $5, can lose $500, breaks even at $155 and has no upper limit. The bull call
+          spread preset (buy the $145 call at $7, sell the $155 call at $3) can lose $400, make $600, and breaks even at $149.
+          A sold call with nothing against it shows an unlimited loss.
         </p>
       </Section>
-      <Section title="Limits of an expiration-only view">
+      <Section title="The dashed line, and what is not modeled">
         <p>
-          The headline numbers all come from the expiration line, which says nothing about how the position
-          behaves <em>before</em> expiry. The dashed what-if line the volatility slider adds is a deliberately
-          crude sketch — it just scales each leg&apos;s premium by the percentage you pick — so it is not a
-          pricing model. Time decay and early assignment on short American-style legs are not
-          modeled at all. Premiums are inputs you supply from your broker&apos;s chain, not live quotes, and the
-          math ignores commissions and per-contract fees. Use the chart to understand a structure&apos;s shape
-          and worst case — not to price a trade.
+          The dashed line estimates profit or loss before expiration with the Black-Scholes formula, from the days left, implied
+          volatility and interest rate you set. It uses the same volatility for every strike, assumes no dividends, and treats
+          options as if they could only be exercised at expiration. US stock options can be exercised early, so a sold leg may be assigned
+          before then. Premiums are inputs you copy from your broker&apos;s chain, not live quotes, and commissions and
+          per-contract fees are left out. Use the chart to understand a position&apos;s shape and worst case, not to price a trade.
         </p>
       </Section>
     </>
-  ),
-  [ToolType.INVESTMENT_ACADEMY]: (
-    <Section title="How to use this academy">
-      <p>
-        This page is an interactive explorer of four broad fund categories — index funds, ETFs, actively managed
-        mutual funds, and REITs. Pick a category to read how it works, what it is typically used for, and widely
-        known examples; the selection matrix puts the four side by side on cost, volatility, risk/return profile,
-        and tax treatment; and the selector view narrows them down from a risk tolerance and a goal (safety, growth, or
-        income) that you choose. If index funds versus ETFs is your actual question, the two wrappers often hold
-        identical portfolios — the differences that matter are trading mechanics, minimums, and tax treatment,
-        not returns.
-      </p>
-      <p>
-        Read the figures on the cards for what they are: broad characterizations we wrote for each category — an
-        expense-ratio range, a 1–10 volatility score, a tax-efficiency label — not measured data about any
-        specific fund. Before buying anything, check that fund&apos;s own prospectus for its real expense ratio
-        and holdings. The one mechanical point worth carrying out of this page: a fund&apos;s expense ratio is
-        deducted from returns every single year, so a difference that looks trivial annually compounds into a
-        meaningful slice of the final balance over multi-decade horizons.
-      </p>
-    </Section>
   ),
 };
 
@@ -172,6 +153,8 @@ const ACA_SOURCES = [
   { label: 'HealthCare.gov: Federal poverty level (which year’s guidelines apply)', url: 'https://www.healthcare.gov/glossary/federal-poverty-level-FPL/' },
   { label: '42 U.S.C. 18071: cost-sharing reductions (100-250% FPL)', url: 'https://www.law.cornell.edu/uscode/text/42/18071' },
   { label: 'KFF: Status of state Medicaid expansion decisions (updated Dec 3, 2026)', url: 'https://www.kff.org/medicaid/status-of-state-medicaid-expansion-decisions/' },
+  { label: 'CMS: Medicaid community engagement requirement, interim final rule fact sheet', url: 'https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms' },
+  { label: 'KFF: 9 things to watch for the 2027 ACA open enrollment period', url: 'https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/' },
 ];
 
 const acaRange = (year: CoverageYear) => {
@@ -262,6 +245,14 @@ const acaProse = (() => {
           and the IRS will publish the new rules.
         </p>
         <p>
+          Two more changes start with 2027 coverage. Among noncitizens, only lawful permanent residents, Cuban and Haitian entrants and certain
+          Compact of Free Association residents keep the credit; refugees and people granted asylum can still buy a plan but without it. And in
+          expansion states most Medicaid adults aged 19 to 64 must show 80 hours a month of work, school or other qualifying activity from
+          January 1, 2027, unless exempt; KFF reports that someone refused Medicaid only for not meeting that rule cannot get the marketplace
+          credit instead. A few states, including California and New Mexico, add their own premium help on top of the federal credit. This
+          calculator covers the federal credit only.
+        </p>
+        <p>
           Medicaid is separate: in the 41 jurisdictions (40 states plus DC) that adopted the expansion, adults qualify up to 138% of the current
           year&apos;s poverty line, and Medicaid uses current-year guidelines while the marketplace credit uses the prior year&apos;s. Cost-sharing
           reductions (lower deductibles on Silver plans) run from 100% to 250% FPL.
@@ -331,6 +322,8 @@ const quarterlyProse = (() => {
         <p>
           The penalty is interest, not a flat fine: Form 2210 charges the IRS underpayment rate on each installment&apos;s shortfall for the days it
           stays unpaid. The rate is {R.underpaymentRatesText}.
+          Enter what you have already paid for 2026 and the calculator shows what is still needed by {R.dueDates[3].due} to reach
+          the smaller safe harbor. For the freelancer above with nothing paid yet, that is the full {usd(ex.estimatedPaymentsNeeded)}, not {usd(ex.quarterly)}.
           Paying a missed amount now stops the clock on it; it does not erase the days already late. If your income arrived unevenly (a big
           fourth quarter), the annualized income method on Form 2210 Schedule AI can lower or remove the penalty for the early quarters.
         </p>
@@ -344,8 +337,7 @@ const quarterlyProse = (() => {
           The state figure is a rough guide; states set their own estimated-tax rules and dates.
         </p>
         <p>
-          Related: <A href="/academy/safe-harbor-estimated-taxes/">safe harbor rules explained</A>,
-          {' '}<A href="/blog/quarterly-estimated-taxes-complete-guide/">quarterly estimated taxes guide</A>,
+          Related: <A href="/blog/quarterly-estimated-taxes-complete-guide/">quarterly estimated taxes guide</A>,
           {' '}<A href="/child-tax-credit-calculator/">child tax credit calculator</A> (subtract the credit from your tax),
           {' '}<A href="/aca-health-insurance-subsidy-calculator/">ACA subsidy calculator</A> (your self-employment profit drives your marketplace credit), and the
           {' '}<A href="/tax-calculators/">tax calculators hub</A>.
@@ -366,6 +358,7 @@ const ctcIntro = (
     of which up to {usd(C.refundablePerChild)} per child can be paid as a refund, plus {usd(C.otherDependent)} for each other dependent. It shrinks by
     {' '}{usd(C.phaseOutPerThousand)} for every {usd(1000)} (or part of {usd(1000)}) of modified AGI over {usd(C.phaseOutThreshold.single)}, or {usd(C.phaseOutThreshold.married)} if
     married filing jointly (IRS Rev. Proc. 2025-32; 2026 Schedule 8812). The 2025 amounts are the same.
+    For tax year 2027 the credit rises to $2,300, with up to $1,800 refundable (IRS Rev. Proc. 2026-35).
   </p>
 );
 
@@ -417,7 +410,8 @@ const ctcProse = (() => {
       <Section title="Who qualifies, and what the calculator assumes">
         <p>
           A qualifying child is under 17 at the end of the year, is your child, stepchild, foster child, sibling or a descendant of one, lived
-          with you more than half the year, did not provide over half of their own support, and is claimed as your dependent. From tax year 2025
+          with you more than half the year, did not provide over half of their own support, and is claimed as your dependent. The child must also be a U.S.
+          citizen, national or resident alien, and must not file a joint return except only to claim a refund. From tax year 2025
           the child needs a Social Security number valid for work, and so does at least one parent on the return (the other may have an ITIN);
           a child without one can still count for the {usd(C.otherDependent)} credit for other dependents (2025 Schedule 8812 instructions).
         </p>
@@ -432,7 +426,278 @@ const ctcProse = (() => {
           poverty line), and the <A href="/tax-calculators/">tax calculators hub</A>.
         </p>
       </Section>
-      <Sources items={C.sources.concat([{ label: 'IRS 2026 Form 1040-ES (2026 standard deduction)', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' }])} />
+      <Sources items={C.sources.concat([
+        { label: 'IRS Rev. Proc. 2026-35 (2027 credit amounts)', url: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf' },
+        { label: 'IRS: Child Tax Credit (who qualifies)', url: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit' },
+        { label: 'IRS 2026 Form 1040-ES (2026 standard deduction)', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' },
+      ])} />
+    </>
+  );
+})();
+
+/* ---------------------------------------------------------------------------
+ * Salary calculator (/salary-tax-estimator/)
+ * ------------------------------------------------------------------------- */
+const salaryProse = (() => {
+  const at = (code: string, grossWages: number, k401 = 0, premiums = 0, filingStatus: 'single' | 'married' | 'hoh' = 'single') =>
+    computePaycheck({ grossWages, preTaxDeductions: k401 + premiums, cafeteriaDeductions: premiums, filingStatus, state: getSourcedStateTax(code) ?? null });
+  const ex = at('IL', 75000, 4500, 2400);
+  const bare = at('IL', 75000);
+  const states = ['TX', 'FL', 'PA', 'IL', 'NC', 'NY', 'CA', 'OR'];
+  return (
+    <>
+      <Section title="Worked example: $75,000 in Illinois">
+        <p>
+          Single, paid every two weeks, 6% ({usd(4500)}) into a pre-tax 401(k) and {usd(2400)} a year of health premiums through the employer&apos;s
+          Section 125 plan. Computed with the calculator&apos;s own code for tax year 2026:
+        </p>
+        <Table
+          head={['Step', 'Amount']}
+          rows={[
+            ['Gross pay', usd(75000)],
+            ['Wages for income tax: gross less 401(k) and premiums', usd(ex.adjustedWages)],
+            [`Federal taxable income, after the ${usd(ex.federal.standardDeduction)} standard deduction`, usd(ex.federal.taxableIncome)],
+            ['Federal income tax', usd(ex.federal.tax)],
+            [`Social Security and Medicare on ${usd(75000 - 2400)} (premiums are exempt, 401(k) money is not)`, usd(ex.fica.total)],
+            ['Illinois income tax', usd(ex.state.tax)],
+            [<strong key="n">Take-home pay for the year</strong>, <strong key="v">{usd(ex.net)}</strong>],
+            ['Per biweekly paycheck', usd(ex.perPaycheck.biweekly)],
+          ]}
+        />
+        <p>
+          Without the 401(k) and premiums, take-home pay would be {usd(bare.net)}. So {usd(6900)} of deductions lowers take-home pay by {usd(bare.net - ex.net)}; the
+          rest is tax you did not pay.
+        </p>
+      </Section>
+      <Section title="The same salaries in eight states">
+        <p>Single filer, no pre-tax deductions, 2026. State payroll contributions such as California SDI are included; city and county taxes are not.</p>
+        <Table
+          head={['State', '$50,000', '$75,000', '$100,000', '$150,000']}
+          rows={states.map((c) => [getSourcedStateTax(c)?.name ?? c, ...[50000, 75000, 100000, 150000].map((s) => usd(at(c, s).net))])}
+        />
+      </Section>
+      <Section title="What changes for paychecks in 2027">
+        <p>
+          The Social Security wage base rises from {usd(184500)} to $192,300, so someone earning at least that much pays up to {usd((192300 - 184500) * 0.062)} more. The federal
+          standard deduction becomes $16,600 single, $33,200 joint and $24,925 head of household, and the brackets move up. The 401(k) limit becomes
+          $25,500. This calculator still shows tax year 2026.
+        </p>
+      </Section>
+      <Section title="Where your real paycheck can differ">
+        <p>
+          The result is the tax you owe for the year spread evenly over your paychecks. Your employer withholds from each paycheck using your Form W-4,
+          so a bonus month, a second job or a mid-year raise can look different and is settled on your return. Two states treat deductions differently, and
+          the calculator follows them: Pennsylvania taxes 401(k) contributions when you make them, and New Jersey taxes Section 125 premiums. State payroll
+          contributions leave out Section 125 premiums only where we found a state rule that says so, California SDI among them. High earners
+          stop paying Social Security tax once they pass the wage base, so late-year checks are larger than the average shown here.
+        </p>
+        <p>
+          Related: <A href="/blog/bonus-tax-myth-withholding-vs-liability/">how bonuses are withheld</A>, <A href="/blog/max-out-401k-take-home-pay/">what maxing out a 401(k) costs in take-home pay</A>,
+          {' '}<A href="/blog/local-income-tax-by-city-2026/">local income taxes by city</A>, and the <A href="/freelance-profit-hub/">1099 calculator</A> if you are paid as a contractor.
+        </p>
+      </Section>
+      <Sources
+        items={[
+          { label: 'IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+          { label: 'IRS Rev. Proc. 2026-35 (2027 brackets and standard deduction)', url: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf' },
+          { label: 'SSA 2027 fact sheet (wage base for 2026 and 2027, tax rates)', url: 'https://www.ssa.gov/news/en/cola/factsheets/2027.html' },
+          { label: 'IRS cafeteria plan FAQs (premiums not subject to FICA)', url: 'https://www.irs.gov/government-entities/federal-state-local-governments/faqs-for-government-entities-regarding-cafeteria-plans' },
+          { label: 'Pennsylvania REV-415 (401(k) contributions are taxable)', url: 'https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforbusinesses/employerwithholding/documents/rev-415.pdf' },
+          { label: 'New Jersey TB-39(R) (cafeteria plans are taxable)', url: 'https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf' },
+          { label: 'IRS Notice 2026-66 (401(k) limit for 2027)', url: 'https://www.irs.gov/pub/irs-drop/n-26-66.pdf' },
+        ]}
+      />
+      <p className="text-sm text-slate-500 mt-4">State rates and their sources are on each state&apos;s page.</p>
+    </>
+  );
+})();
+
+/* ---------------------------------------------------------------------------
+ * 1099 calculator (/freelance-profit-hub/)
+ * ------------------------------------------------------------------------- */
+const freelanceProse = (() => {
+  const at = (monthlyRevenue: number, code: string, monthlyExpenses = 1000, monthlyHealthInsurance = 600, monthlyRetirement = 1000) =>
+    computeFreelance({ monthlyRevenue, monthlyHours: 160, monthlyExpenses, monthlyHealthInsurance, monthlyRetirement, filingStatus: 'single', state: getSourcedStateTax(code) });
+  const ex = at(12000, 'CA');
+  const f = ex.federal;
+  return (
+    <>
+      <Section title="Worked example: the numbers the calculator opens with">
+        <p>
+          Single, California, {usd(12000)} a month of revenue, {usd(1000)} of business costs, {usd(600)} of health insurance and {usd(1000)} into a solo 401(k), for twelve months of 2026.
+        </p>
+        <Table
+          head={['Step', 'Year']}
+          rows={[
+            ['Revenue less business costs = net profit', usd(f.netProfit)],
+            ['Self-employment tax: 15.3% of 92.35% of profit', usd(ex.seTax)],
+            [`AGI: profit less half that tax (${usd(f.seTaxDeduction)}) and ${usd(f.selfEmployedDeductions)} of health and retirement`, usd(f.agi)],
+            [`Taxable income, after the ${usd(f.standardDeduction)} standard deduction and ${usd(f.qbiDeduction)} QBI deduction`, usd(f.taxableIncome)],
+            ['Federal income tax', usd(ex.federalIncomeTax)],
+            ['California income tax (rough guide)', usd(ex.stateTax)],
+            [<strong key="n">Left after tax, costs, insurance and retirement</strong>, <strong key="v">{usd(ex.annualNet)}</strong>],
+          ]}
+        />
+        <p>
+          That is {usd(ex.monthlyNet)} a month, or ${ex.hourlyRate.toFixed(2)} for each of 160 hours. Total tax is {pct(ex.taxShareOfRevenue * 100, 1)} of revenue. A W-2 job in California
+          paying {usd(ex.equivalentSalary)} would leave the same take-home pay, if that employer also covered the insurance and the retirement contribution.
+        </p>
+      </Section>
+      <Section title="How the tax share changes with revenue">
+        <p>Single filer with no business costs, insurance or retirement contributions, computed for 2026.</p>
+        <Table
+          head={['Monthly revenue', 'Tax in Texas', 'Share of revenue', 'Tax in California', 'Share of revenue']}
+          rows={[4000, 8000, 12000, 16000].map((m) => {
+            const tx = at(m, 'TX', 0, 0, 0);
+            const ca = at(m, 'CA', 0, 0, 0);
+            return [usd(m), `${usd(tx.totalTax)}/yr`, pct(tx.taxShareOfRevenue * 100, 1), `${usd(ca.totalTax)}/yr`, pct(ca.taxShareOfRevenue * 100, 1)];
+          })}
+        />
+        <p>
+          This is why one fixed &ldquo;set aside 30%&rdquo; rule is too high for some people and too low for others.
+        </p>
+      </Section>
+      <Section title="What the calculator assumes">
+        <p>
+          Every month is the same and this is your only income. For a joint return it assumes your spouse earns nothing, so with a second income the tax will be
+          higher than shown. Tax credits, itemized deductions and local taxes are left out. Retirement contributions are deducted up to the solo 401(k) limit for someone
+          under 50 ({usd(24500)} plus 20% of profit after half the self-employment tax, {usd(72000)} at most). If taxable income is above {usd(R.qbiThreshold.single)} ({usd(R.qbiThreshold.married)} joint),
+          the QBI deduction is left out and the estimate runs high. The state line applies our wage-tax tables to your AGI; some states add back items such as health or retirement deductions.
+        </p>
+        <p>
+          Next step: put the same profit into the <A href="/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</A> to see what to pay and when. For background see the
+          {' '}<A href="/blog/self-employment-tax-guide-2025/">self-employment tax guide</A>, <A href="/blog/tax-deductions-freelancers-2025/">deductions for freelancers</A> and
+          {' '}<A href="/blog/1099-vs-w2-comparison-2025/">1099 vs W-2</A>.
+        </p>
+      </Section>
+      <Sources
+        items={[
+          { label: 'IRS 2026 Form 1040-ES (self-employment tax worksheet, wage base, standard deduction)', url: 'https://www.irs.gov/pub/irs-pdf/f1040es.pdf' },
+          { label: 'IRS Rev. Proc. 2025-32 (2026 brackets, QBI threshold)', url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+          { label: '26 U.S.C. 199A (qualified business income deduction)', url: 'https://www.law.cornell.edu/uscode/text/26/199A' },
+          { label: 'IRS Notice 2025-67 (2026 retirement plan limits)', url: 'https://www.irs.gov/pub/irs-drop/n-25-67.pdf' },
+        ]}
+      />
+    </>
+  );
+})();
+
+/* ---------------------------------------------------------------------------
+ * 401(k) and IRA calculator (/retirement-account-optimizer/)
+ * ------------------------------------------------------------------------- */
+const retirementProse = (() => {
+  const base = {
+    age: 35, retirementAge: 65, income: 100000, currentSavings: 50000, monthlyContribution: 1500, matchPct: 3,
+    taxBracket: 22, realReturn: 5, annualExpenses: 80000, filing: 'single' as const,
+  };
+  const ex = computeRetirement(base);
+  const low = computeRetirement({ ...base, realReturn: 3 });
+  // Same $6,000 a year of take-home pay in both: pre-tax needs a bigger contribution.
+  const roth = computeRetirement({ ...base, currentSavings: 0, matchPct: 0, monthlyContribution: 500 });
+  const trad = computeRetirement({ ...base, currentSavings: 0, matchPct: 0, monthlyContribution: 500 / 0.78 });
+  return (
+    <>
+      <Section title="Worked example: the numbers the calculator opens with">
+        <p>
+          Age 35, retiring at 65, {usd(base.income)} of pay, {usd(base.currentSavings)} already saved, {usd(base.monthlyContribution)} a month going in, a 3% match, the 22% bracket and
+          a 5% return after inflation. All figures are in today&apos;s dollars.
+        </p>
+        <Table
+          head={['', '401(k) with match', 'Traditional IRA', 'Roth IRA']}
+          rows={[
+            ['Your contribution per year', ...[ex.k401, ex.traditionalIra, ex.rothIra].map((a) => usd(a.contribution))],
+            ['Employer match per year', ...[ex.k401, ex.traditionalIra, ex.rothIra].map((a) => usd(a.match))],
+            ['Federal tax saved per year', ...[ex.k401, ex.traditionalIra, ex.rothIra].map((a) => usd(a.taxSavings))],
+            ['Cost to take-home pay per year', ...[ex.k401, ex.traditionalIra, ex.rothIra].map((a) => usd(a.netCost))],
+            ['After-tax value at 65, existing savings included', ...[ex.k401, ex.traditionalIra, ex.rothIra].map((a) => usd(a.afterTaxValue))],
+          ]}
+        />
+        <p>
+          The IRA columns stop at {usd(ex.iraLimit)} a year because that is the limit. The traditional IRA saves no tax here: a match means a plan at work covers this
+          person, and at {usd(base.income)} of income the deduction is gone for a single filer. At a 3% return instead of 5% the 401(k) figure drops to {usd(low.k401.afterTaxValue)}, which is
+          a reason to test more than one return.
+        </p>
+      </Section>
+      <Section title="Roth or pre-tax: same cost, same tax rate, same result">
+        <p>
+          Give up $6,000 of take-home pay a year for 30 years at the same 5%. In a Roth account that is a $6,000 contribution worth {usd(roth.rothIra.afterTaxValue)} at 65. Pre-tax in a 401(k), the
+          22% tax saving lets you put in {usd(trad.k401.contribution)}, worth {usd(trad.k401.afterTaxValue)} after 22% tax at the end. The two match because the rate did not change. Pre-tax comes
+          out ahead if your rate is lower in retirement, Roth if it is higher.
+        </p>
+      </Section>
+      <Section title="How the projection works, and its limits">
+        <p>
+          Your monthly amount is cut to the 2026 limit for your age: {usd(k401LimitForAge(35))} in a 401(k), {usd(k401LimitForAge(50))} from 50 and {usd(k401LimitForAge(60))} at ages 60 to 63. The match is added on
+          top, within the {usd(72000)} cap on employee and employer money together. Contributions stay level in real terms and grow monthly at the yearly return you enter. Pre-tax balances are taxed at
+          your bracket on the way out. From age 50 with income over {usd(RETIREMENT_LIMITS_2026.rothCatchUpWages)}, the 401(k) catch-up is counted as Roth: no tax saved now, none on withdrawal. Existing savings are treated as pre-tax money in all three columns, so they do not tilt the comparison.
+        </p>
+        <p>
+          Not included: state tax, plan fees, the higher limits you reach later, a different tax rate in retirement, and Social Security in the savings target. The 25-times-expenses target comes from
+          the 4% guideline for a 30-year retirement; see <A href="/blog/4-percent-rule-dead-safe-withdrawal-rates/">how safe the 4% rule is</A>.
+        </p>
+        <p>
+          Related: <A href="/blog/401k-vs-ira-comparison-2025/">401(k) vs IRA</A>, <A href="/blog/roth-vs-traditional-401k-tax-bracket-bet/">Roth vs traditional 401(k)</A>,
+          {' '}<A href="/blog/roth-ira-vs-traditional-ira-2025/">Roth vs traditional IRA</A> and the <A href="/early-retirement-fire-planner/">FIRE calculator</A>.
+        </p>
+      </Section>
+      <Sources
+        items={[
+          { label: 'IRS Notice 2025-67 (2026 limits and IRA income ranges)', url: 'https://www.irs.gov/pub/irs-drop/n-25-67.pdf' },
+          { label: 'IRS Notice 2026-66 (2027 limits)', url: 'https://www.irs.gov/pub/irs-drop/n-26-66.pdf' },
+          { label: 'SSA: benefit formula bend points', url: 'https://www.ssa.gov/oact/cola/bendpoints.html' },
+          { label: 'IRS: required minimum distribution FAQs', url: 'https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs' },
+          { label: 'IRS: excess 401(k) deferrals', url: 'https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-what-happens-when-an-employee-has-elective-deferrals-in-excess-of-the-limits' },
+          { label: '26 U.S.C. 401(a)(9) (required distributions at 73 and 75)', url: 'https://www.law.cornell.edu/uscode/text/26/401' },
+        ]}
+      />
+    </>
+  );
+})();
+
+/* ---------------------------------------------------------------------------
+ * Crypto loss calculator (/crypto-tax-loss-harvester/)
+ * ------------------------------------------------------------------------- */
+const cryptoProse = (() => {
+  const run = (st: number, lt: number, gst: number, glt: number) =>
+    computeHarvest({ shortTermLoss: st, longTermLoss: lt, shortTermGains: gst, longTermGains: glt, ordinaryRate: 0.22, longTermRate: 0.15, stateRate: 0 });
+  const cases: Array<[string, ReturnType<typeof run>]> = [
+    ['No gains this year', run(0, 10000, 0, 0)],
+    ['$10,000 of long-term gains', run(0, 10000, 0, 10000)],
+    ['$10,000 of short-term gains', run(0, 10000, 10000, 0)],
+    ['$4,000 of long-term gains', run(0, 10000, 0, 4000)],
+  ];
+  return (
+    <>
+      <Section title="What the same $10,000 loss saves in four situations">
+        <p>
+          Computed with this calculator&apos;s own code for a filer in the 22% bracket who pays 15% on long-term gains, with no state tax. The coins were held more than a year.
+        </p>
+        <Table
+          head={['Your year', 'Used against gains', 'Used against other income', 'Federal tax saved', 'Carried to 2027']}
+          rows={cases.map(([label, h]) => [label, usd(h.offsetsGains), usd(h.offsetsIncome), usd(h.federalSavings), usd(h.carryforward)])}
+        />
+        <p>
+          A loss has no value on its own: with no gains, only {usd(3000)} of it works each year. It is worth the most against short-term gains, which are taxed like wages.
+        </p>
+      </Section>
+      <Section title="Before you sell">
+        <p>
+          Buying back at a lower price lowers your cost basis, so a later sale has a bigger gain, and the one-year clock starts again. Harvesting is a clear win when the loss cancels income taxed at a higher
+          rate than the later gain will be, or when you had planned to sell anyway. Fees and spreads on two trades come out of the saving. A pending bill, H.R. 10357, could also disallow losses on coins sold after
+          September 14, 2026 and rebought within 30 days; it was not law when we checked. The <A href="/blog/no-wash-sale-rule-crypto-tax-loss-harvesting/">crypto wash sale guide</A> covers the options.
+        </p>
+      </Section>
+      <Sources
+        items={[
+          { label: 'IRS Topic 409, Capital gains and losses', url: 'https://www.irs.gov/taxtopics/tc409' },
+          { label: 'IRS FAQs on digital asset transactions (holding period, choosing units)', url: 'https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions' },
+          { label: 'IRS: Digital assets (Form 8949, Form 1099-DA, property treatment)', url: 'https://www.irs.gov/filing/digital-assets' },
+          { label: '26 U.S.C. 1091 (wash sales of stock or securities)', url: 'https://www.law.cornell.edu/uscode/text/26/1091' },
+          { label: 'H.R. 10357, Digital Asset Tax Certainty Act, as introduced', url: 'https://www.govinfo.gov/content/pkg/BILLS-119hr10357ih/html/BILLS-119hr10357ih.htm' },
+          { label: 'PwC: Ways and Means Committee vote of September 16, 2026', url: 'https://www.pwc.com/us/en/services/tax/library/ways-and-means-committee-advances-digital-asset-tax-legislation.html' },
+          { label: 'IRS Notice 2026-20 (identifying units held by brokers in 2026)', url: 'https://www.irs.gov/pub/irs-drop/n-26-20.pdf' },
+        ]}
+      />
     </>
   );
 })();
@@ -447,6 +712,10 @@ Object.assign(PROSE, {
   [ToolType.ACA_SUBSIDY]: acaProse,
   [ToolType.QUARTERLY_TAX]: quarterlyProse,
   [ToolType.CHILD_TAX_CREDIT]: ctcProse,
+  [ToolType.SALARY_CALC]: salaryProse,
+  [ToolType.FREELANCE_PROFIT]: freelanceProse,
+  [ToolType.RETIREMENT_OPTIMIZER]: retirementProse,
+  [ToolType.CRYPTO_TAX_LOSS]: cryptoProse,
 });
 
 /** Answer-first box shown above the calculator on the tax pages. */

@@ -8,6 +8,12 @@ const AL_BOOKLET = {
   retrievedAt: RETRIEVED,
 };
 
+const AL_OT = {
+  source: 'Alabama Department of Revenue, Overtime Premium Deduction (Act 2026-604)',
+  sourceUrl: 'https://www.revenue.alabama.gov/individual-corporate/overtime-premium-deduction-act-2026-604/',
+  retrievedAt: '2026-12-24',
+};
+
 const BHAM = {
   source: 'City of Birmingham, Tax and License Administration — Employee Occupational Tax',
   sourceUrl: 'https://birminghamal.gov/3JnYv',
@@ -97,6 +103,12 @@ export const ALABAMA: StateTaxSpec = {
     },
   ],
   notes: [
+    {
+      title: 'New for 2026: an overtime deduction',
+      body:
+        'For 2026 through 2028 you can deduct the premium part of overtime pay on your Alabama return, up to $1,000 a year per taxpayer, whether or not you itemize. At the 5% rate the most it can save is $50. It does not change withholding, so the calculator leaves it out; you claim it when you file.',
+      ...AL_OT,
+    },
     {
       title: 'The federal deduction changes the math',
       body:

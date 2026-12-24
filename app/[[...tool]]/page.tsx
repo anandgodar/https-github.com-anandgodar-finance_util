@@ -36,14 +36,12 @@ const pageSchemaType: Partial<Record<ToolType, string>> = {
   [ToolType.METHODOLOGY]: 'WebPage',
   [ToolType.SITEMAP]: 'WebPage',
   [ToolType.FAQ]: 'WebPage',
-  [ToolType.MARKET_INSIGHTS]: 'WebPage',
   [ToolType.INVESTMENT_ACADEMY]: 'CollectionPage',
   [ToolType.VALUATION_ACADEMY]: 'CollectionPage',
   [ToolType.TAX_CALCULATORS_HUB]: 'none',
   [ToolType.RETIREMENT_CALCULATORS_HUB]: 'none',
   [ToolType.MORTGAGE_CALCULATORS_HUB]: 'none',
   [ToolType.INVESTMENT_CALCULATORS_HUB]: 'none',
-  [ToolType.MORTGAGE_CALCULATOR_COMPARISON]: 'Article',
 };
 
 const getSchemaType = (slug: string) =>
@@ -53,17 +51,11 @@ export function generateStaticParams() {
   return [
     { tool: [] },
     ...toolSlugs
-      // MARKET_INSIGHTS: 38 words of AI-generated client-only shell — noindex
-      // never exempted it from the AdSense live-site review; not built at all
-      // since Nov 2026 (vercel.json 301s it home).
-      // GST_CALC (India GST on a US-tax site) and LIVING_COST (thin widget on
-      // unsourced COL indexes) retired Nov 2026 with MARKET_INSIGHTS; each 301s
-      // to its blog guide (vercel.json).
       // BLOG_INDEX: app/blog/page.tsx owns /blog/ (SiteShell + CollectionPage
       // schema). Exporting it from this catch-all too made the build write
       // /blog/index.html twice, and which render won was a race — two builds of
       // the same commit produced different /blog/ pages (seen 17 Nov 2026).
-      .filter((slug) => ![ToolType.DASHBOARD, ToolType.MARKET_INSIGHTS, ToolType.GST_CALC, ToolType.LIVING_COST, ToolType.BLOG_INDEX].includes(slug))
+      .filter((slug) => ![ToolType.DASHBOARD, ToolType.BLOG_INDEX].includes(slug))
       .map((slug) => ({ tool: slug.split('/') }))
   ];
 }
@@ -80,18 +72,13 @@ export function generateMetadata({ params }: PageProps): Metadata {
   }
 
   const canonicalPath = slug === ToolType.DASHBOARD ? '' : `${slug}/`;
-  // AI-generated, client-only content: keep it out of the index (thin /
-  // unreviewed auto-generated text is a common AdSense rejection reason).
-  const noIndex = slug === ToolType.MARKET_INSIGHTS;
 
   return {
     title: fitTitle(metadata.title),
     description: clampDescription(metadata.desc),
-    keywords: metadata.keywords,
     alternates: {
       canonical: `https://quantcurb.com/${canonicalPath}`
     },
-    ...(noIndex && { robots: { index: false, follow: true } }),
     openGraph: {
       title: metadata.title,
       description: metadata.desc,

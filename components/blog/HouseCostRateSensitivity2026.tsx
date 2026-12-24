@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -29,24 +25,24 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Rate changes are brutal. A single point can add hundreds per month. Here&apos;s what a $500k home costs at 6%, 7%,
-          and 8% rates, and why the rate slider matters more than most buyers expect.
+          With 20% down, a $500,000 house costs about <strong>$3,057 a month at 6%, $3,320 at 7% and $3,593 at 8%</strong>, including
+          typical property tax and insurance. At Freddie Mac&apos;s average of 7.21% for the week of December 24, 2026, it is about $3,376.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Adjust the interest rate slider</h3>
+              <h3 className="font-bold text-slate-900 text-lg mb-2">Try your own rate</h3>
               <p className="text-sm text-slate-600">
-                See what you can afford by changing rates, taxes, and insurance in real time.
+                Change the rate, price, down payment, property tax and insurance to see your monthly payment.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Mortgage Pro →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,15 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('assumptions')} className="text-indigo-600 hover:underline">1. The assumptions</button></li>
-          <li><button onClick={() => scrollToSection('numbers')} className="text-indigo-600 hover:underline">2. Monthly cost comparison</button></li>
-          <li><button onClick={() => scrollToSection('lifetime')} className="text-indigo-600 hover:underline">3. Lifetime interest at each rate</button></li>
-          <li><button onClick={() => scrollToSection('piti')} className="text-indigo-600 hover:underline">4. Why PITI still matters</button></li>
-          <li><button onClick={() => scrollToSection('buying-power')} className="text-indigo-600 hover:underline">5. Rate impact on buying power</button></li>
-          <li><button onClick={() => scrollToSection('stress-test')} className="text-indigo-600 hover:underline">6. Run your own rate stress test</button></li>
-          <li><button onClick={() => scrollToSection('levers')} className="text-indigo-600 hover:underline">7. Levers you control</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. Frequently asked questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#assumptions" className="block text-left text-indigo-600 hover:underline">1. The assumptions</a></li>
+          <li><a href="#numbers" className="block text-left text-indigo-600 hover:underline">2. Monthly cost comparison</a></li>
+          <li><a href="#lifetime" className="block text-left text-indigo-600 hover:underline">3. Lifetime interest at each rate</a></li>
+          <li><a href="#piti" className="block text-left text-indigo-600 hover:underline">4. Why PITI still matters</a></li>
+          <li><a href="#buying-power" className="block text-left text-indigo-600 hover:underline">5. Rate impact on buying power</a></li>
+          <li><a href="#stress-test" className="block text-left text-indigo-600 hover:underline">6. Run your own rate stress test</a></li>
+          <li><a href="#levers" className="block text-left text-indigo-600 hover:underline">7. Levers you control</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. Frequently asked questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -70,8 +66,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="assumptions" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">The assumptions behind these numbers</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Every figure below is hypothetical and uses illustrative rates — not a quote and not a forecast of where rates are
-            heading. The base case:
+            Every figure below is an example, not a quote or a forecast of where rates are heading. The base case:
           </p>
           <ul className="space-y-2 text-lg text-slate-700">
             <li>• $500,000 purchase price with 20% down ($100,000), so a <strong>$400,000</strong> loan</li>
@@ -89,7 +84,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="numbers" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Monthly cost at 6%, 7%, and 8%</h2>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Rate</th>
@@ -124,6 +119,12 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">~$3,327</td>
                 </tr>
                 <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">7.21% (average, Dec 24, 2026)</td>
+                  <td className="p-4 text-slate-700">~$2,718</td>
+                  <td className="p-4 text-slate-700">~$3,376</td>
+                  <td className="p-4 text-slate-700">~$3,397</td>
+                </tr>
+                <tr className="border-t border-slate-100">
                   <td className="p-4 font-bold text-indigo-600">7.5%</td>
                   <td className="p-4 text-slate-700">~$2,797</td>
                   <td className="p-4 font-bold text-slate-900">~$3,455</td>
@@ -136,7 +137,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">~$3,669</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             On the $400,000 loan, going from 6% to 7% adds about $263 a month, and 7% to 8% adds about $274. At these rate
@@ -158,9 +159,9 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <li>• 8%: about <strong>$656,600</strong></li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Each point adds close to $100,000 of interest over the life of the loan. In practice most borrowers sell or
-            refinance before year 30, so treat these as an upper bound. By comparison, a 15-year loan for the same $400,000 at
-            6% would have a payment of about $3,375 but total interest of about $207,600.
+            Each point adds close to $100,000 of interest over the life of the loan. If you sell or refinance before year 30 you will pay less than
+            these totals. By comparison, a 15-year loan averaged 6.59% in the same December 2026 survey. On $400,000 that is a payment of about $3,504 but total
+            interest of only about $230,800.
           </p>
         </section>
 
@@ -172,8 +173,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             In this example, taxes and insurance add about $658 a month at every rate. But that piece varies by location as
-            much as rates vary over time: the same $500,000 house at a 2.0% tax rate instead of 1.1% would cost about $375 more
-            per month — more than the jump from 6% to 7%. Insurance can move just as much in areas exposed to storms or
+            much as rates vary over time: the same $500,000 house at a 2.0% tax rate instead of 1.1% would cost about $375 more per month. That is more than the jump from 6% to 7%. Insurance can move just as much in areas exposed to storms or
             wildfire. For a component-by-component walk-through, see{' '}
             <a href="/blog/piti-explained-mortgage-payment-breakdown/" className="text-indigo-600 font-semibold hover:underline">PITI explained</a>.
           </p>
@@ -189,7 +189,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             Flip the math around. Suppose your budget for principal and interest is $2,500 a month and you will put 20% down:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Rate</th>
@@ -203,7 +203,7 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">7%</td><td className="p-4 text-slate-700">~$375,800</td><td className="p-4 font-bold text-slate-900">~$470,000</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">8%</td><td className="p-4 text-slate-700">~$340,700</td><td className="p-4 font-bold text-slate-900">~$426,000</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Moving from 6% to 7% cuts the loan you can carry by about $41,000, or roughly 10%. On the income side, a common
@@ -231,10 +231,10 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">Levers you control when rates are high</h2>
           <ul className="space-y-2 text-lg text-slate-700">
             <li>• <strong>Shop several lenders.</strong> Quotes on the same day for the same borrower can differ; compare Loan Estimates, not advertised rates.</li>
-            <li>• <strong>Improve your credit score</strong> before applying — pricing usually steps down at higher score tiers.</li>
+            <li>• <strong>Improve your credit score</strong> before applying. Pricing usually improves at higher score tiers.</li>
             <li>• <strong>Consider points</strong> only if you will keep the loan past break-even; see the{' '}
               <a href="/blog/mortgage-points-break-even-2026/" className="text-indigo-600 font-semibold hover:underline">mortgage points break-even analysis</a>.</li>
-            <li>• <strong>Look at a lower price or larger down payment</strong> — both shrink the amount every rate is applied to.</li>
+            <li>• <strong>Look at a lower price or larger down payment.</strong> Both shrink the amount every rate is applied to.</li>
             <li>• <strong>Don&apos;t bank on refinancing.</strong> A future rate drop is possible but not guaranteed, and refinancing has its own closing costs. Make sure the payment works at the rate you actually get.</li>
           </ul>
         </section>
@@ -245,8 +245,8 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">How much income do I need for a $500,000 house?</h3>
               <p className="text-slate-700">
-                Under these assumptions and a 28% housing guideline, roughly $131,000 at 6% to $154,000 at 8%, before considering
-                your other debts. Lenders also look at total debt-to-income, credit and reserves, so your number may differ.
+                Under these assumptions and a 28% housing guideline, roughly $131,000 at 6%, $145,000 at 7.21% and $154,000 at 8%, before considering your
+                other debts. Lenders also look at total debt-to-income, credit and reserves, so your number may differ.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
@@ -259,8 +259,9 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div className="bg-white border border-slate-200 rounded-xl p-6">
               <h3 className="font-bold text-slate-900 text-lg mb-2">Does the mortgage interest deduction change this?</h3>
               <p className="text-slate-700">
-                Only if you itemize. Interest on up to $750,000 of acquisition debt is deductible, but with a 2026 standard
-                deduction of $32,200 for married couples filing jointly, many buyers at this price point see little or no benefit.
+                Only if you itemize. At 7.21% the first year&apos;s interest is about $28,700. Add $5,500 of property tax and a married couple is at $34,200,
+                a little above their $32,200 standard deduction for 2026 ($33,200 for 2027). State income tax can also count, within a combined cap of
+                $40,400 for state and local taxes in 2026. Single filers, with a $16,100 standard deduction, are more likely to benefit.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-6">
@@ -277,13 +278,12 @@ const HouseCostRateSensitivity2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• Consumer Financial Protection Bureau — shopping for a mortgage and comparing Loan Estimates: <a href="https://www.consumerfinance.gov/" className="text-indigo-600 font-semibold hover:underline">consumerfinance.gov</a></li>
-            <li>• IRS Publication 936, Home Mortgage Interest Deduction: <a href="https://www.irs.gov/publications/p936" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p936</a></li>
+            <li>• <a href="https://www.freddiemac.com/pmms" className="text-indigo-600 font-semibold hover:underline">Freddie Mac Primary Mortgage Market Survey</a>: average mortgage rates</li>
+            <li>• <a href="https://www.irs.gov/pub/irs-dft/p936--dft.pdf" className="text-indigo-600 font-semibold hover:underline">IRS Publication 936, 2026 draft</a>: mortgage interest, points and mortgage insurance premiums</li>
+            <li>• <a href="https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es" className="text-indigo-600 font-semibold hover:underline">IRS: 2026 state and local tax limit</a>: $40,400 cap</li>
+            <li>• <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" className="text-indigo-600 font-semibold hover:underline">IRS inflation adjustments for 2027</a>: standard deduction</li>
           </ul>
-          <p className="text-sm text-slate-500">
-            All payments are hypothetical, use illustrative rates, and are computed with the standard amortization formula.
-            This article is educational and is not individualized financial or lending advice.
-          </p>
+          <p className="text-sm text-slate-500">Payments are hypothetical and computed with the standard amortization formula. This article is educational and is not individualized financial or lending advice.</p>
         </section>
       </article>
     </div>

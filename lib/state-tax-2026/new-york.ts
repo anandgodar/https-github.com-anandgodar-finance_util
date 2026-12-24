@@ -15,10 +15,52 @@ const NY_WITHHOLDING_CHANGES = {
 };
 
 const NY_STD_DEDUCTION = {
-  source: 'New York State Department of Taxation and Finance, Standard deductions (2025 table, last updated 23 Oct 2025)',
+  source: 'New York State Department of Taxation and Finance, 2026 standard deductions',
   sourceUrl: 'https://www.tax.ny.gov/pit/file/standard_deductions.htm',
   retrievedAt: RETRIEVED,
-  note: 'New York\'s standard deduction is fixed in statute (Tax Law § 614) and is not indexed; the Department\'s page lists the 2025 amounts.',
+  note: 'New York\'s standard deduction is fixed in statute (Tax Law § 614) and is not indexed; the Department\'s page lists these amounts for 2026.',
+};
+
+const NY_IT2105 = {
+  source: 'New York State Department of Taxation and Finance, 2026 Form IT-2105 instructions: tax computation worksheets for New York AGI above $107,650',
+  sourceUrl: 'https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf',
+  retrievedAt: '2026-12-24',
+};
+
+/**
+ * Supplemental tax (Tax Law § 601(d)): above $107,650 of New York AGI the
+ * benefit of the lower brackets is taken back, each layer phased in over the
+ * next $50,000 of income. The first worksheet for each status compares a flat
+ * `rate` on all taxable income with the rate schedule and has no minimum
+ * taxable income, so head of household starts at $107,650 of AGI too. Each
+ * later worksheet applies once TAXABLE income passes `over`. The engine works
+ * the worksheet itself; the worksheets print amounts rounded to the dollar, so
+ * results can differ from the form by about $1. The 10.9% flat worksheet for
+ * AGI above $25 million is not modelled.
+ */
+const NY_RECAPTURE = {
+  phaseIn: 50000,
+  layers: {
+    single: [
+      { over: 0, incomeOver: 107650, rate: 0.059 },
+      { over: 215400, incomeOver: 215400, rate: 0.0685 },
+      { over: 1077550, incomeOver: 1077550, rate: 0.0965 },
+      { over: 5000000, incomeOver: 5000000, rate: 0.103 },
+    ],
+    married: [
+      { over: 0, incomeOver: 107650, rate: 0.054 },
+      { over: 161550, incomeOver: 161550, rate: 0.059 },
+      { over: 323200, incomeOver: 323200, rate: 0.0685 },
+      { over: 2155350, incomeOver: 2155350, rate: 0.0965 },
+      { over: 5000000, incomeOver: 5000000, rate: 0.103 },
+    ],
+    hoh: [
+      { over: 0, incomeOver: 107650, rate: 0.059 },
+      { over: 269300, incomeOver: 269300, rate: 0.0685 },
+      { over: 1616450, incomeOver: 1616450, rate: 0.0965 },
+      { over: 5000000, incomeOver: 5000000, rate: 0.103 },
+    ],
+  },
 };
 
 const NY_PFL = {
@@ -91,6 +133,9 @@ export const NEW_YORK: StateTaxSpec = {
     hoh: 11200,
     ...NY_STD_DEDUCTION,
   },
+  adjustments: {
+    benefitRecapture: { ...NY_RECAPTURE, ...NY_IT2105 },
+  },
   payrollDeductions: [
     {
       id: 'ny-pfl',
@@ -115,14 +160,22 @@ export const NEW_YORK: StateTaxSpec = {
       rateText: '3.9% to 10.9% (nine brackets) for 2026',
       computed: true,
       detail:
-        'Single filers: 3.9% to $8,500, 4.4% to $11,700, 5.15% to $13,900, 5.4% to $80,650, 5.9% to $215,400, 6.85% to $1,077,550, 9.65% to $5 million, 10.3% to $25 million, 10.9% above. Joint filers: 3.9% to $17,150, 4.4% to $23,600, 5.15% to $27,900, 5.4% to $161,550, 5.9% to $323,200, 6.85% to $2,155,350. The five lowest rates each fell 0.1 point from 2025 under Chapter 59 of 2025 and fall another 0.1 point in 2027. The "tax benefit recapture" supplemental tax that phases out the lower brackets above $107,650 is not modelled.',
+        'Single filers: 3.9% to $8,500, 4.4% to $11,700, 5.15% to $13,900, 5.4% to $80,650, 5.9% to $215,400, 6.85% to $1,077,550, 9.65% to $5 million, 10.3% to $25 million, 10.9% above. Joint filers: 3.9% to $17,150, 4.4% to $23,600, 5.15% to $27,900, 5.4% to $161,550, 5.9% to $323,200, 6.85% to $2,155,350. The five lowest rates each fell 0.1 point from 2025 under Chapter 59 of 2025 and fall another 0.1 point in 2027.',
       ...NY_TAX_LAW_601,
+    },
+    {
+      label: 'Supplemental tax above $107,650 of income',
+      rateText: 'Up to $568 single, phased in to $157,650',
+      computed: true,
+      detail:
+        'Above $107,650 of New York adjusted gross income the state takes back the benefit of the lower brackets over the next $50,000. A single filer on $150,000 pays about $481 more than the bracket table alone shows. Higher brackets add further layers, starting at $161,550 on a joint return and $215,400 single.',
+      ...NY_IT2105,
     },
     {
       label: 'Standard deduction',
       rateText: '$8,000 single / $16,050 joint / $11,200 head of household',
       computed: true,
-      detail: 'Fixed in statute and unchanged for years; the Department\'s table shows the same amounts for 2025.',
+      detail: 'Fixed in statute and unchanged for years; the Department\'s table lists these amounts for 2026.',
       ...NY_STD_DEDUCTION,
     },
     {
@@ -184,10 +237,7 @@ export const NEW_YORK: StateTaxSpec = {
   _meta: {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
-    priorYearFigures: [
-      'Standard deduction amounts are from the Department\'s 2025 table; they are set in statute and not indexed',
-    ],
     description:
-      '2026 brackets read from Tax Law § 601 clause (vii) (taxable years beginning in 2026) for joint, head of household and single filers. Standard deduction from the Department\'s standard deductions page. PFL 0.432% / $411.91 cap from paidfamilyleave.ny.gov; DBL 0.5% to 60 cents a week from the Workers\' Compensation Board. NYC and Yonkers taxes and the tax benefit recapture are not computed.',
+      '2026 brackets read from Tax Law § 601 clause (vii) (taxable years beginning in 2026) for joint, head of household and single filers. Standard deduction from the Department\'s standard deductions page. PFL 0.432% / $411.91 cap from paidfamilyleave.ny.gov; DBL 0.5% to 60 cents a week from the Workers\' Compensation Board. Supplemental tax above $107,650 from the 2026 IT-2105 worksheets. NYC and Yonkers taxes are not computed.',
   },
 };

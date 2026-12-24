@@ -1,94 +1,79 @@
-
 import React from 'react';
+import Link from 'next/link';
 import { ToolType } from '../types';
+import { calculatorGroups, guideGroups, learnItems } from '../lib/site-map';
+import { TOOL_METADATA } from '../lib/tool-metadata';
+import { usStates } from '../lib/state-data';
+import { toolPath } from '../lib/paths';
 
-interface SitemapProps {
-  onSelectTool: (tool: ToolType) => void;
-}
+const link = 'text-indigo-600 font-semibold hover:underline';
+const company: Array<[ToolType, string]> = [
+  [ToolType.ABOUT, 'About QuantCurb'],
+  [ToolType.CONTACT, 'Contact and corrections'],
+  [ToolType.PRIVACY, 'Privacy policy'],
+  [ToolType.TERMS, 'Terms of use'],
+  [ToolType.DISCLAIMER, 'Disclaimer']
+];
 
-const Sitemap: React.FC<SitemapProps> = ({ onSelectTool }) => {
-  const sections = [
-    {
-      title: "Debt & Home Finance",
-      items: [
-        { id: ToolType.EMI_CALC, label: "Loan EMI Calculator", desc: "Model repayments for car, personal, or business loans with interest saving logic." },
-        { id: ToolType.MORTGAGE_CALC, label: "Mortgage Payment Pro", desc: "Calculate your total monthly PITI, including property tax, insurance, and PMI." },
-        { id: ToolType.LOAN_COMPARE, label: "Loan Comparison Intel", desc: "Side-by-side analysis of different loan offers to find the lowest APR option." },
-        { id: ToolType.CREDIT_CARD_PAYOFF, label: "Credit Card Strategist", desc: "Interactive debt payoff simulator using Avalanche and Snowball methods." },
-      ]
-    },
-    {
-      title: "Wealth & Retirement",
-      items: [
-        { id: ToolType.INVESTMENT_CALC, label: "Wealth Projector", desc: "Visualize long-term compound growth for SIPs and general index fund investing." },
-        { id: ToolType.DRIP_CALCULATOR, label: "Dividend Reinvestment (DRIP)", desc: "Model dividend reinvestment compounding and snowball growth scenarios." },
-        { id: ToolType.FIRE_PLANNER, label: "FIRE Freedom Logic", desc: "Plan your early retirement using the 4% safe withdrawal rule and crossover math." },
-        { id: ToolType.SALARY_CALC, label: "Salary Tax Estimator", desc: "Precise after-tax income calculation across 50 states with 401k optimization." },
-        { id: ToolType.FREELANCE_PROFIT, label: "Freelance Hub", desc: "Profitability analyzer for 1099 contractors including self-employment taxes." },
-      ]
-    },
-    {
-      title: "Utilities & Intelligence",
-      items: [
-        { id: ToolType.CRYPTO_TAX_LOSS, label: "Crypto Tax Loss Harvester", desc: "Estimate harvestable crypto losses and potential tax bill reduction." },
-        // MARKET_INSIGHTS retired Nov 2026 (AdSense fix) — its URL 301s away; no card.
-        { id: ToolType.CURRENCY_CONV, label: "Currency Exchange Intel", desc: "Global forex converter with AI market sentiment for travelers and investors." },
-        { id: ToolType.FAQ, label: "Financial Knowledge Base", desc: "Expert guidance on complex financial metrics and strategies." },
-      ]
-    }
-  ];
+const Sitemap: React.FC = () => (
+  <div className="max-w-5xl space-y-12 pb-10">
+    <h1 className="text-3xl md:text-5xl font-black text-slate-900 pt-4">All pages</h1>
 
-  return (
-    <div className="max-w-7xl mx-auto space-y-16 animate-in fade-in duration-700 pb-24">
-      <header className="text-center">
-        <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 tracking-tighter">Platform <span className="text-indigo-600">Sitemap</span></h1>
-        <p className="text-slate-500 font-medium text-lg max-w-2xl mx-auto">
-          Explore our complete ecosystem of high-fidelity financial intelligence tools.
-        </p>
-      </header>
-
-      <div className="grid md:grid-cols-3 gap-12">
-        {sections.map((section, idx) => (
-          <div key={idx} className="space-y-8">
-            <h2 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] pl-4 flex items-center gap-4">
-               {section.title}
-               <div className="flex-1 h-px bg-slate-100"></div>
-            </h2>
-            <div className="space-y-4">
-              {section.items.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => onSelectTool(item.id)}
-                  className="w-full text-left p-8 bg-white rounded-[2.5rem] border border-slate-100 hover:border-indigo-200 hover:shadow-2xl hover:-translate-y-2 transition-all group shadow-sm"
-                >
-                  <h3 className="text-lg font-black text-slate-800 mb-2 group-hover:text-indigo-600 transition-colors">
-                    {item.label}
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                    {item.desc}
-                  </p>
-                  <div className="mt-4 flex items-center text-[9px] font-black text-indigo-400 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
-                    Launch Utility <span className="ml-2">→</span>
-                  </div>
-                </button>
+    <section className="space-y-6">
+      <h2 className="text-2xl font-black text-slate-900">Calculators</h2>
+      <div className="grid sm:grid-cols-2 gap-8">
+        {calculatorGroups.map((g) => (
+          <div key={g.title}>
+            <h3 className="font-bold text-slate-900 mb-2">
+              {g.hub ? <Link href={toolPath(g.hub)} className="hover:underline">{g.title}</Link> : g.title}
+            </h3>
+            <ul className="space-y-1">
+              {g.items.map((i) => (
+                <li key={i.id}><Link href={toolPath(i.id)} className={link}>{i.label}</Link></li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>
+    </section>
 
-      <div className="bg-slate-50 p-12 rounded-[4rem] text-center space-y-6 border border-slate-100">
-         <h4 className="text-xl font-black text-slate-900 uppercase tracking-widest text-sm">Missing a tool?</h4>
-         <p className="text-slate-500 font-medium max-w-xl mx-auto">
-           QuantCurb is constantly evolving. Our AI research team adds new financial modeling utilities monthly based on global economic shifts.
-         </p>
-         <div className="flex justify-center gap-4 pt-4">
-            <span className="px-4 py-2 bg-white rounded-xl text-[10px] font-black uppercase text-slate-400 shadow-sm">v3.1 Stable</span>
-            <span className="px-4 py-2 bg-indigo-600 rounded-xl text-[10px] font-black uppercase text-white shadow-lg">Cloud Sync Active</span>
-         </div>
+    <section className="space-y-6">
+      <h2 className="text-2xl font-black text-slate-900">Guides</h2>
+      <div className="grid sm:grid-cols-2 gap-8">
+        {guideGroups.map((g) => (
+          <div key={g.title}>
+            <h3 className="font-bold text-slate-900 mb-2">{g.title}</h3>
+            <ul className="space-y-1">
+              {g.items.map((id) => (
+                <li key={id}><Link href={toolPath(id)} className={link}>{TOOL_METADATA[id].title}</Link></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </div>
-  );
-};
+    </section>
+
+    <section className="space-y-4">
+      <h2 className="text-2xl font-black text-slate-900">Paycheck calculator by state</h2>
+      <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1">
+        {usStates.map((s) => (
+          <li key={s.slug}><Link href={`/salary-tax-estimator/${s.slug}/`} className={link}>{s.name}</Link></li>
+        ))}
+      </ul>
+    </section>
+
+    <section className="space-y-4">
+      <h2 className="text-2xl font-black text-slate-900">Learn and company pages</h2>
+      <ul className="space-y-1">
+        {learnItems.map((i) => (
+          <li key={i.id}><Link href={toolPath(i.id)} className={link}>{i.label}</Link></li>
+        ))}
+        {company.map(([id, label]) => (
+          <li key={id}><Link href={toolPath(id)} className={link}>{label}</Link></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+);
 
 export default Sitemap;

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated September 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 8 min read</span>
           <span>•</span>
@@ -29,21 +25,17 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Every pre-tax deduction guide tells you the order to prioritize: employer match, then HSA, then max the
-          rest of your 401(k). Almost none of them show you <em>why</em> HSA ranks above a plain 401(k) dollar for
-          dollar beyond &quot;triple tax advantage.&quot; The real, quantifiable reason is narrower and more
-          concrete: an HSA contribution made through your employer&apos;s payroll runs through a Section 125
-          cafeteria plan, which exempts it from FICA wages too. A 401(k) contribution never does. Same $500,
-          same federal bracket, different total tax saved — here&apos;s the exact gap, at different income levels.
+          An HSA contribution made through your employer&apos;s payroll runs through a Section 125 cafeteria plan,
+          which keeps it out of Social Security and Medicare wages as well as income tax. A 401(k) contribution only
+          skips the income tax. So the same $500, in the same federal bracket, saves $38.25 more in an HSA for most
+          workers. Here is the gap at two income levels, for a full year&apos;s limit, and the one thing you give up.
         </p>
 
         <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-6">
           <p className="text-amber-900 font-semibold">
-            ⚠️ Full disclosure: quantcurb&apos;s own Salary Tax Estimator has a 401(k) contribution field and a
-            Health Insurance field, but no dedicated HSA input — and its FICA line is computed off your full gross
-            pay regardless of either deduction. That&apos;s the correct treatment for a 401(k). It understates the
-            real-world benefit of a true payroll HSA contribution, which does reduce FICA wages. See the
-            &quot;how to adjust&quot; section below for the by-hand correction.
+            Our salary calculator has no separate HSA field. Add a payroll HSA contribution to its
+            &quot;Pre-Tax Health Premiums&quot; box: money entered there comes off federal tax and FICA, which is
+            how a payroll HSA works. California residents need one extra step, covered below.
           </p>
         </div>
 
@@ -52,16 +44,16 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">See your federal + FICA baseline first</h3>
               <p className="text-sm text-slate-600">
-                Run your salary through the estimator to see your bracket and current FICA withholding, then come
-                back here to see exactly how much extra an HSA-via-payroll dollar saves over the same 401(k) dollar.
+                Run it once with $4,400 as a 401(k) contribution and once with $4,400 in the pre-tax health premiums box.
+                The difference in take-home pay is the FICA saving explained here.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
-              Use Salary Tax Estimator →
-            </button>
+              Use the Salary Calculator →
+            </Link>
           </div>
         </div>
       </header>
@@ -69,12 +61,12 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('the-mechanism')} className="text-indigo-600 hover:underline">1. Why HSA and 401(k) aren&apos;t treated the same way</button></li>
-          <li><button onClick={() => scrollToSection('worked-example')} className="text-indigo-600 hover:underline">2. Worked example: the same $500, two accounts</button></li>
-          <li><button onClick={() => scrollToSection('above-the-cap')} className="text-indigo-600 hover:underline">3. What changes once you're above the Social Security wage base</button></li>
-          <li><button onClick={() => scrollToSection('the-catch')} className="text-indigo-600 hover:underline">4. The catch: this only works through payroll</button></li>
-          <li><button onClick={() => scrollToSection('how-to-adjust')} className="text-indigo-600 hover:underline">5. How to adjust the calculator's output by hand</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">6. FAQ</button></li>
+          <li><a href="#the-mechanism" className="block text-left text-indigo-600 hover:underline">1. Why HSA and 401(k) aren&apos;t treated the same way</a></li>
+          <li><a href="#worked-example" className="block text-left text-indigo-600 hover:underline">2. Worked example: the same $500, two accounts</a></li>
+          <li><a href="#above-the-cap" className="block text-left text-indigo-600 hover:underline">3. What changes once you're above the Social Security wage base</a></li>
+          <li><a href="#the-catch" className="block text-left text-indigo-600 hover:underline">4. The catch: this only works through payroll</a></li>
+          <li><a href="#how-to-adjust" className="block text-left text-indigo-600 hover:underline">5. How to check it in our calculator, and the state catch</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">6. FAQ</a></li>
         </ol>
       </nav>
 
@@ -106,12 +98,9 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Nobody designed this as a &quot;HSA beats 401(k)&quot; feature — it&apos;s a side effect of which section
-            of the tax code each account&apos;s pre-tax status comes from. A 401(k) deferral is authorized under
-            IRC §401(k) itself, which only ever touches income-tax wages. An employer-sponsored HSA contribution
-            rides through IRC §125, which was written broadly enough to also exempt qualifying benefits from
-            employment tax. That one difference in which statute does the exempting is the entire gap this piece
-            quantifies.
+            The tax code treats the two differently on purpose. The FICA rules count a 401(k)
+            deferral as wages in the year you earn it, even though income tax waits until you take the money out.
+            IRC §3121(a)(5)(G) leaves payments under a §125 cafeteria plan, HSA contributions among them, out of FICA wages.
           </p>
         </section>
 
@@ -157,13 +146,26 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
             whatever federal and state savings both accounts share equally. Family-coverage filers maxing the
             $8,750 family HSA limit the same way save an extra <strong>$669.38</strong> in FICA.
           </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            For 2027 the limits rise to <strong>$4,500</strong> self-only and <strong>$9,000</strong> family (Revenue
+            Procedure 2026-24), which puts the extra FICA saving at $344.25 and $688.50. Two things shrink what you can
+            put in yourself: money your employer adds to the HSA counts toward the same limit, and you must be covered by
+            an HSA-eligible health plan. People aged 55 or older can add $1,000 a year.
+          </p>
+          <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">
+            <p className="text-amber-900 font-semibold">
+              What you give up: wages that skip Social Security tax also skip your Social Security earnings record. Below
+              the wage base, a payroll HSA contribution lowers the earnings your future benefit is figured on by the same
+              amount. For $4,400 a year the effect is small, but it isn&apos;t zero.
+            </p>
+          </div>
         </section>
 
         <section id="above-the-cap" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">What changes once you&apos;re above the Social Security wage base</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
             The 7.65% edge above assumes every dollar is still subject to the full Social Security rate. Once your
-            wages cross the <strong>$184,500</strong> Social Security wage base for 2026, the 6.2% portion stops
+            wages cross the <strong>$184,500</strong> Social Security wage base for 2026 ($192,300 for 2027), the 6.2% portion stops
             applying to further income — Social Security is done taking its cut for the year, 401(k) or not. Only
             the uncapped <strong>1.45% Medicare</strong> portion is still live, so the HSA edge shrinks from 7.65%
             to 1.45% of the contribution. If you&apos;re also already past the $200,000 Additional Medicare Tax
@@ -226,28 +228,24 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </section>
 
         <section id="how-to-adjust" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">How to adjust the calculator&apos;s output by hand</h2>
+          <h2 className="text-3xl font-black text-slate-900">How to check it in our calculator, and the state catch</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Add your yearly payroll HSA contribution to any health premiums in the &quot;Pre-Tax Health Premiums&quot; box.
+            Don&apos;t enter HSA money you transfer yourself: you have already paid FICA on that.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            If your pay straddles the wage base, the saving is a mix. On $184,700 of wages, a $500 contribution takes $300
+            off the part still under the $184,500 cap (7.65%) and $200 off the part above it (1.45%), for{' '}
+            <strong>$25.85</strong> of FICA.
+          </p>
           <div className="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-6">
             <p className="text-amber-900 font-semibold">
-              ⚠️ Same honest limitation this site&apos;s other calculator-gap pieces flag: the Salary Tax
-              Estimator&apos;s federal calculation is itself an approximation — a single bracket table applied
-              without modeling filing status beyond single, and its FICA line always uses your full gross pay. That
-              &apos;s correct for a 401(k) deferral. It&apos;s not correct for a true payroll HSA contribution.
+              Two states don&apos;t give the income-tax break. California&apos;s return instructions say its law
+              &quot;does not conform&quot; to the federal HSA deduction. New Jersey taxes pay you give up through a cafeteria
+              plan, with 401(k) deferrals the exception. The federal and FICA savings still count there. Our calculator
+              already keeps this box out of New Jersey&apos;s tax break. For California it doesn&apos;t, so its state tax
+              figure will be a little low if you add an HSA contribution.
             </p>
-          </div>
-          <div className="space-y-4">
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-              <h3 className="font-bold text-slate-900 mb-1">1. Enter your payroll HSA contribution in the Health Insurance field</h3>
-              <p className="text-slate-700">Along with your salary and 401(k) percentage. The calculator already treats that field as a federal/state pre-tax deduction, so this step gets the income-tax half of the savings right — it&apos;s the FICA half that still needs a manual correction below.</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-              <h3 className="font-bold text-slate-900 mb-1">2. Add 7.65% of whichever part of the contribution is still under the $184,500 Social Security wage base (1.45–2.35% for the rest)</h3>
-              <p className="text-slate-700">If your wages plus the contribution straddle $184,500 — say wages of $184,700 with a $500 contribution — split it: the $300 that&apos;s still under the cap saves the full 7.65%, the remaining $200 only saves the uncapped 1.45% (2.35% if you&apos;re also already past the $200,000 Additional Medicare Tax threshold). That&apos;s the FICA savings the calculator&apos;s Health Insurance field doesn&apos;t capture on its own.</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5">
-              <h3 className="font-bold text-slate-900 mb-1">3. Add that FICA amount to the calculator&apos;s take-home figure</h3>
-              <p className="text-slate-700">Your real net pay, with a payroll HSA contribution, is slightly higher than step 1&apos;s output because the calculator&apos;s FICA line doesn&apos;t currently reduce for this deduction type. <strong>California and New Jersey filers:</strong> both states tax HSA contributions — they don&apos;t conform to the federal exclusion — so subtract back the state-tax portion of step 1&apos;s savings before adding the FICA correction; only the federal and FICA savings are real for those two states.</p>
-            </div>
           </div>
         </section>
 
@@ -256,7 +254,7 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="space-y-4">
             <div>
               <h3 className="text-xl font-black text-slate-900">Does this mean I should put an HSA before my 401(k)?</h3>
-              <p className="text-lg text-slate-700">Most standard deduction-ordering guides already put HSA ahead of 401(k) beyond the employer match, for reasons that include this FICA gap plus the HSA&apos;s separate triple-tax-advantage (tax-free growth and tax-free qualified withdrawals, which a traditional 401(k) doesn&apos;t offer). This piece isn&apos;t reordering that advice — it&apos;s quantifying the one piece of it (the FICA difference) that&apos;s rarely put in dollar terms.</p>
+              <p className="text-lg text-slate-700">On tax alone, a payroll HSA dollar beats a traditional 401(k) dollar that gets no employer match: it saves FICA as well, and withdrawals for qualified medical costs are tax-free. A 401(k) match is worth more than either, so take that first. The HSA also has a much lower limit, and before age 65 a withdrawal for anything other than medical costs is taxed and carries a 20% penalty. Money you may need for other things belongs elsewhere.</p>
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">Does a Roth 401(k) change this?</h3>
@@ -264,13 +262,26 @@ const HSAvs401kFICASavings2026: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900">What about an FSA — does it get the same FICA break?</h3>
-              <p className="text-lg text-slate-700">Yes. A Flexible Spending Account also runs through the Section 125 cafeteria plan, so payroll FSA contributions are exempt from FICA wages the same way an HSA is. The mechanism in this piece applies to any true Section 125 benefit, not HSAs specifically — HSA is simply the one most often compared directly against a 401(k) in \"where should my next dollar go\" advice.</p>
+              <p className="text-lg text-slate-700">Yes. A Flexible Spending Account also runs through the Section 125 cafeteria plan, so payroll FSA contributions are exempt from FICA wages the same way an HSA is. The mechanism in this piece applies to any true Section 125 benefit, not HSAs specifically — HSA is simply the one most often compared directly against a 401(k) in &quot;where should my next dollar go&quot; advice.</p>
             </div>
             <div>
-              <h3 className="text-xl font-black text-slate-900">Why doesn&apos;t quantcurb&apos;s calculator just model this?</h3>
-              <p className="text-lg text-slate-700">The calculator&apos;s current Health Insurance field is a flat annual dollar amount with no way to distinguish a true Section 125 payroll deduction from a different kind of pre-tax arrangement, and correctly modeling it means splitting the FICA line into a separate, deduction-aware calculation rather than the single gross-pay formula it uses today — which is why this piece exists as the honest interim answer instead of quietly getting it wrong.</p>
+              <h3 className="text-xl font-black text-slate-900">Is it too late to add to my HSA for 2026?</h3>
+              <p className="text-lg text-slate-700">No. You can contribute for 2026 yourself until the April 15, 2027 filing deadline. That money gets the federal income-tax deduction but not the FICA saving, which only comes through payroll.</p>
             </div>
           </div>
+        </section>
+        <section id="sources" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Sources</h2>
+          <ul className="space-y-2 text-slate-700">
+            <li>• IRS Publication 969, Health Savings Accounts: <a href="https://www.irs.gov/publications/p969" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p969</a></li>
+            <li>• IRS Topic no. 424, 401(k) plans (deferrals stay in Social Security and Medicare wages): <a href="https://www.irs.gov/taxtopics/tc424" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/taxtopics/tc424</a></li>
+            <li>• 26 U.S. Code § 3121, FICA wages (cafeteria plan exclusion): <a href="https://www.law.cornell.edu/uscode/text/26/3121" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">law.cornell.edu/uscode/text/26/3121</a></li>
+            <li>• California FTB, Schedule CA (540) instructions (HSA): <a href="https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ftb.ca.gov</a></li>
+            <li>• New Jersey Division of Taxation, TB-39(R), Cafeteria Plans: <a href="https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">nj.gov</a></li>
+            <li>• IRS Rev. Proc. 2026-24 (2027 HSA limits): <a href="https://www.irs.gov/pub/irs-drop/rp-26-24.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/pub/irs-drop/rp-26-24.pdf</a></li>
+            <li>• IRS Rev. Proc. 2025-19 (2026 HSA limits): <a href="https://www.irs.gov/pub/irs-drop/rp-25-19.pdf" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">irs.gov/pub/irs-drop/rp-25-19.pdf</a></li>
+            <li>• Social Security Administration, 2026 and 2027 wage base: <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-semibold hover:underline">ssa.gov/news/en/cola/factsheets/2027.html</a></li>
+          </ul>
         </section>
       </article>
     </div>

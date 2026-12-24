@@ -11,12 +11,7 @@ import { fitTitle, clampDescription } from '../../../lib/seo';
 // Real dates from git history (scripts/generate-content-dates.cjs), not the build date.
 const postDates = contentDates as Record<string, { published: string; modified: string }>;
 
-// Posts whose URL 301s elsewhere (vercel.json): point the canonical at the
-// live page too, in case the static file is ever served directly.
-const canonicalOverrides: Record<string, string> = {
-  'best-mortgage-calculator-2025': 'https://quantcurb.com/best-mortgage-calculator-2025/'
-};
-const canonicalFor = (slug: string) => canonicalOverrides[slug] ?? `https://quantcurb.com/blog/${slug}/`;
+const canonicalFor = (slug: string) => `https://quantcurb.com/blog/${slug}/`;
 
 type PageProps = {
   params: {

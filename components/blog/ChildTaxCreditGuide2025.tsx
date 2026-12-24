@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,19 +11,13 @@ interface BlogProps {
 }
 
 const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       {/* Hero Section */}
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 9 min read</span>
           <span>•</span>
@@ -33,10 +29,9 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          The Child Tax Credit (CTC) is worth up to <strong>$2,200 per child</strong> for tax year 2026 — the same
-          amount that applies to 2025 returns after the One Big Beautiful Bill Act raised it from $2,000. This guide
-          explains eligibility, the new SSN rules, income limits, the refundable portion, and strategies to make sure
-          you receive the full credit.
+          The Child Tax Credit (CTC) is worth up to <strong>$2,200 per child</strong> for tax year 2026, the same as for 2025. For 2027 it rises to{' '}
+          <strong>$2,300</strong>, with up to $1,800 of it refundable. This guide covers who qualifies, the Social Security number
+          rules, the income limits, the refundable portion and worked examples.
         </p>
 
         {/* Calculator CTA */}
@@ -50,12 +45,12 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 Get an instant estimate with income phase-outs and ACTC calculations
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.CHILD_TAX_CREDIT)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition"
+            <Link href={toolPath(ToolType.CHILD_TAX_CREDIT)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition text-center"
             >
               Use Calculator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -64,16 +59,16 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('what-is-ctc')} className="text-indigo-600 hover:underline">1. What is the Child Tax Credit?</button></li>
-          <li><button onClick={() => scrollToSection('2026-amounts')} className="text-indigo-600 hover:underline">2. 2026 Credit Amounts</button></li>
-          <li><button onClick={() => scrollToSection('eligibility')} className="text-indigo-600 hover:underline">3. Eligibility Requirements</button></li>
-          <li><button onClick={() => scrollToSection('income-limits')} className="text-indigo-600 hover:underline">4. Income Phase-Out Limits</button></li>
-          <li><button onClick={() => scrollToSection('actc')} className="text-indigo-600 hover:underline">5. Additional Child Tax Credit (ACTC)</button></li>
-          <li><button onClick={() => scrollToSection('how-to-claim')} className="text-indigo-600 hover:underline">6. How to Claim the CTC</button></li>
-          <li><button onClick={() => scrollToSection('scenarios')} className="text-indigo-600 hover:underline">7. Common Scenarios & Examples</button></li>
-          <li><button onClick={() => scrollToSection('maximize')} className="text-indigo-600 hover:underline">8. Strategies to Maximize Your Credit</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#what-is-ctc" className="block text-left text-indigo-600 hover:underline">1. What is the Child Tax Credit?</a></li>
+          <li><a href="#2026-amounts" className="block text-left text-indigo-600 hover:underline">2. 2026 Credit Amounts</a></li>
+          <li><a href="#eligibility" className="block text-left text-indigo-600 hover:underline">3. Eligibility Requirements</a></li>
+          <li><a href="#income-limits" className="block text-left text-indigo-600 hover:underline">4. Income Phase-Out Limits</a></li>
+          <li><a href="#actc" className="block text-left text-indigo-600 hover:underline">5. Additional Child Tax Credit (ACTC)</a></li>
+          <li><a href="#how-to-claim" className="block text-left text-indigo-600 hover:underline">6. How to Claim the CTC</a></li>
+          <li><a href="#scenarios" className="block text-left text-indigo-600 hover:underline">7. Common Scenarios & Examples</a></li>
+          <li><a href="#maximize" className="block text-left text-indigo-600 hover:underline">8. Strategies to Maximize Your Credit</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 
@@ -87,8 +82,8 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             The Child Tax Credit (CTC) is a federal tax benefit designed to help families offset the costs of raising children.
             For tax years 2025 and 2026, eligible families can receive <strong>up to $2,200 per qualifying child under age 17</strong>.
-            The One Big Beautiful Bill Act (signed July 4, 2025) made the credit permanent and indexes the $2,200 amount
-            to inflation for years after 2026.
+            The One Big Beautiful Bill Act (signed July 4, 2025) made the higher credit permanent and ties it to inflation. The inflation adjustment left it at $2,200 for 2026 and lifts it to
+            $2,300 for 2027 (IRS Rev. Proc. 2026-35).
           </p>
 
           <p className="text-lg text-slate-700 leading-relaxed">
@@ -113,7 +108,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">2026 Child Tax Credit Amounts</h2>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Dependent Type</th>
@@ -138,11 +133,16 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-400">No</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <p className="text-lg text-slate-700 leading-relaxed">
-            The <strong>$2,200 credit for children under 17</strong> is the primary benefit. Once your child turns 17, they become
+            <strong>On your 2027 return</strong> (filed in early 2028) the under-17 credit becomes $2,300 and the refundable part up to
+            $1,800. The $500 credit does not change. If you adjust your Form W-4 for the credit, use the 2027 amount for 2027 paychecks.
+          </p>
+
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The <strong>$2,200 credit for children under 17</strong> is the main benefit. Once your child turns 17, they become
             an "other dependent" eligible for only $500 (called the Credit for Other Dependents, or ODC).
           </p>
         </section>
@@ -203,11 +203,25 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <div className="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">6</div>
               <div>
                 <h3 className="font-bold text-slate-900 text-lg">Social Security Number</h3>
-                <p className="text-slate-700">The child must have a valid Social Security Number (SSN), valid for employment, issued
-                before the tax return due date. An ITIN or ATIN does not qualify the child for the $2,200 credit (such a
+                <p className="text-slate-700">The child must have a valid Social Security Number (SSN), valid for employment, issued before the due date of your return, including extensions. An ITIN or ATIN does not qualify the child for the $2,200 credit (such a
                 child may still qualify for the $500 credit for other dependents). Starting with 2025 returns, the One Big
-                Beautiful Bill Act also requires <strong>at least one parent</strong> claiming the credit to have an SSN; on a joint
-                return, one spouse's SSN is enough.</p>
+                Beautiful Bill Act also requires <strong>at least one parent</strong> claiming the credit to have an SSN; on a joint return, one spouse's SSN is enough as long as the other spouse has an SSN or an ITIN issued by the due date.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">7</div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-lg">Citizenship or Residency</h3>
+                <p className="text-slate-700">The child must be a <strong>U.S. citizen, U.S. national or U.S. resident alien</strong>.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start">
+              <div className="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">8</div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-lg">Joint Return Test</h3>
+                <p className="text-slate-700">The child must not file a <strong>joint return</strong> for the year, unless it is filed only to claim a refund of tax withheld or estimated tax paid.</p>
               </div>
             </div>
           </div>
@@ -224,7 +238,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </p>
 
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Filing Status</th>
@@ -249,7 +263,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-600">$243,001+ (1 child)</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl">
@@ -280,8 +294,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             The <strong>Additional Child Tax Credit (ACTC)</strong> makes up to $1,700 per child <strong>refundable</strong>.
             This means even if you owe $0 in federal income tax, you can still receive up to $1,700 per qualifying child as a
-            tax refund, provided you have at least $2,500 of earned income. The $1,700 cap applies to both 2025 and 2026
-            returns.
+            tax refund, provided you have at least $2,500 of earned income. The $1,700 cap applies to both 2025 and 2026 returns; it is $1,800 for 2027.
           </p>
 
           <h3 className="text-2xl font-bold text-slate-900">How ACTC is Calculated</h3>
@@ -359,7 +372,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <span className="flex-shrink-0 text-2xl">✅</span>
               <div>
                 <h3 className="font-bold text-slate-900">Step 4: Transfer to Form 1040</h3>
-                <p className="text-slate-700">The nonrefundable credit and the refundable ACTC from Schedule 8812 carry to their lines on Form 1040.</p>
+                <p className="text-slate-700">The nonrefundable credit and the refundable ACTC from Schedule 8812 carry to their lines on Form 1040. By law the IRS can't send refunds that include the ACTC before mid-February, even if you file in January.</p>
               </div>
             </div>
           </div>
@@ -370,8 +383,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </p>
             <p className="text-indigo-800">
               If you use tax software, it calculates the Child Tax Credit and ACTC from your children's information and
-              completes Schedule 8812 for you. Double-check that each child's name and SSN match their Social Security card
-              exactly — mismatches are a common reason the credit is delayed or denied. If you want the credit reflected in
+              completes Schedule 8812 for you. Check that each child's name and SSN match their Social Security card exactly, because a mismatch can delay or deny the credit. If you want the credit reflected in
               your paychecks instead of your refund, claim it in Step 3 of Form W-4; our{' '}
               <a href="/blog/w4-multiple-jobs-worksheet-decoded/" className="text-indigo-600 font-semibold hover:underline">W-4 worksheet guide</a>{' '}
               explains how.
@@ -450,8 +462,8 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 If you're near the $200k/$400k thresholds, consider strategies to reduce your Modified AGI:
               </p>
               <ul className="text-emerald-900 space-y-2 text-sm">
-                <li>• Maximize 401(k) or IRA contributions (reduces MAGI)</li>
-                <li>• Contribute to Health Savings Account (HSA) - triple tax advantage</li>
+                <li>• Put more into a pre-tax 401(k): up to $24,500 for 2026, or $25,500 for 2027 (more from age 50)</li>
+                <li>• Contribute to a Health Savings Account (HSA) if your plan allows it: up to $4,400 self-only or $8,750 family for 2026</li>
                 <li>• If self-employed, maximize business deductions</li>
                 <li>• Consider timing bonuses or income between tax years</li>
               </ul>
@@ -459,7 +471,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
             <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
               <h3 className="font-bold text-indigo-900 text-lg mb-3 flex items-center gap-2">
-                <span>📅</span> Time Major Life Events
+                <span>📅</span> Year-End Dates That Decide the Credit
               </h3>
               <p className="text-indigo-900 mb-3">
                 The CTC eligibility is determined on <strong>December 31</strong> of the tax year:
@@ -570,10 +582,9 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="space-y-2 text-slate-700">
-            <li>• IRS — Child Tax Credit and Schedule 8812 instructions: <a href="https://www.irs.gov/" className="text-indigo-600 font-semibold hover:underline">irs.gov</a></li>
-            <li>• IRS Publication 17, Your Federal Income Tax: <a href="https://www.irs.gov/publications/p17" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p17</a></li>
-            <li>• IRS Publication 505, Tax Withholding and Estimated Tax: <a href="https://www.irs.gov/publications/p505" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p505</a></li>
-            <li>• One Big Beautiful Bill Act, Public Law 119-21 (July 4, 2025)</li>
+            <li>• IRS, Instructions for Schedule 8812 (SSN rules, refundable credit, refund timing): <a href="https://www.irs.gov/pub/irs-pdf/i1040s8.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-pdf/i1040s8.pdf</a></li>
+            <li>• IRS, Rev. Proc. 2025-32 (2026 amounts): <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-drop/rp-25-32.pdf</a></li>
+            <li>• IRS, Rev. Proc. 2026-35 (2027 amounts): <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-drop/rp-26-35.pdf</a></li>
           </ul>
         </section>
 
@@ -581,16 +592,16 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl p-8 text-white text-center space-y-4">
           <h2 className="text-3xl font-black">Calculate Your 2026 Child Tax Credit Now</h2>
           <p className="text-xl text-indigo-100">
-            Get an instant, personalized estimate with our free calculator
+            Estimate your credit, phase-out and refundable amount
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.CHILD_TAX_CREDIT)}
-            className="bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-indigo-50 transition"
+          <Link href={toolPath(ToolType.CHILD_TAX_CREDIT)}
+           
+            className="inline-block bg-white text-indigo-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-indigo-50 transition text-center"
           >
             Use Child Tax Credit Calculator →
-          </button>
+          </Link>
           <p className="text-sm text-indigo-200">
-            Free • No signup required • Updated for 2026
+            Free • No signup required
           </p>
         </div>
 
@@ -598,9 +609,9 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <div className="border-t border-slate-200 pt-8">
           <h3 className="text-2xl font-black text-slate-900 mb-6">Related Tax Planning Guides</h3>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">📅</div>
               <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 mb-2">
@@ -609,24 +620,24 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <p className="text-sm text-slate-600">
                 Plan your 1040-ES estimated tax payments for 2026
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="block text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">🏥</div>
               <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 mb-2">
                 ACA Health Subsidy Calculator
               </h4>
               <p className="text-sm text-slate-600">
-                Calculate healthcare costs and subsidies for families
+                Estimate the premium tax credit for your household
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">💼</div>
               <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 mb-2">
@@ -635,19 +646,19 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <p className="text-sm text-slate-600">
                 Calculate true net income for MAGI and tax planning
               </p>
-            </button>
+            </Link>
           </div>
         </div>
 
         {/* Related Articles Section */}
         <div className="bg-gradient-to-br from-purple-50 to-blue-50 border-2 border-purple-200 rounded-xl p-8 mt-8">
           <h2 className="text-2xl font-bold mb-4 text-gray-900">📚 Related Tax Guides for Freelancers</h2>
-          <p className="text-gray-600 mb-6">Master the complete freelancer tax strategy with our comprehensive guide series:</p>
+          <p className="text-gray-600 mb-6">For parents who work for themselves:</p>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-              className="text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+             
+              className="block text-left bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">📅</div>
@@ -656,18 +667,18 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                     Quarterly Estimated Taxes: Complete Guide
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">
-                    Master safe harbor rules, payment deadlines, and penalty avoidance strategies for self-employed individuals.
+                    Safe harbor targets, due dates and what a late payment costs.
                   </p>
                   <div className="text-xs font-semibold text-purple-600">
                     Read Guide →
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_ACA_FREELANCERS)}
-              className="text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_ACA_FREELANCERS)}
+             
+              className="block text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">🏥</div>
@@ -676,14 +687,14 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
                     ACA Health Insurance for Freelancers
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">
-                    Navigate Premium Tax Credits, Medicaid expansion, and save thousands on healthcare as a self-employed professional.
+                    How the premium tax credit works in 2026 and 2027, and the income limit where it stops.
                   </p>
                   <div className="text-xs font-semibold text-blue-600">
                     Read Guide →
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -693,7 +704,7 @@ const ChildTaxCreditGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <div className="border-t border-slate-200 pt-6 flex items-center justify-between text-sm text-slate-500">
         <div>
           <p>📝 Published by QuantCurb</p>
-          <p>🔄 Last updated: October 2026</p>
+          <p>🔄 Last updated: December 2026</p>
         </div>
         <div className="text-right">
           <p>💡 Based on IRS guidance for 2025–2026</p>

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface GreeksGuideProps {
@@ -10,52 +12,52 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white py-16">
         <div className="max-w-4xl mx-auto px-6">
-          <button
-            onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
-            className="text-emerald-300 hover:text-white font-semibold text-sm mb-4"
+          <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+           
+            className="inline-block text-emerald-300 hover:text-white font-semibold text-sm mb-4"
           >
             ← Back to Academy
-          </button>
+          </Link>
           <h1 className="text-5xl font-black mb-6">
             Options Greeks: Delta, Theta, Vega, Gamma for Beginners
           </h1>
           <div className="flex gap-6 text-sm text-emerald-200">
             <span>📚 6 min read</span>
             <span>📊 Beginner</span>
-            <span>Updated: October 2026</span>
+            <span>Updated: December 2026</span>
           </div>
         </div>
       </div>
 
       <article className="max-w-4xl mx-auto px-6 py-16">
-        <div className="bg-emerald-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex items-center justify-between">
+        <div className="bg-emerald-600 text-white rounded-2xl p-6 mb-12 shadow-xl flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
           <div>
-            <p className="font-black text-xl mb-2">See Any Strategy&apos;s Payoff</p>
+            <p className="font-black text-xl mb-2">See a strategy&apos;s payoff</p>
             <p className="text-emerald-200">
               Build the strategies from this guide and see P/L, breakevens and max loss at expiration
             </p>
           </div>
-          <button
-            onClick={() => setActiveTool(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
-            className="bg-white text-emerald-900 px-6 py-3 rounded-xl font-black hover:bg-emerald-50 transition-all whitespace-nowrap"
+          <Link href={toolPath(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
+           
+            className="inline-block bg-white text-emerald-900 px-6 py-3 rounded-xl font-black hover:bg-emerald-50 transition-all whitespace-nowrap text-center"
           >
             Open Visualizer →
-          </button>
+          </Link>
         </div>
 
         <section className="mb-12">
           <h2 className="text-3xl font-black text-slate-900 mb-4">What Are the Greeks?</h2>
           <p className="text-slate-700 leading-relaxed mb-4">
-            The Greeks are <strong>sensitivity measures</strong> that tell you how an option's price
-            changes in response to different factors. Think of them as the "dashboard gauges" for your
-            options position.
+            The Greeks measure <strong>how much an option&apos;s price should change</strong> when one thing changes:
+            the stock price, the time left, or expected volatility. This page follows one option through all of them,
+            with every number worked out from the same formula.
           </p>
           <div className="bg-slate-100 border-l-4 border-emerald-600 p-6 rounded-r-xl my-6">
-            <p className="text-lg font-bold text-slate-900">The Greeks answer four critical questions:</p>
+            <p className="text-lg font-bold text-slate-900">The four questions they answer:</p>
             <ul className="list-disc list-inside mt-3 space-y-1 text-slate-700">
               <li><strong>Delta:</strong> How much will the option price change if the stock moves $1?</li>
-              <li><strong>Theta:</strong> How much value do I lose every day due to time decay?</li>
-              <li><strong>Vega:</strong> How much will the option price change if volatility increases 1%?</li>
+              <li><strong>Theta:</strong> How much value goes each day if nothing else changes?</li>
+              <li><strong>Vega:</strong> How much will the option price change if implied volatility rises one point?</li>
               <li><strong>Gamma:</strong> How fast is my Delta changing as the stock moves?</li>
             </ul>
           </div>
@@ -70,7 +72,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             relationships are the same.
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">Measure</th>
@@ -85,7 +87,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Theta (per day)</td><td className="p-4 text-slate-700">−$0.054</td><td className="p-4 text-slate-700">−$0.041</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">Vega (per 1 vol point)</td><td className="p-4 text-slate-700">$0.114</td><td className="p-4 text-slate-700">$0.114</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-600 text-sm">
             Option prices are quoted per share; one standard U.S. equity contract covers 100 shares, so multiply by 100
@@ -126,7 +128,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             $2.99, confirming the estimate. Decay is not linear: it speeds up as expiration approaches.
           </p>
           <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
-            <table className="w-full text-left">
+            <div className="overflow-x-auto"><table className="w-full text-left">
               <thead className="bg-slate-100">
                 <tr>
                   <th className="p-4 font-black text-slate-900">Days to expiry (ATM call)</th>
@@ -141,7 +143,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">30</td><td className="p-4 text-slate-700">$3.04</td><td className="p-4 text-slate-700">−$0.054</td><td className="p-4 text-slate-700">$0.114</td><td className="p-4 text-slate-700">0.055</td></tr>
                 <tr className="border-t border-slate-200"><td className="p-4 text-slate-700">7</td><td className="p-4 text-slate-700">$1.42</td><td className="p-4 text-slate-700">−$0.105</td><td className="p-4 text-slate-700">$0.055</td><td className="p-4 text-slate-700">0.115</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-slate-700 leading-relaxed mb-4">
             Read across the rows and the trade-offs appear: shorter-dated options are cheaper and more sensitive to the
@@ -155,8 +157,17 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             Vega is the price change for a one-percentage-point change in implied volatility. If implied volatility rises
             from 25% to 26%, our call goes from $3.04 to about $3.16, matching its vega of $0.114. Calls and puts with the
             same strike and expiration have the same vega. Implied volatility often rises before events like earnings and
-            falls afterward, so an option buyer can be right on direction and still lose money if volatility collapses.
+            falls afterward, so an option buyer can be right on direction and still lose money.
           </p>
+          <div className="bg-slate-100 border-l-4 border-emerald-600 p-6 rounded-r-xl my-6">
+            <p className="font-bold text-slate-900 mb-2">Right about the stock, wrong about the option</p>
+            <p className="text-slate-700">
+              Same model, ten days before expiration and one day before earnings. The stock is $100 and implied
+              volatility is 60%, so the $100 call costs $4.02. The next day the stock is up to $102 and implied
+              volatility has dropped to 30%. The call is now worth $3.14. The stock rose 2% and the buyer lost $88 per
+              contract, or 22%.
+            </p>
+          </div>
         </section>
 
         <section className="mb-12">
@@ -210,7 +221,7 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             </div>
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <h3 className="font-black text-slate-900 mb-2">What about rho?</h3>
-              <p className="text-slate-700">Rho measures sensitivity to interest rates. It matters most for long-dated options and is usually the smallest Greek for short-dated trades.</p>
+              <p className="text-slate-700">Rho measures sensitivity to interest rates. For our 30-day call it is about $0.04 for a one-point change in rates. For the 90-day version it is about $0.12, so it matters more the longer the option runs.</p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-lg">
               <h3 className="font-black text-slate-900 mb-2">Which Greek matters most?</h3>
@@ -220,9 +231,10 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
           <p className="text-slate-500 text-sm mt-6">
             Options involve substantial risk and are not suitable for every investor. This guide is educational, not
             investment advice. Sources:{' '}
-            <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">Investor.gov (SEC)</a>,{' '}
-            <a href="https://www.theocc.com/" className="text-indigo-600 font-semibold hover:underline">The Options Clearing Corporation</a>,{' '}
-            <a href="https://www.finra.org/" className="text-indigo-600 font-semibold hover:underline">FINRA</a>.
+            <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks" className="text-indigo-600 font-semibold hover:underline">Options Industry Council, Understanding Options Greeks</a>,{' '}
+            <a href="https://www.optionseducation.org/advancedconcepts/volatility-the-greeks" className="text-indigo-600 font-semibold hover:underline">Volatility and the Greeks</a>,{' '}
+            <a href="https://www.theocc.com/Company-Information/Documents-and-Archives/Options-Disclosure-Document" className="text-indigo-600 font-semibold hover:underline">OCC options disclosure document</a>{' '}
+            (your broker must give you this before you trade). The prices and Greeks are our own Black-Scholes calculations.
           </p>
         </section>
 
@@ -232,42 +244,42 @@ const GreeksGuide: React.FC<GreeksGuideProps> = ({ setActiveTool }) => {
             <p className="text-xl text-emerald-100 mb-8">
               Build any multi-leg strategy and see its P/L, breakevens and max loss at expiration
             </p>
-            <button
-              onClick={() => setActiveTool(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
-              className="bg-white text-emerald-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-emerald-50 transition-all shadow-2xl"
+            <Link href={toolPath(ToolType.OPTIONS_STRATEGY_VISUALIZER)}
+             
+              className="inline-block bg-white text-emerald-900 px-10 py-5 rounded-xl font-black text-xl hover:bg-emerald-50 transition-all shadow-2xl text-center"
             >
               Launch Visualizer →
-            </button>
+            </Link>
           </div>
         </section>
 
         <section>
           <h2 className="text-3xl font-black text-slate-900 mb-6">Continue Learning</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_IRON_CONDOR)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
+            <Link href={toolPath(ToolType.ACADEMY_IRON_CONDOR)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
             >
               <div className="text-3xl mb-3">📊</div>
               <h3 className="font-black text-slate-900 mb-2">Iron Condor Guide</h3>
-              <p className="text-slate-600 text-sm">Master neutral income strategies</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.ACADEMY_DCF_GUIDE)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
+              <p className="text-slate-600 text-sm">Max loss and breakevens, worked through</p>
+            </Link>
+            <Link href={toolPath(ToolType.ACADEMY_DCF_GUIDE)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
             >
               <div className="text-3xl mb-3">📈</div>
               <h3 className="font-black text-slate-900 mb-2">DCF Valuation</h3>
-              <p className="text-slate-600 text-sm">Learn stock valuation fundamentals</p>
-            </button>
-            <button
-              onClick={() => setActiveTool(ToolType.VALUATION_ACADEMY)}
-              className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
+              <p className="text-slate-600 text-sm">Value a company step by step</p>
+            </Link>
+            <Link href={toolPath(ToolType.VALUATION_ACADEMY)}
+             
+              className="block bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all text-left border-2 border-transparent hover:border-emerald-500"
             >
               <div className="text-3xl mb-3">🎓</div>
               <h3 className="font-black text-slate-900 mb-2">All Guides</h3>
               <p className="text-slate-600 text-sm">Back to Academy</p>
-            </button>
+            </Link>
           </div>
         </section>
       </article>

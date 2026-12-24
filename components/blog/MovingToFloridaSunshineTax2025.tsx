@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 7 min read</span>
           <span>•</span>
@@ -29,9 +25,7 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          Florida&apos;s no-income-tax status is a magnet for New York and New Jersey earners. But the real savings depend on
-          your salary, housing costs, and lifestyle. Here&apos;s how to estimate the <strong>Sunshine State tax savings</strong>
-          and avoid surprises.
+          A single worker earning $150,000 saves about <strong>$14,110</strong> a year in state and city tax by moving from New York City to Florida, about $8,730 from elsewhere in New York State, and about $8,190 from New Jersey. Here is how that breaks down by salary, what eats into it, and what makes the move count for tax purposes.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -39,15 +33,15 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Simulate your Florida paycheck</h3>
               <p className="text-sm text-slate-600">
-                Compare your current state and Florida to see your exact net pay difference.
+                Run your current state, then Florida, and compare the two take-home figures.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Estimator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -55,117 +49,167 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('tax-gap')} className="text-indigo-600 hover:underline">1. The state tax gap</button></li>
-          <li><button onClick={() => scrollToSection('ny-nj')} className="text-indigo-600 hover:underline">2. New York & New Jersey comparisons</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">3. Worked example: what you really keep</button></li>
-          <li><button onClick={() => scrollToSection('salt')} className="text-indigo-600 hover:underline">4. The federal SALT deduction offset</button></li>
-          <li><button onClick={() => scrollToSection('costs')} className="text-indigo-600 hover:underline">5. Costs that eat the savings</button></li>
-          <li><button onClick={() => scrollToSection('residency')} className="text-indigo-600 hover:underline">6. Residency and domicile: making the move stick</button></li>
-          <li><button onClick={() => scrollToSection('remote')} className="text-indigo-600 hover:underline">7. Remote workers and retirees</button></li>
-          <li><button onClick={() => scrollToSection('bottom-line')} className="text-indigo-600 hover:underline">8. Bottom line</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">9. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">10. Sources</button></li>
+          <li><a href="#tax-gap" className="block text-left text-indigo-600 hover:underline">1. What the move saves, by salary</a></li>
+          <li><a href="#salt" className="block text-left text-indigo-600 hover:underline">2. The federal SALT deduction offset</a></li>
+          <li><a href="#costs" className="block text-left text-indigo-600 hover:underline">3. Prices: Miami is not a discount on New York</a></li>
+          <li><a href="#homestead" className="block text-left text-indigo-600 hover:underline">4. Property tax: the 2027 homestead change</a></li>
+          <li><a href="#residency" className="block text-left text-indigo-600 hover:underline">5. Residency and domicile: making the move stick</a></li>
+          <li><a href="#remote" className="block text-left text-indigo-600 hover:underline">6. Remote workers and retirees</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">7. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">8. Sources</a></li>
         </ol>
       </nav>
 
       <article className="prose prose-lg max-w-none space-y-12">
         <section id="tax-gap" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Florida&apos;s state income tax advantage</h2>
+          <h2 className="text-3xl font-black text-slate-900">What the move saves, by salary</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Florida has no state income tax. That means a high-income household can keep thousands more per year compared
-            to New York or New Jersey. The higher your income, the bigger the gap.
+            Florida has no tax on wages. Federal income tax and FICA are the same in every state, so the saving is the state and local tax that drops off your paycheck. For a single filer in 2026, standard deduction, no pre-tax deductions:
           </p>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Both New York and New Jersey use progressive income taxes, so the rate rises as income rises. At the very top,
-            New York&apos;s state rate reaches 10.9% and New Jersey&apos;s reaches 10.75%, though those top rates apply only to
-            very high incomes. Most earners pay a lower effective rate. New York City residents also pay a separate city
-            income tax on top of the state tax, which is why NYC-to-Florida moves often show the largest savings.
-          </p>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Federal income tax and FICA don&apos;t change when you move. For 2026, you&apos;ll owe the same federal brackets and
-            the same 7.65% employee FICA (6.2% Social Security on wages up to $184,500, plus 1.45% Medicare) in Miami as in
-            Manhattan. The savings come only from state and local taxes.
-          </p>
-        </section>
-
-        <section id="ny-nj" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">New York and New Jersey take-home examples</h2>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            On a $150k salary, moving from NYC or North Jersey to Miami or Tampa can mean several thousand dollars, and for
-            NYC residents often more than $10,000, in extra annual take-home pay. Federal taxes and deductions still apply,
-            but the state income tax line disappears. Compare your exact numbers with the <a href="/salary-tax-estimator/new-york/" className="text-indigo-600 font-semibold hover:underline">New York salary calculator</a>,
-            the <a href="/salary-tax-estimator/new-jersey/" className="text-indigo-600 font-semibold hover:underline">New Jersey salary calculator</a> and
-            the <a href="/salary-tax-estimator/florida/" className="text-indigo-600 font-semibold hover:underline">Florida salary calculator</a>.
-          </p>
-        </section>
-
-        <section id="example" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Worked example: what you really keep</h2>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Example (hypothetical):</strong> a single renter earns $150,000. To keep the math simple, assume her
-            state and local income taxes work out to an effective 6% of her salary (your real effective rate depends on your
-            state, city and deductions, so check yours with a calculator).
-          </p>
-          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
-            <ul className="space-y-1 text-base text-emerald-900 font-semibold">
-              <li>• State and local income tax eliminated: $150,000 × 6% = <strong>$9,000/year</strong></li>
-              <li>• Higher renters and auto insurance in Florida (illustrative): −$2,000/year</li>
-              <li>• Net if she takes the standard deduction either way: <strong>about $7,000/year</strong></li>
-              <li>• Net if she itemized and her state tax deduction saved her 24% federally: $9,000 − $2,160 − $2,000 = <strong>about $4,840/year</strong></li>
-            </ul>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Salary</th>
+                  <th className="text-left p-4 font-black text-slate-900">From New York City</th>
+                  <th className="text-left p-4 font-black text-slate-900">From elsewhere in New York State</th>
+                  <th className="text-left p-4 font-black text-slate-900">From New Jersey</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$75,000</td>
+                  <td className="p-4 text-slate-700">$6,280</td>
+                  <td className="p-4 text-slate-700">$3,808</td>
+                  <td className="p-4 text-slate-700">$3,101</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$100,000</td>
+                  <td className="p-4 text-slate-700">$8,744</td>
+                  <td className="p-4 text-slate-700">$5,303</td>
+                  <td className="p-4 text-slate-700">$4,790</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$150,000</td>
+                  <td className="p-4 text-slate-700">$14,113</td>
+                  <td className="p-4 text-slate-700">$8,734</td>
+                  <td className="p-4 text-slate-700">$8,185</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$200,000</td>
+                  <td className="p-4 text-slate-700">$19,088</td>
+                  <td className="p-4 text-slate-700">$11,771</td>
+                  <td className="p-4 text-slate-700">$11,459</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$300,000</td>
+                  <td className="p-4 text-slate-700">$31,638</td>
+                  <td className="p-4 text-slate-700">$20,445</td>
+                  <td className="p-4 text-slate-700">$17,829</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <p className="text-sm text-slate-600">
+            Includes state income tax and employee payroll deductions (New York paid family leave and disability; New Jersey unemployment, disability and family leave). The New York City column adds the city resident tax of 3.078% to 3.876%. The New York figures include the supplemental tax that phases in above $107,650 of income. Credits are left out.
+          </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Rent is the swing factor. If her Florida rent is $300 a month lower, she gains another $3,600 a year; if it&apos;s
-            $300 higher, most of the tax savings vanish. That is why the tax line alone never answers the question.
+            The top rates you may have heard, 10.9% in New York and 10.75% in New Jersey, apply only to very high incomes. At $150,000 state income tax alone works out to about 5.5% of pay in New York and 4.9% in New Jersey. Check your own salary with the <a href="/salary-tax-estimator/new-york/" className="text-indigo-600 font-semibold hover:underline">New York salary calculator</a> (it does not include city tax), the <a href="/salary-tax-estimator/new-jersey/" className="text-indigo-600 font-semibold hover:underline">New Jersey salary calculator</a> and the <a href="/salary-tax-estimator/florida/" className="text-indigo-600 font-semibold hover:underline">Florida salary calculator</a>.
           </p>
         </section>
 
         <section id="salt" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">The federal SALT deduction offset</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            If you itemize deductions, state and local taxes (SALT) you pay in New York or New Jersey reduce your federal
-            taxable income, up to a cap. The cap rose to $40,000 for 2025 and $40,400 for 2026, reduced for incomes above
-            $505,000 in 2026 (but never below $10,000). With a higher cap, more NY and NJ itemizers get some federal benefit
-            from their state taxes, which means part of what they pay to the state already comes back as a lower federal
-            bill.
+            If you itemize, state and local taxes lower your federal taxable income, up to a cap of $40,400 for 2026. The cap shrinks for income above $505,000 but not below $10,000. Leave a high-tax state and you lose that deduction, so part of the saving goes back to the IRS.
           </p>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• <strong>Single renter, $150,000, New York City:</strong> state and city income tax is about $13,670. That is less than the $16,100 standard deduction, so with no other large deductions there is nothing to lose. The full saving stands.</li>
+            <li>• <strong>Single renter, $300,000, New York City:</strong> state and city income tax is about $31,200, or $15,095 more than the standard deduction. In the 35% bracket that extra deduction was worth about $5,280. The net saving is about <strong>$26,350</strong>, not $31,638.</li>
+          </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Moving to Florida removes that state tax, but also removes the deduction. The net savings are therefore a bit
-            smaller than the raw state tax figure for itemizers. If you take the standard deduction ($16,100 single or $32,200
-            married filing jointly for 2026), there is no offset and you keep the full state tax savings.
+            Homeowners with property tax and mortgage interest itemize more often, so check your last return before you count the whole figure.
           </p>
         </section>
 
         <section id="costs" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Costs that can eat the savings</h2>
+          <h2 className="text-3xl font-black text-slate-900">Prices: Miami is not a discount on New York</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The Bureau of Economic Analysis compares price levels, rents included, with the U.S. average set at 100. The 2025 figures:
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Metro area</th>
+                  <th className="text-left p-4 font-black text-slate-900">2025 price level</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">New York-Newark-Jersey City</td>
+                  <td className="p-4 text-slate-700">113.8</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Miami-Fort Lauderdale</td>
+                  <td className="p-4 text-slate-700">112.3</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Tampa-St. Petersburg</td>
+                  <td className="p-4 text-slate-700">103.4</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Orlando</td>
+                  <td className="p-4 text-slate-700">99.2</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Jacksonville</td>
+                  <td className="p-4 text-slate-700">97.4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Moving to Miami saves the tax but hardly changes prices. Tampa runs about 9% below the New York metro, Jacksonville about 14%. Upstate is another story: the Buffalo metro is 96.5, cheaper than any Florida metro in this table.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The index covers rents and everyday prices. Get your own quotes for the lines that surprise people moving to Florida:
+          </p>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• Home insurance premiums are higher in many coastal areas.</li>
-            <li>• Property taxes vary widely by county.</li>
-            <li>• Summer utilities and hurricane prep can add new budget items.</li>
-            <li>• Flood insurance may be needed in some areas, and standard homeowners policies typically don&apos;t cover flood damage.</li>
-            <li>• Florida charges a 6% state sales tax, and many counties add a local surtax.</li>
-            <li>• Car dependence: many Florida metros require a car for most trips, which adds payments, insurance and fuel.</li>
+            <li>• Homeowners insurance, and flood insurance, which a standard homeowners policy usually does not include</li>
+            <li>• Auto insurance, and a second car if you now live without one</li>
+            <li>• Cooling costs through a long summer</li>
+            <li>• Sales tax: Florida charges 6%, and many counties add a surtax</li>
           </ul>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Homeowners do get a break: Florida offers a homestead exemption for a primary residence and limits how fast the
-            assessed value of a homesteaded home can rise each year. Buyers of a home that was previously homesteaded should
-            expect the assessment to reset, so ask the county property appraiser how the tax bill will change after the sale.
-            Our <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary &amp; take-home estimator</a> helps
-            compare everyday costs between your current city and a Florida metro.
+            A quick test: divide the saving by 12. At $150,000 from New York City it is about $1,176 a month. If rent, insurance and a car add more than that, the move costs money.
+          </p>
+        </section>
+
+        <section id="homestead" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Property tax: the 2027 homestead change</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            In November 2026 Florida voters approved Amendment 3, which raises the homestead exemption on non-school property taxes from $50,000 to as much as $150,000 for 2027 and $250,000 for 2028. <strong>New arrivals mostly don&apos;t get it yet.</strong>
+          </p>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• The larger exemption goes to owners who were permanent Florida residents by December 31, 2026.</li>
+            <li>• People who become residents in 2027 or later start with up to $50,000 for non-school taxes. The larger amount generally begins with the fifth year of having a homestead exemption. Miami-Dade&apos;s property appraiser gives this example: become a resident in 2027, first exemption in 2028, larger exemption from 2032.</li>
+            <li>• School taxes keep their separate $25,000 exemption.</li>
+          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Florida also limits yearly increases in a homestead&apos;s assessed value to 3% or the rise in the Consumer Price Index, whichever is lower. The seller&apos;s low assessment does not carry over to you, so don&apos;t budget from the seller&apos;s tax bill. Ask the county property appraiser for an estimate at your purchase price.
           </p>
         </section>
 
         <section id="residency" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Residency and domicile: making the move stick</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            You stop owing New York or New Jersey resident tax only when you actually stop being a resident. Both states
-            look at your <strong>domicile</strong>, the place you intend as your permanent home, and both pay close attention
+            You stop owing New York or New Jersey resident tax only when you actually stop being a resident. Both states look at your <strong>domicile</strong>, the place you intend as your permanent home, and both pay close attention
             to high earners who leave.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             New York has a second test as well: even if your domicile is elsewhere, you can be taxed as a <strong>statutory
-            resident</strong> if you keep a permanent place of abode in New York and spend more than 183 days there during
-            the year. Keeping an apartment in the city and spending part of the year there can leave you taxed as a full
+            resident</strong> if you keep a permanent place of abode in New York for substantially all of the year and spend 184 days or more in the state. Any part of a day counts. New Jersey has a similar test: a permanent home there plus more than 183 days in the state. Keeping an apartment in the city and spending part of the year there can leave you taxed as a full
             resident. When reviewing a domicile change, New York looks at factors such as where your main home is, where you
             work, how you spend your time, where your family lives, and where you keep the possessions that matter most to you.
           </p>
@@ -191,58 +235,50 @@ const MovingToFloridaSunshineTax2025: React.FC<BlogProps> = ({ onNavigate }) => 
         <section id="remote" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Remote workers and retirees</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Remote workers:</strong> moving to Florida while keeping a New York employer doesn&apos;t automatically
-            end New York tax on your wages. New York applies a &quot;convenience of the employer&quot; rule that can treat
-            days worked from home out of state as New York workdays when the remote arrangement is for your convenience rather
-            than your employer&apos;s necessity. Read our guide to <a href="/blog/remote-work-taxes-reciprocity-convenience-rule/" className="text-indigo-600 font-semibold hover:underline">remote work taxes and the convenience rule</a> before
-            you assume the savings.
+            <strong>Remote workers for a New York employer:</strong> moving does not automatically end New York tax on your wages. If your assigned office is in New York, the state counts days you telecommute as days worked in New York unless your employer has set up a bona fide office at your location. See <a href="/blog/remote-work-taxes-reciprocity-convenience-rule/" className="text-indigo-600 font-semibold hover:underline">remote work taxes and the convenience rule</a> before you count the savings.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Retirees:</strong> Florida doesn&apos;t tax retirement account withdrawals, pensions or investment income
-            at the state level, and it has no estate or inheritance tax. New York has its own estate tax, and New Jersey has an
-            inheritance tax for some heirs. Social Security and federal taxes on IRA and 401(k) withdrawals are unaffected by
-            the move.
+            <strong>Remote workers for a New Jersey employer:</strong> New Jersey&apos;s version applies to residents of states that have a similar rule of their own. Its examples are Delaware, Nebraska and New York, and Florida, which has no income tax on wages, is not among them.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            <strong>Retirees:</strong> Florida does not tax retirement account withdrawals, pensions, Social Security or investment income. Federal tax on them does not change when you move.
           </p>
         </section>
 
-        <section id="bottom-line" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Bottom line: is the Sunshine Tax real?</h2>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Yes, the tax savings are real — but so are the costs. A Florida move is usually a net win for higher incomes
-            and remote workers who can choose a lower-cost city. Run your numbers before you pack.
-          </p>
-        </section>
-
-        <section id="faq" className="space-y-6">
+        <section id="faq" className="space-y-4">
           <h2 className="text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Does Florida have a state income tax?</h3>
-              <p className="text-slate-700">No. Florida doesn&apos;t tax wages, salaries, or most other personal income at the state level. You still owe federal income tax and FICA.</p>
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-xl font-black text-slate-900">How many days do I need to spend in Florida?</h3>
+              <p className="text-lg text-slate-700">Florida doesn&apos;t set the test that matters; your old state does. New York can tax you as a resident if you keep a permanent place of abode there and spend 184 days or more in the state, and any part of a day counts. Apart from that, you must have moved your permanent home.</p>
             </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">How many days do I need to spend in Florida?</h3>
-              <p className="text-slate-700">There is no single magic number for leaving New York. New York&apos;s statutory residency test uses more than 183 days in the state combined with a permanent place of abode there, and domicile is judged on your overall ties. Keep good records of where you spend your time.</p>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">Can I keep my New York apartment?</h3>
+              <p className="text-lg text-slate-700">You can, but it leaves the 184-day test hanging over you and weakens the case that Florida is your permanent home. Keep a record of where you are each day.</p>
             </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Can I keep my New York apartment?</h3>
-              <p className="text-slate-700">You can, but keeping a permanent place of abode in New York makes the statutory residency test easier to trigger and can weaken your domicile case. Track your days carefully if you keep one.</p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Is Florida cheaper overall?</h3>
-              <p className="text-slate-700">It depends on the city and your situation. Insurance costs in many coastal areas can be high, while housing costs vary widely. Compare full budgets, not just tax rates.</p>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">Is Florida cheaper overall?</h3>
+              <p className="text-lg text-slate-700">Compared with the New York metro, Tampa, Orlando and Jacksonville have lower price levels and Miami is about the same. Compared with much of upstate New York, Florida metros are not cheaper.</p>
             </div>
           </div>
-          <p className="text-sm text-slate-500">This article is educational and is not individualized tax or legal advice.</p>
+          <p className="text-sm text-slate-600">
+            This article is educational and is not individualized tax or legal advice.
+          </p>
         </section>
 
-        <section id="sources" className="space-y-6">
+        <section id="sources" className="space-y-4">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-lg text-slate-700">
-            <li>• IRS Publication 17, itemized deductions including state and local taxes: <a href="https://www.irs.gov/publications/p17" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p17</a></li>
-            <li>• IRS Publication 15, federal and FICA withholding: <a href="https://www.irs.gov/publications/p15" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p15</a></li>
-            <li>• Social Security Administration, 2026 contribution and benefit base: <a href="https://www.ssa.gov/oact/cola/cbb.html" className="text-indigo-600 font-semibold hover:underline">ssa.gov/oact/cola/cbb.html</a></li>
-            <li>• Check New York and New Jersey residency rules with each state&apos;s tax department before you move.</li>
+          <ul className="space-y-2 text-slate-700">
+            <li>• New York State Tax Department, resident and domicile definitions: <a href="https://www.tax.ny.gov/pit/file/pit_definitions.htm" className="text-indigo-600 font-semibold hover:underline">tax.ny.gov</a></li>
+            <li>• New York State Tax Department, telecommuting FAQ: <a href="https://www.tax.ny.gov/pit/file/nonresident-faqs.htm" className="text-indigo-600 font-semibold hover:underline">tax.ny.gov</a></li>
+            <li>• New York City resident tax rates (Form IT-360.1 instructions): <a href="https://www.tax.ny.gov/pdf/current_forms/it/it360_1i.pdf" className="text-indigo-600 font-semibold hover:underline">it360_1i.pdf</a></li>
+            <li>• New Jersey Division of Taxation, Part-Year Residents and Nonresidents (GIT-6): <a href="https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git6.pdf" className="text-indigo-600 font-semibold hover:underline">git6.pdf</a></li>
+            <li>• New Jersey Division of Taxation, convenience rule FAQ: <a href="https://www.nj.gov/treasury/taxation/conveniencerulefaq.shtml" className="text-indigo-600 font-semibold hover:underline">nj.gov</a></li>
+            <li>• Miami-Dade Property Appraiser, homestead exemption for 2027: <a href="https://www.miamidadepa.gov/pa/exemption/homestead.page" className="text-indigo-600 font-semibold hover:underline">miamidadepa.gov</a></li>
+            <li>• Florida Senate, analysis of the 2026 homestead amendment: <a href="https://www.flsenate.gov/Session/Bill/2026F/2F/Analyses/2026s00002F.ap.PDF" className="text-indigo-600 font-semibold hover:underline">flsenate.gov</a></li>
+            <li>• BEA metro-area price parities, 2025, via the St. Louis Fed: <a href="https://fred.stlouisfed.org/release/tables?eid=233895&rid=403" className="text-indigo-600 font-semibold hover:underline">FRED release table</a></li>
+            <li>• IRS, 2026 Schedule A instructions (draft), state and local tax limit: <a href="https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf" className="text-indigo-600 font-semibold hover:underline">Schedule A instructions</a></li>
+            <li>• IRS, 2026 tax brackets and standard deduction (Rev. Proc. 2025-32): <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" className="text-indigo-600 font-semibold hover:underline">rp-25-32.pdf</a></li>
           </ul>
         </section>
       </article>

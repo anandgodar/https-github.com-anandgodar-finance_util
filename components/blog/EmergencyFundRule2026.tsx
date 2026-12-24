@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 6 min read</span>
           <span>•</span>
@@ -29,8 +25,9 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          The 6-month rule is a simple way to protect yourself from layoffs and income shocks. Here&apos;s how to size the
-          cash buffer that actually keeps you safe.
+          Six times your essential monthly costs. That is the rule, and it holds up against the numbers: in November
+          2026, about 28% of unemployed people had been looking for work for more than six months. Here is how to work out
+          your figure, when to hold less, and where to keep it.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -38,15 +35,15 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Calculate your 6-month survival number</h3>
               <p className="text-sm text-slate-600">
-                Know exactly how much cash you need for a true safety net.
+                Enter your essential costs and current savings to see how many months you have covered.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.EMERGENCY_FUND)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.EMERGENCY_FUND)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Emergency Guard →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +51,15 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('rule')} className="text-indigo-600 hover:underline">1. The 6-month rule</button></li>
-          <li><button onClick={() => scrollToSection('why-six')} className="text-indigo-600 hover:underline">2. Why six months?</button></li>
-          <li><button onClick={() => scrollToSection('expenses')} className="text-indigo-600 hover:underline">3. What counts as expenses?</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">4. Worked example</button></li>
-          <li><button onClick={() => scrollToSection('scale')} className="text-indigo-600 hover:underline">5. When to scale up or down</button></li>
-          <li><button onClick={() => scrollToSection('build')} className="text-indigo-600 hover:underline">6. How to build it and where to keep it</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">7. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#rule" className="block text-left text-indigo-600 hover:underline">1. The 6-month rule</a></li>
+          <li><a href="#why-six" className="block text-left text-indigo-600 hover:underline">2. Why six months?</a></li>
+          <li><a href="#expenses" className="block text-left text-indigo-600 hover:underline">3. What counts as expenses?</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">4. Worked example</a></li>
+          <li><a href="#scale" className="block text-left text-indigo-600 hover:underline">5. When to scale up or down</a></li>
+          <li><a href="#build" className="block text-left text-indigo-600 hover:underline">6. How to build it and where to keep it</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">7. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
@@ -90,9 +87,42 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-black text-slate-900">Why six months?</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
             Six months is a rule of thumb, not a law of finance. It persists because it covers the most common expensive
-            emergency for working households: a stretch without a paycheck. Finding a new job can take weeks or many months
-            depending on your field, your seniority and the state of the job market, and the longest searches tend to
-            happen during recessions, exactly when savings matter most.
+            emergency for working households: a stretch without a paycheck. The Bureau of Labor Statistics
+            reports how long unemployed people have been looking. For November 2026:
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="p-4 font-black text-slate-900">Time spent looking so far</th>
+                  <th className="p-4 font-black text-slate-900">Share of unemployed people</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">Under 5 weeks</td>
+                  <td className="p-4 text-slate-700">27.9%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">5 to 14 weeks</td>
+                  <td className="p-4 text-slate-700">27.2%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">15 to 26 weeks</td>
+                  <td className="p-4 text-slate-700">16.9%</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 text-slate-700">27 weeks or more</td>
+                  <td className="p-4 text-slate-700">28.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-slate-500">The middle (median) search so far was 12.2 weeks and the average 27.4 weeks. These people were still looking, so their final totals will be longer.</p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Three months of cash would have covered roughly half of them up to that point. Six months would have covered
+            about 72%. For comparison, a Federal Reserve survey found that 55% of adults had three months of expenses set
+            aside in 2025.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
             State unemployment insurance helps, but it usually replaces only part of your previous wages, is capped at a
@@ -119,7 +149,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             must-pay list: if you would keep paying it during a layoff, it belongs in the number.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Include</th>
@@ -152,15 +182,20 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">Shopping and hobbies</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             One line that people often forget: <strong>health insurance after a job loss</strong>. If your coverage comes
-            through your employer, keeping it through COBRA usually means paying the full premium yourself, which can be far
-            more than your old paycheck deduction. Losing job-based coverage also opens a Special Enrollment Period on
-            HealthCare.gov, where you may qualify for lower-cost marketplace coverage. Budget for one of these options.
+            through your employer, keeping it through COBRA means paying up to 102% of the full premium, including the part
+            your employer used to pay. You usually have at least 60 days to decide and can keep it for up to 18 months.
+            Losing job-based coverage also lets you buy a Marketplace plan within 60 days, and a lower income may bring the
+            price down. Price both before you quit or as soon as you are laid off.
             Our <a href="/aca-health-insurance-subsidy-calculator/" className="text-indigo-600 font-semibold hover:underline">ACA subsidy calculator</a> can
-            estimate marketplace premiums based on a reduced income.
+            estimate the subsidy on a reduced income.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            One note on our calculator: its &quot;essentials&quot; switch simply takes 70% of the figure you type. If you
+            have already added up your essentials, leave the switch off or the target will come out too low.
           </p>
         </section>
 
@@ -170,7 +205,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <strong>Example (hypothetical):</strong> a renter with one W-2 job lists her must-pay costs:
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Essential expense</th>
@@ -188,7 +223,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Other essentials (medicine, toiletries)</td><td className="p-4 font-bold text-slate-900">$150</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Total</td><td className="p-4 font-bold text-indigo-600">$4,200</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
             <p className="text-emerald-900 font-semibold text-lg">
@@ -214,7 +249,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
             keep 3-4 months.
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Situation</th>
@@ -228,7 +263,7 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Freelancer, commission or seasonal income, or a cyclical industry</td><td className="p-4 font-bold text-slate-900">9–12 months</td></tr>
                 <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Specialized role where job searches tend to run long</td><td className="p-4 font-bold text-slate-900">9–12 months</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             <strong>Example (hypothetical):</strong> a freelance designer with $5,000 of monthly essentials and uneven client
@@ -279,7 +314,8 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
           <p className="text-lg text-slate-700 leading-relaxed">
             Keep the money somewhere that is <strong>safe, liquid and separate</strong> from your checking account: a
             high-yield savings account or money market deposit account at an FDIC-insured bank (or NCUA-insured credit union)
-            is the usual choice. Avoid stocks for this money; a market drop can coincide with a layoff. Interest is taxable as
+            is the usual choice. FDIC insurance covers $250,000 per depositor, per bank, for each type of account ownership.
+            A money market <em>fund</em> at a broker is a different product and is not FDIC insured. Avoid stocks for this money; a market drop can coincide with a layoff. Interest is taxable as
             ordinary income. As an illustration only, at a 4% annual yield a $25,200 fund would earn about $1,008 in a year
             before tax. Actual rates change often, so compare current offers yourself.
           </p>
@@ -287,6 +323,10 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="mistakes" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Common mistakes</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            A quick test before you spend it: is the cost unexpected, necessary and urgent? A layoff, a medical bill or a
+            broken furnace passes. Holiday gifts and car registration do not, because you know they are coming.
+          </p>
           <div className="bg-white border-2 border-indigo-200 rounded-xl p-6">
             <ul className="space-y-2 text-slate-700">
               <li>• <strong>Using gross income instead of expenses.</strong> It inflates the target and makes it feel unreachable.</li>
@@ -339,10 +379,12 @@ const EmergencyFundRule2026: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="space-y-2 text-slate-700">
-            <li>• Consumer Financial Protection Bureau, saving and emergency planning resources: <a href="https://www.consumerfinance.gov/" className="text-indigo-600 font-semibold hover:underline">consumerfinance.gov</a></li>
-            <li>• HealthCare.gov, coverage options after losing job-based insurance: <a href="https://www.healthcare.gov/" className="text-indigo-600 font-semibold hover:underline">healthcare.gov</a></li>
-            <li>• IRS Publication 17, taxability of unemployment compensation and interest income: <a href="https://www.irs.gov/publications/p17" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p17</a></li>
-            <li>• Investor.gov, saving vs. investing basics: <a href="https://www.investor.gov/" className="text-indigo-600 font-semibold hover:underline">investor.gov</a></li>
+            <li>• Bureau of Labor Statistics, <a href="https://www.bls.gov/news.release/empsit.t12.htm" className="text-indigo-600 font-semibold hover:underline">unemployed people by duration, Table A-12</a> (November 2026, seasonally adjusted)</li>
+            <li>• Federal Reserve, <a href="https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm" className="text-indigo-600 font-semibold hover:underline">Economic Well-Being of U.S. Households in 2025</a> (May 2026)</li>
+            <li>• Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/" className="text-indigo-600 font-semibold hover:underline">guide to building an emergency fund</a></li>
+            <li>• Department of Labor, <a href="https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/publications/an-employees-guide-health-benefits-under-cobra-2022.pdf" className="text-indigo-600 font-semibold hover:underline">employee guide to COBRA</a>; HealthCare.gov, <a href="https://www.healthcare.gov/unemployed/cobra-coverage/" className="text-indigo-600 font-semibold hover:underline">COBRA and the Marketplace</a></li>
+            <li>• IRS, <a href="https://www.irs.gov/taxtopics/tc418" className="text-indigo-600 font-semibold hover:underline">Topic 418, unemployment compensation is taxable</a></li>
+            <li>• FDIC, <a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" className="text-indigo-600 font-semibold hover:underline">understanding deposit insurance</a></li>
           </ul>
         </section>
       </article>

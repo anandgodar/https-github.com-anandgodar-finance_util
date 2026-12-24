@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,13 +11,6 @@ interface BlogProps {
 
 const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const faqs = [
     {
@@ -36,23 +31,23 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
     },
     {
       question: "What's the difference between direct and indirect home office expenses?",
-      answer: "Direct expenses benefit ONLY your home office (painting the office, office carpet replacement) - deduct 100%. Indirect expenses benefit your entire home (mortgage interest, utilities, HOA fees, insurance) - deduct based on office percentage. Example: 200 sq ft office in 2,000 sq ft home = 10% of home. Deduct 10% of mortgage interest, utilities, insurance, repairs. Deduct 100% of office-only expenses (desk, office-specific repairs)."
+      answer: "Direct expenses benefit ONLY your home office (painting the office, office carpet replacement) - deduct 100%. Indirect expenses benefit your entire home (mortgage interest, utilities, HOA fees, insurance) - deduct based on office percentage. Example: 200 sq ft office in 2,000 sq ft home = 10% of home. Deduct 10% of mortgage interest, utilities, insurance, repairs. Deduct 100% of office-only costs such as repairs to that room. Furniture and computers are deducted separately on Schedule C (Section 179, bonus depreciation or the $2,500 election), whether or not your home office qualifies."
     },
     {
       question: "Should I use simplified or regular method for home office deduction?",
-      answer: "Use the REGULAR method if: (1) Your office is over 300 sq ft, (2) Your actual expenses exceed $1,500/year, (3) You own your home (capture depreciation), (4) You have high mortgage interest/property taxes. Use the SIMPLIFIED method if: (1) Office under 300 sq ft, (2) You rent and expenses are low, (3) You want to avoid tracking receipts, (4) First year testing the deduction. You can switch methods each year—choose whichever gives the larger deduction."
+      answer: "Divide your yearly home costs by the square footage of the whole home. Above $5 per square foot, the regular method gives the larger deduction. The simplified method is worth choosing when the gap is small, when you do not want to keep receipts, or when you own the home and want no depreciation to recapture. You can choose again each year, but not change your mind for a year once you have filed it."
     }
   ];
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Back Navigation */}
-      <button
-        onClick={() => onNavigate?.(ToolType.DASHBOARD)}
+      <Link href={toolPath(ToolType.DASHBOARD)}
+       
         className="flex items-center gap-2 text-yellow-600 hover:text-yellow-800 mb-6 transition-colors"
       >
-        ← Back to Dashboard
-      </button>
+        ← All calculators
+      </Link>
 
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-2xl p-8 mb-8">
@@ -61,7 +56,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h1 className="text-4xl font-bold">Home Office Deduction 2026</h1>
         </div>
         <p className="text-xl text-yellow-50 mb-4">
-          Complete Guide: Simplified vs Regular Method, Qualification & Audit-Proof Documentation
+          Who qualifies, which method pays more, and what records to keep
         </p>
         <div className="flex flex-wrap gap-4 text-sm">
           <div className="flex items-center gap-2">
@@ -71,7 +66,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <span>💰 Actual Expense Method</span>
           </div>
           <div className="flex items-center gap-2">
-            <span>✅ Qualification Requirements</span>
+            <span>Updated December 2026</span>
           </div>
         </div>
       </div>
@@ -83,36 +78,36 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           Table of Contents
         </h2>
         <div className="grid md:grid-cols-2 gap-2">
-          <button onClick={() => scrollToSection('overview')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          <a href="#overview" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Quick Overview & Requirements
-          </button>
-          <button onClick={() => scrollToSection('qualification')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#qualification" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Do You Qualify?
-          </button>
-          <button onClick={() => scrollToSection('simplified')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#simplified" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Simplified Method ($5/sq ft)
-          </button>
-          <button onClick={() => scrollToSection('regular')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#regular" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Regular Method (Actual Expenses)
-          </button>
-          <button onClick={() => scrollToSection('comparison')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#comparison" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Simplified vs Regular Comparison
-          </button>
-          <button onClick={() => scrollToSection('calculation')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#calculation" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Example Calculations
-          </button>
-          <button onClick={() => scrollToSection('documentation')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
-            → Audit-Proof Documentation
-          </button>
-          <button onClick={() => scrollToSection('income-limit')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#documentation" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+            → Records to Keep
+          </a>
+          <a href="#income-limit" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Income Limit, Carryovers & Itemizing
-          </button>
-          <button onClick={() => scrollToSection('sources')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#sources" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Sources
-          </button>
-          <button onClick={() => scrollToSection('faqs')} className="text-left text-yellow-600 hover:text-yellow-800 hover:underline">
+          </a>
+          <a href="#faqs" className="block text-left text-left text-yellow-600 hover:text-yellow-800 hover:underline">
             → Frequently Asked Questions
-          </button>
+          </a>
         </div>
       </div>
 
@@ -124,7 +119,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-bold mb-6 text-gray-900">Home Office Deduction: Overview & Requirements</h2>
 
           <p className="text-lg text-gray-700 mb-6">
-            The home office deduction is one of the most valuable tax breaks for self-employed individuals, freelancers, and independent contractors. If you work from home, you can deduct a portion of your rent or mortgage interest, utilities, insurance, and repairs—often a deduction of <strong>$1,500 to several thousand dollars per year</strong>. Because it reduces your Schedule C profit, it lowers both income tax and self-employment tax.
+            If you are self-employed and work from home, you can deduct the business share of your rent or mortgage interest, utilities, insurance and repairs. Because it reduces your Schedule C profit, it lowers both income tax and self-employment tax.
           </p>
 
           <p className="text-lg text-gray-700 mb-6">
@@ -134,7 +129,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="bg-yellow-50 border-l-4 border-yellow-600 p-6 mb-6">
             <p className="text-gray-800 font-semibold mb-2">💡 Bottom Line Up Front</p>
             <p className="text-gray-700">
-              You can choose between TWO methods each year: <strong>Simplified method</strong> ($5 per square foot, max $1,500, no receipts needed) or <strong>Regular method</strong> (actual expenses like mortgage interest, utilities, depreciation—often $3,000-6,000+ for homeowners). Requirements: Your home office must be used <strong>regularly and exclusively</strong> for business, and it must be your <strong>principal place of business</strong>.
+              You can choose between TWO methods each year: <strong>Simplified method</strong> ($5 per square foot, max $1,500, no receipts needed) or <strong>Regular method</strong> (actual expenses like mortgage interest, utilities and depreciation). Your home office must be used <strong>regularly and exclusively</strong> for business, and it must be your <strong>principal place of business</strong>, a place where you regularly meet clients, or a separate structure.
             </p>
           </div>
 
@@ -158,7 +153,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <tr className="bg-gray-50">
                   <td className="border border-gray-300 px-4 py-3 font-medium">Maximum Deduction</td>
                   <td className="border border-gray-300 px-4 py-3">$1,500 (300 sq ft max)</td>
-                  <td className="border border-gray-300 px-4 py-3">Unlimited (based on actual costs)</td>
+                  <td className="border border-gray-300 px-4 py-3">No dollar cap, but limited to the income from the business</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-300 px-4 py-3 font-medium">Record Keeping</td>
@@ -190,6 +185,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <li>✅ <strong>Self-employed individuals</strong> (sole proprietors, LLC owners filing Schedule C)</li>
               <li>✅ <strong>Freelancers and independent contractors</strong> (1099 income)</li>
               <li>✅ <strong>Gig workers</strong> (Uber, DoorDash if you have a home office for admin)</li>
+              <li>❌ <strong>S corporation owners</strong>: you are an employee of the company, so ask a tax professional about an accountable reimbursement plan instead</li>
               <li>❌ <strong>W-2 employees</strong> (deduction eliminated in 2018, even for remote workers)</li>
             </ul>
           </div>
@@ -289,7 +285,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <div className="bg-blue-50 border-l-4 border-blue-600 p-6 mb-6">
             <p className="text-gray-800 font-semibold mb-2">💡 Administrative/Management Activities Safe Harbor</p>
             <p className="text-gray-700">
-              Even if you perform services at other locations (like a contractor or consultant), your home office qualifies as your principal place of business if: (1) You use it regularly and exclusively for administrative/management activities (billing, scheduling, bookkeeping), AND (2) You have no other fixed location where you conduct these activities. This is HUGE for contractors, consultants, and service providers.
+              Even if you perform services at other locations (like a contractor or consultant), your home office qualifies as your principal place of business if: (1) You use it regularly and exclusively for administrative/management activities (billing, scheduling, bookkeeping), AND (2) You have no other fixed location where you conduct these activities. This is the rule most contractors, photographers and consultants rely on.
             </p>
           </div>
         </section>
@@ -321,23 +317,26 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
               <h4 className="font-semibold mb-2">Example 1: Spare Bedroom Office (150 sq ft)</h4>
               <p className="text-sm text-gray-700 mb-2">You converted a 12' × 12.5' spare bedroom (150 sq ft) into a dedicated home office.</p>
               <p className="text-sm text-gray-700">• <strong>Calculation:</strong> 150 sq ft × $5 = <span className="text-green-600 font-semibold">$750 deduction</span></p>
-              <p className="text-sm text-gray-700">• <strong>Tax savings (24% bracket):</strong> $750 × 0.24 = $180/year</p>
+              <p className="text-sm text-gray-700">• <strong>Federal tax saved:</strong> about $229 (30.5%, see below)</p>
             </div>
 
             <div className="bg-gray-100 rounded-lg p-4">
               <h4 className="font-semibold mb-2">Example 2: Corner Office Nook (80 sq ft)</h4>
               <p className="text-sm text-gray-700 mb-2">You use an 8' × 10' corner of your living room exclusively for work (physical divider separates it).</p>
               <p className="text-sm text-gray-700">• <strong>Calculation:</strong> 80 sq ft × $5 = <span className="text-green-600 font-semibold">$400 deduction</span></p>
-              <p className="text-sm text-gray-700">• <strong>Tax savings (22% bracket):</strong> $400 × 0.22 = $88/year</p>
+              <p className="text-sm text-gray-700">• <strong>Federal tax saved:</strong> about $122</p>
             </div>
 
             <div className="bg-gray-100 rounded-lg p-4">
               <h4 className="font-semibold mb-2">Example 3: Large Home Office (400 sq ft)</h4>
               <p className="text-sm text-gray-700 mb-2">You have a 20' × 20' dedicated office space (400 sq ft).</p>
               <p className="text-sm text-gray-700">• <strong>Calculation:</strong> 300 sq ft × $5 = <span className="text-green-600 font-semibold">$1,500 deduction</span> (capped at 300 sq ft)</p>
-              <p className="text-sm text-gray-700">• <strong>Tax savings (24% bracket):</strong> $1,500 × 0.24 = $360/year</p>
-              <p className="text-sm text-orange-600 font-medium mt-2">⚠️ With 400 sq ft, the regular method would likely give a larger deduction!</p>
+              <p className="text-sm text-gray-700">• <strong>Federal tax saved:</strong> about $457</p>
+              <p className="text-sm text-orange-600 font-medium mt-2">⚠️ With 400 sq ft, the regular method would likely give a larger deduction.</p>
             </div>
+            <p className="text-sm text-gray-600">
+              Savings are for a single filer with $120,000 of profit in 2026. The deduction lowers both income tax and self-employment tax, and slightly lowers the QBI deduction, so each $1,000 saves about $305.
+            </p>
           </div>
 
           <h3 className="text-2xl font-semibold mb-4 text-gray-800">Simplified Method Advantages</h3>
@@ -356,15 +355,15 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <li><strong>$1,500 cap:</strong> Even with a 500 sq ft office, you're capped at $1,500</li>
             <li><strong>No depreciation:</strong> Homeowners give up the depreciation deduction on the office portion of the home (about $961/year in the homeowner example below)</li>
             <li><strong>May be smaller deduction:</strong> If your actual expenses are high, regular method often saves more</li>
-            <li><strong>No carryforward:</strong> If your business has a loss, you can't carry the simplified deduction forward</li>
+            <li><strong>No carryforward:</strong> Any part above your business income is lost, and you can't use old regular-method carryovers in a simplified year</li>
           </ul>
 
           <div className="bg-green-50 border-l-4 border-green-600 p-6">
             <p className="text-gray-800 font-semibold mb-2">✅ Use Simplified Method If:</p>
             <ul className="list-disc pl-6 text-gray-700 space-y-1">
               <li>Your office is under 300 sq ft</li>
-              <li>You rent your home (depreciation doesn't apply)</li>
-              <li>Your actual home expenses are low</li>
+              <li>Your home costs are below about $5 per square foot a year</li>
+              <li>You own the home and expect to sell it at a gain</li>
               <li>You want minimal paperwork and tracking</li>
               <li>You're in your first year and testing the deduction</li>
             </ul>
@@ -403,7 +402,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li>Office carpeting or flooring</li>
                 <li>Office lighting fixtures</li>
                 <li>Office window treatments</li>
-                <li>Office-specific furniture (desk, chair, shelves)</li>
+                <li>Not furniture or computers: deduct those separately on Schedule C</li>
               </ul>
             </div>
             <div>
@@ -417,7 +416,8 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 <li>Home security system</li>
                 <li>General repairs (roof, HVAC, plumbing)</li>
                 <li>Pest control</li>
-                <li>Lawn care/snow removal</li>
+                <li>Not lawn care or work on rooms you don&apos;t use for business</li>
+                
                 <li>Depreciation (homeowners only)</li>
               </ul>
             </div>
@@ -449,8 +449,8 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <p className="text-sm text-gray-700 mb-4">Office painting: $500 (100% deductible)</p>
 
             <p className="font-medium mb-2">Step 5: Add Depreciation (Homeowners Only)</p>
-            <p className="text-sm text-gray-700 mb-4">Home value: $300,000 (excluding land $50k = $250k depreciable)<br/>
-            Annual depreciation: $250,000 ÷ 39 years = $6,410<br/>
+            <p className="text-sm text-gray-700 mb-4">Cost basis of the building, without land: $250,000 (use the lower of your adjusted basis or the market value when you started using the office)<br/>
+            Annual depreciation: $250,000 ÷ 39 years = $6,410 (a smaller percentage in the first year, by month)<br/>
             Business portion: $6,410 × 15% = <strong className="text-green-600">$961</strong></p>
 
             <p className="font-semibold text-xl text-green-700 pt-4 border-t border-gray-300">
@@ -458,7 +458,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </p>
             <p className="text-sm text-gray-600 mt-2">
               Compare to simplified method on same office: $1,500<br/>
-              <strong className="text-green-600">Regular method saves an extra $3,276!</strong>
+              <strong className="text-green-600">The regular method deducts $3,276 more</strong>
             </p>
           </div>
 
@@ -479,14 +479,14 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
             </div>
 
             <p className="font-medium mb-2">Step 3: Calculate Deductible Expenses</p>
-            <p className="text-sm text-gray-700 mb-4">$25,500 × 16.7% = <strong className="text-green-600">$4,259</strong></p>
+            <p className="text-sm text-gray-700 mb-4">$25,500 × 200/1,200 = <strong className="text-green-600">$4,250</strong></p>
 
             <p className="font-semibold text-xl text-green-700 pt-4 border-t border-gray-300">
-              Total Regular Method Deduction: $4,259/year
+              Total Regular Method Deduction: $4,250/year
             </p>
             <p className="text-sm text-gray-600 mt-2">
               Compare to simplified method on 200 sq ft: $1,000<br/>
-              <strong className="text-green-600">Regular method saves an extra $3,259!</strong>
+              <strong className="text-green-600">The regular method deducts $3,250 more</strong>
             </p>
           </div>
 
@@ -514,72 +514,35 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           <h2 className="text-3xl font-bold mb-6 text-gray-900">Simplified vs Regular: Side-by-Side Comparison</h2>
 
           <p className="text-lg text-gray-700 mb-4">
-            The regular-method ranges below are rough illustrations based on a mid-size home with typical rent or mortgage, utility and insurance costs. Your result depends entirely on your own housing costs, so calculate both methods with your real numbers.
+            <strong>A quick test:</strong> divide your yearly home costs (rent, or mortgage interest, property tax, insurance, utilities,
+            repairs and depreciation) by the size of the whole home. If the result is above $5 per square foot, the regular method gives
+            the larger deduction. The table uses the two homes from the examples above: the renter pays $25,500 a year for 1,200 square
+            feet ($21.25 per square foot) and the owner&apos;s costs with depreciation are $28,510 for 2,000 square feet ($14.26).
           </p>
 
           <div className="overflow-x-auto mb-8">
             <table className="min-w-full border border-gray-300">
               <thead className="bg-gray-100">
                 <tr>
-                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Office Size</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Simplified Method</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Regular Method (Renter)</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Regular Method (Owner)</th>
-                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Best Choice</th>
+                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Office size</th>
+                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Simplified</th>
+                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Regular, renter example</th>
+                  <th className="border border-gray-300 px-4 py-3 text-left font-semibold">Regular, owner example</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className="border border-gray-300 px-4 py-3">100 sq ft</td>
-                  <td className="border border-gray-300 px-4 py-3">$500</td>
-                  <td className="border border-gray-300 px-4 py-3">~$800-1,200</td>
-                  <td className="border border-gray-300 px-4 py-3">~$1,500-2,500</td>
-                  <td className="border border-gray-300 px-4 py-3 text-green-600 font-semibold">Regular</td>
-                </tr>
-                <tr className="bg-gray-50">
-                  <td className="border border-gray-300 px-4 py-3">150 sq ft</td>
-                  <td className="border border-gray-300 px-4 py-3">$750</td>
-                  <td className="border border-gray-300 px-4 py-3">~$1,200-1,800</td>
-                  <td className="border border-gray-300 px-4 py-3">~$2,200-3,500</td>
-                  <td className="border border-gray-300 px-4 py-3 text-green-600 font-semibold">Regular</td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-300 px-4 py-3">200 sq ft</td>
-                  <td className="border border-gray-300 px-4 py-3">$1,000</td>
-                  <td className="border border-gray-300 px-4 py-3">~$1,600-2,400</td>
-                  <td className="border border-gray-300 px-4 py-3">~$3,000-4,500</td>
-                  <td className="border border-gray-300 px-4 py-3 text-green-600 font-semibold">Regular</td>
-                </tr>
-                <tr className="bg-gray-50">
-                  <td className="border border-gray-300 px-4 py-3">300 sq ft</td>
-                  <td className="border border-gray-300 px-4 py-3">$1,500 (max)</td>
-                  <td className="border border-gray-300 px-4 py-3">~$2,400-3,600</td>
-                  <td className="border border-gray-300 px-4 py-3">~$4,500-6,000</td>
-                  <td className="border border-gray-300 px-4 py-3 text-green-600 font-semibold">Regular</td>
-                </tr>
-                <tr>
-                  <td className="border border-gray-300 px-4 py-3">400 sq ft</td>
-                  <td className="border border-gray-300 px-4 py-3">$1,500 (capped)</td>
-                  <td className="border border-gray-300 px-4 py-3">~$3,200-4,800</td>
-                  <td className="border border-gray-300 px-4 py-3">~$6,000-8,000</td>
-                  <td className="border border-gray-300 px-4 py-3 text-green-600 font-semibold">Regular</td>
-                </tr>
+                <tr><td className="border border-gray-300 px-4 py-3">100 sq ft</td><td className="border border-gray-300 px-4 py-3">$500</td><td className="border border-gray-300 px-4 py-3">$2,125</td><td className="border border-gray-300 px-4 py-3">$1,426</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">150 sq ft</td><td className="border border-gray-300 px-4 py-3">$750</td><td className="border border-gray-300 px-4 py-3">$3,188</td><td className="border border-gray-300 px-4 py-3">$2,138</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">200 sq ft</td><td className="border border-gray-300 px-4 py-3">$1,000</td><td className="border border-gray-300 px-4 py-3">$4,250</td><td className="border border-gray-300 px-4 py-3">$2,851</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">300 sq ft</td><td className="border border-gray-300 px-4 py-3">$1,500</td><td className="border border-gray-300 px-4 py-3">$6,375</td><td className="border border-gray-300 px-4 py-3">$4,277</td></tr>
+                <tr><td className="border border-gray-300 px-4 py-3">400 sq ft</td><td className="border border-gray-300 px-4 py-3">$1,500 (cap)</td><td className="border border-gray-300 px-4 py-3">$8,500</td><td className="border border-gray-300 px-4 py-3">$5,702</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p className="text-lg text-gray-700 mb-4">
-            <strong>Verdict:</strong> The regular method usually yields a larger deduction, especially for:
-          </p>
-
-          <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-            <li>Homeowners (depreciation adds to the deduction, subject to recapture when you sell)</li>
-            <li>High-cost areas (expensive rent, high property taxes)</li>
-            <li>Offices over 200 sq ft (simplified method caps too low)</li>
-          </ul>
-
           <p className="text-lg text-gray-700">
-            The simplified method only makes sense if: (1) Your office is tiny (under 100 sq ft), (2) You value simplicity over saving money, or (3) Your home expenses are unusually low.
+            The simplified method still makes sense when your housing is cheap for its size, when the difference is too small to be worth
+            the records, or when you own the home and would rather have no depreciation to recapture when you sell.
           </p>
         </section>
 
@@ -627,28 +590,7 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                 </div>
               </div>
               <p className="mt-3 text-sm text-gray-600 italic">
-                <strong>Best choice:</strong> Regular method — saves $2,473 more (5x the simplified deduction!)
-              </p>
-            </div>
-
-            <div className="bg-gray-50 rounded-lg p-6">
-              <h3 className="text-xl font-semibold mb-3">🎨 Graphic Designer: 80 sq ft office nook, rents $950/month room</h3>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <h4 className="font-medium mb-2 text-yellow-700">Simplified Method</h4>
-                  <p className="text-sm text-gray-700">80 sq ft × $5 = $400/year</p>
-                </div>
-                <div>
-                  <h4 className="font-medium mb-2 text-yellow-700">Regular Method</h4>
-                  <p className="text-sm text-gray-700 mb-1">• Room: 150 sq ft (80 ÷ 150 = 53%)</p>
-                  <p className="text-sm text-gray-700 mb-1">• Rent: $11,400/year × 53% = $6,042</p>
-                  <p className="text-sm text-gray-700 mb-1">• Utilities (if separate): $600 × 53% = $318</p>
-                  <p className="text-sm text-gray-700 font-semibold text-orange-700">Total: $6,360/year</p>
-                  <p className="text-sm text-red-600 mt-2">⚠️ BUT: This assumes you rent JUST a room and use 53% exclusively for business. If you rent a whole apartment, calculate based on total apartment sq ft.</p>
-                </div>
-              </div>
-              <p className="mt-3 text-sm text-gray-600 italic">
-                <strong>Best choice:</strong> Depends on rental situation—consult a tax pro if renting a single room
+                <strong>Best choice:</strong> Regular method. It deducts $2,473 more (5 times the simplified deduction)
               </p>
             </div>
           </div>
@@ -656,10 +598,10 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         {/* Documentation */}
         <section id="documentation" className="mb-12">
-          <h2 className="text-3xl font-bold mb-6 text-gray-900">Audit-Proof Documentation</h2>
+          <h2 className="text-3xl font-bold mb-6 text-gray-900">Records to Keep</h2>
 
           <p className="text-lg text-gray-700 mb-6">
-            The home office deduction is 100% legitimate, but you need to prove you qualify if audited. Here's how to document everything perfectly:
+            If the IRS asks, you have to show that the space qualifies and how you got the numbers:
           </p>
 
           <h3 className="text-2xl font-semibold mb-4 text-gray-800">Essential Documentation Checklist</h3>
@@ -715,18 +657,18 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
           </div>
 
           <div className="bg-red-50 border-l-4 border-red-600 p-6 mb-6">
-            <p className="text-gray-800 font-semibold mb-2">🚫 Common Mistakes That Trigger Audits</p>
+            <p className="text-gray-800 font-semibold mb-2">🚫 Common Mistakes</p>
             <ul className="list-disc pl-6 text-gray-700 space-y-1">
               <li><strong>Claiming 100% of home:</strong> Deducting your entire mortgage/rent (you must use business percentage)</li>
               <li><strong>Non-exclusive use:</strong> Claiming a guest bedroom that you use for guests monthly</li>
               <li><strong>No business income:</strong> Claiming home office when you have zero self-employment income</li>
-              <li><strong>Excessive deduction:</strong> Claiming $10k deduction on $20k business income (raises red flags)</li>
+              <li><strong>Using purchase price with the land:</strong> Land is never depreciated</li>
               <li><strong>Missing documentation:</strong> No floor plan, photos, or measurements to prove exclusive use</li>
             </ul>
           </div>
 
           <div className="bg-green-50 border-l-4 border-green-600 p-6">
-            <p className="text-gray-800 font-semibold mb-2">✅ Audit-Proof Best Practices</p>
+            <p className="text-gray-800 font-semibold mb-2">✅ Good Habits</p>
             <ul className="list-disc pl-6 text-gray-700 space-y-1">
               <li>Keep documentation for at least 3 years after filing (the general IRS limitation period), and keep home-cost and depreciation records until at least 3 years after you sell the home</li>
               <li>Take dated photos of your office space annually</li>
@@ -766,35 +708,25 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Financial Tools</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-gradient-to-br from-green-50 to-teal-50 border border-green-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
-            >
-              <div className="text-3xl mb-3">📄</div>
-              <h3 className="font-semibold text-lg mb-2 text-gray-900">Deduction Tracker</h3>
-              <p className="text-sm text-gray-600 mb-3">Track all business expenses including home office costs throughout the year</p>
-              <span className="text-green-600 text-sm font-medium group-hover:underline">Track Expenses →</span>
-            </button>
-
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">📊</div>
-              <h3 className="font-semibold text-lg mb-2 text-gray-900">Self-Employment Tax Calculator</h3>
-              <p className="text-sm text-gray-600 mb-3">Calculate SE tax savings from home office deduction</p>
-              <span className="text-purple-600 text-sm font-medium group-hover:underline">Calculate Savings →</span>
-            </button>
+              <h3 className="font-semibold text-lg mb-2 text-gray-900">Freelance Profit Hub</h3>
+              <p className="text-sm text-gray-600 mb-3">Rough monthly net from income, expenses and tax rates</p>
+              <span className="text-purple-600 text-sm font-medium group-hover:underline">Open the hub →</span>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="text-3xl mb-3">💰</div>
               <h3 className="font-semibold text-lg mb-2 text-gray-900">Quarterly Tax Calculator</h3>
               <p className="text-sm text-gray-600 mb-3">Estimate quarterly payments after home office deduction</p>
               <span className="text-orange-600 text-sm font-medium group-hover:underline">Estimate Payments →</span>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -802,9 +734,9 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Tax Guides</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_TAX_DEDUCTIONS)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_TAX_DEDUCTIONS)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -814,14 +746,14 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <h3 className="font-semibold text-lg mb-2 text-gray-900 group-hover:text-green-600 transition-colors">
                     Tax Deductions for Freelancers 2026 →
                   </h3>
-                  <p className="text-sm text-gray-600">Complete guide to ALL freelancer deductions (home office is just one of many!)</p>
+                  <p className="text-sm text-gray-600">Mileage, equipment, health insurance and retirement, with worked numbers</p>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_SE_TAX)}
-              className="bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
+            <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+             
+              className="block bg-white border border-gray-200 rounded-xl p-6 text-left hover:shadow-lg transition-all group"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl">
@@ -831,10 +763,10 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <h3 className="font-semibold text-lg mb-2 text-gray-900 group-hover:text-indigo-600 transition-colors">
                     Self-Employment Tax Guide 2026 →
                   </h3>
-                  <p className="text-sm text-gray-600">Understand how deductions like home office reduce your 15.3% SE tax</p>
+                  <p className="text-sm text-gray-600">Schedule SE line by line, and what lowers the 15.3%</p>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -851,11 +783,9 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
                   <span className="font-semibold text-gray-900">{faq.question}</span>
                   <span className="text-2xl text-gray-400">{openFAQ === index ? '−' : '+'}</span>
                 </button>
-                {openFAQ === index && (
-                  <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                <div className={openFAQ === index ? 'px-6 py-4 bg-gray-50 border-t border-gray-200' : 'hidden'}>
                     <p className="text-gray-700">{faq.answer}</p>
                   </div>
-                )}
               </div>
             ))}
           </div>
@@ -865,6 +795,8 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
         <section id="sources" className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-gray-900">Sources</h2>
           <ul className="list-disc pl-6 text-gray-700 space-y-1">
+            <li>IRS, Simplified option for home office deduction: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov</a></li>
+            <li>IRS, 2026 Instructions for Form 8829: <a href="https://www.irs.gov/instructions/i8829" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/instructions/i8829</a></li>
             <li>IRS Publication 587, Business Use of Your Home: <a href="https://www.irs.gov/publications/p587" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p587</a></li>
             <li>IRS Publication 334, Tax Guide for Small Business: <a href="https://www.irs.gov/publications/p334" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p334</a></li>
             <li>IRS Publication 946, How to Depreciate Property: <a href="https://www.irs.gov/publications/p946" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p946</a></li>
@@ -876,23 +808,23 @@ const HomeOfficeDeduction2025: React.FC<BlogProps> = ({ onNavigate }) => {
 
         {/* Final CTA */}
         <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-2xl p-8 text-center">
-          <h2 className="text-2xl font-bold mb-4">Ready to Claim Your Home Office Deduction?</h2>
+          <h2 className="text-2xl font-bold mb-4">Next Step</h2>
           <p className="text-lg text-yellow-50 mb-6">
-            Use our calculators to see your exact tax savings
+            Put your lower profit into the calculators
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-white text-yellow-600 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-50 transition-colors"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="inline-block bg-white text-yellow-600 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-50 transition-colors text-center"
             >
-              Track Home Office Expenses
-            </button>
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
+              Open the Freelance Profit Hub
+            </Link>
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="inline-block bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors text-center"
             >
-              Calculate Tax Savings
-            </button>
+              Estimate Quarterly Payments
+            </Link>
           </div>
         </div>
 

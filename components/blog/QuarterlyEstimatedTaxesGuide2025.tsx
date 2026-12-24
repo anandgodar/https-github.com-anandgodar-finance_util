@@ -1,1096 +1,485 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
   onNavigate?: (tool: ToolType) => void;
 }
 
+const LINK = 'text-blue-600 font-semibold hover:underline';
+
+const TOC: [string, string][] = [
+  ['who-must-pay', 'Who has to pay'],
+  ['safe-harbor', 'Safe harbor: the amount that stops the penalty'],
+  ['deadlines', '2026 and 2027 due dates'],
+  ['set-aside', 'How much to set aside'],
+  ['how-to-calculate', 'Worked example: $85,000 of profit'],
+  ['penalties', 'What the penalty costs'],
+  ['payment-methods', 'How to pay (EFTPS has closed to individuals)'],
+  ['scenarios', 'Two more worked cases'],
+  ['mistakes', 'Common mistakes'],
+  ['faq', 'Frequently asked questions'],
+  ['sources', 'Sources'],
+];
+
+const FAQS: { q: string; a: React.ReactNode }[] = [
+  {
+    q: 'Can I pay the whole year at once?',
+    a: 'Yes. The 2026 Form 1040-ES says you can pay all of your estimated tax by April 15 or in four equal amounts. Paying early never creates a penalty: money sent on April 15 also covers the June, September and January installments. Paying everything late in the year is the problem, because the April and June installments were already short.',
+  },
+  {
+    q: 'Can I skip the January 15, 2027 payment?',
+    a: 'Yes, if you file your 2026 return by February 1, 2027 and pay the full balance with it (2026 Form 1040-ES).',
+  },
+  {
+    q: 'I started freelancing in July. Do I owe April and June payments?',
+    a: 'Not if you had no income to pay on in those periods, but you may have to show it. The regular penalty calculation assumes four equal installments. If your income started or jumped after March 31, the annualized income installment method (Form 2210, Schedule AI) matches each installment to what you had earned by then. File Form 2210 with Schedule AI attached to your return to use it.',
+  },
+  {
+    q: 'I owed no tax for 2025. Do I still have to pay?',
+    a: 'No estimated tax is required for 2026 if you were a U.S. citizen or resident for all of 2025 and your 2025 total tax was zero, or you did not have to file a return (2026 Form 1040-ES). You will still owe the 2026 tax itself by April 15, 2027, so keep setting money aside.',
+  },
+  {
+    q: 'Can I raise my W-4 withholding instead?',
+    a: 'Yes, if you or your spouse has a job. Put the extra amount per paycheck on Form W-4, Step 4(c). Withholding is treated as paid evenly through the year unless you elect the actual dates, so extra withholding late in the year can cover installments you missed earlier.',
+  },
+  {
+    q: 'Do I have to make state estimated payments too?',
+    a: 'Usually, if your state taxes your income. Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming have no tax on wages or self-employment profit for 2026. Everywhere else, check your state revenue department: percentages, minimums and due dates differ from the federal ones.',
+  },
+  {
+    q: 'What if I overpay?',
+    a: 'The extra comes back as a refund, or you can apply it to your 2027 estimated tax when you file.',
+  },
+  {
+    q: 'Does a filing extension stop the penalty?',
+    a: 'No. An extension gives you more time to file, not more time to pay.',
+  },
+];
+
 const QuarterlyEstimatedTaxesGuide2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const toggleFAQ = (index: number) => {
-    setOpenFAQ(openFAQ === index ? null : index);
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-8 shadow-xl">
         <h1 className="text-4xl font-bold mb-4">
-          Quarterly Estimated Taxes 2026: Complete Guide for Freelancers & Self-Employed
+          Quarterly Estimated Taxes 2026: Safe Harbor, Due Dates and How Much to Pay
         </h1>
         <p className="text-xl mb-6 text-blue-50">
-          Master IRS Form 1040-ES, safe harbor rules, and payment deadlines to avoid penalties. Your essential guide to quarterly tax compliance in 2026.
+          Nobody withholds tax from freelance income, so the IRS expects you to send it in during the year. This guide shows the
+          smallest amount that avoids a penalty, how much to set aside, and what a late payment really costs.
         </p>
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg"
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg text-center"
           >
-            📊 Calculate Quarterly Taxes →
-          </button>
-          <button
-            onClick={() => scrollToSection('deadlines')}
-            className="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-400 transition-colors"
+            Estimate my quarterly payments →
+          </Link>
+          <a href="#deadlines"
+           
+            className="inline-block bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-400 transition-colors text-center"
           >
-            View 2026 Deadlines
-          </button>
+            View due dates
+          </a>
         </div>
+        <p className="mt-6 text-sm text-blue-100">Updated December 2026 · By QuantCurb</p>
       </div>
 
       {/* Quick Stats */}
       <div className="grid md:grid-cols-3 gap-6">
         <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
-          <div className="text-3xl font-bold text-red-600 mb-2">$1,000+</div>
-          <div className="text-gray-700 font-medium">Tax Owed Triggers Quarterly Payments</div>
+          <div className="text-3xl font-bold text-red-600 mb-2">$1,000</div>
+          <div className="text-gray-700 font-medium">Expected balance after withholding and refundable credits at which payments are required</div>
         </div>
         <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg">
-          <div className="text-3xl font-bold text-green-600 mb-2">100%/110%</div>
-          <div className="text-gray-700 font-medium">Safe Harbor Rules (Prior Year Tax)</div>
+          <div className="text-3xl font-bold text-green-600 mb-2">100% / 110%</div>
+          <div className="text-gray-700 font-medium">Of last year&apos;s total tax avoids the penalty (110% if last year&apos;s AGI was over $150,000)</div>
         </div>
         <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
-          <div className="text-3xl font-bold text-blue-600 mb-2">4 Deadlines</div>
-          <div className="text-gray-700 font-medium">Quarterly Payment Dates in 2026</div>
+          <div className="text-3xl font-bold text-blue-600 mb-2">Jan 15, 2027</div>
+          <div className="text-gray-700 font-medium">Last payment for tax year 2026</div>
         </div>
       </div>
 
       {/* Table of Contents */}
       <nav className="bg-white border-2 border-gray-200 rounded-lg p-6">
-        <h2 className="text-2xl font-bold mb-4 text-gray-900">📑 Table of Contents</h2>
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">Table of Contents</h2>
         <div className="grid md:grid-cols-2 gap-3">
-          <button onClick={() => scrollToSection('what-is')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            1. What Are Quarterly Estimated Taxes?
-          </button>
-          <button onClick={() => scrollToSection('who-must-pay')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            2. Who Must Pay Quarterly Taxes?
-          </button>
-          <button onClick={() => scrollToSection('safe-harbor')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            3. Safe Harbor Rules Explained
-          </button>
-          <button onClick={() => scrollToSection('deadlines')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            4. 2026 Payment Deadlines
-          </button>
-          <button onClick={() => scrollToSection('how-to-calculate')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            5. How to Calculate Your Payments
-          </button>
-          <button onClick={() => scrollToSection('penalties')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            6. Penalties and How to Avoid Them
-          </button>
-          <button onClick={() => scrollToSection('payment-methods')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            7. How to Pay the IRS
-          </button>
-          <button onClick={() => scrollToSection('scenarios')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            8. Real Freelancer Scenarios
-          </button>
-          <button onClick={() => scrollToSection('strategies')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            9. Tax Planning Strategies
-          </button>
-          <button onClick={() => scrollToSection('faq')} className="text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
-            10. Frequently Asked Questions
-          </button>
+          {TOC.map(([id, label], i) => (
+            <a href={`#${id}`} key={id} className="block text-left text-left text-blue-600 hover:text-blue-800 hover:underline font-medium">
+              {i + 1}. {label}
+            </a>
+          ))}
         </div>
       </nav>
 
-      {/* Section 1: What Are Quarterly Estimated Taxes? */}
-      <section id="what-is" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">What Are Quarterly Estimated Taxes?</h2>
-
-        <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-4">
-            <strong>Quarterly estimated taxes</strong> are advance payments you make to the IRS on income that isn't subject to withholding. If you're a freelancer, independent contractor, gig worker, or self-employed business owner, you're essentially your own employer—which means <strong>you're responsible for paying taxes throughout the year</strong>, not just at tax time.
-          </p>
-
-          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-yellow-900 mb-2">💡 Why Quarterly Taxes Exist</h3>
-            <p className="text-gray-700">
-              The U.S. tax system operates on a "pay-as-you-go" basis. W-2 employees have taxes automatically withheld from each paycheck. Since freelancers don't have withholding, the IRS requires quarterly payments to collect taxes throughout the year instead of waiting until April 15.
-            </p>
-          </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">What Taxes Are Included?</h3>
-          <p className="text-gray-700 mb-4">Your quarterly estimated tax payments cover:</p>
-
-          <div className="grid md:grid-cols-2 gap-4 mb-6">
-            <div className="bg-blue-50 p-4 rounded-lg">
-              <h4 className="font-bold text-blue-900 mb-2">1. Income Tax</h4>
-              <p className="text-gray-700 text-sm">Federal income tax based on your tax bracket (10% to 37% in 2026)</p>
-            </div>
-            <div className="bg-green-50 p-4 rounded-lg">
-              <h4 className="font-bold text-green-900 mb-2">2. Self-Employment Tax</h4>
-              <p className="text-gray-700 text-sm"><strong>15.3%</strong> (12.4% Social Security + 2.9% Medicare) on net self-employment income</p>
-            </div>
-          </div>
-
-          <div className="bg-red-50 border-l-4 border-red-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-red-900 mb-2">⚠️ The Self-Employment Tax Trap</h3>
-            <p className="text-gray-700">
-              Many new freelancers are shocked by self-employment tax. As a W-2 employee, your employer pays half of your Social Security and Medicare taxes (7.65%). When you're self-employed, <strong>you pay both halves—15.3% on top of income tax</strong>. This means a freelancer in the 22% tax bracket effectively pays ~37% in federal taxes!
-            </p>
-          </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">Form 1040-ES: Your Quarterly Tax Worksheet</h3>
-          <p className="text-gray-700 mb-4">
-            The IRS provides <strong>Form 1040-ES</strong> to help you calculate quarterly estimated tax payments. This form includes:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-gray-700 mb-6">
-            <li><strong>Estimated Tax Worksheet:</strong> Calculate your expected annual income, deductions, and tax liability</li>
-            <li><strong>Payment Vouchers:</strong> Paper vouchers for each quarter if paying by check</li>
-            <li><strong>Instructions:</strong> Detailed guidance on safe harbor rules and calculations</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Section 2: Who Must Pay? */}
+      {/* Who must pay */}
       <section id="who-must-pay" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Who Must Pay Quarterly Estimated Taxes?</h2>
-
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Who has to pay</h2>
         <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">
-            You must make quarterly estimated tax payments if <strong>both</strong> of these conditions apply:
+          <p className="text-gray-700 mb-4">
+            You generally need to make 2026 estimated payments if <strong>both</strong> of these are true:
           </p>
-
-          <div className="bg-red-50 border-2 border-red-500 p-6 rounded-lg mb-6">
-            <h3 className="text-xl font-bold text-red-900 mb-4">📋 The $1,000 Rule</h3>
-            <div className="space-y-3">
-              <div className="flex items-start">
-                <span className="text-2xl mr-3">1️⃣</span>
-                <div>
-                  <p className="font-semibold text-gray-900">You expect to owe at least $1,000 in taxes for 2026</p>
-                  <p className="text-sm text-gray-600">(After subtracting withholding and refundable credits)</p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <span className="text-2xl mr-3">2️⃣</span>
-                <div>
-                  <p className="font-semibold text-gray-900">Your withholding and refundable credits will be less than the smaller of:</p>
-                  <ul className="text-sm text-gray-600 ml-6 mt-2 list-disc">
-                    <li>90% of the tax shown on your 2026 tax return, OR</li>
-                    <li>100% of the tax shown on your 2025 tax return (110% if AGI &gt; $150k)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">Common Scenarios Requiring Quarterly Payments</h3>
-
-          <div className="space-y-4 mb-6">
-            <div className="border-l-4 border-blue-500 pl-4 py-2">
-              <h4 className="font-bold text-gray-900">✅ Freelancers & Independent Contractors</h4>
-              <p className="text-gray-700 text-sm">If you receive 1099-NEC income (e.g., graphic designer, writer, consultant)</p>
-            </div>
-            <div className="border-l-4 border-green-500 pl-4 py-2">
-              <h4 className="font-bold text-gray-900">✅ Gig Economy Workers</h4>
-              <p className="text-gray-700 text-sm">Uber/Lyft drivers, DoorDash/Instacart shoppers, Airbnb hosts</p>
-            </div>
-            <div className="border-l-4 border-purple-500 pl-4 py-2">
-              <h4 className="font-bold text-gray-900">✅ Small Business Owners</h4>
-              <p className="text-gray-700 text-sm">Sole proprietors, single-member LLCs, partners in partnerships</p>
-            </div>
-            <div className="border-l-4 border-yellow-500 pl-4 py-2">
-              <h4 className="font-bold text-gray-900">✅ Investors & Traders</h4>
-              <p className="text-gray-700 text-sm">Significant capital gains, dividend income, or rental property income</p>
-            </div>
-            <div className="border-l-4 border-red-500 pl-4 py-2">
-              <h4 className="font-bold text-gray-900">✅ Side Hustlers</h4>
-              <p className="text-gray-700 text-sm">W-2 employee with side business earning &gt;$1,000 in profit</p>
-            </div>
-          </div>
-
-          <div className="bg-green-50 border-l-4 border-green-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-green-900 mb-2">✅ Who Doesn't Need to Pay Quarterly?</h3>
-            <ul className="text-gray-700 space-y-2">
-              <li>• <strong>W-2 employees with no side income:</strong> Taxes already withheld from paycheck</li>
-              <li>• <strong>Freelancers who owed $0 in taxes last year:</strong> No prior year liability (unless you expect to owe $1,000+ this year)</li>
-              <li>• <strong>Part-time freelancers with sufficient W-2 withholding:</strong> If your day job withholds enough to cover freelance taxes</li>
-            </ul>
-          </div>
+          <ol className="list-decimal list-inside space-y-2 text-gray-700 mb-6">
+            <li>You expect to owe at least $1,000 for 2026 after subtracting withholding and refundable credits.</li>
+            <li>
+              Your withholding and refundable credits will be less than the smaller of 90% of your 2026 tax or 100% of your 2025
+              tax (110% if your 2025 AGI was over $150,000, or $75,000 if married filing separately).
+            </li>
+          </ol>
+          <p className="text-gray-700 mb-4">
+            The payments cover income tax <strong>and</strong> self-employment tax, which is 15.3% of 92.35% of your net profit.
+            The Social Security part of it stops at $184,500 of combined wages and self-employment earnings in 2026, and at
+            $192,300 in 2027. Our{' '}
+            <a href="/blog/self-employment-tax-guide-2025/" className={LINK}>self-employment tax guide</a> goes through Schedule SE
+            line by line.
+          </p>
+          <p className="text-gray-700 mb-4">
+            The rule is about tax you owe, not about forms you receive. From 2026, clients only have to send a 1099-NEC when they
+            paid you $2,000 or more (it was $600), and payment apps only have to send a 1099-K above $20,000 <em>and</em> 200
+            transactions. Income below those lines is still taxable and still counts toward your estimated tax.
+          </p>
         </div>
       </section>
 
-      {/* Section 3: Safe Harbor Rules */}
+      {/* Safe harbor */}
       <section id="safe-harbor" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Safe Harbor Rules: Your Penalty-Free Guarantee</h2>
-
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Safe harbor: the amount that stops the penalty</h2>
         <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">
-            The <strong>"safe harbor"</strong> rules are your best friend for avoiding IRS penalties. If you meet safe harbor requirements, <strong>you won't be penalized for underpayment—even if you owe taxes at year-end</strong>.
+          <p className="text-gray-700 mb-4">
+            You owe no underpayment penalty for 2026 if your on-time payments and withholding reach either of the first two targets,
+            or if the third applies:
           </p>
-
-          <div className="bg-blue-50 border-2 border-blue-500 p-6 rounded-lg mb-6">
-            <h3 className="text-xl font-bold text-blue-900 mb-4">🛡️ The Three Safe Harbor Options</h3>
-            <p className="text-gray-700 mb-4">You're safe from penalties if your total quarterly payments equal at least ONE of these:</p>
-
-            <div className="space-y-4">
-              <div className="bg-white p-4 rounded-lg shadow">
-                <h4 className="font-bold text-blue-900 mb-2">Option 1: 90% of Current Year Tax</h4>
-                <p className="text-gray-700 text-sm mb-2">Pay at least <strong>90%</strong> of what you'll owe for 2026</p>
-                <p className="text-gray-600 text-xs italic">⚠️ Requires accurate income projections (difficult if income varies)</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg shadow">
-                <h4 className="font-bold text-blue-900 mb-2">Option 2: 100% of Prior Year Tax</h4>
-                <p className="text-gray-700 text-sm mb-2">Pay <strong>100%</strong> of what you owed for 2025 (if AGI ≤ $150k)</p>
-                <p className="text-green-600 text-xs italic">✅ Easiest! Just divide last year's tax by 4</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg shadow">
-                <h4 className="font-bold text-blue-900 mb-2">Option 3: 110% of Prior Year Tax (High Earners)</h4>
-                <p className="text-gray-700 text-sm mb-2">Pay <strong>110%</strong> of 2025 tax if AGI &gt; $150k ($75k if married filing separately)</p>
-                <p className="text-gray-600 text-xs italic">📊 10% buffer for high-income taxpayers</p>
-              </div>
-            </div>
+          <div className="overflow-x-auto mb-6">
+            <table className="w-full border border-gray-200 text-sm">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="text-left p-3 font-bold text-gray-900">Test</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Target for 2026</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Best when</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-700">
+                <tr className="border-t border-gray-200">
+                  <td className="p-3 font-semibold">Prior year</td>
+                  <td className="p-3">100% of your 2025 total tax (110% if 2025 AGI was over $150,000)</td>
+                  <td className="p-3">Income is rising or hard to predict</td>
+                </tr>
+                <tr className="border-t border-gray-200">
+                  <td className="p-3 font-semibold">Current year</td>
+                  <td className="p-3">90% of your 2026 total tax</td>
+                  <td className="p-3">Income is falling</td>
+                </tr>
+                <tr className="border-t border-gray-200">
+                  <td className="p-3 font-semibold">Small balance</td>
+                  <td className="p-3">You owe less than $1,000 after withholding and refundable credits</td>
+                  <td className="p-3">Small side income on top of a job</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">Which Safe Harbor Should You Use?</h3>
-
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 border-l-4 border-green-500 p-6 my-6 rounded-r-lg">
-            <h4 className="text-xl font-bold text-gray-900 mb-4">💡 Pro Tip: Use the Prior Year Method</h4>
-            <p className="text-gray-700 mb-4">
-              For most freelancers, the <strong>100% prior year safe harbor</strong> is the simplest and most reliable strategy:
+          <p className="text-gray-700 mb-4">
+            Use the <strong>total tax</strong> line of your 2025 return (Form 1040, line 24), not the balance due and not the
+            refund. The IRS penalty calculation then takes refundable credits off that figure, so line 24 is a slightly cautious
+            target if you claim any.
+          </p>
+          <div className="bg-green-50 border-2 border-green-300 p-6 rounded-lg my-6 space-y-4">
+            <p className="text-gray-700">
+              <strong>Example 1, income rising.</strong> 2025 total tax was $12,000 and AGI was $95,000. 2026 tax will be about
+              $20,000. The prior-year target is $12,000, or $3,000 per due date; the 90% test would need $18,000. Paying $3,000 four
+              times avoids the penalty, and the other $8,000 is due by April 15, 2027.
             </p>
-            <ol className="list-decimal list-inside space-y-2 text-gray-700">
-              <li>Look at Line 24 of your 2025 Form 1040 (total tax)</li>
-              <li>Divide that number by 4</li>
-              <li>Pay that amount each quarter</li>
-              <li><strong>Guaranteed no penalties</strong>, even if you make 10x more this year!</li>
-            </ol>
+            <p className="text-gray-700">
+              <strong>Example 2, the 110% rule.</strong> 2025 AGI was $180,000 and total tax was $32,000. The target is 110% ×
+              $32,000 = $35,200, or $8,800 per due date, even if 2026 tax turns out to be $42,000.
+            </p>
+            <p className="text-gray-700">
+              <strong>Example 3, income falling.</strong> 2025 total tax was $18,000 but 2026 tax should be about $10,000. The 90%
+              test needs only $9,000, or $2,250 per due date. If income recovers, the 90% target rises with it, so recheck before
+              each payment.
+            </p>
           </div>
+          <p className="text-gray-700">
+            Safe harbor removes the penalty, not the tax. If your income is growing, keep saving on top of the safe-harbor payments
+            so the April bill is covered.
+          </p>
+        </div>
+      </section>
 
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">Real Example: Safe Harbor in Action</h3>
-
-          <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
-            <h4 className="font-semibold text-gray-900 mb-3">Scenario: Freelance Web Developer</h4>
-            <div className="space-y-2 text-gray-700">
-              <p><strong>2025 Tax Liability:</strong> $12,000 (from Line 24 of 2025 Form 1040)</p>
-              <p><strong>2026 Projected Income:</strong> Significantly higher than 2025</p>
-              <p><strong>AGI:</strong> $95,000 (below $150k threshold)</p>
-
-              <div className="mt-4 p-4 bg-green-100 rounded">
-                <p className="font-bold text-green-900">Safe Harbor Calculation:</p>
-                <p className="text-gray-800">100% of prior year = $12,000 ÷ 4 = <strong>$3,000 per quarter</strong></p>
-              </div>
-
-              <div className="mt-4 p-4 bg-blue-100 rounded">
-                <p className="font-bold text-blue-900">Result:</p>
-                <p className="text-gray-800">By paying $3,000/quarter, you're <strong>guaranteed no penalties</strong>—even if your 2026 tax bill ends up being $25,000! You'll just owe the difference ($13,000) on April 15, 2027, with no penalty.</p>
-              </div>
-            </div>
+      {/* Deadlines */}
+      <section id="deadlines" className="bg-white rounded-lg shadow-md p-8">
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">2026 and 2027 due dates</h2>
+        <div className="prose prose-lg max-w-none">
+          <div className="overflow-x-auto mb-6">
+            <table className="w-full border border-gray-200 text-sm">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="text-left p-3 font-bold text-gray-900">Payment</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Income earned</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Due for 2026</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Due for 2027</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-700">
+                <tr className="border-t border-gray-200"><td className="p-3">1</td><td className="p-3">January 1 to March 31</td><td className="p-3">April 15, 2026</td><td className="p-3">April 15, 2027</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">2</td><td className="p-3">April 1 to May 31 (two months)</td><td className="p-3">June 15, 2026</td><td className="p-3">June 15, 2027</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">3</td><td className="p-3">June 1 to August 31</td><td className="p-3">September 15, 2026</td><td className="p-3">September 15, 2027</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">4</td><td className="p-3">September 1 to December 31 (four months)</td><td className="p-3 font-semibold">January 15, 2027</td><td className="p-3">January 18, 2028</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-gray-700 mb-4">
+            A due date that falls on a weekend or legal holiday moves to the next business day. That is why the last 2027 payment
+            lands on January 18, 2028: January 15 is a Saturday and the Monday after it is Martin Luther King Jr. Day.
+          </p>
+          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 my-6 rounded-r-lg">
+            <h3 className="text-xl font-bold text-yellow-900 mb-2">Behind on 2026? What still helps in January</h3>
+            <p className="text-gray-700">
+              Pay as much of the shortfall as you can now. The penalty is charged by the day on each late installment, so it stops
+              growing on whatever you pay. If you can file early, filing and paying in full by February 1, 2027 also removes the
+              need for the January 15 payment. It does not undo the April, June and September shortfalls.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Section 4: 2026 Deadlines */}
-      <section id="deadlines" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">2026 Quarterly Tax Payment Deadlines</h2>
-
+      {/* Set aside */}
+      <section id="set-aside" className="bg-white rounded-lg shadow-md p-8">
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">How much to set aside from each payment</h2>
         <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">
-            Mark these dates on your calendar! Missing a deadline triggers immediate penalty interest (the IRS underpayment interest rate, reset every quarter).
+          <p className="text-gray-700 mb-4">
+            Work from <strong>net profit</strong> (income minus business expenses), not from your invoices. This is what a single
+            freelancer with no other income owes the federal government for 2026:
           </p>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-gradient-to-br from-red-500 to-red-600 text-white p-6 rounded-lg shadow-lg">
-              <div className="text-sm font-semibold opacity-90 mb-1">Q1 2026 (Jan 1 - Mar 31)</div>
-              <div className="text-3xl font-bold mb-2">April 15, 2026</div>
-              <div className="text-sm opacity-90">Covers: January, February, March income</div>
-            </div>
-
-            <div className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 rounded-lg shadow-lg">
-              <div className="text-sm font-semibold opacity-90 mb-1">Q2 2026 (Apr 1 - May 31)</div>
-              <div className="text-3xl font-bold mb-2">June 15, 2026</div>
-              <div className="text-sm opacity-90">Covers: April, May income (only 2 months!)</div>
-            </div>
-
-            <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 text-white p-6 rounded-lg shadow-lg">
-              <div className="text-sm font-semibold opacity-90 mb-1">Q3 2026 (Jun 1 - Aug 31)</div>
-              <div className="text-3xl font-bold mb-2">September 15, 2026</div>
-              <div className="text-sm opacity-90">Covers: June, July, August income</div>
-            </div>
-
-            <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-lg shadow-lg">
-              <div className="text-sm font-semibold opacity-90 mb-1">Q4 2026 (Sep 1 - Dec 31)</div>
-              <div className="text-3xl font-bold mb-2">January 15, 2027</div>
-              <div className="text-sm opacity-90">Covers: September, October, November, December</div>
-            </div>
+          <div className="overflow-x-auto mb-4">
+            <table className="w-full border border-gray-200 text-sm">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="text-left p-3 font-bold text-gray-900">Net profit</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Self-employment tax</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Income tax</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Total</th>
+                  <th className="text-left p-3 font-bold text-gray-900">Share of profit</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-700">
+                <tr className="border-t border-gray-200"><td className="p-3">$30,000</td><td className="p-3">$4,239</td><td className="p-3">$942</td><td className="p-3">$5,181</td><td className="p-3">17%</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">$60,000</td><td className="p-3">$8,478</td><td className="p-3">$3,559</td><td className="p-3">$12,037</td><td className="p-3">20%</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">$85,000</td><td className="p-3">$12,010</td><td className="p-3">$5,790</td><td className="p-3">$17,800</td><td className="p-3">21%</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">$100,000</td><td className="p-3">$14,130</td><td className="p-3">$8,235</td><td className="p-3">$22,365</td><td className="p-3">22%</td></tr>
+                <tr className="border-t border-gray-200"><td className="p-3">$150,000</td><td className="p-3">$21,194</td><td className="p-3">$16,413</td><td className="p-3">$37,608</td><td className="p-3">25%</td></tr>
+              </tbody>
+            </table>
           </div>
-
-          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-yellow-900 mb-2">⚠️ Important Deadline Notes</h3>
-            <ul className="text-gray-700 space-y-2">
-              <li>• <strong>Q2 is only 2 months</strong> (Apr-May), but you still pay 25% of annual taxes</li>
-              <li>• <strong>Q4 has 4 months</strong> (Sep-Dec) covered by one payment</li>
-              <li>• <strong>If deadline falls on weekend/holiday,</strong> payment due next business day</li>
-              <li>• <strong>Payments must be postmarked by deadline</strong> (electronic payments must process by 11:59 PM ET)</li>
-            </ul>
-          </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">First-Year Freelancers: Special Timing Rules</h3>
-
-          <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
-            <p className="text-gray-700 mb-4">
-              If you started freelancing mid-year, you only pay for quarters <strong>after</strong> you started:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-gray-700">
-              <li><strong>Started January-March?</strong> Pay all 4 quarters (Apr 15, Jun 15, Sep 15, Jan 15)</li>
-              <li><strong>Started April-May?</strong> Skip Q1, pay Q2-Q4 (Jun 15, Sep 15, Jan 15)</li>
-              <li><strong>Started June-August?</strong> Skip Q1-Q2, pay Q3-Q4 (Sep 15, Jan 15)</li>
-              <li><strong>Started September-December?</strong> Skip Q1-Q3, pay Q4 only (Jan 15)</li>
-            </ul>
-          </div>
+          <p className="text-sm text-gray-600 mb-4">
+            Computed with 2026 brackets, the $16,100 standard deduction and the 20% qualified business income (QBI) deduction. No
+            credits, retirement contributions or state tax.
+          </p>
+          <p className="text-gray-700">
+            Add your state&apos;s rate to the last column. If you have a job or a working spouse, your freelance profit is taxed on
+            top of those wages, so your own share will be higher than the table shows. Moving the money to a separate savings account
+            the day a client pays you is the simplest way to have it when the due date comes.
+          </p>
         </div>
       </section>
 
       {/* Calculator CTA */}
       <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg p-8 shadow-xl text-center">
-        <h3 className="text-2xl font-bold mb-3">Stop Guessing Your Quarterly Tax Payments</h3>
+        <h3 className="text-2xl font-bold mb-3">Run it with your own numbers</h3>
         <p className="text-lg mb-6 text-purple-50">
-          Our calculator instantly computes your exact quarterly payments based on income, deductions, and safe harbor rules.
+          The calculator estimates your 2026 federal tax, compares both safe harbors and lets you download the due dates as a calendar file.
         </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-          className="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg"
+        <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+         
+          className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors shadow-lg text-center"
         >
-          📊 Calculate My Quarterly Taxes Now →
-        </button>
+          Open the quarterly tax calculator →
+        </Link>
       </div>
 
-      {/* Section 5: How to Calculate */}
+      {/* Worked example */}
       <section id="how-to-calculate" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">How to Calculate Your Quarterly Payments</h2>
-
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Worked example: $85,000 of profit</h2>
         <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">
-            There are two main approaches: the <strong>simple safe harbor method</strong> (recommended) or the <strong>detailed projection method</strong>.
+          <p className="text-gray-700 mb-4">
+            If you cannot use the prior-year target, project your 2026 tax. Example: a single freelancer with $85,000 of net profit
+            and no other income.
           </p>
-
-          <div className="bg-green-50 border-2 border-green-500 p-6 rounded-lg mb-8">
-            <h3 className="text-xl font-bold text-green-900 mb-4">✅ Method 1: Simple Safe Harbor (Easiest)</h3>
-            <ol className="list-decimal list-inside space-y-3 text-gray-700">
-              <li className="font-semibold">Find your 2025 total tax
-                <p className="text-sm font-normal ml-6 mt-1">Look at Line 24 of your 2025 Form 1040</p>
-              </li>
-              <li className="font-semibold">Apply the safe harbor rule
-                <p className="text-sm font-normal ml-6 mt-1">Use 100% if AGI ≤ $150k, or 110% if AGI &gt; $150k</p>
-              </li>
-              <li className="font-semibold">Divide by 4
-                <p className="text-sm font-normal ml-6 mt-1">Example: $12,000 total tax ÷ 4 = $3,000 per quarter</p>
-              </li>
-              <li className="font-semibold">Pay that amount each quarter
-                <p className="text-sm font-normal ml-6 mt-1">Same payment amount for all 4 deadlines</p>
-              </li>
-            </ol>
-
-            <div className="mt-6 p-4 bg-white rounded-lg">
-              <h4 className="font-bold text-gray-900 mb-2">Example Calculation:</h4>
-              <div className="space-y-1 text-gray-700">
-                <p>2025 Total Tax (Line 24): <strong>$15,600</strong></p>
-                <p>AGI: <strong>$82,000</strong> (below $150k threshold)</p>
-                <p>Safe Harbor: <strong>100%</strong> of prior year = $15,600</p>
-                <p className="text-green-700 font-bold">Quarterly Payment: $15,600 ÷ 4 = <strong>$3,900</strong></p>
-              </div>
-            </div>
+          <div className="bg-gray-50 border border-gray-200 p-6 rounded-lg space-y-2 text-gray-700">
+            <p><strong>1. Self-employment tax:</strong> $85,000 × 92.35% × 15.3% = $12,010</p>
+            <p><strong>2. Adjusted gross income:</strong> $85,000 − $6,005 (half of self-employment tax) = $78,995</p>
+            <p><strong>3. After the standard deduction:</strong> $78,995 − $16,100 = $62,895</p>
+            <p><strong>4. QBI deduction:</strong> 20% of $78,995 is $15,799, but it is capped at 20% of $62,895 = $12,579</p>
+            <p><strong>5. Taxable income:</strong> $62,895 − $12,579 = $50,316</p>
+            <p><strong>6. Income tax:</strong> 10% of $12,400 plus 12% of $37,916 = $5,790</p>
+            <p className="pt-2 border-t border-gray-300"><strong>Total: $17,800.</strong> The 90% target is $16,020, or $4,005 per due date.</p>
           </div>
-
-          <div className="bg-blue-50 border-2 border-blue-500 p-6 rounded-lg mb-8">
-            <h3 className="text-xl font-bold text-blue-900 mb-4">📊 Method 2: Detailed Projection (More Accurate)</h3>
-            <p className="text-gray-700 mb-4">Use this if you want to pay based on actual 2026 income (requires estimation):</p>
-
-            <div className="space-y-4">
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 1: Estimate Your 2026 Gross Income</h4>
-                <p className="text-sm text-gray-700">Add up all expected income sources: freelance earnings, side gigs, investment income, etc.</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 2: Subtract Business Deductions</h4>
-                <p className="text-sm text-gray-700 mb-2">Common deductions for freelancers:</p>
-                <ul className="text-xs text-gray-600 list-disc list-inside ml-4 space-y-1">
-                  <li>Home office deduction (simplified: $5/sq ft, max $1,500)</li>
-                  <li>Business expenses (software, supplies, equipment)</li>
-                  <li>Health insurance premiums (self-employed deduction)</li>
-                  <li>Retirement contributions (SEP-IRA, Solo 401k)</li>
-                  <li>Vehicle expenses (IRS standard business mileage rate; use the current rate published on IRS.gov)</li>
-                </ul>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 3: Calculate Self-Employment Tax</h4>
-                <p className="text-sm text-gray-700">Net self-employment income × 92.35% × 15.3%</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 4: Subtract Standard/Itemized Deduction</h4>
-                <p className="text-sm text-gray-700">2026 standard deduction: $16,100 (single), $32,200 (married filing jointly)</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 5: Apply Tax Brackets</h4>
-                <p className="text-sm text-gray-700">Calculate income tax using 2026 tax brackets</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 6: Add Income Tax + Self-Employment Tax</h4>
-                <p className="text-sm text-gray-700">This is your total estimated tax liability</p>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Step 7: Divide by 4 for Quarterly Amount</h4>
-                <p className="text-sm text-gray-700">Pay this amount each quarter to meet the 90% safe harbor</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-purple-50 border-l-4 border-purple-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-purple-900 mb-2">💻 Use Our Calculator to Automate This</h3>
-            <p className="text-gray-700 mb-4">
-              Our <strong>Quarterly Estimated Tax Calculator</strong> does all these calculations automatically. Just enter your income and deductions, and we'll compute your exact quarterly payments using both safe harbor methods.
-            </p>
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors"
-            >
-              Try the Calculator →
-            </button>
-          </div>
+          <p className="text-gray-700 mt-4">
+            Health insurance premiums and SEP-IRA or Solo 401(k) contributions lower steps 2 to 6 but not the self-employment tax in
+            step 1. The <a href="/blog/tax-deductions-freelancers-2025/" className={LINK}>freelancer deductions guide</a> shows which
+            write-offs cut both. For 2027 the standard deduction rises to $16,600 for single filers and $33,200 for joint filers.
+          </p>
         </div>
       </section>
 
-      {/* Section 6: Penalties */}
+      {/* Penalties */}
       <section id="penalties" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Penalties and How to Avoid Them</h2>
-
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">What the penalty costs</h2>
         <div className="prose prose-lg max-w-none">
-          <div className="bg-red-50 border-2 border-red-500 p-6 rounded-lg mb-6">
-            <h3 className="text-xl font-bold text-red-900 mb-4">💰 Underpayment Penalty Explained</h3>
-            <p className="text-gray-700 mb-4">
-              If you don't pay enough quarterly taxes and don't meet safe harbor, the IRS charges an <strong>underpayment penalty</strong>:
+          <p className="text-gray-700 mb-4">
+            The underpayment penalty works like interest. It is figured separately for each installment, from its due date until you
+            pay or until April 15. The IRS sets the rate every quarter: 6% a year for April to June 2026, 7% for July to December
+            2026, and 8% for January to March 2027.
+          </p>
+          <div className="bg-red-50 border-l-4 border-red-500 p-6 my-6 rounded-r-lg">
+            <h3 className="text-xl font-bold text-red-900 mb-2">Example: no payments at all on a $12,000 target</h3>
+            <ul className="text-gray-700 space-y-1">
+              <li>• $3,000 due April 15, 2026: about $212</li>
+              <li>• $3,000 due June 15, 2026: about $182</li>
+              <li>• $3,000 due September 15, 2026: about $131</li>
+              <li>• $3,000 due January 15, 2027: about $59</li>
+            </ul>
+            <p className="text-gray-700 mt-3">
+              <strong>Total: about $584</strong> if everything is paid on April 15, 2027, or about $348 if it is all paid on January
+              15, 2027. (Our calculation, using 8% through April 15, 2027; the IRS has not set the April to June rate yet.)
             </p>
-            <ul className="text-gray-700 space-y-2">
-              <li>• <strong>Penalty rate:</strong> Federal short-term rate + 3%, reset every quarter (check the current rate on IRS.gov)</li>
-              <li>• <strong>Calculated quarterly:</strong> Penalty accrues for each quarter you underpaid</li>
-              <li>• <strong>Not deductible:</strong> You can't deduct this penalty on your tax return</li>
+          </div>
+          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">When it can be reduced or waived</h3>
+          <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
+            <li><strong>Uneven income:</strong> the annualized method on Form 2210, Schedule AI.</li>
+            <li><strong>Casualty, disaster or other unusual circumstance</strong> that would make the penalty unfair.</li>
+            <li><strong>Retired after age 62 or became disabled</strong> in the past two years, with reasonable cause.</li>
+          </ul>
+          <p className="text-gray-700">
+            The IRS says this penalty generally cannot be waived for reasonable cause alone. It is also not on the IRS list for{' '}
+            <strong>First Time Abate</strong>, which covers the failure-to-file, failure-to-pay and failure-to-deposit penalties.
+          </p>
+        </div>
+      </section>
+
+      {/* Payment Methods */}
+      <section id="payment-methods" className="bg-white rounded-lg shadow-md p-8">
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">How to pay</h2>
+        <div className="prose prose-lg max-w-none">
+          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 mb-6 rounded-r-lg">
+            <h3 className="text-xl font-bold text-yellow-900 mb-2">EFTPS no longer works for individuals</h3>
+            <p className="text-gray-700">
+              The IRS closed EFTPS to new individual enrollments in October 2025 and stopped taking individual payments there on
+              November 12, 2026. If you had payments scheduled in EFTPS, set them up again somewhere else.
+            </p>
+          </div>
+          <ul className="list-disc list-inside space-y-2 text-gray-700">
+            <li><strong>IRS Online Account:</strong> free, from a bank account, and it shows the payments you already made.</li>
+            <li>
+              <strong>IRS Direct Pay:</strong> free, from a bank account, no sign-up:{' '}
+              <a href="https://www.irs.gov/payments/direct-pay-help" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/payments/direct-pay-help</a>.
+              Choose &quot;1040-ES&quot; and the right tax year.
+            </li>
+            <li><strong>Card:</strong> the processors charge a flat $2.10 to $2.15 for debit cards and 1.75% to 1.85% (minimum $2.50) for personal credit cards.</li>
+            <li><strong>Check or money order</strong> with the Form 1040-ES voucher. The IRS still accepts mailed payments for now.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Scenarios */}
+      <section id="scenarios" className="bg-white rounded-lg shadow-md p-8">
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Two more worked cases (hypothetical)</h2>
+        <div className="space-y-6">
+          <div className="border-2 border-blue-200 rounded-lg p-6">
+            <h3 className="text-xl font-bold mb-3 text-gray-900">A salaried couple with a side business</h3>
+            <p className="text-gray-700 mb-3">
+              Married filing jointly, $75,000 of wages with the right tax withheld, $25,000 of freelance income and $3,000 of expenses.
+            </p>
+            <ul className="text-gray-700 space-y-1">
+              <li>• Profit of $22,000 adds $3,109 of self-employment tax</li>
+              <li>• Income tax rises from $4,640 to $6,603, which is $1,963 more</li>
+              <li>• <strong>Extra federal tax: $5,071</strong>, or about $1,268 per due date</li>
+            </ul>
+            <p className="text-gray-700 mt-3">
+              Raising withholding by about $423 a month on Form W-4, Step 4(c), covers the same amount with no quarterly payments.
+            </p>
+          </div>
+          <div className="border-2 border-green-200 rounded-lg p-6">
+            <h3 className="text-xl font-bold mb-3 text-gray-900">A writer whose tax went up</h3>
+            <p className="text-gray-700 mb-3">
+              Single, 2025 total tax of $8,500. In 2026 the writer bills $65,000 with $8,000 of expenses.
+            </p>
+            <ul className="text-gray-700 space-y-1">
+              <li>• Profit of $57,000: self-employment tax $8,054 plus income tax $3,292 = $11,346</li>
+              <li>• 90% of 2026 tax would be $10,211; 100% of 2025 tax is $8,500, so $8,500 is the target</li>
+              <li>• <strong>Pay $2,125 per due date.</strong> The remaining $2,846 is due April 15, 2027 with no penalty</li>
             </ul>
           </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">How to Avoid Penalties</h3>
-
-          <div className="space-y-4 mb-6">
-            <div className="border-l-4 border-green-500 pl-4 py-3 bg-green-50">
-              <h4 className="font-bold text-gray-900">1. Meet Safe Harbor Requirements</h4>
-              <p className="text-gray-700 text-sm">Pay 100%/110% of prior year tax OR 90% of current year tax</p>
-            </div>
-
-            <div className="border-l-4 border-blue-500 pl-4 py-3 bg-blue-50">
-              <h4 className="font-bold text-gray-900">2. Pay on Time</h4>
-              <p className="text-gray-700 text-sm">Submit payments by quarterly deadlines (late payments accrue penalty immediately)</p>
-            </div>
-
-            <div className="border-l-4 border-purple-500 pl-4 py-3 bg-purple-50">
-              <h4 className="font-bold text-gray-900">3. Adjust Mid-Year if Income Spikes</h4>
-              <p className="text-gray-700 text-sm">If Q3/Q4 income is much higher, increase those quarterly payments to hit 90% threshold</p>
-            </div>
-
-            <div className="border-l-4 border-yellow-500 pl-4 py-3 bg-yellow-50">
-              <h4 className="font-bold text-gray-900">4. Use Annualized Income Method</h4>
-              <p className="text-gray-700 text-sm">If income varies drastically by quarter, use Form 2210 Schedule AI to calculate based on actual quarterly income</p>
-            </div>
-          </div>
-
-          <h3 className="text-2xl font-semibold mb-4 mt-8 text-gray-900">What Happens If You Miss a Payment?</h3>
-
-          <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
-            <p className="text-gray-700 mb-4">If you miss a quarterly deadline:</p>
-            <ol className="list-decimal list-inside space-y-3 text-gray-700">
-              <li><strong>Pay ASAP to minimize penalty:</strong> Penalty accrues daily until paid</li>
-              <li><strong>Catch up in next quarter:</strong> You can make up the difference in future payments</li>
-              <li><strong>File Form 2210 with tax return:</strong> IRS calculates exact penalty (usually $50-500 depending on shortfall)</li>
-              <li><strong>Request penalty waiver:</strong> If you had reasonable cause (serious illness, natural disaster), submit Form 2210 with explanation</li>
-            </ol>
-          </div>
-
-          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-yellow-900 mb-2">⚠️ First-Time Penalty Abatement</h3>
-            <p className="text-gray-700">
-              If this is your <strong>first time</strong> incurring an underpayment penalty and you have a clean tax record, the IRS may waive the penalty under <strong>First-Time Penalty Abatement (FTA)</strong>. Call the IRS or submit Form 843 to request this relief.
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* Section 7: Payment Methods */}
-      <section id="payment-methods" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">How to Pay Your Quarterly Taxes</h2>
-
-        <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">
-            The IRS offers multiple convenient payment methods. <strong>Electronic payments are fastest and provide instant confirmation.</strong>
-          </p>
-
-          <div className="space-y-4 mb-8">
-            <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-green-900 mb-3">💳 1. IRS Direct Pay (FREE - Recommended)</h3>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Website:</strong> <a href="https://www.irs.gov/directpay" className="text-blue-600 hover:underline" target="_blank" rel="noopener">irs.gov/directpay</a></li>
-                <li>• <strong>Payment type:</strong> Direct transfer from checking/savings account</li>
-                <li>• <strong>Fee:</strong> FREE</li>
-                <li>• <strong>Confirmation:</strong> Instant email confirmation</li>
-                <li>• <strong>Processing:</strong> Same-day if submitted before cutoff (8 PM ET)</li>
-              </ul>
-            </div>
-
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-blue-900 mb-3">💻 2. EFTPS (Electronic Federal Tax Payment System)</h3>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Website:</strong> <a href="https://www.eftps.gov" className="text-blue-600 hover:underline" target="_blank" rel="noopener">eftps.gov</a></li>
-                <li>• <strong>Best for:</strong> Recurring payments (schedule all 4 quarters at once)</li>
-                <li>• <strong>Fee:</strong> FREE</li>
-                <li>• <strong>Setup:</strong> Requires enrollment (1-2 weeks for PIN to arrive by mail)</li>
-              </ul>
-            </div>
-
-            <div className="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-purple-900 mb-3">💳 3. Credit/Debit Card</h3>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Providers:</strong> payUSAtax, Pay1040, ACI Payments</li>
-                <li>• <strong>Fee:</strong> ~1.85-1.99% of payment (debit) or 1.85-1.99% (credit)</li>
-                <li>• <strong>Benefit:</strong> Earn credit card rewards (but fee often exceeds rewards)</li>
-              </ul>
-            </div>
-
-            <div className="bg-gray-50 border-l-4 border-gray-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">✉️ 4. Mail a Check</h3>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Form:</strong> Use Form 1040-ES payment voucher</li>
-                <li>• <strong>Payable to:</strong> "United States Treasury"</li>
-                <li>• <strong>Memo:</strong> Write your SSN and "2026 Form 1040-ES"</li>
-                <li>• <strong>Mail to:</strong> Address listed in Form 1040-ES instructions (varies by state)</li>
-                <li>• <strong>Postmark:</strong> Must be postmarked by deadline</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-6 rounded-r-lg">
-            <h3 className="text-xl font-bold text-blue-900 mb-2">✅ Pro Tip: Set Up Auto-Payments</h3>
-            <p className="text-gray-700">
-              Use <strong>EFTPS</strong> to schedule all 4 quarterly payments at the beginning of the year. You'll never miss a deadline, and payments automatically withdraw on the due dates.
-            </p>
-          </div>
-        </div>
+      {/* Mistakes */}
+      <section id="mistakes" className="bg-white rounded-lg shadow-md p-8">
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Common mistakes</h2>
+        <ul className="list-disc list-inside space-y-3 text-gray-700">
+          <li><strong>Using last year&apos;s balance due</strong> instead of last year&apos;s total tax as the safe-harbor target.</li>
+          <li><strong>Forgetting the 110% rule</strong> after a year with AGI over $150,000.</li>
+          <li><strong>Budgeting for income tax only.</strong> Self-employment tax starts at $400 of net earnings, even when you owe no income tax.</li>
+          <li><strong>Missing June 15.</strong> The second payment comes two months after the first, not three.</li>
+          <li><strong>Skipping a payment and doubling the next one.</strong> The missed installment still collects a penalty until the day you pay it.</li>
+          <li><strong>Assuming a retirement contribution cuts self-employment tax.</strong> It only cuts income tax. See <a href="/blog/sep-ira-vs-solo-401k-2025/" className={LINK}>SEP-IRA vs Solo 401(k)</a>.</li>
+        </ul>
       </section>
-
-      {/* Section 8: Real Scenarios */}
-      <section id="scenarios" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Real Freelancer Scenarios</h2>
-
-        <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">See how quarterly taxes work in practice with these real-world examples.</p>
-
-          <div className="space-y-6">
-            {/* Scenario 1 */}
-            <div className="bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-300 p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-blue-900 mb-4">💼 Scenario 1: Full-Time Freelance Writer</h3>
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Profile:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Single, no dependents</li>
-                    <li>• 2025 total tax: $8,500</li>
-                    <li>• 2026 projected income: $65,000</li>
-                    <li>• Business expenses: $8,000</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Tax Calculation:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Net income: $57,000</li>
-                    <li>• Self-employment tax: ~$8,050</li>
-                    <li>• Income tax: ~$4,200</li>
-                    <li>• <strong>Total 2026 tax: ~$12,250</strong></li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <p className="font-bold text-gray-900 mb-2">Safe Harbor Strategy:</p>
-                <p className="text-gray-700 text-sm mb-2">Use <strong>100% prior year method</strong>: $8,500 ÷ 4 = <strong className="text-green-600">$2,125/quarter</strong></p>
-                <p className="text-xs text-gray-600">Even though 2026 tax will be $12,250, paying $8,500 total meets safe harbor (100% of prior year). The $3,750 difference is due April 15, 2027, with no penalty.</p>
-              </div>
-            </div>
-
-            {/* Scenario 2 */}
-            <div className="bg-gradient-to-br from-green-50 to-blue-50 border-2 border-green-300 p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-green-900 mb-4">🎨 Scenario 2: Side Hustle Graphic Designer (W-2 + Freelance)</h3>
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Profile:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Married filing jointly</li>
-                    <li>• W-2 income: $75,000 (taxes withheld)</li>
-                    <li>• Side freelance income: $25,000</li>
-                    <li>• Business expenses: $3,000</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Tax Calculation:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Net freelance income: $22,000</li>
-                    <li>• Self-employment tax: ~$3,111</li>
-                    <li>• Additional income tax: ~$2,640 (12% bracket)</li>
-                    <li>• <strong>Additional tax owed: ~$5,751</strong></li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <p className="font-bold text-gray-900 mb-2">Payment Strategy:</p>
-                <p className="text-gray-700 text-sm mb-2">Pay quarterly: $5,751 ÷ 4 = <strong className="text-green-600">$1,438/quarter</strong></p>
-                <p className="text-xs text-gray-600"><strong>Alternative:</strong> Increase W-2 withholding by $479/month to cover freelance taxes (use Form W-4 to adjust). This eliminates the need for quarterly payments!</p>
-              </div>
-            </div>
-
-            {/* Scenario 3 */}
-            <div className="bg-gradient-to-br from-yellow-50 to-orange-50 border-2 border-yellow-300 p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-yellow-900 mb-4">🚗 Scenario 3: Uber Driver (Variable Income)</h3>
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Profile:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Single parent, 1 child</li>
-                    <li>• 2025 total tax: $2,800</li>
-                    <li>• 2026 gross income: $48,000</li>
-                    <li>• Mileage deduction: ~$18,000 (about 25,000 business miles at the IRS standard rate)</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Tax Calculation:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Net income: $30,000</li>
-                    <li>• Self-employment tax: ~$4,239</li>
-                    <li>• Income tax: ~$800 (after standard deduction & CTC)</li>
-                    <li>• <strong>Total 2026 tax: ~$5,039</strong></li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <p className="font-bold text-gray-900 mb-2">Safe Harbor Strategy:</p>
-                <p className="text-gray-700 text-sm mb-2">Use <strong>100% prior year method</strong>: $2,800 ÷ 4 = <strong className="text-green-600">$700/quarter</strong></p>
-                <p className="text-xs text-gray-600">Safe harbor protects from penalties. Owe the $2,239 difference on April 15, 2027.</p>
-              </div>
-            </div>
-
-            {/* Scenario 4 */}
-            <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-300 p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-purple-900 mb-4">💻 Scenario 4: High-Income Consultant</h3>
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Profile:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• Married filing jointly</li>
-                    <li>• 2025 AGI: $180,000</li>
-                    <li>• 2025 total tax: $32,000</li>
-                    <li>• 2026 projected income: $220,000</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-700">Tax Calculation:</p>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    <li>• 2026 estimated tax: ~$42,000</li>
-                    <li>• AGI &gt; $150k → <strong>110% rule applies</strong></li>
-                    <li>• Safe harbor: 110% × $32,000 = $35,200</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="bg-white p-4 rounded-lg">
-                <p className="font-bold text-gray-900 mb-2">Payment Strategy:</p>
-                <p className="text-gray-700 text-sm mb-2">Pay quarterly: $35,200 ÷ 4 = <strong className="text-green-600">$8,800/quarter</strong></p>
-                <p className="text-xs text-gray-600">110% safe harbor ensures no penalties. Owe the $6,800 difference ($42,000 - $35,200) on April 15, 2027.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 9: Strategies */}
-      <section id="strategies" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">Tax Planning Strategies for Freelancers</h2>
-
-        <div className="prose prose-lg max-w-none">
-          <p className="text-gray-700 mb-6">
-            Smart tax planning can reduce your quarterly payments and overall tax burden. Here are proven strategies:
-          </p>
-
-          <div className="space-y-6">
-            <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-green-900 mb-3">1. Maximize Business Deductions</h3>
-              <p className="text-gray-700 mb-3">Every dollar of deductions reduces both income tax <strong>and</strong> self-employment tax (saving ~37% total).</p>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Home office:</strong> $5/sq ft (max $1,500) or actual expense method</li>
-                <li>• <strong>Equipment:</strong> Section 179 deduction (annual cap set by the IRS; see Publication 946)</li>
-                <li>• <strong>Software & subscriptions:</strong> Adobe, Microsoft 365, project management tools</li>
-                <li>• <strong>Marketing:</strong> Website hosting, ads, business cards</li>
-                <li>• <strong>Education:</strong> Courses, conferences, books related to your business</li>
-              </ul>
-            </div>
-
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-blue-900 mb-3">2. Fund a Retirement Account</h3>
-              <p className="text-gray-700 mb-3">Retirement contributions are deductible <strong>above-the-line</strong> (reduce AGI):</p>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>SEP-IRA:</strong> Contribute up to 25% of net self-employment income (max $72,000 in 2026)</li>
-                <li>• <strong>Solo 401(k):</strong> $24,500 employee deferral + 25% employer contribution (max $72,000)</li>
-                <li>• <strong>Traditional IRA:</strong> $7,500 ($8,600 if age 50+)</li>
-              </ul>
-              <p className="text-sm text-gray-600 mt-3">Example: $20,000 SEP-IRA contribution saves ~$7,400 in taxes (37% rate)</p>
-            </div>
-
-            <div className="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-purple-900 mb-3">3. Deduct Health Insurance Premiums</h3>
-              <p className="text-gray-700 mb-3">Self-employed health insurance is 100% deductible above-the-line (even if you don't itemize).</p>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Covers:</strong> Medical, dental, vision, long-term care premiums</li>
-                <li>• <strong>Applies to:</strong> You, your spouse, and dependents</li>
-                <li>• <strong>Limitation:</strong> Can't exceed net self-employment income</li>
-              </ul>
-              <p className="text-sm text-gray-600 mt-3">Example: $8,400/year in premiums saves ~$3,108 in taxes</p>
-            </div>
-
-            <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-yellow-900 mb-3">4. Track Mileage Religiously</h3>
-              <p className="text-gray-700 mb-3">Business mileage deduction: <strong>the IRS standard rate, which can change during the year (check IRS.gov)</strong></p>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>Deductible trips:</strong> Client meetings, co-working spaces, supply runs, networking events</li>
-                <li>• <strong>Not deductible:</strong> Commute from home to regular workplace</li>
-                <li>• <strong>Best apps:</strong> MileIQ, Everlance, QuickBooks Self-Employed</li>
-              </ul>
-              <p className="text-sm text-gray-600 mt-3">Example: 15,000 business miles driven January–June at the 72.5-cent rate = $10,875 deduction (saves ~$4,000 in taxes at a 37% combined rate). The IRS raised the rate to 76 cents for miles from July 1, so split your log by period</p>
-            </div>
-
-            <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-red-900 mb-3">5. Time Large Expenses Strategically</h3>
-              <p className="text-gray-700 mb-3">If you're close to a safe harbor threshold, timing matters:</p>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>High-income year?</strong> Accelerate deductions (buy equipment in December instead of January)</li>
-                <li>• <strong>Low-income year?</strong> Defer income to next year, accelerate deductions this year</li>
-                <li>• <strong>Section 179:</strong> Deduct full cost of equipment purchased and placed in service by Dec 31</li>
-              </ul>
-            </div>
-
-            <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-lg">
-              <h3 className="text-xl font-bold text-indigo-900 mb-3">6. Consider Quarterly Income Shifting</h3>
-              <p className="text-gray-700 mb-3">If income varies wildly, use the <strong>annualized income method</strong> (Form 2210 Schedule AI):</p>
-              <ul className="text-gray-700 space-y-2">
-                <li>• <strong>How it works:</strong> Calculate taxes based on <em>actual</em> income earned each quarter, not annual average</li>
-                <li>• <strong>Best for:</strong> Seasonal businesses, large Q4 contracts, uneven income streams</li>
-                <li>• <strong>Benefit:</strong> Pay less in slow quarters, more in busy quarters (better cash flow)</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-500 p-6 rounded-lg mt-8">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">💡 Pro Tip: Work with a Tax Professional</h3>
-            <p className="text-gray-700">
-              If your freelance income exceeds $75,000/year, the cost of a CPA or Enrolled Agent (~$500-2,000) often pays for itself through tax savings. They can identify deductions you're missing and optimize your quarterly payment strategy.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Related Tools Section */}
-      <div className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-2xl font-bold mb-6 text-gray-900">📊 Related Freelancer Tools</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.CHILD_TAX_CREDIT)}
-            className="bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-6 rounded-lg text-left transition-colors group"
-          >
-            <div className="text-3xl mb-3">👶</div>
-            <h3 className="font-bold text-blue-900 mb-2 group-hover:text-blue-700">Child Tax Credit Calculator</h3>
-            <p className="text-sm text-gray-600">Calculate your $2,000 CTC and up to $1,700 refundable ACTC</p>
-          </button>
-
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-green-50 hover:bg-green-100 border-2 border-green-200 p-6 rounded-lg text-left transition-colors group"
-          >
-            <div className="text-3xl mb-3">🏥</div>
-            <h3 className="font-bold text-green-900 mb-2 group-hover:text-green-700">ACA Health Subsidy Calculator</h3>
-            <p className="text-sm text-gray-600">Estimate Premium Tax Credits for Marketplace health insurance</p>
-          </button>
-
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-6 rounded-lg text-left transition-colors group"
-          >
-            <div className="text-3xl mb-3">💰</div>
-            <h3 className="font-bold text-purple-900 mb-2 group-hover:text-purple-700">Freelance Profit Calculator</h3>
-            <p className="text-sm text-gray-600">Track income, expenses, and net profit for tax planning</p>
-          </button>
-        </div>
-      </div>
 
       {/* FAQ Section */}
       <section id="faq" className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-3xl font-bold mb-6 text-gray-900">❓ Frequently Asked Questions</h2>
-
+        <h2 className="text-3xl font-bold mb-6 text-gray-900">Frequently Asked Questions</h2>
         <div className="space-y-4">
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <button
-              onClick={() => toggleFAQ(0)}
-              className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center"
-            >
-              <span className="font-semibold text-gray-900">What happens if I don't pay quarterly taxes?</span>
-              <span className="text-2xl text-gray-400">{openFAQ === 0 ? '−' : '+'}</span>
-            </button>
-            {openFAQ === 0 && (
-              <div className="p-6 bg-white border-t border-gray-200">
-                <p className="text-gray-700">
-                  If you don't pay quarterly taxes and owe more than $1,000 at tax time, you'll face an <strong>underpayment penalty</strong> (the IRS rate is the federal short-term rate + 3%, reset quarterly). The penalty accrues for each quarter you underpaid. You'll also owe the full tax amount on April 15, which can be a large, unexpected expense. Additionally, if you consistently don't pay quarterly taxes, the IRS may send warnings or initiate collection actions.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <button
-              onClick={() => toggleFAQ(1)}
-              className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center"
-            >
-              <span className="font-semibold text-gray-900">Can I pay all 4 quarters at once instead of spreading them out?</span>
-              <span className="text-2xl text-gray-400">{openFAQ === 1 ? '−' : '+'}</span>
-            </button>
-            {openFAQ === 1 && (
-              <div className="p-6 bg-white border-t border-gray-200">
-                <p className="text-gray-700 mb-3">
-                  Yes, you <strong>can</strong> pay all 4 quarters upfront, but <strong>it doesn't eliminate penalties</strong> for the later quarters. The IRS calculates penalties based on when each payment was <em>due</em>, not when it was made.
-                </p>
-                <p className="text-gray-700">
-                  <strong>Example:</strong> If you pay $12,000 on April 15 to cover all 4 quarters ($3,000 each), the IRS will still assess penalties for Q2, Q3, and Q4 underpayments because those amounts weren't paid by their respective deadlines (June 15, Sep 15, Jan 15). <strong>Best practice:</strong> Pay each quarter on time or use EFTPS to schedule future payments.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <button
-              onClick={() => toggleFAQ(2)}
-              className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center"
-            >
-              <span className="font-semibold text-gray-900">Do I need to pay state quarterly taxes too?</span>
-              <span className="text-2xl text-gray-400">{openFAQ === 2 ? '−' : '+'}</span>
-            </button>
-            {openFAQ === 2 && (
-              <div className="p-6 bg-white border-t border-gray-200">
-                <p className="text-gray-700 mb-3">
-                  <strong>Yes, in most states.</strong> If your state has income tax (43 states + DC do), you typically need to make quarterly estimated payments to your state tax agency in addition to the IRS.
-                </p>
-                <ul className="text-gray-700 space-y-2">
-                  <li>• <strong>State deadlines:</strong> Usually match federal deadlines (Apr 15, Jun 15, Sep 15, Jan 15)</li>
-                  <li>• <strong>Calculation:</strong> Similar to federal—typically 90% of current year or 100%/110% of prior year</li>
-                  <li>• <strong>Payment methods:</strong> Most states offer online payment portals</li>
-                  <li>• <strong>No state income tax:</strong> AK, FL, NV, NH, SD, TN, TX, WA, WY (no quarterly payments needed)</li>
-                </ul>
-                <p className="text-gray-700 mt-3 text-sm">
-                  Check your state's Department of Revenue website for specific requirements and forms.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <button
-              onClick={() => toggleFAQ(3)}
-              className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center"
-            >
-              <span className="font-semibold text-gray-900">I started freelancing in July. Do I owe Q1 and Q2 payments?</span>
-              <span className="text-2xl text-gray-400">{openFAQ === 3 ? '−' : '+'}</span>
-            </button>
-            {openFAQ === 3 && (
-              <div className="p-6 bg-white border-t border-gray-200">
-                <p className="text-gray-700 mb-3">
-                  <strong>No.</strong> You only owe quarterly taxes for periods when you had self-employment income. If you started freelancing in July:
-                </p>
-                <ul className="text-gray-700 space-y-2">
-                  <li>• <strong>Q1 (Jan-Mar):</strong> No payment needed (no freelance income)</li>
-                  <li>• <strong>Q2 (Apr-May):</strong> No payment needed (no freelance income)</li>
-                  <li>• <strong>Q3 (Jun-Aug):</strong> Payment due Sep 15 (covers July-August income)</li>
-                  <li>• <strong>Q4 (Sep-Dec):</strong> Payment due Jan 15 (covers Sep-Dec income)</li>
-                </ul>
-                <p className="text-gray-700 mt-3">
-                  Calculate your Q3 and Q4 payments based on your actual freelance income during those periods. You can use the annualized income method (Form 2210 Schedule AI) for precision.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <button
-              onClick={() => toggleFAQ(4)}
-              className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center"
-            >
-              <span className="font-semibold text-gray-900">Can I increase my W-4 withholding instead of paying quarterly taxes?</span>
-              <span className="text-2xl text-gray-400">{openFAQ === 4 ? '−' : '+'}</span>
-            </button>
-            {openFAQ === 4 && (
-              <div className="p-6 bg-white border-t border-gray-200">
-                <p className="text-gray-700 mb-3">
-                  <strong>Yes! This is a great strategy if you have a W-2 job and side freelance income.</strong> The IRS doesn't care <em>how</em> you pay taxes throughout the year—only that enough is withheld/paid in total.
-                </p>
-                <p className="text-gray-700 mb-3">
-                  <strong>How to do it:</strong>
-                </p>
-                <ol className="list-decimal list-inside space-y-2 text-gray-700">
-                  <li>Calculate your total freelance tax liability for the year</li>
-                  <li>Divide by number of remaining paychecks</li>
-                  <li>Submit a new Form W-4 to your employer with additional withholding amount (Line 4c)</li>
-                </ol>
-                <p className="text-gray-700 mt-3">
-                  <strong>Example:</strong> You owe $6,000 in freelance taxes. Instead of paying $1,500/quarter, you increase your W-4 withholding by $500/month (if paid monthly) or $231/paycheck (if paid biweekly). This eliminates the need for quarterly payments entirely!
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="border border-gray-200 rounded-lg overflow-hidden">
-            <button
-              onClick={() => toggleFAQ(5)}
-              className="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center"
-            >
-              <span className="font-semibold text-gray-900">What if my income varies drastically from quarter to quarter?</span>
-              <span className="text-2xl text-gray-400">{openFAQ === 5 ? '−' : '+'}</span>
-            </button>
-            {openFAQ === 5 && (
-              <div className="p-6 bg-white border-t border-gray-200">
-                <p className="text-gray-700 mb-3">
-                  If your income is highly seasonal or inconsistent, you have two options:
-                </p>
-                <div className="space-y-4">
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <h4 className="font-bold text-blue-900 mb-2">Option 1: Use Safe Harbor (Simplest)</h4>
-                    <p className="text-gray-700 text-sm">Pay equal amounts each quarter based on 100%/110% of prior year tax. This protects you from penalties regardless of income timing. You'll settle up on April 15.</p>
-                  </div>
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <h4 className="font-bold text-green-900 mb-2">Option 2: Annualized Income Method (Most Accurate)</h4>
-                    <p className="text-gray-700 text-sm mb-2">Calculate taxes based on actual income earned each quarter (Form 2210 Schedule AI). This lets you pay less in slow quarters, more in busy quarters.</p>
-                    <p className="text-gray-600 text-xs"><strong>Example:</strong> Seasonal tax preparer who earns 80% of income in Q1 can pay most taxes in Q1, minimal in Q2-Q4.</p>
-                  </div>
-                </div>
-                <p className="text-gray-700 mt-3 text-sm">
-                  The annualized method requires more tracking but optimizes cash flow. Many tax software programs (TurboTax, TaxAct) can calculate this for you when filing.
-                </p>
-              </div>
-            )}
-          </div>
+          {FAQS.map(({ q, a }) => (
+            <details key={q} className="border border-gray-200 rounded-lg overflow-hidden">
+              <summary className="p-6 bg-gray-50 hover:bg-gray-100 transition-colors font-semibold text-gray-900 cursor-pointer">{q}</summary>
+              <p className="p-6 bg-white border-t border-gray-200 text-gray-700">{a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      {/* Related Tools Section */}
-      <div className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-2xl font-bold mb-6 text-gray-900">📊 Related Freelancer Tools</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.CHILD_TAX_CREDIT)}
-            className="bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-6 rounded-lg text-left transition-colors group"
-          >
-            <div className="text-3xl mb-3">👶</div>
-            <h3 className="font-bold text-blue-900 mb-2 group-hover:text-blue-700">Child Tax Credit Calculator</h3>
-            <p className="text-sm text-gray-600">Calculate your $2,000 CTC and up to $1,700 refundable ACTC</p>
-          </button>
-
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-green-50 hover:bg-green-100 border-2 border-green-200 p-6 rounded-lg text-left transition-colors group"
-          >
-            <div className="text-3xl mb-3">🏥</div>
-            <h3 className="font-bold text-green-900 mb-2 group-hover:text-green-700">ACA Health Subsidy Calculator</h3>
-            <p className="text-sm text-gray-600">Estimate Premium Tax Credits for Marketplace health insurance</p>
-          </button>
-
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-6 rounded-lg text-left transition-colors group"
-          >
-            <div className="text-3xl mb-3">💰</div>
-            <h3 className="font-bold text-purple-900 mb-2 group-hover:text-purple-700">Freelance Profit Calculator</h3>
-            <p className="text-sm text-gray-600">Track income, expenses, and net profit for tax planning</p>
-          </button>
-        </div>
-      </div>
+      {/* Sources */}
+      <section id="sources" className="bg-white rounded-lg shadow-md p-8">
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">Sources</h2>
+        <ul className="text-gray-700 space-y-2 text-sm">
+          <li>• IRS, 2026 Form 1040-ES (due dates, safe harbor, January exception): <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/pub/irs-pdf/f1040es.pdf</a></li>
+          <li>• IRS, Underpayment of estimated tax by individuals penalty: <a href="https://www.irs.gov/payments/underpayment-of-estimated-tax-by-individuals-penalty" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/payments</a></li>
+          <li>• IRS, Quarterly interest rates: <a href="https://www.irs.gov/payments/quarterly-interest-rates" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/payments/quarterly-interest-rates</a></li>
+          <li>• IRS, EFTPS changes for individuals: <a href="https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/payments/eftps</a></li>
+          <li>• IRS, Penalty relief due to First Time Abate: <a href="https://www.irs.gov/payments/penalty-relief-due-to-first-time-abate-or-other-administrative-waiver" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/payments/penalty-relief</a></li>
+          <li>• IRS, Tax year 2027 inflation adjustments: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" className={LINK} target="_blank" rel="noopener noreferrer">irs.gov/newsroom</a></li>
+          <li>• Social Security Administration, Contribution and benefit base: <a href="https://www.ssa.gov/oact/cola/cbb.html" className={LINK} target="_blank" rel="noopener noreferrer">ssa.gov/oact/cola/cbb.html</a></li>
+        </ul>
+        <p className="text-sm text-gray-600 mt-4">
+          Examples are hypothetical and rounded. This guide is educational and not individualized tax advice.
+        </p>
+      </section>
 
       {/* Related Articles Section */}
       <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-8">
-        <h2 className="text-2xl font-bold mb-4 text-gray-900">📚 Essential Tax Guides for Self-Employed</h2>
-        <p className="text-gray-600 mb-6">Build complete tax mastery with our freelancer financial guide series:</p>
-
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">Related guides</h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_CTC_2025)}
-            className="text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
+          <Link href={toolPath(ToolType.BLOG_SE_TAX)}
+           
+            className="block text-left bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition-all group shadow-sm"
           >
-            <div className="flex items-start gap-4">
-              <div className="text-4xl">👶</div>
-              <div className="flex-1">
-                <h3 className="font-bold text-lg text-gray-900 group-hover:text-blue-700 mb-2">
-                  Child Tax Credit 2025: Complete CTC & ACTC Guide
-                </h3>
-                <p className="text-sm text-gray-600 mb-3">
-                  Maximize up to $2,000 per child with phase-out analysis and refundable credit strategies for freelance families.
-                </p>
-                <div className="text-xs font-semibold text-blue-600">
-                  Read Guide →
-                </div>
-              </div>
-            </div>
-          </button>
-
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_ACA_FREELANCERS)}
-            className="text-left bg-white hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-400 rounded-xl p-6 transition-all group shadow-sm"
+            <h3 className="font-bold text-lg text-gray-900 group-hover:text-blue-700 mb-2">Self-Employment Tax 2026</h3>
+            <p className="text-sm text-gray-600">Schedule SE line by line, and how wages from a job change the result.</p>
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_ACA_FREELANCERS)}
+           
+            className="block text-left bg-white hover:bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-400 rounded-xl p-6 transition-all group shadow-sm"
           >
-            <div className="flex items-start gap-4">
-              <div className="text-4xl">🏥</div>
-              <div className="flex-1">
-                <h3 className="font-bold text-lg text-gray-900 group-hover:text-indigo-700 mb-2">
-                  ACA Health Insurance for Freelancers 2025
-                </h3>
-                <p className="text-sm text-gray-600 mb-3">
-                  Master Premium Tax Credits, Medicaid eligibility, and cost optimization to save thousands on healthcare.
-                </p>
-                <div className="text-xs font-semibold text-indigo-600">
-                  Read Guide →
-                </div>
-              </div>
-            </div>
-          </button>
+            <h3 className="font-bold text-lg text-gray-900 group-hover:text-indigo-700 mb-2">ACA Health Insurance for Freelancers</h3>
+            <p className="text-sm text-gray-600">How a premium tax credit you have to repay ends up on the same April bill.</p>
+          </Link>
         </div>
-      </div>
-
-      {/* Final CTA */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-8 shadow-xl text-center">
-        <h2 className="text-3xl font-bold mb-4">Ready to Calculate Your Quarterly Taxes?</h2>
-        <p className="text-xl mb-6 text-blue-50">
-          Stop worrying about IRS penalties. Get your exact quarterly payment amounts in under 2 minutes.
-        </p>
-        <button
-          onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-          className="bg-white text-blue-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg"
-        >
-          📊 Calculate Quarterly Taxes Now →
-        </button>
-        <p className="mt-6 text-sm text-blue-100">
-          ✅ Free forever · ✅ No signup required · ✅ 100% private (we don't store your data)
-        </p>
       </div>
     </div>
   );

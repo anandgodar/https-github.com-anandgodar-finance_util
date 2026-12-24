@@ -4,11 +4,9 @@ import type { Bracket, FilingStatus, Provenance } from './types';
  * Federal income tax and FICA parameters for tax year 2026.
  *
  * Brackets and standard deduction: IRS Rev. Proc. 2025-32 (IRB 2025-45),
- * as published in the IRS newsroom release of 9 Oct 2025. Single and
- * married-filing-jointly thresholds were read directly from that release.
- * Head-of-household thresholds are from the same Rev. Proc., cross-checked
- * against a secondary table on 2026-10-23 (the IRS release omits the HoH
- * rate table).
+ * as published in the IRS newsroom release of 9 Oct 2025. All three rate
+ * tables, head of household included, were read in the Rev. Proc. itself on
+ * 2026-12-24 (https://www.irs.gov/pub/irs-drop/rp-25-32.pdf).
  */
 export const FEDERAL_2026 = {
   taxYear: 2026,

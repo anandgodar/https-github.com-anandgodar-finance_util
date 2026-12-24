@@ -1,6 +1,6 @@
 import type { StateTaxSpec } from './types';
 
-const RETRIEVED = '2026-10-24';
+const RETRIEVED = '2026-12-24';
 
 const OK_HB2764 = {
   source: 'Oklahoma Legislature, HB 2764 (2025) enrolled — 68 O.S. §2355(D), rates "for tax year 2026": 0% / 2.5% / 3.5% / 4.5%',
@@ -9,9 +9,15 @@ const OK_HB2764 = {
 };
 
 const OK_511 = {
-  source: 'Oklahoma Tax Commission, 2025 Form 511 packet — standard deduction $6,350 single / $12,700 joint / $9,350 head of household',
+  source: 'Oklahoma Tax Commission, 2026 Form 511 packet: standard deduction $6,350 single / $12,700 joint / $9,350 head of household; $1,000 per exemption',
   sourceUrl: 'https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf',
   retrievedAt: RETRIEVED,
+};
+
+const OK_OW2_2027 = {
+  source: 'Oklahoma Tax Commission, 2027 Packet OW-2 withholding tables (effective January 1, 2027): rates still 2.5%, 3.5% and 4.5%',
+  sourceUrl: 'https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2027.pdf',
+  retrievedAt: '2026-12-24',
 };
 
 const OK_OW2 = {
@@ -57,7 +63,7 @@ export const OKLAHOMA: StateTaxSpec = {
       label: 'Standard deduction',
       rateText: '$6,350 single / $12,700 joint / $9,350 head of household',
       computed: true,
-      detail: 'Amounts from the 2025 Form 511 instructions; the calculator adds a $1,000 personal exemption for each filer (two on a joint return), giving $7,350 / $14,700 / $10,350.',
+      detail: 'Amounts from the 2026 Form 511 instructions; the calculator adds a $1,000 personal exemption for each filer (two on a joint return), giving $7,350 / $14,700 / $10,350.',
       ...OK_511,
     },
     {
@@ -76,10 +82,10 @@ export const OKLAHOMA: StateTaxSpec = {
       ...OK_HB2764,
     },
     {
-      title: 'Further cuts are possible from 2027',
+      title: 'No further cut for 2027',
       body:
-        'The same act lets the State Board of Equalization certify revenue growth each December, starting in 2026; each certification cuts every rate by 0.25 percentage point the following year until the rates reach zero. Figures on this page are for 2026 only.',
-      ...OK_HB2764,
+        'The same act lets the State Board of Equalization certify revenue growth each December, starting in 2026; each certification cuts every rate by 0.25 percentage point in a later year until the rates reach zero. The 2027 withholding tables still use 2.5%, 3.5% and 4.5%, so 2027 paychecks start at the same rates.',
+      ...OK_OW2_2027,
     },
     {
       title: 'Heads of household use the joint brackets',
@@ -91,15 +97,14 @@ export const OKLAHOMA: StateTaxSpec = {
   neighbors: [
     { slug: 'texas', name: 'Texas', why: 'borders Oklahoma; no income tax' },
     { slug: 'kansas', name: 'Kansas', why: 'borders Oklahoma; 5.2%–5.58%' },
-    { slug: 'arkansas', name: 'Arkansas', why: 'borders Oklahoma; up to 3.9%' },
+    { slug: 'arkansas', name: 'Arkansas', why: 'borders Oklahoma; up to 3.7%' },
     { slug: 'missouri', name: 'Missouri', why: 'borders Oklahoma; up to 4.7%' },
     { slug: 'colorado', name: 'Colorado', why: 'borders Oklahoma; flat 4.4%' },
   ],
   _meta: {
     taxYear: 2026,
     retrievedAt: RETRIEVED,
-    priorYearFigures: ['standard deduction amounts are from the 2025 Form 511 instructions (the 2026 Form 511 was not yet published)'],
     description:
-      '2026 rates and brackets from HB 2764 (68 O.S. §2355(D)); standard deduction from the 2025 Form 511 packet; $1,000 personal exemption from the 2026 OW-2 withholding tables. Dependents not counted.',
+      '2026 rates and brackets from HB 2764 (68 O.S. §2355(D)); standard deduction from the 2026 Form 511 packet; $1,000 personal exemption from the 2026 OW-2 withholding tables. Dependents not counted.',
   },
 };

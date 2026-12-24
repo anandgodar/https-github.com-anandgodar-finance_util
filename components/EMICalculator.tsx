@@ -1,9 +1,50 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, AreaChart, Area, XAxis, YAxis, CartesianGrid, BarChart, Bar, ComposedChart, Line } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
+import { ResponsiveContainer, Tooltip, Legend, AreaChart, Area, XAxis, YAxis, CartesianGrid, Bar, ComposedChart, Line } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
+import { clampNumber } from '../lib/clamp-number';
+
+// #region calc
+/** Fixed-rate loan repaid monthly on the reducing balance, with an optional extra payment to principal. */
+const calculateLoanVitals = (rawPrincipal: number, rawRate: number, rawYears: number, rawExtra: number) => {
+  const principal = clampNumber(rawPrincipal, 0, 1e9);
+  const r = clampNumber(rawRate, 0, 100) / 1200;
+  const n = Math.max(1, Math.round(clampNumber(rawYears, 0, 50) * 12));
+  const extra = clampNumber(rawExtra, 0, 1e9);
+  const emi = r > 0 ? (principal * r) / (1 - Math.pow(1 + r, -n)) : principal / n;
+  const totalInterestWithoutExtra = emi * n - principal;
+
+  let balance = principal;
+  let monthsWithExtra = 0;
+  let totalPaidWithExtra = 0;
+  const schedule = [{ month: 0, balance: Math.round(principal) }];
+
+  while (balance > 0 && monthsWithExtra < n) {
+    const owed = balance * (1 + r);
+    const payment = Math.min(owed, emi + extra);
+    totalPaidWithExtra += payment;
+    balance = owed - payment;
+    if (balance < 0.005) balance = 0;
+    monthsWithExtra++;
+    if (monthsWithExtra % 12 === 0 || balance === 0) {
+      schedule.push({ month: monthsWithExtra, balance: Math.round(balance) });
+    }
+  }
+
+  return {
+    monthlyEmi: emi,
+    totalInterestWithoutExtra,
+    interestSaved: Math.max(0, totalInterestWithoutExtra - (totalPaidWithExtra - principal)),
+    monthsSaved: principal > 0 ? n - monthsWithExtra : 0,
+    monthsWithExtra,
+    schedule,
+    totalPaidWithExtra,
+  };
+};
+// #endregion calc
 
 interface EMICalculatorProps {
   onNavigate?: (tool: ToolType) => void;
@@ -14,51 +55,6 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
   const [interestRate, setInterestRate] = useState<number>(8.5);
   const [tenure, setTenure] = useState<number>(5);
   const [extraPayment, setExtraPayment] = useState<number>(200);
-  
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
-  // Core Calculation Function
-  const calculateLoanVitals = (principal: number, rate: number, years: number, extra: number) => {
-    const r = rate / 12 / 100;
-    const n = years * 12;
-    const emi = r > 0 ? (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : principal / n;
-    const totalWithoutExtra = emi * n;
-    const totalInterestWithoutExtra = totalWithoutExtra - principal;
-
-    let balance = principal;
-    let monthsWithExtra = 0;
-    let totalPaidWithExtra = 0;
-    const schedule = [];
-
-    while (balance > 0 && monthsWithExtra < 600) {
-      const interest = balance * r;
-      const principalFromEmi = emi - interest;
-      const totalPrincipalPaid = principalFromEmi + extra;
-      
-      const actualPayment = Math.min(balance + interest, emi + extra);
-      totalPaidWithExtra += actualPayment;
-      balance = Math.max(0, balance + interest - actualPayment);
-      monthsWithExtra++;
-      
-      if (monthsWithExtra % 12 === 0 || balance === 0) {
-        schedule.push({ month: monthsWithExtra, balance: Math.round(balance) });
-      }
-    }
-
-    const interestSaved = Math.max(0, totalInterestWithoutExtra - (totalPaidWithExtra - principal));
-    const monthsSaved = Math.max(0, n - monthsWithExtra);
-
-    return {
-      monthlyEmi: emi,
-      totalInterestWithoutExtra,
-      interestSaved,
-      monthsSaved,
-      monthsWithExtra,
-      schedule,
-      totalPaidWithExtra
-    };
-  };
 
   const stats = useMemo(() => calculateLoanVitals(loanAmount, interestRate, tenure, extraPayment), [loanAmount, interestRate, tenure, extraPayment]);
 
@@ -83,25 +79,13 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
     return data;
   }, [loanAmount, interestRate, tenure, extraPayment]);
 
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const msg = await getFinancialAdvice({ loanAmount, interestRate, tenure, emi: stats.monthlyEmi.toFixed(2), extra: extraPayment, saved: stats.interestSaved.toFixed(2) }, 'Loan EMI & Prepayment ROI');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2000);
-    return () => clearTimeout(timer);
-  }, [loanAmount, interestRate, tenure, extraPayment]);
-
   return (
     <article className="max-w-7xl mx-auto space-y-10 animate-in fade-in duration-500 pb-24">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 bg-white p-10 rounded-[3rem] border border-slate-100 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl -mr-16 -mt-16"></div>
         <div className="relative z-10">
-          <h1 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">EMI <span className="text-indigo-600">Accelerator</span></h1>
-          <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg">Calculate your loan repayments and quantify the ROI of early debt repayment through reducing balance principal injection.</p>
+          <h1 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">Loan EMI <span className="text-indigo-600">Calculator</span></h1>
+          <p className="text-slate-500 mt-2 max-w-lg font-medium text-lg">Work out the fixed monthly payment (EMI, or equated monthly installment) on a loan, and how much interest and time an extra monthly payment saves.</p>
         </div>
         <div className="grid grid-cols-2 gap-4 w-full md:w-auto relative z-10">
           <section className="bg-slate-900 px-8 py-6 rounded-[2.5rem] text-white">
@@ -118,7 +102,7 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
       <div className="grid lg:grid-cols-12 gap-8">
         <div className="lg:col-span-4 space-y-6">
           <section className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm space-y-8">
-            <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] border-b pb-4">Loan Parameter Console</h3>
+            <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] border-b pb-4">Loan Details</h3>
             <div className="space-y-6">
               <div className="space-y-4">
                 <div className="flex justify-between items-end px-2">
@@ -130,7 +114,7 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
 
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="interestRate" className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">APR (%)</label>
+                  <label htmlFor="interestRate" className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Interest Rate (%)</label>
                   <input id="interestRate" type="number" inputMode="decimal" step="0.1" value={interestRate} onChange={e => setInterestRate(Number(e.target.value))} className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-slate-700" />
                 </div>
                 <div className="space-y-2">
@@ -149,20 +133,6 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
             </div>
           </section>
 
-          <aside className="bg-slate-900 p-8 rounded-[3rem] text-white space-y-6 shadow-2xl relative overflow-hidden">
-             <div className="flex items-start gap-4 relative z-10">
-                <div className="text-4xl" aria-hidden="true">🤖</div>
-                <div className="flex-1 space-y-2">
-                  <h3 className="text-indigo-400 font-black uppercase text-[10px] tracking-widest">Prepayment Triage</h3>
-                  {loadingAdvice ? (
-                    <div className="h-4 bg-white/10 rounded w-full animate-pulse"></div>
-                  ) : (
-                    <p className="text-lg text-slate-200 italic font-medium leading-relaxed">{advice}</p>
-                  )}
-                </div>
-             </div>
-             <div className="absolute -right-10 -bottom-10 text-[140px] font-black text-white/5 pointer-events-none select-none">ROI</div>
-          </aside>
         </div>
 
         <div className="lg:col-span-8 space-y-8">
@@ -222,123 +192,121 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      <section className="mt-20 pt-16 border-t border-slate-200 space-y-16">
+      <section className="mt-20 pt-16 border-t border-slate-200 space-y-10">
         <header className="max-w-3xl">
-          <h3 className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.3em] mb-4">Verification QA & Framework</h3>
-          <h2 className="text-4xl font-black text-slate-900 leading-tight">Beyond the <span className="text-indigo-600">Calculator</span></h2>
+          <h2 className="text-3xl font-black text-slate-900 leading-tight">How the calculation works</h2>
           <p className="text-slate-500 mt-4 text-lg font-medium leading-relaxed">
-            QuantCurb utilizes <strong>Reducing Balance Amortization</strong>, the institutional standard for global lending. Understanding how your extra payments interact with the interest floor is key to financial leverage.
+            Each month&apos;s interest is the remaining balance times the yearly rate divided by 12. The rest of the payment, plus any
+            extra you add, comes off the balance, so next month&apos;s interest is smaller.
           </p>
         </header>
 
-        <div className="grid md:grid-cols-3 gap-12">
-          <section className="space-y-6">
-            <h3 className="text-xl font-black text-slate-900 border-l-4 border-indigo-600 pl-6">The Prepayment Effect</h3>
-            <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Every dollar added to your EMI goes 100% toward the <strong>Principal Balance</strong>. This creates a compounding savings loop: lower principal leads to lower interest next month, which allows more of your standard EMI to go toward principal.
-            </p>
-          </section>
-          <section className="space-y-6">
-            <h3 className="text-xl font-black text-slate-900 border-l-4 border-slate-900 pl-6">Amortization Math</h3>
-            <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Interest is computed monthly using the periodic rate (APR/12). Our engine solves for the intersection of principal reduction and extra payment velocity to provide a high-fidelity payoff timestamp.
-            </p>
-          </section>
-          <section className="space-y-6">
-            <h3 className="text-xl font-black text-slate-900 border-l-4 border-emerald-600 pl-6">Economic ROI</h3>
-            <p className="text-slate-600 text-sm leading-relaxed font-medium">
-              Prepaying a loan with 8.5% interest is mathematically equivalent to achieving a <strong>guaranteed 8.5% post-tax return</strong> on your investment. In a volatile market, debt reduction is often the most stable wealth-building strategy.
-            </p>
-          </section>
+        <div className="overflow-x-auto bg-white rounded-3xl border border-slate-200 p-6">
+          <h3 className="text-lg font-black text-slate-900 mb-4">Worked example: $50,000 at 8.5% for 5 years ($1,026 a month)</h3>
+          <div className="overflow-x-auto"><table className="w-full text-sm text-left">
+            <thead>
+              <tr className="border-b border-slate-300 text-slate-900">
+                <th className="py-2 pr-4">Extra per month</th><th className="py-2 pr-4">Paid off in</th><th className="py-2 pr-4">Total interest</th><th className="py-2">Interest saved</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700">
+              {[0, 100, 200, 500].map((extra) => {
+                const x = calculateLoanVitals(50000, 8.5, 5, extra);
+                return (
+                  <tr key={extra} className="border-b border-slate-100">
+                    <td className="py-2 pr-4">${extra}</td>
+                    <td className="py-2 pr-4">{x.monthsWithExtra} months</td>
+                    <td className="py-2 pr-4">${Math.round(x.totalInterestWithoutExtra - x.interestSaved).toLocaleString('en-US')}</td>
+                    <td className="py-2">${Math.round(x.interestSaved).toLocaleString('en-US')}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
         </div>
+
+        <p className="text-slate-600 leading-relaxed font-medium max-w-3xl">
+          Before you prepay, check two things with the lender: that there is no prepayment penalty, and that extra money is applied to
+          principal rather than held toward the next payment. The calculator assumes both, plus a rate that never changes. It leaves
+          out origination fees and late fees.
+        </p>
       </section>
 
       {/* Related Resources Section */}
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.MORTGAGE_CALC)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.MORTGAGE_CALC)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">🏠 Mortgage Calculator</h3>
-            <p className="text-sm text-slate-600">Calculate mortgage payments, PITI, PMI, and see how extra payments save interest on home loans.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.CREDIT_CARD_PAYOFF)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <p className="text-sm text-slate-600">Monthly payment with property tax, insurance, HOA and PMI.</p>
+          </Link>
+          <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💳 Credit Card Payoff Calculator</h3>
             <p className="text-sm text-slate-600">Compare Avalanche vs Snowball methods to pay off credit card debt faster.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.LOAN_COMPARE)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.LOAN_COMPARE)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">⚖️ Loan Comparison Tool</h3>
-            <p className="text-sm text-slate-600">Compare different loan offers, interest rates, and terms to find the best deal.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_DEBT_OR_INVEST)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <p className="text-sm text-slate-600">Compare two loans side by side, or check a refinance break-even.</p>
+          </Link>
+          <Link href={toolPath(ToolType.BLOG_DEBT_OR_INVEST)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📖 Should I Pay Off Debt or Invest?</h3>
             <p className="text-sm text-slate-600">Learn when to prioritize debt payoff vs investing based on interest rates and returns.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
       <CalculatorFAQ
         calculatorName="EMI Calculator"
-        calculatorUrl="https://quantcurb.com/emi-accelerator"
+        calculatorUrl="https://quantcurb.com/loan-emi-calculator/"
         faqs={[
           {
             question: "How do I calculate EMI (Equated Monthly Installment)?",
-            answer: "EMI is calculated using the formula: EMI = [P × R × (1+R)^N] / [(1+R)^N - 1], where P = Principal, R = Monthly Interest Rate (APR/12), N = Number of Months. Our calculator uses the reducing balance method, which is the standard for most loans. Just enter your loan amount, interest rate, and tenure to get your monthly EMI."
+            answer: "EMI = P x R x (1+R)^N / ((1+R)^N - 1), where P is the loan amount, R is the monthly rate (yearly rate / 12) and N is the number of monthly payments. For $50,000 at 8.5% over 5 years, R = 0.0070833 and N = 60, which gives $1,025.83 a month. In the US the same figure is usually just called the monthly loan payment."
           },
           {
             question: "What is the reducing balance method?",
-            answer: "Reducing balance method means interest is calculated on the remaining principal balance each month. As you pay down the principal, the interest portion decreases and more of your payment goes toward principal. This is the standard method for home loans, personal loans, and auto loans. Our calculator uses this method for accurate calculations."
+            answer: "Interest is charged each month only on the balance you still owe, not on the original amount. As the balance falls, the interest part of each payment shrinks and the principal part grows. Fixed-rate mortgages, auto loans and personal loans normally work this way, though some lenders count interest daily, which moves the figures slightly."
           },
           {
             question: "How much interest can I save by making extra payments?",
-            answer: "Extra payments save significant interest because they go directly toward principal, reducing the balance on which interest is calculated. For example, paying an extra $200/month on a $50,000 loan at 8.5% for 5 years can save $2,000+ in interest and shave 6-12 months off your loan term. Use our sensitivity analysis to see the impact of different extra payment amounts."
+            answer: "On a $50,000 loan at 8.5% for 5 years, an extra $200 a month pays it off in 49 months instead of 60 and cuts total interest from $11,550 to $9,217, a saving of $2,332. The longer the loan and the higher the rate, the bigger the effect. The sensitivity chart above shows the result for several extra amounts on your own loan."
           },
           {
             question: "Should I pay extra on my loan or invest the money?",
-            answer: "If your loan interest rate is higher than expected investment returns (typically 7-8%), paying extra on the loan is better. For example, paying off an 8.5% loan is like earning a guaranteed 8.5% return. However, if you have low-rate debt (<4%) and can invest at higher returns, investing might make sense. Use our 'Should I Pay Off Debt or Invest' calculator to compare."
+            answer: "Paying down a loan saves you exactly its interest rate, with no risk, so an 8.5% loan is a certain 8.5% (less any tax deduction you get for the interest). Investment returns are not certain. Many people first take any employer 401(k) match, then clear high-rate debt, then invest; with a low-rate loan the choice is closer. Our guide on paying off debt or investing works through the numbers."
           },
           {
             question: "What's the difference between EMI and principal payment?",
-            answer: "EMI is your total monthly payment (principal + interest). The principal portion is the amount that reduces your loan balance. Early in the loan, most of your EMI goes toward interest. As the balance decreases, more goes toward principal. Extra payments go 100% toward principal, accelerating payoff."
+            answer: "EMI is the whole monthly payment, principal plus interest. The principal part is what reduces the balance. On the $50,000 example, the first $1,026 payment is $354 of interest and $672 of principal. On a long loan the split starts the other way: at 7% for 30 years, more than half of each payment is interest for about the first 20 years."
           },
           {
             question: "Can I reduce my EMI by extending the loan tenure?",
-            answer: "Yes, extending the loan tenure reduces your monthly EMI but increases total interest paid. For example, a $50,000 loan at 8.5%: 5 years = $1,026/month EMI, $11,560 total interest. 10 years = $620/month EMI, $24,400 total interest. You pay less monthly but $12,840 more in interest. Our calculator shows both scenarios."
+            answer: "Yes, but you pay more in total. For $50,000 at 8.5%, 5 years costs $1,026 a month and $11,550 of interest; 10 years costs $620 a month and $24,391 of interest, which is $12,842 more. Change the Term field to see it for your loan."
           },
           {
             question: "How does prepayment affect my loan?",
-            answer: "Prepayment (extra payments) reduces your principal balance immediately, which means: 1) Less interest accrues each month, 2) More of your regular EMI goes toward principal, 3) You pay off the loan faster, 4) You save thousands in interest. Our calculator shows exactly how much you'll save and how many months you'll shave off."
+            answer: "An extra payment lowers the balance straight away, so less interest builds up every month after that and the loan ends early. The required monthly payment normally stays the same. Some loans carry a prepayment penalty, so check your agreement first."
           },
           {
             question: "What is amortization?",
-            answer: "Amortization is the process of paying off a loan through regular payments over time. Each payment covers both interest and principal. Early payments are mostly interest; later payments are mostly principal. Our calculator shows your amortization schedule, showing how your balance decreases over time."
+            answer: "Amortization is paying off a loan in regular installments that each cover that month's interest and some principal. The payoff chart above shows the balance at the end of each year. For a month-by-month table, use our loan comparison tool."
           }
         ]}
       />
 
-      <footer className="text-center pt-16 border-t border-slate-100">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em] mb-8">QuantCurb Debt Engineering Hub v4.0 • Institutional Modeling</p>
-        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-          {[
-            "Reducing Balance Method", "Interest Saved Matrix", "Principal Injection Logic", "Loan Term Optimization",
-            "APR Sensitivity Grid", "Mortgage Triage", "Debt Payoff Simulation", "Financial Freedom Pathing"
-          ].map(tag => (
-            <span key={tag} className="px-5 py-2 bg-slate-100 text-slate-500 rounded-xl text-[10px] font-bold border border-slate-200/50">{tag}</span>
-          ))}
-        </div>
-      </footer>
     </article>
   );
 };

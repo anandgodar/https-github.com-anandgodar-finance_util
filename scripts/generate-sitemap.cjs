@@ -66,18 +66,13 @@ function getFileLastmod(relativeFilePath) {
 // slug -> component wiring.
 function buildBlogFileMap() {
   const src = fs.readFileSync(path.join(REPO_ROOT, 'lib/blog-content.tsx'), 'utf8');
-  const compToFile = {};
-  const importRe = /import (\w+) from '\.\.\/components\/blog\/([^']+)';/g;
-  let m;
-  while ((m = importRe.exec(src))) {
-    compToFile[m[1]] = 'components/blog/' + m[2] + '.tsx';
-  }
   const slugToFile = {};
-  const entryRe = /'([\w-]+)':\s*\{[^}]*?component:\s*(\w+)/gs;
+  const entryRe = /'([\w-]+)': dynamic\(\(\) => import\('\.\.\/components\/blog\/([^']+)'\)\)/g;
+  let m;
   while ((m = entryRe.exec(src))) {
-    const file = compToFile[m[2]];
-    if (file) slugToFile[m[1]] = file;
+    slugToFile[m[1]] = 'components/blog/' + m[2] + '.tsx';
   }
+  if (!Object.keys(slugToFile).length) throw new Error('No guides found in lib/blog-content.tsx');
   return slugToFile;
 }
 const BLOG_FILE_MAP = buildBlogFileMap();
@@ -98,11 +93,9 @@ function contentLastmod(key, file) {
 
 // Academy guides are one file each too, under components/academy/.
 const ACADEMY_FILE_MAP = {
-  'california-texas-take-home-comparison': 'components/academy/StateTaxComparison.tsx',
   'dcf-valuation-complete-guide': 'components/academy/DCFGuide.tsx',
   'iron-condor-strategy-guide': 'components/academy/IronCondorGuide.tsx',
   'options-greeks-delta-theta-vega-gamma': 'components/academy/GreeksGuide.tsx',
-  'safe-harbor-estimated-taxes': 'components/academy/SafeHarborGuide.tsx',
   'wacc-cost-of-capital-explained': 'components/academy/WACCGuide.tsx',
 };
 
@@ -117,22 +110,6 @@ const ALL_STATES = [
   'oregon', 'pennsylvania', 'rhode-island', 'south-carolina', 'south-dakota',
   'tennessee', 'texas', 'utah', 'vermont', 'virginia', 'washington',
   'west-virginia', 'wisconsin', 'wyoming', 'district-of-columbia'
-];
-
-// Dividend ticker pages: one per row of public/data/stocks.csv, plus the hub.
-function readDividendTickers() {
-  var csv = fs.readFileSync(path.join(REPO_ROOT, 'public/data/stocks.csv'), 'utf8');
-  return csv.trim().split(/\r?\n/).slice(1).map(function(line) {
-    return line.split(',')[0].trim().toLowerCase();
-  }).filter(Boolean);
-}
-// (legacy list, no longer used; tickers now come from stocks.csv)
-const DIVIDEND_TICKERS = [
-  'vz', 't', 'xom', 'cvx', 'jnj', 'pg', 'ko', 'pep', 'abbv', 'mo',
-  'ibm', 'mmm', 'cat', 'hd', 'wmt', 'cost', 'tgt', 'low', 'mcd', 'sbux',
-  'pfe', 'mrk', 'unh', 'amgn', 'gild', 'bmy', 'lly', 'abt', 'tmo', 'dhr',
-  'spy', 'voo', 'schd', 'vym', 'dgro', 'nobl', 'dvy', 'hdv', 'vti', 'vxus',
-  'o', 'vici', 'amd', 'nvda', 'msft', 'aapl', 'googl', 'amzn', 'meta', 'tsla'
 ];
 
 // Core tool pages
@@ -166,24 +143,20 @@ const HUB_PAGES = [
   { path: '/retirement-calculators/', priority: '0.95', changefreq: 'weekly' },
   { path: '/mortgage-calculators/', priority: '0.95', changefreq: 'weekly' },
   { path: '/investment-calculators/', priority: '0.95', changefreq: 'weekly' },
-  { path: '/best-mortgage-calculator-2025/', priority: '0.9', changefreq: 'monthly' },
 ];
 
 // Academy/Education pages (indexes)
 const ACADEMY_PAGES = [
   { path: '/valuation-academy/', priority: '0.85', changefreq: 'monthly' },
   { path: '/investment-funds-academy/', priority: '0.85', changefreq: 'monthly' },
-  // /market-intelligence-pulse/ is noindexed (AI-generated, client-only).
   { path: '/financial-knowledge-base/', priority: '0.8', changefreq: 'monthly' },
 ];
 
 // Academy articles (specific educational content)
 const ACADEMY_ARTICLES = [
-  'california-texas-take-home-comparison',
   'dcf-valuation-complete-guide',
   'iron-condor-strategy-guide',
   'options-greeks-delta-theta-vega-gamma',
-  'safe-harbor-estimated-taxes',
   'wacc-cost-of-capital-explained',
 ];
 
@@ -198,53 +171,8 @@ const COMPANY_PAGES = [
   { path: '/sitemap/', priority: '0.4', changefreq: 'monthly' },
 ];
 
-// Blog posts
-const BLOG_POSTS = [
-  'mortgage-calculator-guide-2025', 'how-much-house-can-i-afford-2025',
-  'piti-explained-mortgage-payment-breakdown', 'mortgage-points-break-even-2026',
-  'pmi-math-how-to-remove-faster', 'rent-vs-buy-5-percent-rule-2026',
-  '500k-house-monthly-cost-rate-sensitivity', 'biweekly-mortgage-payments-interest-savings',
-  'fire-calculator-guide-2025', 'fi-number-math-financial-independence',
-  'leanfire-vs-fatfire-lifestyle-budget', '4-percent-rule-dead-safe-withdrawal-rates',
-  'coast-fire-how-to-retire-early', 'cost-of-waiting-compound-interest',
-  'roth-vs-traditional-401k-tax-bracket-bet', 'best-retirement-calculator-2025',
-  'child-tax-credit-2025-guide', 'quarterly-estimated-taxes-complete-guide',
-  'self-employment-tax-guide-2025', 'tax-deductions-freelancers-2025',
-  '1099-vs-w2-comparison-2025', 'llc-vs-sole-proprietor-2025',
-  'sep-ira-vs-solo-401k-2025', 'home-office-deduction-2025',
-  'aca-health-insurance-freelancers-2025',
-  'how-to-calculate-take-home-pay-2025', '100k-california-vs-texas-take-home-pay',
-  'bonus-tax-myth-withholding-vs-liability', 'overtime-tax-myth-withholding-vs-tax-rate',
-  'raise-vs-relocation-cost-of-living',
-  'max-out-401k-take-home-pay', 'gross-vs-net-pay-paycheck-breakdown',
-  'freelancer-estimated-taxes-guide-2025', 'moving-to-florida-sunshine-tax-savings',
-  'snowball-vs-avalanche-debt-payoff', '72-month-car-loan-true-cost',
-  'student-loan-refinance-math', 'credit-card-minimum-payments-20-years',
-  'assets-vs-liabilities-true-net-worth', 'financial-order-of-operations',
-  'inflation-calculator-million-worth-retirement', '6-month-emergency-fund-rule',
-  'latte-factor-vs-big-wins-wealth', 'dcf-modeling-retail-investors',
-  'lump-sum-vs-dollar-cost-averaging', 'roth-ira-vs-traditional-ira-2025',
-  'how-much-emergency-fund-do-i-need-2025', 'investment-calculator-guide-2025',
-  'student-loan-repayment-strategies-2025',
-  'tax-brackets-explained-2025', '401k-vs-ira-comparison-2025',
-  'budgeting-guide-2025', 'net-worth-tracker-guide-2025',
-  'loan-emi-calculator-guide-2025', 'loan-comparison-refinance-guide-2025',
-  'cost-of-living-calculator-guide-2025', 'currency-converter-guide-2025',
-  'gst-tax-calculator-guide-2025', 'credit-card-payoff-strategy-guide-2025',
-  'ai-market-insights-guide-2025', 'index-funds-etf-guide-2025',
-  'dcf-valuation-modeling-guide-2025', 'dividend-reinvestment-calculator-guide-2025',
-  'dti-calculator-guide-2025', 'no-wash-sale-rule-crypto-tax-loss-harvesting',
-  'should-i-pay-off-debt-or-invest-2025',
-  'w4-multiple-jobs-worksheet-decoded', 'remote-work-taxes-reciprocity-convenience-rule',
-  'second-job-marginal-vs-effective-rate', 'local-income-tax-by-city-2026',
-  'no-tax-on-tips-explained-2025',
-  'excess-social-security-tax-refund-multiple-employers',
-  'state-disability-paid-leave-payroll-tax-2026',
-  'rsu-22-percent-withholding-trap',
-  'net-worth-percentile-by-age-2026',
-  'hsa-vs-401k-fica-tax-savings-2026',
-  'mid-year-move-part-year-resident-tax-guide-2026',
-];
+// Guides: every entry in lib/blog-content.tsx
+const BLOG_POSTS = Object.keys(BLOG_FILE_MAP);
 
 // State calculator types for state pages
 const STATE_CALCULATOR_TYPES = [
@@ -305,13 +233,6 @@ function generateCalculatorsSitemap() {
   // Company pages
   COMPANY_PAGES.forEach(function(page) {
     urls.push(generateUrlEntry(page.path, page.priority, page.changefreq));
-  });
-
-  // Dividend stock hub + ticker pages
-  var dividendLastmod = getFileLastmod('app/dividend-calculator/[ticker]/page.tsx');
-  urls.push(generateUrlEntry('/dividend-calculator/', '0.8', 'monthly', dividendLastmod));
-  readDividendTickers().forEach(function(ticker) {
-    urls.push(generateUrlEntry('/dividend-calculator/' + ticker + '/', '0.6', 'monthly', dividendLastmod));
   });
 
   return wrapSitemap(urls);

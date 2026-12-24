@@ -3,9 +3,9 @@ import type { StateTaxSpec } from './types';
 const RETRIEVED = '2026-10-23';
 
 const WA_DOR_INCOME_TAX = {
-  source: 'Washington State Department of Revenue, Income tax ("Washington does not currently have an individual income tax")',
+  source: 'Washington State Department of Revenue, Income tax: a 9.9% tax on adjusted gross income above $1 million takes effect January 1, 2028; there is no individual income tax before then',
   sourceUrl: 'https://dor.wa.gov/taxes-rates/income-tax',
-  retrievedAt: RETRIEVED,
+  retrievedAt: '2026-12-24',
 };
 
 const WA_PFML_2026 = {
@@ -63,7 +63,7 @@ export const WASHINGTON: StateTaxSpec = {
       label: 'Washington state income tax',
       rateText: 'None',
       computed: true,
-      detail: 'Washington levies no individual income tax on wages, so filing status and deductions change only the federal figure.',
+      detail: 'Washington taxes no wages in 2026, so filing status and deductions change only the federal figure. A new 9.9% tax on income above $1 million starts on January 1, 2028; it does not touch pay below that.',
       ...WA_DOR_INCOME_TAX,
     },
     {

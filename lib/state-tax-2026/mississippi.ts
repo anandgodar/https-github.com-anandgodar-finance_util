@@ -65,7 +65,7 @@ export const MISSISSIPPI: StateTaxSpec = {
     { slug: 'alabama', name: 'Alabama', why: 'borders Mississippi; 2%–5%' },
     { slug: 'louisiana', name: 'Louisiana', why: 'borders Mississippi; flat 3%' },
     { slug: 'tennessee', name: 'Tennessee', why: 'borders Mississippi; no tax on wages' },
-    { slug: 'arkansas', name: 'Arkansas', why: 'borders Mississippi; up to 3.9%' },
+    { slug: 'arkansas', name: 'Arkansas', why: 'borders Mississippi; up to 3.7%' },
   ],
   _meta: {
     taxYear: 2026,

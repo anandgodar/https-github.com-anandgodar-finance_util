@@ -5,9 +5,7 @@ module.exports = {
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
     './lib/**/*.{ts,tsx}',
-    './services/**/*.{ts,tsx}',
     './types.ts'
   ],
   // Classes assembled at runtime from a color variable (DTICalculator,

@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -29,8 +25,8 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          The avalanche method wins on math, but the snowball method wins on momentum. Learn how each strategy works and
-          which one fits your personality and balance sheet.
+          Avalanche pays the highest interest rate first and costs the least. Snowball pays the smallest balance first and gives you an earlier win.
+          In the example below, avalanche saves $533 and snowball clears its first debt 16 months sooner.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -38,15 +34,15 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Model both payoff strategies</h3>
               <p className="text-sm text-slate-600">
-                Compare payoff dates and interest costs for snowball vs avalanche.
+                Enter your balances, rates and minimums and switch between avalanche and snowball.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.EMI_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.CREDIT_CARD_PAYOFF)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
-              Use Loan EMI Pro →
-            </button>
+              Open Payoff Calculator →
+            </Link>
           </div>
         </div>
       </header>
@@ -54,15 +50,16 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('basics')} className="text-indigo-600 hover:underline">1. How both methods start</button></li>
-          <li><button onClick={() => scrollToSection('avalanche')} className="text-indigo-600 hover:underline">2. Avalanche method</button></li>
-          <li><button onClick={() => scrollToSection('snowball')} className="text-indigo-600 hover:underline">3. Snowball method</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">4. Worked example: same debts, both methods</button></li>
-          <li><button onClick={() => scrollToSection('which')} className="text-indigo-600 hover:underline">5. Which one should you choose?</button></li>
-          <li><button onClick={() => scrollToSection('exceptions')} className="text-indigo-600 hover:underline">6. When neither rule applies</button></li>
-          <li><button onClick={() => scrollToSection('mistakes')} className="text-indigo-600 hover:underline">7. Common mistakes</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">8. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">9. Sources</button></li>
+          <li><a href="#basics" className="block text-left text-indigo-600 hover:underline">1. How both methods start</a></li>
+          <li><a href="#avalanche" className="block text-left text-indigo-600 hover:underline">2. Avalanche method</a></li>
+          <li><a href="#snowball" className="block text-left text-indigo-600 hover:underline">3. Snowball method</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">4. Worked example: same debts, both methods</a></li>
+          <li><a href="#which" className="block text-left text-indigo-600 hover:underline">5. Which one should you choose?</a></li>
+          <li><a href="#lower-rate" className="block text-left text-indigo-600 hover:underline">6. Cutting the rate can beat both</a></li>
+          <li><a href="#exceptions" className="block text-left text-indigo-600 hover:underline">7. When neither rule applies</a></li>
+          <li><a href="#mistakes" className="block text-left text-indigo-600 hover:underline">8. Common mistakes</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">9. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">10. Sources</a></li>
         </ol>
       </nav>
 
@@ -117,7 +114,7 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
             and interest is charged monthly at APR ÷ 12; real card minimums usually shrink as the balance falls.)
           </p>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Debt</th>
@@ -146,10 +143,10 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 text-slate-700">$200</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Result</th>
@@ -179,7 +176,7 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
                   <td className="p-4 font-bold text-emerald-600">$3,402</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
             Avalanche saves about <strong>$533</strong> and one month here. Snowball delivers its first win 16 months
@@ -213,6 +210,59 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
             A practical tie-breaker: model both orders with your real numbers. If the avalanche saves only a few dollars a
             month, the motivation of early snowball wins may be worth more. If it saves hundreds or thousands of dollars,
             the avalanche usually deserves the extra patience.
+          </p>
+        </section>
+
+        <section id="lower-rate" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Cutting the rate can beat both methods</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Payoff order only decides where your money goes. Lowering the rate shrinks the interest itself. For comparison, cards that charged interest
+            averaged <strong>22.36%</strong> in the third quarter of 2026, and 24-month personal loans at banks averaged <strong>11.90%</strong>.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Hypothetical: you owe $6,000 on a card at 22%.
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Option</th>
+                  <th className="text-left p-4 font-black text-slate-900">Monthly payment</th>
+                  <th className="text-left p-4 font-black text-slate-900">Total cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Pay it off in 18 months at 22%</td>
+                  <td className="p-4 text-slate-700">$394.37</td>
+                  <td className="p-4 text-slate-700">$1,099 interest</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">0% transfer for 18 months, 3% fee</td>
+                  <td className="p-4 text-slate-700">$343.33</td>
+                  <td className="p-4 text-slate-700">$180 fee</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">0% transfer for 18 months, 5% fee</td>
+                  <td className="p-4 text-slate-700">$350.00</td>
+                  <td className="p-4 text-slate-700">$300 fee</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Pay it off in 36 months at 22%</td>
+                  <td className="p-4 text-slate-700">$229.14</td>
+                  <td className="p-4 text-slate-700">$2,249 interest</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">36-month loan at 12%, no fee</td>
+                  <td className="p-4 text-slate-700">$199.29</td>
+                  <td className="p-4 text-slate-700">$1,174 interest</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Before you transfer, check the fee, the date the 0% rate ends, the rate after that, and whether new purchases get the 0% rate. Neither tool
+            helps if the old card fills back up.
           </p>
         </section>
 
@@ -261,10 +311,12 @@ const DebtSnowballVsAvalanche2026: React.FC<BlogProps> = ({ onNavigate }) => {
 
         <section id="sources" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-slate-700">
-            <li>• <a href="https://www.consumerfinance.gov/" className="text-indigo-600 hover:underline">Consumer Financial Protection Bureau</a>: credit card and debt repayment resources</li>
-            <li>• <a href="https://studentaid.gov/" className="text-indigo-600 hover:underline">Federal Student Aid</a>: federal student loan repayment options</li>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• <a href="https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/" className="text-indigo-600 font-semibold hover:underline">CFPB: how to reduce your debt</a>: the highest-rate and snowball methods</li>
+            <li>• <a href="https://www.federalreserve.gov/releases/g19/20261207/" className="text-indigo-600 font-semibold hover:underline">Federal Reserve G.19, December 7, 2026</a>: average credit card, car loan and personal loan rates</li>
+            <li>• <a href="https://studentaid.gov/sites/default/files/IncomeDrivenRepayment-en-us.pdf" className="text-indigo-600 font-semibold hover:underline">Federal Student Aid: income-driven repayment request</a>: federal student loan options</li>
           </ul>
+          <p className="text-sm text-slate-500">Examples are hypothetical, with interest charged monthly at APR ÷ 12.</p>
         </section>
       </article>
     </div>

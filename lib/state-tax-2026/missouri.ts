@@ -98,7 +98,7 @@ export const MISSOURI: StateTaxSpec = {
   neighbors: [
     { slug: 'kansas', name: 'Kansas', why: 'borders Missouri; 5.2%–5.58%' },
     { slug: 'illinois', name: 'Illinois', why: 'borders Missouri; flat 4.95%' },
-    { slug: 'arkansas', name: 'Arkansas', why: 'borders Missouri; up to 3.9%' },
+    { slug: 'arkansas', name: 'Arkansas', why: 'borders Missouri; up to 3.7%' },
     { slug: 'iowa', name: 'Iowa', why: 'borders Missouri; flat 3.8%' },
     { slug: 'oklahoma', name: 'Oklahoma', why: 'borders Missouri; 0%–4.5%' },
   ],

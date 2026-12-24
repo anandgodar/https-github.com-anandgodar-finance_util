@@ -9,9 +9,9 @@ const KS_NOTICE = {
 };
 
 const KS_BOOKLET = {
-  source: 'Kansas Department of Revenue, Income Tax Booklet 2025 — standard deduction $3,605 single / $8,240 joint / $6,180 head of household; exemption allowance $9,160 / $18,320',
-  sourceUrl: 'https://ksrevenue.gov/incomebook25.html',
-  retrievedAt: RETRIEVED,
+  source: 'Kansas Department of Revenue, Income Tax Booklet 2026: standard deduction $3,605 single / $8,240 joint / $6,180 head of household; exemption allowance $9,160 / $18,320',
+  sourceUrl: 'https://www.ksrevenue.gov/pdf/ip26.pdf',
+  retrievedAt: '2026-12-24',
 };
 
 export const KANSAS: StateTaxSpec = {
@@ -53,7 +53,7 @@ export const KANSAS: StateTaxSpec = {
       label: 'Standard deduction',
       rateText: '$3,605 single / $8,240 joint / $6,180 head of household',
       computed: true,
-      detail: 'Set by K.S.A. 79-32,119 for 2024 and later years; the 2025 booklet prints the same amounts.',
+      detail: 'Set by K.S.A. 79-32,119 for 2024 and later years; the 2026 booklet prints the same amounts.',
       ...KS_BOOKLET,
     },
     {

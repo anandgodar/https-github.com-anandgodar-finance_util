@@ -1,135 +1,24 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid, AreaChart, Area } from 'recharts';
-import { getFinancialAdvice } from '../services/geminiService';
+import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { toolPath } from '../lib/paths';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import CalculatorFAQ from './CalculatorFAQ';
 import { ToolType } from '../types';
 
 import ToolTitle from './ToolTitle';
 import { computePaycheck } from '../lib/paycheck-engine';
-import { getSourcedStateTax } from '../lib/state-tax-2026';
+import { SOURCED_STATES, getSourcedStateTax } from '../lib/state-tax-2026';
+import { RETIREMENT_LIMITS_2026 } from '../lib/retirement-2026';
+
 interface TaxBracket {
   limit: number | null;
   rate: number;
 }
 
-interface StateData {
-  name: string;
-  rate: number; // Fallback or flat rate
-  stdDeduction: number;
-  brackets?: TaxBracket[];
-}
-
-/**
- * US state income tax estimates (single filer), reviewed for tax year 2026.
- * Simplified: one standard deduction/exemption amount and a flat rate or
- * bracket schedule per state. States marked "federal std deduction" start
- * from the federal standard deduction ($16,100 for 2026); state conformity
- * can lag, so treat results as estimates and check the state revenue site.
- *
- * LEGACY (2026-10-24): every state and DC now has a sourced spec in
- * lib/state-tax-2026 (SOURCED_STATES), and `sourcedSpec` below takes
- * precedence, so this table no longer supplies any state's tax. It is kept
- * for the state picker's names and as the fallback for a state that might be
- * removed from SOURCED_STATES; in that case the "not yet verified" provenance
- * line under the results renders again automatically.
- */
-const STATE_TAX_DATA: Record<string, StateData> = {
-  AL: { name: 'Alabama', rate: 0.05, stdDeduction: 2500, brackets: [{ limit: 500, rate: 0.02 }, { limit: 3000, rate: 0.04 }, { limit: null, rate: 0.05 }] },
-  AK: { name: 'Alaska', rate: 0.00, stdDeduction: 0 },
-  AZ: { name: 'Arizona', rate: 0.025, stdDeduction: 16100 }, // Flat 2.5%; federal std deduction
-  AR: { name: 'Arkansas', rate: 0.044, stdDeduction: 2320, brackets: [{ limit: 5000, rate: 0.02 }, { limit: 10000, rate: 0.03 }, { limit: null, rate: 0.044 }] },
-  CA: { 
-    name: 'California', 
-    rate: 0.093, 
-    stdDeduction: 5363,
-    brackets: [
-      { limit: 10412, rate: 0.01 },
-      { limit: 24684, rate: 0.02 },
-      { limit: 38959, rate: 0.04 },
-      { limit: 54081, rate: 0.06 },
-      { limit: 68350, rate: 0.08 },
-      { limit: 349137, rate: 0.093 },
-      { limit: 418961, rate: 0.103 },
-      { limit: 698271, rate: 0.113 },
-      { limit: null, rate: 0.123 }
-    ]
-  },
-  CO: { name: 'Colorado', rate: 0.044, stdDeduction: 16100 }, // Flat; starts from federal taxable income
-  CT: { name: 'Connecticut', rate: 0.05, stdDeduction: 15000, brackets: [{ limit: 10000, rate: 0.03 }, { limit: 50000, rate: 0.05 }, { limit: 100000, rate: 0.055 }, { limit: 200000, rate: 0.06 }, { limit: 250000, rate: 0.065 }, { limit: 500000, rate: 0.069 }, { limit: null, rate: 0.0699 }] },
-  DE: { name: 'Delaware', rate: 0.066, stdDeduction: 3250, brackets: [{ limit: 2000, rate: 0.00 }, { limit: 5000, rate: 0.022 }, { limit: 10000, rate: 0.039 }, { limit: 20000, rate: 0.048 }, { limit: 25000, rate: 0.052 }, { limit: 60000, rate: 0.0555 }, { limit: null, rate: 0.066 }] },
-  FL: { name: 'Florida', rate: 0.00, stdDeduction: 0 },
-  GA: { name: 'Georgia', rate: 0.0549, stdDeduction: 12000 }, // Flat as of Jan 2024
-  HI: { name: 'Hawaii', rate: 0.0825, stdDeduction: 2200, brackets: [{ limit: 2400, rate: 0.014 }, { limit: 4800, rate: 0.032 }, { limit: 9600, rate: 0.044 }, { limit: 14400, rate: 0.055 }, { limit: 19200, rate: 0.064 }, { limit: 24000, rate: 0.068 }, { limit: 36000, rate: 0.072 }, { limit: 48000, rate: 0.076 }, { limit: 150000, rate: 0.079 }, { limit: 175000, rate: 0.0825 }, { limit: 200000, rate: 0.09 }, { limit: null, rate: 0.11 }] },
-  ID: { name: 'Idaho', rate: 0.053, stdDeduction: 16100 }, // Flat 5.3% from 2025 (HB 40); federal std deduction
-  IL: { name: 'Illinois', rate: 0.0495, stdDeduction: 2775 }, // Flat
-  IN: { name: 'Indiana', rate: 0.0295, stdDeduction: 1000 }, // Flat 2.95% for 2026; $1,000 personal exemption
-  IA: { name: 'Iowa', rate: 0.038, stdDeduction: 16100 }, // Flat 3.8% from 2025; starts from federal taxable income
-  KS: { name: 'Kansas', rate: 0.057, stdDeduction: 3500, brackets: [{ limit: 15000, rate: 0.031 }, { limit: 30000, rate: 0.0525 }, { limit: null, rate: 0.057 }] },
-  KY: { name: 'Kentucky', rate: 0.035, stdDeduction: 3160 }, // Flat 3.5% for 2026 (HB 1, 2025)
-  LA: { name: 'Louisiana', rate: 0.03, stdDeduction: 12500 }, // Flat 3% with $12,500 std deduction from 2025
-  ME: { name: 'Maine', rate: 0.0715, stdDeduction: 16100, brackets: [{ limit: 26050, rate: 0.058 }, { limit: 61600, rate: 0.0675 }, { limit: null, rate: 0.0715 }] },
-  MD: { name: 'Maryland', rate: 0.0475, stdDeduction: 2550, brackets: [{ limit: 1000, rate: 0.02 }, { limit: 2000, rate: 0.03 }, { limit: 3000, rate: 0.04 }, { limit: 100000, rate: 0.0475 }, { limit: 125000, rate: 0.05 }, { limit: 150000, rate: 0.0525 }, { limit: 250000, rate: 0.055 }, { limit: null, rate: 0.0575 }] },
-  MA: { name: 'Massachusetts', rate: 0.05, stdDeduction: 4400 }, // Flat (additional 4% for income > $1M)
-  MI: { name: 'Michigan', rate: 0.0425, stdDeduction: 5600 }, // Flat
-  MN: { name: 'Minnesota', rate: 0.0705, stdDeduction: 14575, brackets: [{ limit: 30070, rate: 0.0535 }, { limit: 98760, rate: 0.068 }, { limit: 193240, rate: 0.0785 }, { limit: null, rate: 0.0985 }] },
-  MS: { name: 'Mississippi', rate: 0.04, stdDeduction: 18300 }, // 4% for 2026 on income above $10k, after $2,300 std deduction + $6,000 exemption
-  MO: { name: 'Missouri', rate: 0.048, stdDeduction: 16100, brackets: [{ limit: 1207, rate: 0.00 }, { limit: 2414, rate: 0.02 }, { limit: 3621, rate: 0.025 }, { limit: 4828, rate: 0.03 }, { limit: 6035, rate: 0.035 }, { limit: 7242, rate: 0.04 }, { limit: 8449, rate: 0.045 }, { limit: null, rate: 0.048 }] },
-  MT: { name: 'Montana', rate: 0.059, stdDeduction: 0, brackets: [{ limit: 20500, rate: 0.047 }, { limit: null, rate: 0.059 }] },
-  NE: { name: 'Nebraska', rate: 0.0455, stdDeduction: 7900, brackets: [{ limit: 3820, rate: 0.0246 }, { limit: 22130, rate: 0.0351 }, { limit: 35000, rate: 0.0455 }, { limit: null, rate: 0.0455 }] }, // Top rate 4.55% for 2026 (LB 754)
-  NV: { name: 'Nevada', rate: 0.00, stdDeduction: 0 },
-  NH: { name: 'New Hampshire', rate: 0.00, stdDeduction: 0 }, // No tax on earned income
-  NJ: { 
-    name: 'New Jersey', 
-    rate: 0.0637, 
-    stdDeduction: 1000,
-    brackets: [
-      { limit: 20000, rate: 0.014 },
-      { limit: 35000, rate: 0.0175 },
-      { limit: 40000, rate: 0.035 },
-      { limit: 75000, rate: 0.05525 },
-      { limit: 500000, rate: 0.0637 },
-      { limit: 1000000, rate: 0.0897 },
-      { limit: null, rate: 0.1075 }
-    ]
-  },
-  NM: { name: 'New Mexico', rate: 0.059, stdDeduction: 16100, brackets: [{ limit: 5500, rate: 0.017 }, { limit: 11000, rate: 0.032 }, { limit: 16000, rate: 0.047 }, { limit: null, rate: 0.059 }] },
-  NY: { 
-    name: 'New York', 
-    rate: 0.065, 
-    stdDeduction: 8000,
-    brackets: [
-      { limit: 8500, rate: 0.04 },
-      { limit: 11700, rate: 0.045 },
-      { limit: 13900, rate: 0.0525 },
-      { limit: 21400, rate: 0.0585 },
-      { limit: 80650, rate: 0.0625 },
-      { limit: 215400, rate: 0.0685 },
-      { limit: 1077550, rate: 0.0965 },
-      { limit: 5000000, rate: 0.103 },
-      { limit: null, rate: 0.109 }
-    ]
-  },
-  NC: { name: 'North Carolina', rate: 0.0399, stdDeduction: 12750 }, // Flat 3.99% for 2026; $12,750 std deduction
-  ND: { name: 'North Dakota', rate: 0.025, stdDeduction: 0, brackets: [{ limit: 44725, rate: 0.00 }, { limit: 225975, rate: 0.0195 }, { limit: null, rate: 0.025 }] },
-  OH: { name: 'Ohio', rate: 0.0275, stdDeduction: 0, brackets: [{ limit: 26050, rate: 0.00 }, { limit: null, rate: 0.0275 }] }, // Superseded by lib/state-tax-2026/ohio.ts (ORC 5747.02: $332 base + 2.75% above $26,050; this row has no base field and is not used for OH)
-  OK: { name: 'Oklahoma', rate: 0.0475, stdDeduction: 6350, brackets: [{ limit: 1000, rate: 0.0025 }, { limit: 2500, rate: 0.0075 }, { limit: 3750, rate: 0.0175 }, { limit: 4900, rate: 0.0275 }, { limit: 7200, rate: 0.0375 }, { limit: null, rate: 0.0475 }] },
-  OR: { name: 'Oregon', rate: 0.0875, stdDeduction: 2745, brackets: [{ limit: 4050, rate: 0.0475 }, { limit: 10200, rate: 0.0675 }, { limit: 125000, rate: 0.0875 }, { limit: null, rate: 0.099 }] },
-  PA: { name: 'Pennsylvania', rate: 0.0307, stdDeduction: 0 }, // Flat
-  RI: { name: 'Rhode Island', rate: 0.0599, stdDeduction: 10100, brackets: [{ limit: 73450, rate: 0.0375 }, { limit: 166950, rate: 0.0475 }, { limit: null, rate: 0.0599 }] },
-  SC: { name: 'South Carolina', rate: 0.064, stdDeduction: 0, brackets: [{ limit: 3460, rate: 0.00 }, { limit: 17330, rate: 0.03 }, { limit: null, rate: 0.064 }] },
-  SD: { name: 'South Dakota', rate: 0.00, stdDeduction: 0 },
-  TN: { name: 'Tennessee', rate: 0.00, stdDeduction: 0 },
-  TX: { name: 'Texas', rate: 0.00, stdDeduction: 0 },
-  UT: { name: 'Utah', rate: 0.045, stdDeduction: 16100 }, // Flat 4.5%; taxpayer credit approximated as federal std deduction
-  VT: { name: 'Vermont', rate: 0.0875, stdDeduction: 0, brackets: [{ limit: 45400, rate: 0.0335 }, { limit: 110000, rate: 0.066 }, { limit: 229550, rate: 0.076 }, { limit: null, rate: 0.0875 }] },
-  VA: { name: 'Virginia', rate: 0.0575, stdDeduction: 8500, brackets: [{ limit: 3000, rate: 0.02 }, { limit: 5000, rate: 0.03 }, { limit: 17000, rate: 0.05 }, { limit: null, rate: 0.0575 }] },
-  WA: { name: 'Washington', rate: 0.00, stdDeduction: 0 },
-  WV: { name: 'West Virginia', rate: 0.0512, stdDeduction: 0, brackets: [{ limit: 10000, rate: 0.0236 }, { limit: 25000, rate: 0.0315 }, { limit: 40000, rate: 0.0354 }, { limit: 60000, rate: 0.0472 }, { limit: null, rate: 0.0512 }] },
-  WI: { name: 'Wisconsin', rate: 0.053, stdDeduction: 12760, brackets: [{ limit: 14320, rate: 0.035 }, { limit: 28640, rate: 0.044 }, { limit: 315310, rate: 0.053 }, { limit: null, rate: 0.0765 }] },
-  WY: { name: 'Wyoming', rate: 0.00, stdDeduction: 0 },
-  DC: { name: 'Dist. of Columbia', rate: 0.085, stdDeduction: 16100, brackets: [{ limit: 10000, rate: 0.04 }, { limit: 40000, rate: 0.06 }, { limit: 60000, rate: 0.065 }, { limit: 250000, rate: 0.085 }, { limit: 500000, rate: 0.0925 }, { limit: 1000000, rate: 0.095 }, { limit: null, rate: 0.1075 }] },
-};
+// Every state and DC has a sourced 2026 spec in lib/state-tax-2026.
+const STATE_OPTIONS = [...SOURCED_STATES].sort((a, b) => a.code.localeCompare(b.code));
+const K401_LIMIT = RETIREMENT_LIMITS_2026.k401;
 
 interface SalaryCalculatorProps {
   onNavigate?: (tool: ToolType) => void;
@@ -149,53 +38,49 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
   const [payFrequency, setPayFrequency] = useState<PayFrequency>('monthly');
   const [filingStatus, setFilingStatus] = useState<'single' | 'married' | 'hoh'>('single');
 
-  const [advice, setAdvice] = useState<string>('');
-  const [loadingAdvice, setLoadingAdvice] = useState<boolean>(false);
-
-  const stateInfo = useMemo(() => STATE_TAX_DATA[stateCode] || STATE_TAX_DATA['TX'], [stateCode]);
-  /** Sourced 2026 spec (lib/state-tax-2026) when one exists; otherwise the legacy table above is used. */
-  const sourcedSpec = useMemo(() => getSourcedStateTax(stateCode), [stateCode]);
+  /** Sourced 2026 state rules (lib/state-tax-2026). */
+  const stateSpec = useMemo(() => getSourcedStateTax(stateCode) ?? STATE_OPTIONS[0], [stateCode]);
+  const stateName = stateSpec.name;
 
   /**
-   * Brackets shown in the chart. For a sourced state they are the schedule the
-   * engine actually applies for the chosen filing status (NJ joint filers use
-   * Table B, not Table A); otherwise the legacy single-filer table.
+   * Brackets shown in the chart: the schedule the engine applies for the
+   * chosen filing status (NJ joint filers use Table B, not Table A).
    */
-  const displayBrackets = useMemo<TaxBracket[] | undefined>(() => {
-    if (sourcedSpec) {
-      return sourcedSpec.wageTax.kind === 'brackets'
-        ? sourcedSpec.wageTax[filingStatus].map((b) => ({ limit: b.upTo, rate: b.rate }))
-        : undefined;
-    }
-    return stateInfo.brackets;
-  }, [sourcedSpec, filingStatus, stateInfo.brackets]);
-
-  const displayFlatRate = sourcedSpec
-    ? sourcedSpec.wageTax.kind === 'flat'
-      ? sourcedSpec.wageTax.rate
-      : 0
-    : stateInfo.rate;
+  const displayBrackets = useMemo<TaxBracket[] | undefined>(
+    () =>
+      stateSpec.wageTax.kind === 'brackets'
+        ? stateSpec.wageTax[filingStatus].map((b) => ({ limit: b.upTo, rate: b.rate }))
+        : undefined,
+    [stateSpec, filingStatus]
+  );
+  const displayFlatRate = stateSpec.wageTax.kind === 'flat' ? stateSpec.wageTax.rate : 0;
 
   const stats = useMemo(() => {
-    const totalGross = annualGross + bonus;
-    const contrib401kAmount = (annualGross * contrib401kPercent) / 100;
+    const salary = Math.max(0, annualGross || 0);
+    const totalGross = salary + Math.max(0, bonus || 0);
+    // Employee deferrals stop at the 2026 limit ($24,500 under age 50).
+    const contrib401kAmount = Math.min((salary * contrib401kPercent) / 100, K401_LIMIT);
+    const premiums = Math.min(Math.max(0, healthInsurance || 0), totalGross - contrib401kAmount);
 
     // Shared engine: 2026 federal brackets + standard deduction (IRS Rev. Proc.
-    // 2025-32), 2026 FICA (SSA), and either the sourced state spec
-    // (lib/state-tax-2026) or this file's legacy table for other states.
+    // 2025-32), 2026 FICA (SSA) and the sourced state spec (lib/state-tax-2026).
+    // Premiums are treated as Section 125 (cafeteria plan) deductions, which
+    // escape FICA as well as income tax; 401(k) deferrals do not escape FICA.
     const result = computePaycheck({
       grossWages: totalGross,
-      preTaxDeductions: contrib401kAmount + healthInsurance,
+      preTaxDeductions: contrib401kAmount + premiums,
+      cafeteriaDeductions: premiums,
       filingStatus,
-      state: sourcedSpec ?? stateInfo,
+      state: stateSpec,
     });
 
-    const net = result.net;
+    // Premiums that swallow the whole paycheck leave nothing, not less than nothing.
+    const net = Math.max(0, result.net);
     const payFrequencyAmounts = {
-      weekly: result.perPaycheck.weekly,
-      'bi-weekly': result.perPaycheck.biweekly,
-      'semi-monthly': result.perPaycheck.semimonthly,
-      monthly: result.perPaycheck.monthly,
+      weekly: net / 52,
+      'bi-weekly': net / 26,
+      'semi-monthly': net / 24,
+      monthly: net / 12,
       annual: net
     };
 
@@ -203,10 +88,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
       totalGross,
       taxableGross: result.adjustedWages,
       net,
-      monthlyNet: result.perPaycheck.monthly,
-      biWeeklyNet: result.perPaycheck.biweekly,
-      weeklyNet: result.perPaycheck.weekly,
-      semiMonthlyNet: result.perPaycheck.semimonthly,
+      monthlyNet: net / 12,
       payFrequencyAmount: payFrequencyAmounts[payFrequency],
       fedTax: result.federal.tax,
       fica: result.fica.total,
@@ -214,11 +96,12 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
       statePayroll: result.state.payroll,
       totalTax: result.totalTax,
       effectiveRate: result.effectiveRate * 100,
-      deductions: contrib401kAmount + healthInsurance,
+      deductions: contrib401kAmount + premiums,
       contrib401kAmount,
+      hitLimit: (salary * contrib401kPercent) / 100 > K401_LIMIT,
       stateTaxable: result.state.taxable
     };
-  }, [annualGross, bonus, sourcedSpec, stateInfo, contrib401kPercent, healthInsurance, payFrequency, filingStatus]);
+  }, [annualGross, bonus, stateSpec, contrib401kPercent, healthInsurance, payFrequency, filingStatus]);
 
   // Marginal Rate Visualization Data
   const bracketVisualData = useMemo(() => {
@@ -241,7 +124,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
   }, [displayBrackets, stats.stateTaxable]);
 
   const chartData = [
-    { name: 'Take Home', value: stats.net, color: '#4f46e5' },
+    { name: 'Take Home', value: Math.max(0, stats.net), color: '#4f46e5' },
     { name: 'Federal Tax', value: stats.fedTax, color: '#f43f5e' },
     { name: 'FICA', value: stats.fica, color: '#fbbf24' },
     { name: 'State Tax', value: stats.stateTax, color: '#10b981' },
@@ -254,44 +137,26 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
     { name: 'Net Pay', value: stats.net }
   ];
 
-  const fetchAdvice = async () => {
-    setLoadingAdvice(true);
-    const msg = await getFinancialAdvice(stats, 'After-Tax Compensation & Deduction Strategy');
-    setAdvice(msg || '');
-    setLoadingAdvice(false);
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => fetchAdvice(), 2500);
-    return () => clearTimeout(timer);
-  }, [annualGross, stateCode, contrib401kPercent]);
-
-  // Main /salary-tax-estimator/ page only (state pages pass customTitle and keep
-  // their existing copy): FAQ figures come from the same engine and state specs
-  // the calculator uses, so the text cannot drift from the tool's own output.
+  // State pages pass customTitle and bring their own explainer, sources and FAQ
+  // (StatePaycheckDepth), so the general explainer, FAQ and state list below
+  // render only on the main /salary-tax-estimator/ page. FAQ figures come from
+  // the same engine the calculator uses, so the text cannot drift from it.
   const isMainPage = !customTitle;
   const faqFacts = useMemo(() => {
     const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
-    const netAt100k = (code: string) => {
-      const spec = getSourcedStateTax(code);
-      return spec
-        ? usd(computePaycheck({ grossWages: 100000, preTaxDeductions: 0, filingStatus: 'single', state: spec }).net)
-        : null;
+    const at100k = (code: string, k401 = 0) =>
+      computePaycheck({ grossWages: 100000, preTaxDeductions: k401, filingStatus: 'single', state: getSourcedStateTax(code) ?? null });
+    const plain = at100k('TX');
+    const with401k = at100k('TX', 10000);
+    return {
+      tx: usd(plain.net),
+      ca: usd(at100k('CA').net),
+      ny: usd(at100k('NY').net),
+      cost401k: usd(plain.net - with401k.net),
+      saved401k: usd(plain.totalTax - with401k.totalTax),
+      noWageTax: STATE_OPTIONS.filter((s) => s.wageTax.kind === 'none').map((s) => s.name).sort(),
     };
-    const noWageTax = Object.keys(STATE_TAX_DATA)
-      .filter((code) => getSourcedStateTax(code)?.wageTax.kind === 'none')
-      .map((code) => getSourcedStateTax(code)!.name)
-      .sort();
-    return { tx: netAt100k('TX'), ca: netAt100k('CA'), ny: netAt100k('NY'), noWageTax };
   }, []);
-  const hundredKAnswer =
-    isMainPage && faqFacts.tx && faqFacts.ca && faqFacts.ny
-      ? `It depends on your state, filing status, and deductions. For a single filer taking the standard deduction with no pre-tax deductions, this calculator's 2026 figures give ${faqFacts.tx} a year in Texas (no state income tax), ${faqFacts.ca} in California and ${faqFacts.ny} in New York State (local taxes such as New York City's are not included). Enter your own details above for your estimate.`
-      : "It depends on your state, filing status, and deductions. In a state with no income tax (like Texas or Florida), you might take home around $75,000-$78,000. In a high-tax state like California or New York, you might take home $70,000-$73,000. Use our calculator with your specific details for an accurate estimate.";
-  const stateTaxAnswer =
-    isMainPage && faqFacts.noWageTax.length > 0
-      ? `State income tax varies widely. In this calculator, ${faqFacts.noWageTax.length} states have no tax on wages (${faqFacts.noWageTax.join(', ')}). Others use a flat rate or graduated brackets, up to California's 13.3% top rate (12.3% plus a 1% surcharge on taxable income over $1 million). Pick your state above to see how its 2026 rates change your take-home pay.`
-      : "State income tax rates vary significantly. Seven states have no income tax (Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, Wyoming). Other states range from 2.5% (Arizona) to over 13% (California for high earners). Use our calculator to see how your state's tax rate impacts your take-home pay.";
 
   return (
     <article className="max-w-7xl mx-auto space-y-12 animate-in fade-in duration-500 pb-24">
@@ -299,8 +164,8 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
         <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/5 rounded-full blur-[100px] -mr-32 -mt-32"></div>
         <div className="relative z-10 flex-1">
           <div className="flex items-center gap-3 mb-4">
-             <span className="px-4 py-1.5 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg shadow-indigo-100">Tax Intelligence</span>
-             <span className="text-slate-400 font-bold text-[10px] uppercase tracking-widest">2026 Filer Standard</span>
+             <span className="px-4 py-1.5 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg shadow-indigo-100">Paycheck</span>
+             <span className="text-slate-400 font-bold text-[10px] uppercase tracking-widest">Tax year 2026</span>
           </div>
           <ToolTitle className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter leading-tight">
             {customTitle ? (
@@ -329,9 +194,9 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
         </div>
         <div className="bg-slate-900 px-12 py-10 rounded-[3.5rem] text-white shadow-2xl relative overflow-hidden flex flex-col items-center justify-center min-w-[320px] border border-slate-800">
            <div className="relative z-10 text-center">
-             <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400 mb-2">Effective Tax Burden</h2>
+             <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400 mb-2">Effective Tax Rate</h2>
              <p className="text-6xl font-black tracking-tighter">{stats.effectiveRate.toFixed(1)}%</p>
-             <p className="text-[9px] font-black text-slate-500 uppercase mt-1 tracking-widest">Aggregate Liability Rate</p>
+             <p className="text-[9px] font-black text-slate-500 uppercase mt-1 tracking-widest">All taxes as a share of gross pay</p>
            </div>
            <div className="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none">
               <span className="text-[10rem] font-black select-none uppercase">Tax</span>
@@ -339,7 +204,8 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
         </div>
       </header>
 
-      {/* Featured Snippet Optimization - Definition Box */}
+      {/* What take-home pay means (main page only) */}
+      {isMainPage && (
       <section className="bg-indigo-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-4">What is Take-Home Pay?</h2>
         <div className="prose prose-slate max-w-none">
@@ -353,20 +219,21 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
             <li><strong>Federal Income Tax:</strong> Based on your tax bracket (10% to 37% in 2026)</li>
             <li><strong>State Income Tax:</strong> Varies by state (0% to 13.3% in California)</li>
             <li><strong>FICA Taxes:</strong> Social Security (6.2% up to $184,500) + Medicare (1.45%)</li>
-            <li><strong>401(k) Contributions:</strong> Pre-tax retirement savings (reduces taxable income)</li>
-            <li><strong>Health Insurance:</strong> Pre-tax premiums (also reduces taxable income)</li>
+            <li><strong>401(k) Contributions:</strong> Pre-tax savings that lower income tax but not FICA, up to $24,500 in 2026</li>
+            <li><strong>Health Insurance:</strong> Premiums paid through an employer&apos;s Section 125 plan, which lower both income tax and FICA</li>
           </ol>
           <p className="text-slate-600 text-sm mt-4">
-            Our calculator automatically calculates all deductions for all 50 US states and shows your exact take-home pay for weekly, bi-weekly, semi-monthly, or monthly paychecks.
+            The calculator applies these to one year of pay for any state or DC and divides the result by your number of paychecks. It estimates the tax you owe for the year; the amount withheld depends on your W-4.
           </p>
         </div>
       </section>
+      )}
 
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-8">
           <section className="bg-white p-10 rounded-[3.5rem] border border-slate-100 shadow-sm space-y-10">
             <header className="flex justify-between items-center border-b border-slate-50 pb-6">
-               <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Earnings Console</h3>
+               <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Your Pay</h3>
                <span className="text-[10px] font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Step 1</span>
             </header>
             
@@ -374,9 +241,9 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
               <div className="space-y-4">
                 <div className="flex justify-between items-end px-2">
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Base Annual Salary ($)</label>
-                  <span className="text-2xl font-black text-slate-900">${annualGross.toLocaleString()}</span>
+                  <span className="text-2xl font-black text-slate-900">${Math.max(0, annualGross || 0).toLocaleString()}</span>
                 </div>
-                <input 
+                <input aria-label="Base Annual Salary ($)" 
                   type="range" 
                   min="20000" 
                   max="1000000" 
@@ -385,7 +252,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                   onChange={e => setAnnualGross(Number(e.target.value))} 
                   className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600" 
                 />
-                <input 
+                <input aria-label="Base annual salary, exact amount ($)"
                   type="number" inputMode="decimal" 
                   value={annualGross} 
                   onChange={e => setAnnualGross(Number(e.target.value))} 
@@ -396,7 +263,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-3">
                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Annual Bonus ($)</label>
-                   <input 
+                   <input aria-label="Annual Bonus ($)" 
                      type="number" inputMode="decimal" 
                      value={bonus} 
                      onChange={e => setBonus(Number(e.target.value))} 
@@ -404,14 +271,14 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                    />
                 </div>
                 <div className="space-y-3">
-                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Tax State (Nexus)</label>
-                   <select 
+                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">State</label>
+                   <select aria-label="State" 
                      value={stateCode} 
                      onChange={e => setStateCode(e.target.value)} 
                      className="w-full p-4 bg-slate-900 text-white border-none rounded-2xl font-black text-sm appearance-none shadow-xl cursor-pointer"
                    >
-                     {Object.keys(STATE_TAX_DATA).sort().map(code => (
-                       <option key={code} value={code}>{code} - {STATE_TAX_DATA[code].name}</option>
+                     {STATE_OPTIONS.map((s) => (
+                       <option key={s.code} value={s.code}>{s.code} - {s.name}</option>
                      ))}
                    </select>
                 </div>
@@ -422,17 +289,17 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
           <section className="bg-white p-10 rounded-[3.5rem] border border-indigo-100 shadow-sm space-y-10 relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 text-6xl opacity-5 font-black select-none pointer-events-none">🛡️</div>
             <header className="flex justify-between items-center border-b border-slate-50 pb-6 relative z-10">
-               <h3 className="text-sm font-black text-indigo-600 uppercase tracking-widest">Deduction Strategy</h3>
+               <h3 className="text-sm font-black text-indigo-600 uppercase tracking-widest">Pre-Tax Deductions</h3>
                <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase">Step 2</span>
             </header>
 
             <div className="space-y-10 relative z-10">
               <div className="space-y-4">
                 <div className="flex justify-between items-end px-2">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">401(k) Contribution (%)</label>
+                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Pre-Tax 401(k) (% of base salary)</label>
                   <span className="text-2xl font-black text-indigo-600">{contrib401kPercent}%</span>
                 </div>
-                <input 
+                <input aria-label="Pre-Tax 401(k) (% of base salary)" 
                   type="range" 
                   min="0" 
                   max="30" 
@@ -441,12 +308,14 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                   onChange={e => setContrib401kPercent(Number(e.target.value))} 
                   className="w-full h-2 bg-indigo-50 rounded-lg appearance-none cursor-pointer accent-indigo-600" 
                 />
-                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter px-1">Effective Deduction: -${Math.round(stats.contrib401kAmount).toLocaleString()} Annual</p>
+                <p className="text-xs font-medium text-slate-500 px-1">
+                  ${Math.round(stats.contrib401kAmount).toLocaleString()} a year{stats.hitLimit ? ', capped at the 2026 employee limit' : ''}. Catch-up contributions from age 50 are not modeled.
+                </p>
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Medical / Insurance Premiums ($/yr)</label>
-                <input 
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Pre-Tax Health Premiums ($/yr)</label>
+                <input aria-label="Pre-Tax Health Premiums ($/yr)" 
                   type="number" inputMode="decimal" 
                   value={healthInsurance} 
                   onChange={e => setHealthInsurance(Number(e.target.value))} 
@@ -456,7 +325,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
 
               <div className="space-y-4">
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Filing Status</label>
-                <select 
+                <select aria-label="Filing Status" 
                   value={filingStatus} 
                   onChange={e => setFilingStatus(e.target.value as 'single' | 'married' | 'hoh')} 
                   className="w-full p-4 bg-slate-50 border-none rounded-2xl font-black text-sm text-slate-700 shadow-inner"
@@ -496,28 +365,28 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                  {payFrequency === 'weekly' ? 'Weekly' : payFrequency === 'bi-weekly' ? 'Bi-Weekly' : payFrequency === 'semi-monthly' ? 'Semi-Monthly' : 'Monthly'} Net Pay
                </p>
                <h3 className="text-4xl font-black text-white tracking-tighter">${Math.round(stats.payFrequencyAmount).toLocaleString()}</h3>
-               <p className="text-[9px] font-black text-indigo-300 uppercase mt-2">After-Tax Yield</p>
+               <p className="text-[9px] font-black text-indigo-300 uppercase mt-2">After tax and deductions</p>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center group hover:scale-105 transition-transform duration-500">
                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Monthly Equivalent</p>
                <h4 className="text-3xl font-black text-slate-900 tracking-tighter">${Math.round(stats.monthlyNet).toLocaleString()}</h4>
-               <p className="text-[9px] font-black text-emerald-500 uppercase mt-2">Standardized View</p>
+               <p className="text-[9px] font-black text-emerald-500 uppercase mt-2">Annual net / 12</p>
             </div>
             <div className="bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm flex flex-col justify-center text-center group hover:scale-105 transition-transform duration-500">
                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Annual Take Home</p>
                <h4 className="text-3xl font-black text-slate-900 tracking-tighter">${Math.round(stats.net).toLocaleString()}</h4>
-               <p className="text-[9px] font-black text-indigo-600 uppercase mt-2">Net Cumulative</p>
+               <p className="text-[9px] font-black text-indigo-600 uppercase mt-2">Per year</p>
             </div>
           </div>
 
           <div className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-sm space-y-12">
              <header className="flex justify-between items-end border-b border-slate-50 pb-6">
                <div>
-                  <h3 className="text-xl font-black text-slate-900 tracking-tight">Allocation Analysis</h3>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Where Your Paycheck Goes</p>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight">Where Your Pay Goes</h3>
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Annual amounts</p>
                </div>
                <div className="flex gap-4">
-                  <div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full bg-indigo-600"></div><span className="text-[9px] font-black text-slate-400 uppercase">Yield</span></div>
+                  <div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full bg-indigo-600"></div><span className="text-[9px] font-black text-slate-400 uppercase">Take home</span></div>
                   <div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full bg-rose-500"></div><span className="text-[9px] font-black text-slate-400 uppercase">Taxes</span></div>
                </div>
              </header>
@@ -549,7 +418,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                
                <div className="w-full md:w-1/2 space-y-6">
                   <div className="bg-slate-900 p-8 rounded-[2.5rem] shadow-xl space-y-6">
-                    <h4 className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] text-center">Gross to Net Cascade ($k)</h4>
+                    <h4 className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] text-center">Gross, taxable and net pay</h4>
                     <div className="h-44 w-full">
                        <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={cascadeData} layout="vertical">
@@ -569,10 +438,10 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
             <section className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-sm space-y-8 animate-in slide-in-from-bottom-5 duration-700">
                <header className="flex justify-between items-end border-b border-slate-50 pb-6">
                   <div>
-                    <h3 className="text-xl font-black text-slate-900 tracking-tight">{stateInfo.name} Marginal Tax Matrix</h3>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Marginal Rate Hierarchy & Active Nexus Bracket</p>
+                    <h3 className="text-xl font-black text-slate-900 tracking-tight">{stateName} Income Tax Brackets</h3>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Rate on each slice of state taxable income</p>
                   </div>
-                  <span className="text-[10px] font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Progressive Model</span>
+                  <span className="text-[10px] font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">Graduated rates</span>
                </header>
                
                <div className="h-64 w-full">
@@ -591,7 +460,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                                 <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Bracket Range</p>
                                 <p className="text-sm font-black">{data.range}</p>
                                 <p className="text-xl font-black">{data.rate.toFixed(2)}% <span className="text-[10px] text-slate-500 font-bold uppercase">Rate</span></p>
-                                {data.isCurrent && <p className="text-[8px] font-black text-emerald-400 uppercase mt-2 flex items-center gap-1">● Active Margin</p>}
+                                {data.isCurrent && <p className="text-[8px] font-black text-emerald-400 uppercase mt-2 flex items-center gap-1">● Your top bracket</p>}
                               </div>
                             );
                           }
@@ -618,7 +487,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
                   </div>
                   <div className="flex-1 max-w-sm">
                     <p className="text-[10px] text-slate-500 font-medium leading-relaxed text-center md:text-right">
-                      Your income spans <strong>{bracketVisualData.filter(b => b.isActive).length}</strong> nexus brackets. The <span className="text-indigo-600 font-black">highlighted column</span> represents your tax on the next dollar earned.
+                      Your state taxable income reaches <strong>{bracketVisualData.filter(b => b.isActive).length}</strong> bracket{bracketVisualData.filter(b => b.isActive).length === 1 ? '' : 's'}. The <span className="text-indigo-600 font-black">highlighted column</span> is the rate on your last dollar.
                     </p>
                   </div>
                </div>
@@ -626,180 +495,142 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
           ) : (
             <section className="bg-white p-10 rounded-[4rem] border border-slate-100 shadow-sm space-y-6">
                <div className="flex justify-between items-center">
-                  <h3 className="text-xl font-black text-slate-900 tracking-tight">{stateInfo.name} Flat Tax Policy</h3>
-                  <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase">Flat Rate Model</span>
+                  <h3 className="text-xl font-black text-slate-900 tracking-tight">{stateSpec.wageTax.kind === 'none' ? `${stateName}: No State Income Tax on Wages` : `${stateName} Flat Income Tax`}</h3>
+                  <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase">{stateSpec.wageTax.kind === 'none' ? 'No wage tax' : 'Flat rate'}</span>
                </div>
                <div className="bg-slate-900 p-8 rounded-[3rem] text-center space-y-4">
-                  <p className="text-indigo-400 text-[10px] font-black uppercase tracking-widest">Universal Rate</p>
+                  <p className="text-indigo-400 text-[10px] font-black uppercase tracking-widest">State income tax rate</p>
                   <p className="text-6xl font-black text-white">{(displayFlatRate * 100).toFixed(2)}%</p>
-                  <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">Simplified State Nexus Implementation</p>
+                  <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">{stats.statePayroll.length > 0 ? `State tax + payroll contributions: $${Math.round(stats.stateTax).toLocaleString()}` : `State tax on your pay: $${Math.round(stats.stateTax).toLocaleString()}`}</p>
                </div>
             </section>
           )}
 
           <p className="text-xs text-slate-500 leading-relaxed px-4">
-            {sourcedSpec ? (
-              <>
-                State figures for tax year {sourcedSpec.taxYear}: {sourcedSpec.wageTax.source} (read {sourcedSpec.wageTax.retrievedAt}).
-                {sourcedSpec.lines.some((l) => !l.computed) ? ' Local income taxes are not included.' : ''}
-              </>
-            ) : (
-              <>
-                State tax here is a simplified single-filer estimate from our 2026 rate table and has not yet been verified against the{' '}
-                {stateInfo.name} revenue department; filing status changes the federal figure only. Federal brackets and standard deduction are from IRS Rev. Proc. 2025-32; FICA from the SSA.
-              </>
-            )}
+            State figures for tax year {stateSpec.taxYear}: {stateSpec.wageTax.source} (read {stateSpec.wageTax.retrievedAt}).
+            {stateSpec.lines.some((l) => !l.computed) ? ' Local income taxes are not included.' : ''}
+            {stateCode === 'PA' ? ' Pennsylvania taxes 401(k) contributions in the year you make them, so they do not lower the state line here.' : ''}
+            {stateCode === 'NJ' ? ' New Jersey taxes health premiums paid through a Section 125 plan, so they do not lower the state line here.' : ''}
           </p>
 
-          <aside className="bg-slate-900 p-12 rounded-[4rem] text-white flex items-start gap-10 shadow-2xl relative overflow-hidden group min-h-[300px] flex flex-col justify-center">
-             <div className="absolute top-0 right-0 p-10 text-8xl opacity-10 group-hover:scale-125 transition-transform pointer-events-none select-none">🏦</div>
-             <div className="relative z-10 space-y-6 w-full text-left">
-                <div className="flex items-center gap-3">
-                  <h4 className="text-indigo-400 font-black uppercase text-[10px] tracking-[0.3em]">Tax Strategy Notes</h4>
-                  <div className="h-px flex-1 bg-white/10"></div>
-                </div>
-                {loadingAdvice ? (
-                  <div className="space-y-3 animate-pulse">
-                    <div className="h-4 bg-white/10 rounded w-full"></div>
-                    <div className="h-4 bg-white/10 rounded w-4/5"></div>
-                    <div className="h-4 bg-white/10 rounded w-3/4"></div>
-                  </div>
-                ) : (
-                  <p className="text-2xl text-slate-200 italic font-medium leading-relaxed">{advice}</p>
-                )}
-             </div>
-             <div className="absolute -left-10 -bottom-10 text-[250px] font-black text-white/[0.02] pointer-events-none select-none tracking-tighter">ESTIMATE</div>
-          </aside>
         </div>
       </div>
 
-      <section className="mt-20 pt-16 border-t border-slate-200 space-y-20">
+      {isMainPage && (
+      <section className="mt-20 pt-16 border-t border-slate-200 space-y-12">
         <header className="max-w-4xl text-left">
-          <h3 className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.4em] mb-4">Compensation Optimization Framework</h3>
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tighter">The QuantCurb <span className="text-indigo-600">Net Pay Protocol</span></h2>
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tighter">How the <span className="text-indigo-600">calculation</span> works</h2>
           <p className="text-slate-500 mt-6 text-xl font-medium leading-relaxed max-w-3xl">
-            Our multi-stage tax cascade models every dollar from gross receipt to net deposit. Accurate across all 50 states for the 2026 tax year.
+            Gross pay minus pre-tax deductions gives taxable wages. The 2026 federal standard deduction and brackets, then your state&apos;s own rules, are applied to that; Social Security and Medicare are figured on gross pay less health premiums.
           </p>
         </header>
 
         <div className="grid md:grid-cols-3 gap-16 text-left">
-          <section className="space-y-6 group">
-            <div className="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center text-3xl group-hover:rotate-6 transition-transform shadow-sm">📑</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight tracking-tight uppercase">Tax Shield <br/>Economics</h4>
+          <section className="space-y-4">
+            <h3 className="text-2xl font-black text-slate-900 leading-tight tracking-tight">What a 401(k) contribution costs</h3>
             <p className="text-slate-500 text-base leading-relaxed font-medium">
-              401(k) contributions reduce your <strong>Taxable Gross</strong>. If you're in the 24% federal bracket, a $10,000 contribution effectively only costs you $7,600 in net take-home pay, providing an instant 24% return through tax avoidance.
+              On a $100,000 single salary in Texas, putting $10,000 into a pre-tax 401(k) cuts 2026 tax by {faqFacts.saved401k}, so take-home pay falls by {faqFacts.cost401k}, not $10,000. The money is taxed later, when you withdraw it.
             </p>
           </section>
-          <section className="space-y-6 group">
-            <div className="w-16 h-16 bg-slate-900 text-white rounded-2xl flex items-center justify-center text-3xl group-hover:rotate-6 transition-transform shadow-xl">⚖️</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight tracking-tight uppercase">Marginal vs <br/>Effective Triage</h4>
+          <section className="space-y-4">
+            <h3 className="text-2xl font-black text-slate-900 leading-tight tracking-tight">Effective and marginal rates</h3>
             <p className="text-slate-500 text-base leading-relaxed font-medium">
-              The <strong>Effective Rate</strong> is your actual tax percentage. The <strong>Marginal Rate</strong> is what you'll pay on your next bonus. Strategic earners focus on lowering the effective rate through pre-tax deferrals and HSA captures.
+              The <strong>effective rate</strong> at the top is all taxes divided by gross pay. The <strong>marginal rate</strong> is the tax on your next dollar, which is what a raise or a pre-tax deduction changes. To see yours, add $1,000 of bonus and compare the annual take-home figure.
             </p>
           </section>
-          <section className="space-y-6 group">
-            <div className="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-3xl group-hover:rotate-6 transition-transform shadow-sm">🌎</div>
-            <h4 className="text-2xl font-black text-slate-900 leading-tight tracking-tight uppercase">State Nexus <br/>Audit Logic</h4>
+          <section className="space-y-4">
+            <h3 className="text-2xl font-black text-slate-900 leading-tight tracking-tight">What is left out</h3>
             <p className="text-slate-500 text-base leading-relaxed font-medium">
-              State income taxes range from 0% (TX, FL, WA) to 13%+ (CA). For mobile professionals, choosing a state nexus with low or flat tax rates can increase net lifetime wealth by over $1M during a 30-year career.
+              City and county income taxes, tax credits such as the child tax credit, itemized deductions, the deductions for tips and overtime, a second job or a spouse&apos;s pay, and catch-up contributions. A joint filer should enter both salaries only as a rough guide, because each spouse has a separate Social Security cap.
             </p>
           </section>
         </div>
       </section>
-
-      <footer className="text-center pt-12 border-t border-slate-100 flex flex-col items-center gap-6">
-        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em]">QuantCurb Compensation Intelligence v4.5 • All-State Nexus Support</p>
-        <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
-           {[
-             'FICA Audit', 'Federal Bracket Triage', '401k Tax Shield', 'Effective Yield Modeling',
-             'Nexus Optimization', 'Marginal Rate Analysis', 'Deduction Cascade', 'State Nexus Standard',
-             'Paycheck Calculator', 'Net Pay Estimator', '2026 Tax Brackets'
-           ].map(tag => (
-             <span key={tag} className="text-[8px] font-black text-slate-400 bg-slate-50 px-3 py-1 rounded-full border border-slate-100 uppercase tracking-widest">{tag}</span>
-           ))}
-        </div>
-      </footer>
+      )}
 
       {/* Related Resources Section */}
       <section className="mt-16 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-8 border border-indigo-200">
         <h2 className="text-2xl font-black text-slate-900 mb-6">Related Resources</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          <button
-            onClick={() => onNavigate?.(ToolType.BLOG_TAKE_HOME_PAY)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          <Link href={toolPath(ToolType.BLOG_TAKE_HOME_PAY)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">📖 How to Calculate Take-Home Pay 2025</h3>
-            <p className="text-sm text-slate-600">Complete guide to understanding federal tax, state tax, FICA, and 401(k) deductions.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.RETIREMENT_OPTIMIZER)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <h3 className="font-bold text-slate-900 mb-2">📖 How to Calculate Take-Home Pay 2026</h3>
+            <p className="text-sm text-slate-600">The same calculation by hand: federal tax, state tax, FICA and 401(k) deductions.</p>
+          </Link>
+          <Link href={toolPath(ToolType.RETIREMENT_OPTIMIZER)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
-            <h3 className="font-bold text-slate-900 mb-2">🎯 Retirement Account Optimizer</h3>
-            <p className="text-sm text-slate-600">Maximize your 401(k) and IRA contributions to reduce taxes.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+            <h3 className="font-bold text-slate-900 mb-2">🎯 401(k) and IRA Calculator</h3>
+            <p className="text-sm text-slate-600">Compare a 401(k) with match, a traditional IRA and a Roth IRA after tax.</p>
+          </Link>
+          <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">💼 Freelance Profit Hub</h3>
             <p className="text-sm text-slate-600">Calculate your 1099 income and self-employment taxes.</p>
-          </button>
-          <button
-            onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-            className="text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
+          </Link>
+          <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+           
+            className="block text-left bg-white rounded-2xl p-6 border border-indigo-200 hover:shadow-lg transition-all"
           >
             <h3 className="font-bold text-slate-900 mb-2">📅 Quarterly Tax Calculator</h3>
             <p className="text-sm text-slate-600">Plan your estimated tax payments for freelancers and contractors.</p>
-          </button>
+          </Link>
         </div>
       </section>
 
       {/* FAQ Section */}
+      {isMainPage && (
       <CalculatorFAQ
         calculatorName="Salary Calculator"
-        calculatorUrl="https://quantcurb.com/salary-tax-estimator"
+        calculatorUrl="https://quantcurb.com/salary-tax-estimator/"
         faqs={[
           {
             question: "How do I calculate my take-home pay?",
-            answer: "Your take-home pay is your gross salary minus federal taxes, state taxes, FICA (Social Security and Medicare), and deductions like 401(k) contributions and health insurance. Use our calculator above by entering your annual salary, state, 401(k) contribution percentage, and health insurance costs. The calculator automatically computes all taxes and shows your net pay."
+            answer: "Your take-home pay is your gross salary minus federal taxes, state taxes, FICA (Social Security and Medicare), and deductions like 401(k) contributions and health insurance. Enter your salary, bonus, state, filing status, 401(k) percentage and yearly health premiums above to see the result for tax year 2026."
           },
           {
             question: "What is the difference between gross pay and net pay?",
-            answer: "Gross pay is your total salary before any deductions. Net pay (take-home pay) is what you actually receive after all taxes and deductions are subtracted. For example, if you earn $100,000 gross, you might take home $70,000-$80,000 net depending on your state, deductions, and tax bracket."
+            answer: "Gross pay is your total salary before any deductions. Net pay (take-home pay) is what you actually receive after all taxes and deductions are subtracted. For example, a single filer with $100,000 of gross pay and no pre-tax deductions keeps " + faqFacts.tx + " in Texas and " + faqFacts.ca + " in California for 2026."
           },
           {
             question: "How much will I take home if I make $100,000 a year?",
-            answer: hundredKAnswer
+            answer: `It depends on your state, filing status, and deductions. For a single filer taking the standard deduction with no pre-tax deductions, the 2026 figures are ${faqFacts.tx} a year in Texas (no state income tax), ${faqFacts.ca} in California and ${faqFacts.ny} in New York State (local taxes such as New York City's are not included).`
           },
           {
             question: "How does 401(k) contribution affect my take-home pay?",
-            answer: "401(k) contributions reduce your taxable income, which lowers your taxes. For example, if you contribute $10,000 to your 401(k) and you're in the 24% tax bracket, you save $2,400 in taxes. Your take-home pay decreases by $7,600 ($10,000 - $2,400), but you're saving $10,000 for retirement."
+            answer: `Pre-tax 401(k) contributions lower your federal and (in most states) state taxable income, but not Social Security or Medicare tax. On a $100,000 single salary in Texas, a $10,000 contribution saves ${faqFacts.saved401k} of 2026 tax and lowers take-home pay by ${faqFacts.cost401k}. The 2026 employee limit is $24,500 ($32,500 from age 50, $35,750 at ages 60 to 63).`
           },
           {
             question: "What is FICA tax?",
-            answer: "FICA (Federal Insurance Contributions Act) includes Social Security tax (6.2% on income up to $184,500 in 2026) and Medicare tax (1.45% on all income). High earners pay an additional 0.9% Medicare tax on income above $200,000. FICA is automatically deducted from your paycheck."
+            answer: "FICA (Federal Insurance Contributions Act) includes Social Security tax (6.2% on income up to $184,500 in 2026) and Medicare tax (1.45% on all income). An additional 0.9% Medicare tax applies to wages above $200,000 ($250,000 for joint filers). For 2027 the Social Security cap rises to $192,300 (SSA)."
           },
           {
             question: "How do state taxes affect my take-home pay?",
-            answer: stateTaxAnswer
+            answer: `State income tax varies widely. ${faqFacts.noWageTax.length} states have no tax on wages (${faqFacts.noWageTax.join(', ')}). Others use a flat rate or graduated brackets, up to California's 13.3% top rate (12.3% plus a 1% surcharge on taxable income over $1 million). Some states also withhold payroll contributions, such as California SDI. Pick your state above to see its 2026 rates applied.`
           },
           {
             question: "What's the difference between weekly, bi-weekly, semi-monthly, and monthly pay?",
-            answer: "Weekly pay = 52 paychecks per year. Bi-weekly = 26 paychecks per year (every 2 weeks). Semi-monthly = 24 paychecks per year (twice per month). Monthly = 12 paychecks per year. Your annual take-home pay is the same regardless of frequency, but your paycheck amount varies. Use our calculator to see your paycheck amount for any frequency."
+            answer: "Weekly pay = 52 paychecks per year. Bi-weekly = 26 paychecks per year (every 2 weeks). Semi-monthly = 24 paychecks per year (twice per month). Monthly = 12 paychecks per year. Annual take-home pay is the same either way; only the size of each paycheck changes."
           },
           {
             question: "How can I increase my take-home pay?",
-            answer: "Strategies to increase take-home pay: 1) Negotiate a higher salary, 2) Reduce 401(k) contributions (though this reduces retirement savings), 3) Move to a state with lower/no income tax, 4) Maximize pre-tax deductions (HSA, health insurance), 5) Claim all eligible tax deductions and credits. Use our calculator to see the impact of different scenarios."
+            answer: "If you get a large refund every April, your withholding is higher than your tax; updating Form W-4 puts that money in your paychecks instead. Paying premiums or HSA contributions through a payroll Section 125 plan saves FICA as well as income tax. Lowering a 401(k) percentage raises take-home pay now but may cost you employer match."
           }
         ]}
       />
+      )}
 
-      {/* Internal Linking for Programmatic SEO */}
+      {/* State pages */}
+      {isMainPage && (
       <section className="mt-20 pt-16 border-t border-slate-200">
         <h3 className="text-2xl font-black text-slate-900 mb-6 text-center">State-Specific Paycheck Calculators</h3>
         <p className="text-slate-600 text-center mb-8 max-w-2xl mx-auto">
-          Calculate your take-home pay for any US state. Each state has unique tax rates and brackets that affect your net pay.
+          Each state page has its own rates, a take-home table by salary and the sources used.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-w-5xl mx-auto">
           {[
@@ -857,7 +688,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
           ].map((state) => (
             <a
               key={state.slug}
-              href={`/salary-tax-estimator/${state.slug}`}
+              href={`/salary-tax-estimator/${state.slug}/`}
               className="text-slate-600 hover:text-indigo-600 hover:underline text-sm font-medium transition-colors text-center py-2 px-3 rounded-lg hover:bg-indigo-50"
             >
               {state.name} Calculator
@@ -865,6 +696,7 @@ const SalaryCalculator: React.FC<SalaryCalculatorProps> = ({ onNavigate, initial
           ))}
         </div>
       </section>
+      )}
     </article>
   );
 };

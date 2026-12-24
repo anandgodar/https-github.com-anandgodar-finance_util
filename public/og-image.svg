@@ -42,25 +42,25 @@
 
   <!-- Tagline -->
   <text x="150" y="310" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="36" fill="white">
-    Institutional Financial Intelligence
+    Free US money calculators
   </text>
   <text x="150" y="360" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="28" fill="rgba(255,255,255,0.8)">
-    Professional-Grade Calculators &amp; Wealth Modeling
+    Paycheck, tax, mortgage, debt and retirement
   </text>
 
   <!-- Feature pills -->
   <g transform="translate(150, 400)">
     <rect x="0" y="0" width="180" height="40" rx="20" fill="rgba(255,255,255,0.2)"/>
-    <text x="90" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Mortgage Pro</text>
+    <text x="90" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Mortgage</text>
 
     <rect x="200" y="0" width="180" height="40" rx="20" fill="rgba(255,255,255,0.2)"/>
-    <text x="290" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">FIRE Planner</text>
+    <text x="290" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Early retirement</text>
 
     <rect x="400" y="0" width="180" height="40" rx="20" fill="rgba(255,255,255,0.2)"/>
-    <text x="490" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Tax Estimator</text>
+    <text x="490" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Paycheck tax</text>
 
     <rect x="600" y="0" width="180" height="40" rx="20" fill="rgba(255,255,255,0.2)"/>
-    <text x="690" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Wealth Projector</text>
+    <text x="690" y="27" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="white" text-anchor="middle">Investing</text>
   </g>
 
   <!-- URL -->

@@ -2,6 +2,8 @@
 
 
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -9,19 +11,13 @@ interface BlogProps {
 }
 
 const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       {/* Hero Section */}
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 13 min read</span>
           <span>•</span>
@@ -29,21 +25,21 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
         </div>
 
         <h1 className="text-5xl font-black text-slate-900 leading-tight">
-          ACA Health Insurance for Freelancers 2026: Complete Subsidy & Marketplace Guide
+          ACA Health Insurance for Freelancers: Subsidies in 2026 and 2027
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
           As a freelancer or self-employed individual, you may be able to save <strong>thousands on health insurance</strong> through
-          ACA Marketplace subsidies. This guide explains how Premium Tax Credits work for 2026 coverage, why the
+          ACA Marketplace subsidies. This guide explains how Premium Tax Credits work for 2026 coverage (settled on the return you file in early 2027) and for 2027 coverage (which you can still buy through January 31, 2027 on HealthCare.gov), why the
           &quot;subsidy cliff&quot; is back, Medicaid eligibility, and how to afford healthcare without employer coverage.
         </p>
 
         <div className="bg-rose-50 border-l-4 border-rose-500 p-6 rounded-r-xl">
           <p className="text-rose-900 font-semibold text-lg">
-            ⚠️ <strong>Big change for 2026:</strong> The enhanced premium tax credits that applied from 2021 through 2025
-            expired at the end of 2025. For 2026 coverage, the original ACA rules are back: households above 400% of the
+            ⚠️ <strong>What changed:</strong> The enhanced premium tax credits that applied from 2021 through 2025
+            expired at the end of 2025. For 2026 and 2027 coverage, the original ACA rules are back: households above 400% of the
             federal poverty level generally get <strong>no</strong> premium tax credit, and people below that level are
-            expected to pay a larger share of their income. Congress could change this, so always confirm your numbers on{' '}
+            expected to pay a larger share of their income. We found no extension enacted as of December 2026, but confirm your numbers on{' '}
             <a href="https://www.healthcare.gov/" className="underline" target="_blank" rel="noopener noreferrer">HealthCare.gov</a> or
             your state&apos;s marketplace.
           </p>
@@ -60,12 +56,12 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 Get a quick estimate, then confirm it with the official HealthCare.gov application
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition text-center"
             >
               Check Eligibility →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -74,18 +70,18 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('freelancer-crisis')} className="text-emerald-600 hover:underline">1. The Freelancer Healthcare Challenge</button></li>
-          <li><button onClick={() => scrollToSection('aca-marketplace')} className="text-emerald-600 hover:underline">2. What is the ACA Marketplace?</button></li>
-          <li><button onClick={() => scrollToSection('premium-tax-credit')} className="text-emerald-600 hover:underline">3. Premium Tax Credits for 2026</button></li>
-          <li><button onClick={() => scrollToSection('subsidy-cliff')} className="text-emerald-600 hover:underline">4. The 400% FPL Subsidy Cliff Is Back</button></li>
-          <li><button onClick={() => scrollToSection('subsidy-calculator')} className="text-emerald-600 hover:underline">5. How to Calculate Your Subsidy</button></li>
-          <li><button onClick={() => scrollToSection('medicaid')} className="text-emerald-600 hover:underline">6. Medicaid Expansion by State</button></li>
-          <li><button onClick={() => scrollToSection('coverage-gap')} className="text-emerald-600 hover:underline">7. The Coverage Gap (Non-Expanded States)</button></li>
-          <li><button onClick={() => scrollToSection('enrollment')} className="text-emerald-600 hover:underline">8. How to Enroll & Deadlines</button></li>
-          <li><button onClick={() => scrollToSection('cost-strategies')} className="text-emerald-600 hover:underline">9. Strategies to Lower Costs</button></li>
-          <li><button onClick={() => scrollToSection('real-scenarios')} className="text-emerald-600 hover:underline">10. Hypothetical Freelancer Scenarios</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-emerald-600 hover:underline">11. Frequently Asked Questions</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-emerald-600 hover:underline">12. Sources</button></li>
+          <li><a href="#freelancer-crisis" className="block text-left text-emerald-600 hover:underline">1. The Freelancer Healthcare Challenge</a></li>
+          <li><a href="#aca-marketplace" className="block text-left text-emerald-600 hover:underline">2. What is the ACA Marketplace?</a></li>
+          <li><a href="#premium-tax-credit" className="block text-left text-emerald-600 hover:underline">3. Premium Tax Credits for 2026</a></li>
+          <li><a href="#subsidy-cliff" className="block text-left text-emerald-600 hover:underline">4. The 400% FPL Subsidy Cliff Is Back</a></li>
+          <li><a href="#subsidy-calculator" className="block text-left text-emerald-600 hover:underline">5. How to Calculate Your Subsidy</a></li>
+          <li><a href="#medicaid" className="block text-left text-emerald-600 hover:underline">6. Medicaid Expansion by State</a></li>
+          <li><a href="#coverage-gap" className="block text-left text-emerald-600 hover:underline">7. The Coverage Gap (Non-Expanded States)</a></li>
+          <li><a href="#enrollment" className="block text-left text-emerald-600 hover:underline">8. How to Enroll & Deadlines</a></li>
+          <li><a href="#cost-strategies" className="block text-left text-emerald-600 hover:underline">9. Strategies to Lower Costs</a></li>
+          <li><a href="#real-scenarios" className="block text-left text-emerald-600 hover:underline">10. Hypothetical Freelancer Scenarios</a></li>
+          <li><a href="#faq" className="block text-left text-emerald-600 hover:underline">11. Frequently Asked Questions</a></li>
+          <li><a href="#sources" className="block text-left text-emerald-600 hover:underline">12. Sources</a></li>
         </ol>
       </nav>
 
@@ -105,17 +101,14 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
 
           <div className="bg-rose-50 border-l-4 border-rose-500 p-6 rounded-r-xl">
             <p className="text-rose-900 font-semibold text-lg">
-              ⚠️ <strong>The Reality:</strong> Without a subsidy, an unsubsidized marketplace plan can easily cost
-              hundreds of dollars a month for one person—more for older adults and families. Get real quotes for your ZIP code
-              on HealthCare.gov before you set your freelance rates.
+              <strong>For scale:</strong> the average employer plan costs $9,804 a year for one person and $28,303 for a family in 2026, and workers pay only $1,672 and $7,471 of that (KFF 2026 survey). A freelancer without a tax credit pays the whole premium, so get real quotes for your ZIP code on HealthCare.gov before you set your rates.
             </p>
           </div>
 
           <p className="text-lg text-slate-700 leading-relaxed">
             The good news: <strong>The Affordable Care Act (ACA)</strong> still provides premium tax credits for many
             freelancers, self-employed individuals, and anyone without affordable employer coverage, and Medicaid covers many
-            lower-income adults in expansion states. For 2026, though, the help is less generous than it was from 2021 to
-            2025, and it phases out completely above 400% of the poverty level.
+            lower-income adults in expansion states. Since 2026 the help is smaller than it was from 2021 to 2025, and it stops completely above 400% of the poverty level.
           </p>
         </section>
 
@@ -172,70 +165,84 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
             contribution, the credit is $0.</p>
           </div>
 
-          <h3 className="text-2xl font-bold text-slate-900">2026 Expected Contribution by Income</h3>
+          <h3 className="text-2xl font-bold text-slate-900">Expected Contribution by Income, 2026 and 2027 Coverage</h3>
 
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <table className="w-full">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full text-sm">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="text-left p-4 font-black text-slate-900">Income Level (% of FPL)</th>
-                  <th className="text-left p-4 font-black text-slate-900">Single-Person Income (2026 coverage)</th>
-                  <th className="text-left p-4 font-black text-slate-900">Expected Contribution (% of income)</th>
+                  <th className="text-left p-3 font-black text-slate-900">Income (% of FPL)</th>
+                  <th className="text-left p-3 font-black text-slate-900">One person, 2026 coverage</th>
+                  <th className="text-left p-3 font-black text-slate-900">Your share, 2026</th>
+                  <th className="text-left p-3 font-black text-slate-900">One person, 2027 coverage</th>
+                  <th className="text-left p-3 font-black text-slate-900">Your share, 2027</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">100–133% FPL</td>
-                  <td className="p-4 text-slate-600">$15,650–$20,815</td>
-                  <td className="p-4 font-bold text-emerald-600">2.10%</td>
+                  <td className="p-3 text-slate-700 font-semibold">100 to 133% FPL</td>
+                  <td className="p-3 text-slate-600">$15,650 to $20,815</td>
+                  <td className="p-3 font-bold text-indigo-600">2.10%</td>
+                  <td className="p-3 text-slate-600">$15,960 to $21,227</td>
+                  <td className="p-3 font-bold text-indigo-600">2.15%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">133–150% FPL</td>
-                  <td className="p-4 text-slate-600">$20,815–$23,475</td>
-                  <td className="p-4 font-bold text-emerald-600">3.14–4.19%</td>
+                  <td className="p-3 text-slate-700 font-semibold">133 to 150% FPL</td>
+                  <td className="p-3 text-slate-600">$20,815 to $23,475</td>
+                  <td className="p-3 font-bold text-indigo-600">3.14 to 4.19%</td>
+                  <td className="p-3 text-slate-600">$21,227 to $23,940</td>
+                  <td className="p-3 font-bold text-indigo-600">3.23 to 4.30%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">150–200% FPL</td>
-                  <td className="p-4 text-slate-600">$23,475–$31,300</td>
-                  <td className="p-4 font-bold text-indigo-600">4.19–6.60%</td>
+                  <td className="p-3 text-slate-700 font-semibold">150 to 200% FPL</td>
+                  <td className="p-3 text-slate-600">$23,475 to $31,300</td>
+                  <td className="p-3 font-bold text-indigo-600">4.19 to 6.60%</td>
+                  <td className="p-3 text-slate-600">$23,940 to $31,920</td>
+                  <td className="p-3 font-bold text-indigo-600">4.30 to 6.78%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">200–250% FPL</td>
-                  <td className="p-4 text-slate-600">$31,300–$39,125</td>
-                  <td className="p-4 font-bold text-indigo-600">6.60–8.44%</td>
+                  <td className="p-3 text-slate-700 font-semibold">200 to 250% FPL</td>
+                  <td className="p-3 text-slate-600">$31,300 to $39,125</td>
+                  <td className="p-3 font-bold text-indigo-600">6.60 to 8.44%</td>
+                  <td className="p-3 text-slate-600">$31,920 to $39,900</td>
+                  <td className="p-3 font-bold text-indigo-600">6.78 to 8.66%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">250–300% FPL</td>
-                  <td className="p-4 text-slate-600">$39,125–$46,950</td>
-                  <td className="p-4 font-bold text-purple-600">8.44–9.96%</td>
+                  <td className="p-3 text-slate-700 font-semibold">250 to 300% FPL</td>
+                  <td className="p-3 text-slate-600">$39,125 to $46,950</td>
+                  <td className="p-3 font-bold text-indigo-600">8.44 to 9.96%</td>
+                  <td className="p-3 text-slate-600">$39,900 to $47,880</td>
+                  <td className="p-3 font-bold text-indigo-600">8.66 to 10.22%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">300–400% FPL</td>
-                  <td className="p-4 text-slate-600">$46,950–$62,600</td>
-                  <td className="p-4 font-bold text-purple-600">9.96%</td>
+                  <td className="p-3 text-slate-700 font-semibold">300 to 400% FPL</td>
+                  <td className="p-3 text-slate-600">$46,950 to $62,600</td>
+                  <td className="p-3 font-bold text-indigo-600">9.96%</td>
+                  <td className="p-3 text-slate-600">$47,880 to $63,840</td>
+                  <td className="p-3 font-bold text-indigo-600">10.22%</td>
                 </tr>
                 <tr className="border-t border-slate-100">
-                  <td className="p-4 text-slate-700 font-semibold">Above 400% FPL</td>
-                  <td className="p-4 text-slate-600">Over $62,600</td>
-                  <td className="p-4 font-bold text-rose-600">No credit (cliff)</td>
+                  <td className="p-3 text-slate-700 font-semibold">Above 400% FPL</td>
+                  <td className="p-3 text-slate-600">Over $62,600</td>
+                  <td className="p-3 font-bold text-indigo-600">No credit</td>
+                  <td className="p-3 text-slate-600">Over $63,840</td>
+                  <td className="p-3 font-bold text-indigo-600">No credit</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="text-sm text-slate-500">
-            Percentages are the IRS applicable percentage table for 2026 (Rev. Proc. 2025-25), roughly 2.10%–9.96% of income.
-            Ranges rise gradually within each band. 2026 coverage uses the 2025 poverty guidelines ($15,650 for one person,
-            plus $5,500 per additional person; higher in Alaska and Hawaii). Confirm on HealthCare.gov.
+            Percentages come from the IRS applicable percentage tables: Rev. Proc. 2025-25 for 2026 and Rev. Proc. 2026-26 for 2027. They rise gradually within each band. Each coverage year uses the poverty guidelines of the year before: $15,650 for one person plus $5,500 per additional person for 2026 coverage, and $15,960 plus $5,680 for 2027 coverage. Alaska and Hawaii are higher.
           </p>
 
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 space-y-4">
             <h4 className="font-bold text-emerald-900 text-lg">Example (Hypothetical): Single Freelancer</h4>
             <div className="space-y-2 text-emerald-900">
-              <p><strong>Income:</strong> $40,000/year (about 256% FPL for 2026 coverage)</p>
+              <p><strong>Income:</strong> $40,000/year (255% FPL for 2026 coverage; Form 8962 drops the decimals)</p>
               <p><strong>Benchmark Silver Plan Premium (assumed):</strong> $500/month ($6,000/year)</p>
-              <p><strong>Expected contribution (about 8.61% of income):</strong> ≈ $3,444/year (≈ $287/month)</p>
+              <p><strong>Expected contribution (8.59% of income):</strong> ≈ $3,436/year (≈ $286/month)</p>
               <p className="text-2xl font-black text-emerald-700">
-                <strong>Your Cost:</strong> ≈ $287/month | <strong>Subsidy:</strong> ≈ $213/month (≈ $2,556/year)
+                <strong>Your Cost:</strong> ≈ $286/month | <strong>Subsidy:</strong> ≈ $214/month (≈ $2,564/year)
               </p>
             </div>
           </div>
@@ -247,8 +254,8 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
 
           <p className="text-lg text-slate-700 leading-relaxed">
             From 2021 through 2025, premiums for higher earners were capped at 8.5% of income, so there was no cliff. That
-            rule expired. For 2026, if your household MAGI is even $1 above 400% FPL—<strong>$62,600 for one person or
-            $128,600 for a family of four</strong>—you generally lose the entire credit. Freelancers, whose income can swing
+            rule expired. For 2026, if your household MAGI is even $1 above 400% FPL (<strong>$62,600 for one person or
+            $128,600 for a family of four</strong>), you generally lose the entire credit. For 2027 coverage the lines move to $63,840 and $132,000. Freelancers, whose income can swing
             by thousands of dollars, are especially exposed.
           </p>
 
@@ -260,7 +267,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
               A single 55-year-old freelancer&apos;s benchmark Silver premium is assumed to be $700/month ($8,400/year).<br />
               • <strong>MAGI $62,000</strong> (about 396% FPL): expected contribution 9.96% ≈ $6,175 → credit ≈ <strong>$2,225/year</strong><br />
               • <strong>MAGI $63,000</strong> (about 403% FPL): <strong>no credit</strong>; pays the full $8,400<br />
-              • Result: $1,000 of extra income costs about $2,225 in lost subsidy, before any tax on that income.
+              • Result: $1,000 of extra income costs about $2,225 in lost subsidy, before any tax on that income. The same person in 2027 would get about $1,961 at $63,000 of income and nothing at $64,000.
             </p>
           </div>
 
@@ -268,8 +275,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
             If you are near the line, pre-tax moves that lower MAGI—such as a SEP-IRA or Solo 401(k) contribution, or an HSA
             contribution—can keep you under 400% FPL. Because the final credit is settled on your tax return, you have until
             your filing deadline to make some of these contributions (SEP-IRA and employer Solo 401(k) contributions can be
-            made after year-end). See our <a href="/blog/sep-ira-vs-solo-401k-2025/" className="text-indigo-600 font-semibold hover:underline">SEP-IRA vs Solo 401(k) guide</a> for
-            2026 limits.
+            made after year-end). An HSA contribution for 2026 can be made until April 15, 2027. See our <a href="/blog/sep-ira-vs-solo-401k-2025/" className="text-indigo-600 font-semibold hover:underline">SEP-IRA vs Solo 401(k) guide</a> for the limits.
           </p>
         </section>
 
@@ -300,7 +306,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 <h3 className="font-bold text-slate-900">Federal Poverty Level (FPL)</h3>
                 <p className="text-slate-700">For 2026 coverage, the marketplace uses the 2025 guidelines: <strong>$15,650 for an
                 individual</strong>, plus $5,500 for each additional household member (family of 4 = $32,150). 400% FPL is
-                $62,600 for one person and $128,600 for a family of four.</p>
+                $62,600 for one person and $128,600 for a family of four. For 2027 coverage it uses the 2026 guidelines: $15,960 for one person and $33,000 for a family of four.</p>
               </div>
             </div>
 
@@ -317,17 +323,17 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
 
           <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-2xl p-8 text-center">
             <h3 className="text-2xl font-black text-slate-900 mb-4">
-              Estimate Your Subsidy in 60 Seconds
+              Estimate Your Subsidy
             </h3>
             <p className="text-slate-700 mb-6">
               Enter your household size and expected income for a quick estimate, then confirm the official figure on HealthCare.gov
             </p>
-            <button
-              onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition"
+            <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+             
+              className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-xl text-lg transition text-center"
             >
               Use ACA Subsidy Calculator →
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -336,11 +342,9 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
           <h2 className="text-3xl font-black text-slate-900">Medicaid Expansion by State</h2>
 
           <p className="text-lg text-slate-700 leading-relaxed">
-            If your income is below <strong>138% of the Federal Poverty Level</strong> (about $21,600 for a single adult using the
-            2025 guideline; Medicaid uses the guideline in effect when you apply), you may qualify for <strong>Medicaid</strong>,
+            If your income is below <strong>138% of the Federal Poverty Level</strong> (about $22,025 for a single adult using the 2026 guideline; Medicaid uses the guideline in effect when you apply), you may qualify for <strong>Medicaid</strong>,
             which is free or very low-cost—but for most non-disabled adults without children, only in states that expanded
-            Medicaid under the ACA. Federal law passed in 2025 also adds work or community-engagement requirements for many
-            expansion adults in coming years, so check with your state Medicaid agency.
+            Medicaid under the ACA. From January 1, 2027, most states must also require many expansion adults aged 19 to 64 to show 80 hours a month of work, school or volunteering, or monthly income of at least $580. Ask your state agency how it wants self-employment income documented. Parents of a child 13 or younger and people who are medically frail are among those exempt, and a few states have later start dates.
           </p>
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -411,7 +415,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
           <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-6">
             <h3 className="font-bold text-indigo-900 text-lg mb-3">Options in the Coverage Gap</h3>
             <ol className="text-indigo-900 space-y-2 text-sm">
-              <li><strong>1. Estimate income honestly:</strong> If you reasonably expect to earn at least 100% FPL ($15,650 for one person), say so on your application. If you enroll with advance credits based on a good-faith estimate and end the year below 100% FPL, you generally don&apos;t lose eligibility for that year.</li>
+              <li><strong>1. Estimate income honestly:</strong> If you reasonably expect to earn at least 100% FPL ($15,650 for one person in 2026, $15,960 for 2027 coverage), say so on your application. If you enroll with advance credits based on a good-faith estimate and end the year below 100% FPL, you generally don&apos;t lose eligibility for that year.</li>
               <li><strong>2. Community Health Centers:</strong> Sliding-scale fees based on income</li>
               <li><strong>3. Short-Term Health Insurance:</strong> Not ACA-compliant; can exclude pre-existing conditions and cap benefits</li>
               <li><strong>4. Healthcare Sharing Ministries:</strong> Not insurance, and payment of medical bills isn&apos;t guaranteed</li>
@@ -428,12 +432,10 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
 
           <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
             <p className="text-lg font-bold text-indigo-900 mb-2">
-              📅 <strong>Open Enrollment for 2027 coverage:</strong> typically begins November 1, 2026
+              📅 <strong>Open Enrollment for 2027 coverage:</strong> November 1, 2026 to January 31, 2027 on HealthCare.gov
             </p>
             <p className="text-indigo-800">
-              A 2025 federal rule is expected to shorten open enrollment starting with 2027 coverage, and state-run
-              marketplaces can set their own end dates. Check HealthCare.gov or your state&apos;s marketplace for the exact
-              deadline. Missing open enrollment means waiting until the next year unless you qualify for a Special Enrollment
+              The original end date was January 15; HealthCare.gov extended it in December, and some of its pages still show the old date. State-run marketplaces set their own end dates. Many close on January 15 and some even earlier, so check yours now. On HealthCare.gov, enrolling by January 31 gives coverage from <strong>February 1</strong>, once you pay the first premium. This year&apos;s new identity checks can ask you to upload documents or answer questions about your credit history, and they have held up some applications, so don&apos;t leave it to the last days. Missing open enrollment means waiting until the next year unless you qualify for a Special Enrollment
               Period.
             </p>
           </div>
@@ -518,8 +520,8 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 Lowering MAGI can raise your credit—or restore it entirely if you are just over 400% FPL:
               </p>
               <ul className="text-emerald-900 space-y-2 text-sm">
-                <li>• <strong>Retirement contributions:</strong> Solo 401(k) or SEP-IRA (up to $72,000 total for 2026, depending on profit)</li>
-                <li>• <strong>HSA contributions:</strong> $4,400 self-only, $8,750 family (2026), if you have an HSA-eligible plan. Under the 2025 tax law, marketplace Bronze and Catastrophic plans are treated as HSA-compatible starting in 2026.</li>
+                <li>• <strong>Retirement contributions:</strong> Solo 401(k) or SEP-IRA (up to $72,000 total for 2026 and $75,000 for 2027, depending on profit)</li>
+                <li>• <strong>HSA contributions:</strong> $4,400 self-only and $8,750 family for 2026, $4,500 and $9,000 for 2027. Since 2026 all marketplace Bronze and Catastrophic plans work with an HSA.</li>
                 <li>• <strong>Business expenses:</strong> Deduct all legitimate Schedule C expenses</li>
                 <li>• <strong>Timing:</strong> If you control invoicing, shifting income between years can keep you under the cliff</li>
               </ul>
@@ -536,7 +538,7 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 <li>• Silver plans unlock <strong>Cost-Sharing Reductions (CSR)</strong></li>
                 <li>• CSR lowers deductibles, copays, and out-of-pocket maximums</li>
                 <li>• Silver plans with CSR are designed to cover about 94% of average costs at 100–150% FPL, 87% at 150–200% FPL, and 73% at 200–250% FPL (vs about 70% for a standard Silver plan)</li>
-                <li>• Bronze/Gold plans DON&apos;T get CSR, even at the same income</li>
+                <li>• Bronze and Gold plans don&apos;t get CSR, even at the same income</li>
               </ul>
             </div>
 
@@ -583,8 +585,8 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 <li>• Single, age 28</li>
                 <li>• MAGI: $28,000 (about 179% FPL)</li>
                 <li>• Benchmark Premium (assumed): $520/month</li>
-                <li>• Expected contribution (about 5.58%): ≈ $130/month</li>
-                <li className="font-bold text-emerald-600">• Subsidy: ≈ $390/mo (≈ $4,677/year), plus CSR on Silver</li>
+                <li>• Expected contribution (5.54%): ≈ $129/month</li>
+                <li className="font-bold text-emerald-600">• Subsidy: ≈ $391/mo (≈ $4,689/year), plus CSR on Silver</li>
               </ul>
             </div>
 
@@ -595,8 +597,8 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                 <li>• Married + 2 kids</li>
                 <li>• MAGI: $72,000 (about 224% FPL for a family of 4)</li>
                 <li>• Benchmark Premium (assumed): $1,400/month</li>
-                <li>• Expected contribution (about 7.48%): ≈ $449/month</li>
-                <li className="font-bold text-emerald-600">• Subsidy: ≈ $951/mo (≈ $11,413/year)</li>
+                <li>• Expected contribution (7.45%): ≈ $447/month</li>
+                <li className="font-bold text-emerald-600">• Subsidy: ≈ $953/mo (≈ $11,436/year)</li>
               </ul>
               <p className="text-xs text-slate-500">Children in families at this income may qualify for Medicaid or CHIP instead, depending on the state.</p>
             </div>
@@ -702,15 +704,22 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
         <section id="sources" className="space-y-4">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
           <ul className="text-slate-700 space-y-2 text-sm">
+            <li>• HealthCare.gov, plans that work with an HSA: <a href="https://www.healthcare.gov/hsa-options/" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">healthcare.gov/hsa-options</a></li>
             <li>• HealthCare.gov (eligibility, enrollment dates, plan quotes): <a href="https://www.healthcare.gov/" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">healthcare.gov</a></li>
+            <li>• CMS, extension to enroll in 2027 coverage: <a href="https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">CMS bulletin</a></li>
+            <li>• KFF Health News, deadline extension and new identity rules: <a href="https://kffhealthnews.org/insurance/obamacare-aca-marketplace-deadlines-extended-open-enrollment-new-identity-rules/" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">kffhealthnews.org</a></li>
+            <li>• IRS Rev. Proc. 2025-25 and Rev. Proc. 2026-26, applicable percentage tables: <a href="https://www.irs.gov/pub/irs-drop/rp-25-25.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">2026 table</a> and <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">2027 table</a></li>
+            <li>• HHS 2026 poverty guidelines: <a href="https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00755.htm" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">govinfo.gov</a></li>
+            <li>• CMS, Medicaid community engagement requirement fact sheet: <a href="https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">cms.gov</a></li>
+            <li>• KFF, Status of State Medicaid Expansion Decisions: <a href="https://www.kff.org/medicaid/status-of-state-medicaid-expansion-decisions/" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">kff.org</a></li>
+            <li>• KFF, 2026 Employer Health Benefits Survey: <a href="https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">kff.org</a></li>
             <li>• IRS Publication 974, Premium Tax Credit: <a href="https://www.irs.gov/publications/p974" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p974</a></li>
             <li>• About Form 8962, Premium Tax Credit: <a href="https://www.irs.gov/forms-pubs/about-form-8962" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/forms-pubs/about-form-8962</a></li>
             <li>• IRS Publication 969, Health Savings Accounts: <a href="https://www.irs.gov/publications/p969" className="text-indigo-600 hover:underline" target="_blank" rel="noopener noreferrer">irs.gov/publications/p969</a></li>
           </ul>
           <p className="text-sm text-slate-500">
             This guide is educational and not individualized advice. Subsidy rules for 2026 reflect the expiration of the
-            enhanced credits after 2025 and IRS Rev. Proc. 2025-25; HSA limits from Rev. Proc. 2025-19. Laws can change—verify
-            your eligibility on HealthCare.gov. For how premiums interact with your taxes, see our{' '}
+            enhanced credits after 2025 and IRS Rev. Proc. 2025-25; HSA limits from Rev. Proc. 2025-19 (2026) and 2026-24 (2027). Laws can change, so verify your eligibility on HealthCare.gov. For how premiums interact with your taxes, see our{' '}
             <a href="/blog/tax-deductions-freelancers-2025/" className="text-indigo-600 font-semibold hover:underline">tax deductions for freelancers guide</a>.
           </p>
         </section>
@@ -719,16 +728,16 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
         <div className="bg-gradient-to-br from-emerald-600 to-teal-600 rounded-3xl p-8 text-white text-center space-y-4">
           <h2 className="text-3xl font-black">See How Much You Could Save on Healthcare</h2>
           <p className="text-xl text-emerald-100">
-            Estimate your subsidy and monthly cost in under 60 seconds
+            Estimate your credit and what you would pay for the benchmark plan
           </p>
-          <button
-            onClick={() => onNavigate?.(ToolType.ACA_SUBSIDY)}
-            className="bg-white text-emerald-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-emerald-50 transition"
+          <Link href={toolPath(ToolType.ACA_SUBSIDY)}
+           
+            className="inline-block bg-white text-emerald-600 font-bold py-4 px-8 rounded-xl text-lg hover:bg-emerald-50 transition text-center"
           >
             Calculate My ACA Subsidy →
-          </button>
+          </Link>
           <p className="text-sm text-emerald-200">
-            Free • Instant estimate • Confirm on HealthCare.gov
+            Free • An estimate only • Confirm on HealthCare.gov
           </p>
         </div>
 
@@ -736,9 +745,9 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
         <div className="border-t border-slate-200 pt-8">
           <h3 className="text-2xl font-black text-slate-900 mb-6">Related Freelancer Tools</h3>
           <div className="grid md:grid-cols-3 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.FREELANCE_PROFIT)}
-              className="text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.FREELANCE_PROFIT)}
+             
+              className="block text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">💼</div>
               <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 mb-2">
@@ -747,24 +756,24 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
               <p className="text-sm text-slate-600">
                 Calculate net income (MAGI) for subsidy estimation
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.QUARTERLY_TAX)}
-              className="text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.QUARTERLY_TAX)}
+             
+              className="block text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">📅</div>
               <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 mb-2">
                 Quarterly Tax Calculator
               </h4>
               <p className="text-sm text-slate-600">
-                Plan estimated tax payments and optimize MAGI
+                Plan estimated tax payments for the year
               </p>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.FIRE_PLANNER)}
-              className="text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
+            <Link href={toolPath(ToolType.FIRE_PLANNER)}
+             
+              className="block text-left bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-6 transition group"
             >
               <div className="text-3xl mb-3">🔥</div>
               <h4 className="font-bold text-slate-900 group-hover:text-emerald-600 mb-2">
@@ -773,19 +782,19 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
               <p className="text-sm text-slate-600">
                 Early retirement healthcare bridge (pre-Medicare)
               </p>
-            </button>
+            </Link>
           </div>
         </div>
 
         {/* Related Articles Section */}
         <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-xl p-8 mt-8">
-          <h2 className="text-2xl font-bold mb-4 text-gray-900">📚 Complete Freelancer Financial Guide Series</h2>
-          <p className="text-gray-600 mb-6">Navigate the full self-employed financial landscape with our guides:</p>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900">📚 Related Guides</h2>
+          <p className="text-gray-600 mb-6">More on the taxes that decide your MAGI:</p>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_QUARTERLY_TAX)}
-              className="text-left bg-white hover:bg-emerald-50 border-2 border-emerald-200 hover:border-emerald-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_QUARTERLY_TAX)}
+             
+              className="block text-left bg-white hover:bg-emerald-50 border-2 border-emerald-200 hover:border-emerald-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">📅</div>
@@ -794,18 +803,18 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                     Quarterly Estimated Taxes: Complete Guide
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">
-                    Master IRS Form 1040-ES, safe harbor rules, and payment strategies to avoid underpayment penalties.
+                    Safe harbor targets, due dates and what a late payment costs.
                   </p>
                   <div className="text-xs font-semibold text-emerald-600">
                     Read Guide →
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate?.(ToolType.BLOG_CTC_2025)}
-              className="text-left bg-white hover:bg-teal-50 border-2 border-teal-200 hover:border-teal-400 rounded-xl p-6 transition-all group shadow-sm"
+            <Link href={toolPath(ToolType.BLOG_CTC_2025)}
+             
+              className="block text-left bg-white hover:bg-teal-50 border-2 border-teal-200 hover:border-teal-400 rounded-xl p-6 transition-all group shadow-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="text-4xl">👶</div>
@@ -814,14 +823,14 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
                     Child Tax Credit Guide: CTC & ACTC
                   </h3>
                   <p className="text-sm text-gray-600 mb-3">
-                    Up to $2,200 per qualifying child, with phase-out rules and the refundable portion explained for freelance families.
+                    Up to $2,200 per qualifying child ($2,300 for 2027), with phase-out rules and the refundable portion explained for freelance families.
                   </p>
                   <div className="text-xs font-semibold text-teal-600">
                     Read Guide →
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -831,10 +840,10 @@ const ACAHealthInsuranceFreelancers2025: React.FC<BlogProps> = ({ onNavigate }) 
       <div className="border-t border-slate-200 pt-6 flex items-center justify-between text-sm text-slate-500">
         <div>
           <p>📝 QuantCurb guide · educational, not individualized advice</p>
-          <p>🔄 Last updated: October 2026</p>
+          <p>🔄 Last updated: December 2026</p>
         </div>
         <div className="text-right">
-          <p>💡 Based on 2026 coverage-year rules</p>
+          <p>💡 Based on 2026 and 2027 coverage-year rules</p>
           <p>📊 Verify your numbers at HealthCare.gov</p>
         </div>
       </div>

@@ -63,7 +63,6 @@ export function generateMetadata({ params }: PageProps): Metadata {
     };
   }
 
-  const stateNameLower = stateData.name.toLowerCase();
   const noTax = stateData.taxStatus === 'none';
   const sourced = getSourcedStateTax(stateData.abbreviation);
 
@@ -91,15 +90,22 @@ export function generateMetadata({ params }: PageProps): Metadata {
   return {
     title: fitTitle(`${stateData.name} Paycheck Calculator 2026: Take-Home Pay`, `${stateData.name} Paycheck Calculator 2026`),
     description: clampDescription(description),
-    keywords: `${stateData.name} paycheck calculator, what is my take home pay ${stateNameLower}, ${stateNameLower} salary calculator, ${stateNameLower} income tax calculator, net pay ${stateNameLower}, how much tax in ${stateNameLower}, ${stateNameLower} tax rate`,
     alternates: {
       canonical: `https://quantcurb.com/salary-tax-estimator/${stateData.slug}/`
     },
     openGraph: {
-      title: `${stateData.name} Paycheck Calculator 2026 | Calculate Take Home Pay`,
-      description: `Free ${stateData.name} salary calculator. Calculate your net pay after federal and state taxes.`,
+      title: `${stateData.name} Paycheck Calculator 2026 | QuantCurb`,
+      description: clampDescription(description),
       url: `https://quantcurb.com/salary-tax-estimator/${stateData.slug}/`,
+      siteName: 'QuantCurb',
       type: 'website',
+      images: [{ url: 'https://quantcurb.com/og-image.png', width: 1200, height: 630, alt: 'QuantCurb' }]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${stateData.name} Paycheck Calculator 2026`,
+      description: clampDescription(description),
+      images: ['https://quantcurb.com/og-image.png']
     }
   };
 }
@@ -107,31 +113,14 @@ export function generateMetadata({ params }: PageProps): Metadata {
 export default function StateSalaryPage({ params }: PageProps) {
   const stateData = getStateBySlug(params.state);
 
-  if (!stateData) {
+  const sourced = stateData ? getSourcedStateTax(stateData.abbreviation) : undefined;
+
+  // Every state and DC has a sourced 2026 spec (lib/state-tax-2026); a page without one must not render.
+  if (!stateData || !sourced) {
     notFound();
   }
 
-  // Legacy flat-rate table: used only by the fallback copy for a state without a
-  // sourced spec. Since 2026-10-24 every state and DC is in SOURCED_STATES, so
-  // the depth content (lib/state-tax-2026) renders instead of that copy.
-  const STATE_TAX_RATES: Record<string, number> = {
-    'AL': 0.05, 'AK': 0.00, 'AZ': 0.025, 'AR': 0.044, 'CA': 0.093,
-    'CO': 0.044, 'CT': 0.05, 'DE': 0.066, 'FL': 0.00, 'GA': 0.0549,
-    'HI': 0.0825, 'ID': 0.053, 'IL': 0.0495, 'IN': 0.0295, 'IA': 0.038,
-    'KS': 0.057, 'KY': 0.035, 'LA': 0.03, 'ME': 0.0715, 'MD': 0.0475,
-    'MA': 0.05, 'MI': 0.0425, 'MN': 0.0705, 'MS': 0.04, 'MO': 0.048,
-    'MT': 0.059, 'NE': 0.0455, 'NV': 0.00, 'NH': 0.00, 'NJ': 0.0637,
-    'NM': 0.059, 'NY': 0.065, 'NC': 0.0399, 'ND': 0.02, 'OH': 0.0275,
-    'OK': 0.05, 'OR': 0.099, 'PA': 0.0307, 'RI': 0.0599, 'SC': 0.065,
-    'SD': 0.00, 'TN': 0.00, 'TX': 0.00, 'UT': 0.045, 'VT': 0.0875,
-    'VA': 0.0575, 'WA': 0.00, 'WV': 0.065, 'WI': 0.07265, 'WY': 0.00,
-    'DC': 0.085
-  };
-
-  const stateTaxRate = STATE_TAX_RATES[stateData.abbreviation] ?? 0;
-
   const breadcrumbSchema = generateBreadcrumbSchema(stateData.name, stateData.slug);
-  const sourced = getSourcedStateTax(stateData.abbreviation);
 
   return (
     <>
@@ -142,10 +131,8 @@ export default function StateSalaryPage({ params }: PageProps) {
       <StateSalaryCalculatorClient
         stateCode={stateData.abbreviation}
         stateName={stateData.name}
-        stateTaxRate={stateTaxRate}
-        stateDescription={sourced ? sourced.summary : stateData.description}
-        taxStatus={stateData.taxStatus}
-        depthContent={sourced ? <StatePaycheckDepth spec={sourced} /> : undefined}
+        stateDescription={sourced.summary}
+        depthContent={<StatePaycheckDepth spec={sourced} />}
       />
     </>
   );

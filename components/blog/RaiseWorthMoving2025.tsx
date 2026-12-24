@@ -1,4 +1,6 @@
 import React from 'react';
+import Link from 'next/link';
+import { toolPath } from '../../lib/paths';
 import { ToolType } from '../../types';
 
 interface BlogProps {
@@ -6,18 +8,12 @@ interface BlogProps {
 }
 
 const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500 pb-24">
       <header className="space-y-6">
         <div className="flex items-center gap-3 text-sm text-slate-500">
-          <span>📅 Updated October 2026</span>
+          <span>📅 Updated December 2026</span>
           <span>•</span>
           <span>⏱️ 5 min read</span>
           <span>•</span>
@@ -29,8 +25,7 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="text-xl text-slate-600 leading-relaxed">
-          A $10k raise sounds great until you factor in taxes, housing, and moving costs. This guide helps you decide if
-          a <strong>raise is worth relocating</strong> by comparing net pay, cost of living, and one-time expenses.
+          A $10,000 raise is worth roughly $6,000 to $8,000 after tax if you stay put, and far less if it takes you into a state with an income tax. This guide works out <strong>what the raise really nets</strong>, what higher prices do to it, and how long the move takes to pay for itself.
         </p>
 
         <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-2xl p-6">
@@ -38,15 +33,15 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
             <div>
               <h3 className="font-bold text-slate-900 text-lg mb-2">Model your new net income</h3>
               <p className="text-sm text-slate-600">
-                Compare your current and future take-home pay with state taxes and 401(k) contributions included.
+                Run your current salary and state, then the new salary and state, and compare the two take-home figures.
               </p>
             </div>
-            <button
-              onClick={() => onNavigate?.(ToolType.SALARY_CALC)}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap"
+            <Link href={toolPath(ToolType.SALARY_CALC)}
+             
+              className="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition whitespace-nowrap text-center"
             >
               Use Salary Estimator →
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -54,184 +49,317 @@ const RaiseWorthMoving2025: React.FC<BlogProps> = ({ onNavigate }) => {
       <nav className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
         <h2 className="text-lg font-black text-slate-900 mb-4">📋 Table of Contents</h2>
         <ol className="space-y-2 text-sm">
-          <li><button onClick={() => scrollToSection('net-pay')} className="text-indigo-600 hover:underline">1. What a $10k raise really nets</button></li>
-          <li><button onClick={() => scrollToSection('relocation-costs')} className="text-indigo-600 hover:underline">2. The hidden costs of moving</button></li>
-          <li><button onClick={() => scrollToSection('living-costs')} className="text-indigo-600 hover:underline">3. Cost-of-living break-even</button></li>
-          <li><button onClick={() => scrollToSection('example')} className="text-indigo-600 hover:underline">4. Worked example with 2026 tax figures</button></li>
-          <li><button onClick={() => scrollToSection('payback')} className="text-indigo-600 hover:underline">5. Moving-cost payback period</button></li>
-          <li><button onClick={() => scrollToSection('decision')} className="text-indigo-600 hover:underline">6. A simple decision checklist</button></li>
-          <li><button onClick={() => scrollToSection('faq')} className="text-indigo-600 hover:underline">7. FAQ</button></li>
-          <li><button onClick={() => scrollToSection('sources')} className="text-indigo-600 hover:underline">8. Sources</button></li>
+          <li><a href="#net-pay" className="block text-left text-indigo-600 hover:underline">1. What a $10k raise really nets</a></li>
+          <li><a href="#example" className="block text-left text-indigo-600 hover:underline">2. Worked example: Texas to California</a></li>
+          <li><a href="#living-costs" className="block text-left text-indigo-600 hover:underline">3. How to compare prices between cities</a></li>
+          <li><a href="#budget" className="block text-left text-indigo-600 hover:underline">4. Price your own budget</a></li>
+          <li><a href="#relocation-costs" className="block text-left text-indigo-600 hover:underline">5. One-time costs and how moving help is taxed</a></li>
+          <li><a href="#payback" className="block text-left text-indigo-600 hover:underline">6. Moving-cost payback period</a></li>
+          <li><a href="#decision" className="block text-left text-indigo-600 hover:underline">7. A short checklist</a></li>
+          <li><a href="#faq" className="block text-left text-indigo-600 hover:underline">8. FAQ</a></li>
+          <li><a href="#sources" className="block text-left text-indigo-600 hover:underline">9. Sources</a></li>
         </ol>
       </nav>
 
       <article className="prose prose-lg max-w-none space-y-12">
         <section id="net-pay" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">A $10k raise doesn&apos;t mean $10k more in your pocket</h2>
+          <h2 className="text-3xl font-black text-slate-900">What a $10,000 raise really nets</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            After federal, state, and FICA taxes, a $10,000 raise usually nets <strong>$6,000-$7,500</strong> depending on
-            your bracket. If you&apos;re moving to a higher-tax state, the net could be even smaller.
+            What you keep depends on your <strong>marginal rate</strong>, the tax on your next dollar. Here is the extra take-home from a $10,000 raise for a single filer in 2026 who stays in the same state, takes the standard deduction and has no pre-tax deductions:
           </p>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            The reason is your <strong>marginal rate</strong>: the tax on your next dollar, not your average rate. For 2026,
-            a single filer with taxable income between $50,400 and $105,700 is in the 22% federal bracket. Add 7.65% for
-            Social Security and Medicare (FICA) and about 30 cents of every extra dollar goes to federal taxes before any
-            state tax. In the 12% bracket, it is closer to 20 cents.
-          </p>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            The bigger trap is a move <strong>into</strong> a state with an income tax. That state taxes your whole salary,
-            not just the raise. So the right comparison is total take-home pay in the old location versus total take-home
-            pay in the new one. The <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary tax estimator</a> lets
-            you run both states side by side.
-          </p>
-          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl">
-            <p className="text-emerald-900 font-semibold">✅ Estimate your net raise first, then compare budgets.</p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Salary before the raise</th>
+                  <th className="text-left p-4 font-black text-slate-900">Texas or Florida</th>
+                  <th className="text-left p-4 font-black text-slate-900">California</th>
+                  <th className="text-left p-4 font-black text-slate-900">New York State</th>
+                  <th className="text-left p-4 font-black text-slate-900">New Jersey</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$50,000</td>
+                  <td className="p-4 text-slate-700">$8,035</td>
+                  <td className="p-4 text-slate-700">$7,305</td>
+                  <td className="p-4 text-slate-700">$7,452</td>
+                  <td className="p-4 text-slate-700">$7,441</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$75,000</td>
+                  <td className="p-4 text-slate-700">$7,035</td>
+                  <td className="p-4 text-slate-700">$6,054</td>
+                  <td className="p-4 text-slate-700">$6,452</td>
+                  <td className="p-4 text-slate-700">$6,364</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$100,000</td>
+                  <td className="p-4 text-slate-700">$7,035</td>
+                  <td className="p-4 text-slate-700">$5,975</td>
+                  <td className="p-4 text-slate-700">$6,418</td>
+                  <td className="p-4 text-slate-700">$6,356</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">$150,000</td>
+                  <td className="p-4 text-slate-700">$6,835</td>
+                  <td className="p-4 text-slate-700">$5,775</td>
+                  <td className="p-4 text-slate-700">$6,158</td>
+                  <td className="p-4 text-slate-700">$6,156</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </section>
-
-        <section id="relocation-costs" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">The hidden costs of relocation</h2>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Moving costs add up fast. Even a “simple” relocation can eat a full year of a $10k raise.
-          </p>
-          <ul className="space-y-2 text-lg text-slate-700">
-            <li>• Movers, travel, and temporary housing: $2,000-$8,000</li>
-            <li>• Security deposits, utilities, furnishings: $1,500-$5,000</li>
-            <li>• Career risk: probation period, new network, local wage norms</li>
-            <li>• Lease-break fees, overlapping rent, or selling costs if you own a home</li>
-            <li>• New car registration, driver&apos;s license and possibly higher auto insurance</li>
-          </ul>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            These ranges are rough planning figures; get real quotes for your move. Also note the tax treatment: under
-            current federal law most employees can&apos;t deduct moving expenses, and relocation payments from an employer
-            are generally taxable wages. Active-duty military members moving under orders are the main exception. A $5,000
-            relocation bonus therefore covers less than $5,000 of costs once taxes are withheld, unless your employer
-            &quot;grosses it up.&quot;
-          </p>
-        </section>
-
-        <section id="living-costs" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Cost-of-living break-even math</h2>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            If rent is $500 higher per month, that&apos;s $6,000 per year. Add higher taxes and commuting costs and your raise
-            can disappear. A <strong>relocation salary calculator</strong> helps you run the break-even scenario in minutes.
+          <p className="text-sm text-slate-600">
+            Federal income tax, Social Security, Medicare, state income tax and state payroll deductions. New York figures leave out New York City tax.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Remember that higher spending comes out of after-tax dollars. If 30% of each extra dollar of salary goes to tax,
-            covering $6,000 a year of extra rent takes about $8,600 of extra gross pay ($6,000 ÷ 0.70). Our <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary &amp; take-home estimator</a> compares
-            typical costs between cities, and the <a href="/blog/cost-of-living-calculator-guide-2025/" className="text-indigo-600 font-semibold hover:underline">cost of living guide</a> shows
-            how to adjust a city index for your own budget.
+            The bigger trap is moving <strong>into</strong> a state with an income tax. That state taxes your whole salary, not just the raise. So compare total take-home pay in the old place with total take-home pay in the new one.
           </p>
         </section>
 
         <section id="example" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Worked example with 2026 tax figures</h2>
+          <h2 className="text-3xl font-black text-slate-900">Worked example: Texas to California</h2>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>Example (hypothetical):</strong> a single filer earns $75,000 in a state with no income tax. She is
-            offered $85,000 in a city whose state has an income tax. For simplicity, assume the new state&apos;s tax works
-            out to 5% of her wages (real state taxes have their own brackets and deductions), and she takes the 2026
-            federal standard deduction of $16,100.
+            Hypothetical: a single worker earns $75,000 in Texas and is offered $85,000 in California. 2026 figures, standard deduction, no pre-tax deductions.
           </p>
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden mt-6">
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
             <table className="w-full">
               <thead className="bg-slate-50">
                 <tr>
                   <th className="text-left p-4 font-black text-slate-900">Annual</th>
-                  <th className="text-left p-4 font-black text-slate-900">Current job ($75,000)</th>
-                  <th className="text-left p-4 font-black text-slate-900">New job ($85,000)</th>
+                  <th className="text-left p-4 font-black text-slate-900">Current job, Texas</th>
+                  <th className="text-left p-4 font-black text-slate-900">New job, California</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Taxable income (after $16,100)</td><td className="p-4 font-bold text-slate-900">$58,900</td><td className="p-4 font-bold text-slate-900">$68,900</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">Federal income tax</td><td className="p-4 font-bold text-slate-900">$7,670</td><td className="p-4 font-bold text-slate-900">$9,870</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">FICA (7.65%)</td><td className="p-4 font-bold text-slate-900">$5,737.50</td><td className="p-4 font-bold text-slate-900">$6,502.50</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 text-slate-700">State income tax (illustrative)</td><td className="p-4 font-bold text-slate-900">$0</td><td className="p-4 font-bold text-slate-900">$4,250</td></tr>
-                <tr className="border-t border-slate-100"><td className="p-4 font-bold text-indigo-600">Take-home pay</td><td className="p-4 font-bold text-indigo-600">$61,592.50</td><td className="p-4 font-bold text-indigo-600">$64,377.50</td></tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Salary</td>
+                  <td className="p-4 text-slate-700">$75,000</td>
+                  <td className="p-4 text-slate-700">$85,000</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Federal income tax</td>
+                  <td className="p-4 text-slate-700">$7,670</td>
+                  <td className="p-4 text-slate-700">$9,870</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">FICA (7.65%)</td>
+                  <td className="p-4 text-slate-700">$5,738</td>
+                  <td className="p-4 text-slate-700">$6,503</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">State income tax</td>
+                  <td className="p-4 text-slate-700">$0</td>
+                  <td className="p-4 text-slate-700">$3,516</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">State Disability Insurance (1.3%)</td>
+                  <td className="p-4 text-slate-700">$0</td>
+                  <td className="p-4 text-slate-700">$1,105</td>
+                </tr>
+                <tr className="border-t border-slate-100 bg-emerald-50">
+                  <td className="p-4 font-bold text-indigo-600">Take-home pay</td>
+                  <td className="p-4 font-bold text-slate-900">$61,593</td>
+                  <td className="p-4 font-bold text-slate-900">$64,007</td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl mt-6">
-            <p className="text-emerald-900 font-semibold text-lg">📊 What the $10,000 raise really is</p>
-            <ul className="mt-2 space-y-1 text-base text-emerald-900">
-              <li>• Same state: $10,000 − $2,200 federal − $765 FICA = <strong>$7,035</strong> more take-home</li>
-              <li>• New state with income tax: only <strong>$2,785</strong> more take-home</li>
-              <li>• If rent rises $400/month ($4,800/year): she ends up about <strong>$2,015/year worse off</strong></li>
-            </ul>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• The $10,000 raise adds <strong>$2,414</strong> a year to take-home pay, or $201 a month.</li>
+            <li>• The same raise without leaving Texas would add <strong>$7,035</strong>.</li>
+            <li>• If rent goes up by $400 a month ($4,800 a year), the move leaves this worker <strong>$2,386 a year worse off</strong>.</li>
+            <li>• Just to match the Texas take-home, the California salary has to be about <strong>$80,960</strong>, before any difference in prices.</li>
+          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            To match $75,000 in Texas on taxes alone, a single filer needs about $80,900 in New York State (more in New York City) and $79,900 in New Jersey. Run your own pair of states through the <a href="/salary-tax-estimator/" className="text-indigo-600 font-semibold hover:underline">salary tax estimator</a>, one state at a time.
+          </p>
+        </section>
+
+        <section id="living-costs" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">How to compare prices between cities</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Many cost-of-living calculators don&apos;t say where their index comes from. A public one does: the Bureau of Economic Analysis&apos;s <strong>regional price parities</strong>. They compare the price of the same goods, services and rents across places, with the U.S. average set to 100. The 2025 figures came out in December 2026.
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Place</th>
+                  <th className="text-left p-4 font-black text-slate-900">2025 price level</th>
+                  <th className="text-left p-4 font-black text-slate-900">Place</th>
+                  <th className="text-left p-4 font-black text-slate-900">2025 price level</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">San Francisco metro</td>
+                  <td className="p-4 text-slate-700">116.5</td>
+                  <td className="p-4 text-slate-700">Tampa metro</td>
+                  <td className="p-4 text-slate-700">103.4</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">New York City metro</td>
+                  <td className="p-4 text-slate-700">113.8</td>
+                  <td className="p-4 text-slate-700">Dallas metro</td>
+                  <td className="p-4 text-slate-700">102.7</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Miami metro</td>
+                  <td className="p-4 text-slate-700">112.3</td>
+                  <td className="p-4 text-slate-700">Houston metro</td>
+                  <td className="p-4 text-slate-700">98.9</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Los Angeles metro</td>
+                  <td className="p-4 text-slate-700">111.4</td>
+                  <td className="p-4 text-slate-700">Austin metro</td>
+                  <td className="p-4 text-slate-700">97.3</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Federal tax math: 10% on the first $12,400, 12% up to $50,400, and 22% on the rest. On $58,900 of taxable income
-            that is $1,240 + $4,560 + $1,870 = $7,670; on $68,900 it is $1,240 + $4,560 + $4,070 = $9,870.
+            To compare two places, divide one number by the other. Dallas to Los Angeles is 111.4 ÷ 102.7 = 1.085, so an average basket costs about 8.5% more. The worker above, moving from Dallas to Los Angeles, would need about 8.5% more <em>take-home</em> pay to stand still: $61,593 × 1.085 = about $66,800. The $85,000 offer brings $64,007.
+          </p>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            The Consumer Price Index is a different tool. It tracks how prices change over time in one place. It does not tell you whether one city is cheaper than another.
+          </p>
+        </section>
+
+        <section id="budget" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">Price your own budget</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            An index describes an average household. Your rent and commute can move the answer a lot, so price the big lines yourself and use the index only for the small ones. Hypothetical renter whose index comparison says the new city costs 25% more:
+          </p>
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="text-left p-4 font-black text-slate-900">Monthly cost</th>
+                  <th className="text-left p-4 font-black text-slate-900">Current city</th>
+                  <th className="text-left p-4 font-black text-slate-900">New city</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Rent</td>
+                  <td className="p-4 text-slate-700">$1,600</td>
+                  <td className="p-4 text-slate-700">$2,400</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Utilities</td>
+                  <td className="p-4 text-slate-700">$200</td>
+                  <td className="p-4 text-slate-700">$220</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Groceries</td>
+                  <td className="p-4 text-slate-700">$550</td>
+                  <td className="p-4 text-slate-700">$620</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Transportation (sells car, uses transit)</td>
+                  <td className="p-4 text-slate-700">$450</td>
+                  <td className="p-4 text-slate-700">$250</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Healthcare</td>
+                  <td className="p-4 text-slate-700">$300</td>
+                  <td className="p-4 text-slate-700">$320</td>
+                </tr>
+                <tr className="border-t border-slate-100">
+                  <td className="p-4 font-bold text-indigo-600">Everything else</td>
+                  <td className="p-4 text-slate-700">$900</td>
+                  <td className="p-4 text-slate-700">$1,000</td>
+                </tr>
+                <tr className="border-t border-slate-100 bg-emerald-50">
+                  <td className="p-4 font-bold text-indigo-600">Total</td>
+                  <td className="p-4 font-bold text-slate-900">$4,000</td>
+                  <td className="p-4 font-bold text-slate-900">$4,810</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Their spending rises $810 a month, or 20%, because the car goes. Extra spending comes out of after-tax pay, so covering $9,720 a year takes more than $9,720 of salary. If 30% of each extra dollar goes to tax, it takes about $9,720 ÷ 0.70 = <strong>$13,900</strong>.
+          </p>
+        </section>
+
+        <section id="relocation-costs" className="space-y-6">
+          <h2 className="text-3xl font-black text-slate-900">One-time costs and how moving help is taxed</h2>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Get real quotes for these before you accept, because they vary too much for an average to help:
+          </p>
+          <ul className="space-y-2 text-lg text-slate-700">
+            <li>• Movers or truck rental, travel, and any overlap in rent</li>
+            <li>• Lease-break fee, or selling costs if you own</li>
+            <li>• Security deposit and setup costs in the new place</li>
+            <li>• New license and registration, and a new auto insurance quote for the new ZIP code</li>
+          </ul>
+          <p className="text-lg text-slate-700 leading-relaxed">
+            Most employees cannot deduct moving expenses, and employer relocation money is taxable wages. The 2025 tax law made that permanent, with exceptions for active-duty military moving under orders and some intelligence community employees. In the 22% bracket, a $5,000 relocation payment leaves about <strong>$3,518</strong> after federal income tax and FICA, and less with state tax. Ask whether the employer &quot;grosses up&quot; the payment to cover the tax.
           </p>
         </section>
 
         <section id="payback" className="space-y-6">
           <h2 className="text-3xl font-black text-slate-900">Moving-cost payback period</h2>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            When a move does leave you ahead each year, divide the one-time cost of moving by the yearly gain to see how long
-            it takes to earn the money back:
-          </p>
-          <div className="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-xl mt-6">
-            <p className="text-indigo-900 font-semibold text-lg">
-              Payback (years) = one-time moving costs ÷ yearly gain in take-home pay after higher living costs
-            </p>
+          <div className="bg-white border border-slate-200 rounded-2xl p-6">
+            <p className="text-slate-800 font-mono">Payback (years) = one-time moving costs ÷ yearly gain after tax and higher living costs</p>
           </div>
           <p className="text-lg text-slate-700 leading-relaxed">
-            In the example above, if her rent stayed the same she would be $2,785 a year ahead. With $6,000 of moving costs,
-            payback takes about $6,000 ÷ $2,785 ≈ 2.2 years. If you expect to stay longer than the payback period, and the
-            job is a career step up, the move starts to make financial sense. If the yearly gain is zero or negative, the
-            case has to rest on career growth or quality of life, not money.
+            In the Texas-to-California example, if rent stayed the same and the move cost $6,000, payback takes $6,000 ÷ $2,414 = <strong>2.5 years</strong>. With rent $400 a month higher there is no payback: the yearly gain is negative, and the case has to rest on career growth or quality of life.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            Changing states mid-year can also mean filing part-year resident returns in both states. Our <a href="/blog/mid-year-move-part-year-resident-tax-guide-2026/" className="text-indigo-600 font-semibold hover:underline">part-year resident tax guide</a> explains
-            how that works.
+            Add to the yearly gain anything else the offer changes: a bigger 401(k) match, cheaper health insurance, stock. For a couple, run the household, including whether a partner&apos;s job moves too.
           </p>
           <p className="text-lg text-slate-700 leading-relaxed">
-            <strong>When this simple math falls short:</strong> if the offer includes stock compensation, a bigger 401(k)
-            match, or cheaper health insurance, add those to the yearly gain. If you are married, run the numbers for the
-            household, including whether a partner&apos;s job moves too. And if you would keep working remotely for the same
-            employer, check which state can tax your wages before assuming anything changes.
+            A mid-year move usually means part-year resident returns in both states. Our <a href="/blog/mid-year-move-part-year-resident-tax-guide-2026/" className="text-indigo-600 font-semibold hover:underline">part-year resident tax guide</a> explains how that works. If you would keep working remotely for the same employer, check <a href="/blog/remote-work-taxes-reciprocity-convenience-rule/" className="text-indigo-600 font-semibold hover:underline">which state can tax your wages</a> first.
           </p>
         </section>
 
         <section id="decision" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Decision checklist: is the move worth it?</h2>
+          <h2 className="text-3xl font-black text-slate-900">A short checklist</h2>
           <ul className="space-y-2 text-lg text-slate-700">
-            <li>• Does the new city improve long-term career growth?</li>
-            <li>• Are you getting better benefits, equity, or flexibility?</li>
-            <li>• Will your lifestyle feel better even if costs rise?</li>
-            <li>• Can you negotiate a relocation bonus or housing stipend?</li>
+            <li>• Is total take-home in the new state higher, not just the salary?</li>
+            <li>• Is it still higher after you price rent, transport and insurance there?</li>
+            <li>• Will you stay longer than the payback period?</li>
+            <li>• Can you negotiate the salary up to the break-even figure, or get moving costs grossed up?</li>
+            <li>• Would you want this job at the same pay? If yes, the money only has to break even.</li>
           </ul>
-          <p className="text-lg text-slate-700 leading-relaxed">
-            If the answer is mostly “yes,” the move can still be worth it. But do the math first.
+        </section>
+
+        <section id="faq" className="space-y-4">
+          <h2 className="text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-xl font-black text-slate-900">How much of a raise do I need to justify moving?</h3>
+              <p className="text-lg text-slate-700">Enough that take-home pay minus the new city&apos;s higher costs leaves you ahead each year, and pays back the move before you expect to leave. For a single filer going from $75,000 in Texas to California, about $5,960 of extra salary covers the state tax alone.</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900">Will a raise push all my income into a higher bracket?</h3>
+              <p className="text-lg text-slate-700">No. Only the dollars above a threshold are taxed at the higher rate. A raise in the same state does not lower your take-home pay through the brackets.</p>
+            </div>
+          </div>
+          <div>
+            <h3 className="text-xl font-black text-slate-900">Is moving to a no-income-tax state always better?</h3>
+            <p className="text-lg text-slate-700">Not always. Miami&apos;s price level is close to New York City&apos;s, for example. Our <a href="/blog/moving-to-florida-sunshine-tax-savings/" className="text-indigo-600 font-semibold hover:underline">Florida move tax guide</a> weighs both sides.</p>
+          </div>
+          <p className="text-sm text-slate-600">
+            This article is educational and is not individualized financial or tax advice.
           </p>
         </section>
 
-        <section id="faq" className="space-y-6">
-          <h2 className="text-3xl font-black text-slate-900">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">How much of a raise do I need to justify moving?</h3>
-              <p className="text-slate-700">Enough that your take-home pay, minus the new city&apos;s higher costs, leaves you ahead each year, and enough to pay back moving costs within the time you expect to stay. Run both cities through a take-home pay calculator and a budget before deciding.</p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Will a raise push all my income into a higher bracket?</h3>
-              <p className="text-slate-700">No. Only the dollars above a bracket threshold are taxed at the higher rate. A raise never lowers your take-home pay on its own; a state tax or higher living costs can.</p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-xl p-6">
-              <h3 className="font-bold text-slate-900 text-lg mb-2">Is moving to a no-income-tax state always better?</h3>
-              <p className="text-slate-700">Not always. Housing, insurance and property taxes can offset the savings. See our <a href="/blog/moving-to-florida-sunshine-tax-savings/" className="text-indigo-600 font-semibold hover:underline">Florida move tax guide</a> for an example of weighing both sides.</p>
-            </div>
-          </div>
-          <p className="text-sm text-slate-500">This article is educational and is not individualized financial or tax advice.</p>
-        </section>
-
-        <section id="sources" className="space-y-6">
+        <section id="sources" className="space-y-4">
           <h2 className="text-3xl font-black text-slate-900">Sources</h2>
-          <ul className="space-y-2 text-lg text-slate-700">
-            <li>• IRS, 2026 tax brackets and standard deduction (Rev. Proc. 2025-32), summarized in <a href="https://www.irs.gov/publications/p17" className="text-indigo-600 font-semibold hover:underline">IRS Publication 17</a></li>
-            <li>• IRS Publication 15 (Circular E), FICA withholding rates: <a href="https://www.irs.gov/publications/p15" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p15</a></li>
-            <li>• Social Security Administration, 2026 wage base: <a href="https://www.ssa.gov/oact/cola/cbb.html" className="text-indigo-600 font-semibold hover:underline">ssa.gov/oact/cola/cbb.html</a></li>
-            <li>• Bureau of Labor Statistics, Consumer Price Index: <a href="https://www.bls.gov/cpi/" className="text-indigo-600 font-semibold hover:underline">bls.gov/cpi</a></li>
+          <ul className="space-y-2 text-slate-700">
+            <li>• IRS, 2026 tax brackets and standard deduction (Rev. Proc. 2025-32): <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" className="text-indigo-600 font-semibold hover:underline">rp-25-32.pdf</a></li>
+            <li>• Social Security Administration, 2026 and 2027 taxable maximum: <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" className="text-indigo-600 font-semibold hover:underline">2027 COLA fact sheet</a></li>
+            <li>• California Franchise Tax Board, 2026 tax rate schedules: <a href="https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf" className="text-indigo-600 font-semibold hover:underline">2026 Form 540 schedules</a></li>
+            <li>• California EDD, SDI rates for 2026 and 2027: <a href="https://edd.ca.gov/en/Payroll_taxes/Rates_and_withholding" className="text-indigo-600 font-semibold hover:underline">edd.ca.gov rates and withholding</a></li>
+            <li>• U.S. Bureau of Economic Analysis, 2025 regional price parities: <a href="https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025" className="text-indigo-600 font-semibold hover:underline">BEA release, Dec 10, 2026</a></li>
+            <li>• BEA metro-area price parities, 2025, via the St. Louis Fed: <a href="https://fred.stlouisfed.org/release/tables?eid=233895&rid=403" className="text-indigo-600 font-semibold hover:underline">FRED release table</a></li>
+            <li>• IRS Publication 15-B, moving expense reimbursements: <a href="https://www.irs.gov/publications/p15b" className="text-indigo-600 font-semibold hover:underline">irs.gov/publications/p15b</a></li>
           </ul>
         </section>
       </article>
